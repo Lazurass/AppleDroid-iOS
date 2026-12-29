@@ -1,0 +1,48 @@
+name: Build unsigned IPA
+
+# Thin workflow: all build logic lives in tools/build_ipa.sh so fixes never
+# need a workflow edit. AppleDroid cross-compiles QEMU/ANGLE/MoltenVK from
+# source, so it uses the arm64 runner (Homebrew bottles for meson/ninja/
+# pkg-config/qemu; on Intel those build from source and qemu alone would
+# eat the run). Sibling apps use macos-26-intel because they only compile
+# Swift; this one does not.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "src/**"
+      - "scripts/**"
+      - "patches/**"
+      - "tools/**"
+      - "assets/**"
+      - ".github/workflows/build-ipa.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache fetched sources and built sysroot
+        uses: actions/cache@v4
+        with:
+          path: |
+            third_party
+            build/ios-arm64
+            guests
+          key: appledroid-${{ hashFiles('scripts/sources.sh', 'scripts/ci_build.sh', 'patches/**') }}
+          restore-keys: |
+            appledroid-
+
+      - name: Build and publish unsigned IPA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: sh tools/build_ipa.sh
