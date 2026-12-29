@@ -7,6 +7,7 @@
 # and friends, cross-compiles them for iOS arm64, then packages the IPA.
 # The PS4 layer is not built (external trees, Android-only fork) and the
 # Kernarium Android 17 runtime stays off (opt-in upstream, ~170 MB).
+# (run #5 never got a runner - retrigger)
 set -eu
 cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
