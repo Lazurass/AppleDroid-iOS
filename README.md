@@ -38,3 +38,5 @@ sh tools/build_ipa.sh
 - [HaveIt](https://github.com/Lazurass/HaveIt-iOS) — extract every extractable file type on iPhone
 
 
+BASED OFF OF HUSK!!!!!!!!!!
+
