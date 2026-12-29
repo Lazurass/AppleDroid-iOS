@@ -1,0 +1,32 @@
+# Build outputs
+build/
+# On-device pairing crate (scripts/build_rppairing_ios.sh)
+src/rppairing-ios/target/
+third_party/build/
+third_party/sources/
+third_party/qemu-upstream/
+third_party/utm/
+third_party/utm-qemu/
+
+# Guest images (large, redistributable only from upstream)
+guests/
+# The Kernarium runtime's frameworks: device-only, ~510 MB, fetched by
+# scripts/fetch_kernarium_frameworks.sh rather than vendored.
+src/app/Frameworks/Kernarium/
+
+# Xcode
+*.xcuserdatad
+DerivedData/
+.DS_Store
+
+# stray ar(1) extraction artifact
+__.SYMDEF*
+third_party/gpu/
+.build/
+*.ipa
+.freebuff/
+
+# local notes and editor rules, never part of the repo
+/Husk_*.MD
+/.cursor/
+.idea/
