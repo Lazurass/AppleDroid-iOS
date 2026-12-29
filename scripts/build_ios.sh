@@ -35,7 +35,7 @@ export RANLIB="$(xcrun --sdk $SDK --find ranlib)"
 export STRIP="$(xcrun --sdk $SDK --find strip)"
 export LD="$(xcrun --sdk $SDK --find ld)"
 
-export CFLAGS="-arch $ARCH -isysroot $SDKROOT -I$PREFIX/include $CFLAGS_TARGET -O2"
+export CFLAGS="-arch $ARCH -isysroot $SDKROOT -I$PREFIX/include $CFLAGS_TARGET -O2 -Wno-error=unknown-warning-option"
 export CXXFLAGS="$CFLAGS"
 export CPPFLAGS="-arch $ARCH -isysroot $SDKROOT -I$PREFIX/include $CFLAGS_TARGET"
 export OBJCFLAGS="$CFLAGS"
