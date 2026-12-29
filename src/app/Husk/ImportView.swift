@@ -38,7 +38,7 @@ struct ImportView: View {
             .background(Console.page.ignoresSafeArea())
             .navigationTitle("Import")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { if !embedded { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } } }
+            .toolbar { ToolbarItem(placement: .cancellationAction) { if !embedded { Button("Close") { dismiss() } } } }
             .alert("Download From a Link", isPresented: $askingLink) {
                 TextField("https://…", text: $link).textInputAutocapitalization(.never).autocorrectionDisabled()
                 Button("Download") {

@@ -125,7 +125,7 @@ struct SettingsTab: View {
                 }
             }
             .listStyle(.insetGrouped)
-            .scrollContentBackground(.hidden)
+            .compatScrollContentHidden()
             .background(Console.page.ignoresSafeArea())
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.large)

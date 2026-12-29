@@ -359,3 +359,10 @@ struct HuskForm<Content: View>: View {
         }
     }
 }
+
+extension View {
+    /// scrollContentBackground(.hidden) where it exists (iOS 16+); iOS 15 keeps the system list background.
+    @ViewBuilder func compatScrollContentHidden() -> some View {
+        if #available(iOS 16, *) { self.scrollContentBackground(.hidden) } else { self }
+    }
+}
