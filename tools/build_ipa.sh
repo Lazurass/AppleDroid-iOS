@@ -35,6 +35,17 @@ for pair in "meson meson" "ninja ninja" "pkg-config pkg-config" "qemu-img qemu";
     fi
 done
 
+# virglrenderer/QEMU meson builds need PyYAML (and Mako) in the python3
+# meson finds on PATH; the runner's Homebrew python3 does not ship them
+# (run #3 died: "python3 is missing modules: yaml").
+if python3 -c "import yaml, mako" 2>/dev/null; then
+    echo "ok python yaml+mako"
+else
+    echo "installing python yaml+mako"
+    python3 -m pip install --break-system-packages --quiet pyyaml mako
+    python3 -c "import yaml, mako"
+fi
+
 # XcodeGen from the pinned prebuilt release zip, never brew-built.
 # Keep bin and share together: copying only the binary breaks presets.
 if command -v xcodegen >/dev/null 2>&1; then
