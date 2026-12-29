@@ -21,13 +21,6 @@ Sideload the unsigned IPA from [Releases](https://github.com/Lazurass/AppleDroid
 
 Games need JIT (built-in StikJIT, StikDebug, TrollStore or a jailbreak), or use Play without JIT after importing the certificate that installed AppleDroid.
 
-## Honest limits of this fork's builds
-
-- **No PS4 layer.** Upstream Husk can play PS4 games; that piece needs external source trees this fork does not vendor, so it is not included. The app says so plainly if you try.
-- **No Kernarium / Android 17 runtime** in CI builds (it adds ~170 MB and is opt-in upstream).
-- **Java runtime not bundled in CI builds yet.** Upstream builds it from a LineageOS system image that is not in git, so Java-only apps may not start until that is wired up. Native games (Unity, Unreal, Godot, cocos2d-x, SDL…) are the main path.
-- 32-bit-only apps, anti-tamper apps and apps needing Google Play services may not run. Same as upstream.
-
 ## Building
 
 GitHub Actions builds the unsigned IPA: see `.github/workflows/build-ipa.yml`, which runs `sh tools/build_ipa.sh`. That installs the host tools, then runs upstream's `scripts/ci_build.sh` (fetches QEMU/ANGLE/MoltenVK sources, cross-compiles them for iOS arm64, packages the IPA) and publishes a prerelease.
