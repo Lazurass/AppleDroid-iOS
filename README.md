@@ -37,6 +37,4 @@ sh tools/build_ipa.sh
 - [AppleX360](https://github.com/Lazurass/AppleX360) — Xbox 360 recomp builder for iPhone
 - [HaveIt](https://github.com/Lazurass/HaveIt-iOS) — extract every extractable file type on iPhone
 
-## Licence
 
-GPL-2.0-or-later (see [LICENSE](LICENSE)).
