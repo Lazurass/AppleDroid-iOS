@@ -14,7 +14,6 @@
 
 Add an APK, tap it, and it opens full-screen. No full Android boot for games: the app's own 64-bit Android code runs on the iPhone, and AppleDroid stands in for Android around it (C library, Java, GL, Vulkan, audio, input). A full Android system under QEMU is there for apps the translation layer cannot run yet.
 
-Based on [Husk](https://github.com/Leviidev/Husk) by Leviidev (GPL-2.0-or-later, see [LICENSE](LICENSE)).
 
 ## Install
 
