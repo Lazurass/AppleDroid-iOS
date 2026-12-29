@@ -165,7 +165,7 @@ private struct AppWindow: View {
             WebAppSurface(app: app)
         } else if let apk = app.apks.first {
             TLWindowScreen(apk: apk, extraApks: Array(app.apks.dropFirst()), dataDir: app.nativeDataDir,
-                           engine: app.screenEngine, portrait: portrait, scale: settings.resolution.scale)
+                           engine: app.screenEngine, portrait: portrait, scale: AppleDroidPerf.effectiveScale(settings.resolution.scale))
                 .overlay {
                     if model.frames == 0 {
                         VStack(spacing: 10) {

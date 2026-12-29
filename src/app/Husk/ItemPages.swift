@@ -309,6 +309,8 @@ struct GamePage: View {
                     }
                 }
                 LabeledContent("Last Played", value: app.lastPlayed.map { $0.formatted(date: .abbreviated, time: .shortened) } ?? "Never")
+                LabeledContent("Engine", value: app.report?.nativeEngineName ?? app.report?.engine ?? "Java")
+                LabeledContent("Architecture", value: app.report.map { $0.abis.isEmpty ? "None (Java only)" : $0.abis.joined(separator: ", ") } ?? "Unknown")
                 LabeledContent("Size", value: fileBytes(app.apks))
             }
 

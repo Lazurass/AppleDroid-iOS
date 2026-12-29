@@ -893,6 +893,7 @@ struct TLCocosAttemptView: View {
     @State private var uiHidden: Bool
     /// The line saying how to get the interface back, shown for a few seconds after it goes.
     @State private var hint = false
+    @State private var shotSaved = false
     private var showLog: Bool { get { showLogSetting && devInfo } nonmutating set { showLogSetting = newValue } }
 
     init(app: TLApp) {
@@ -933,7 +934,7 @@ struct TLCocosAttemptView: View {
                     // The game always has the whole screen: it is told its size once, as it starts, so nothing may take space from it.
                     // The bar and the log are drawn over it instead, and hiding them shows everything underneath.
                     TLUnityScreen(apk: apk, extraApks: Array(app.apks.dropFirst()), dataDir: dataDir, engine: engine, portrait: portrait,
-                                  scale: settings.resolution.scale, onStats: { stats = $0 }, onThreeFingerTap: { toggleInterface() })
+                                  scale: AppleDroidPerf.effectiveScale(settings.resolution.scale), onStats: { stats = $0 }, onThreeFingerTap: { toggleInterface() })
                         .background(Color.black)
                     .overlay {
                         // A game whose menus answer only a controller: with none paired, one on the glass. Hiding the bar leaves
@@ -1082,9 +1083,19 @@ struct TLCocosAttemptView: View {
                 .tint(.white)
                 .accessibilityHint("Shows or hides the keyboard for the app")
             }
-            if settings.showStats, model.state == Int32(HUSK_UNITY_RUNNING) {
+            if settings.showStats, AppleDroidPerf.overlayOn, model.state == Int32(HUSK_UNITY_RUNNING) {
                 Text(stats).font(.technical(11)).foregroundStyle(.white.opacity(0.7)).lineLimit(1)
             }
+            Button {
+                if AppleDroidScreenshot.capture() {
+                    shotSaved = true
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) { shotSaved = false }
+                }
+            } label: {
+                Label(shotSaved ? "Saved" : "Shot", systemImage: shotSaved ? "checkmark" : "camera")
+                    .font(.system(size: 12, weight: .semibold))
+            }
+            .tint(shotSaved ? .green : .white)
             if devInfo {
                 Button { withAnimation(.snappy(duration: 0.25)) { showLog.toggle() } } label: {
                     Text(showLog ? "Hide log" : "Log").font(.system(size: 12, weight: .semibold))

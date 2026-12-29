@@ -110,7 +110,10 @@ if [ "${GITHUB_ACTIONS:-}" = "true" ] && [ -n "${GH_TOKEN:-}" ]; then
     TAG="beta-${GITHUB_RUN_NUMBER:-0}"
     NOTES=/tmp/appledroid-notes.md
     printf '%s\n' \
-        "AppleDroid v0.1 ($TAG) — Android apps and games on iPhone." \
+        "AppleDroid v0.2 ($TAG) — Android apps and games on iPhone." \
+        "" \
+        "What is new in v0.2: FPS overlay master toggle, FPS cap (30/60/120/Unlimited), battery saver (30 fps + 1.5x resolution), storage breakdown with cache cleaner, screenshot button in the game bar, engine and architecture on the game page." \
+        "Deferred: shader-cache and per-game presets (need on-device testing first)." \
         "" \
         "Fork of Husk by Leviidev (GPL-2.0-or-later), based on Husk 3.5.1." \
         "Unsigned IPA: sideload with SideStore, AltStore or TrollStore." \
@@ -119,7 +122,7 @@ if [ "${GITHUB_ACTIONS:-}" = "true" ] && [ -n "${GH_TOKEN:-}" ]; then
         > "$NOTES"
     gh release create "$TAG" "$OUT" \
         --repo "${GITHUB_REPOSITORY}" \
-        --title "AppleDroid v0.1 ($TAG)" \
+        --title "AppleDroid v0.2 ($TAG)" \
         --notes-file "$NOTES" \
         --prerelease
     echo "published $TAG"

@@ -45,7 +45,8 @@ struct SettingsTab: View {
                 }
 
                 Section("General") {
-                    row(PerformanceSettings(), "speedometer", .orange, "Performance", "Renderer, sound")
+                    row(PerformanceSettings(), "speedometer", .orange, "Performance", "FPS, battery saver, renderer")
+                    row(StorageSettings(), "internaldrive.fill", .green, "Storage", "Games, saves and cache")
                     row(FontSettings(), "textformat", .indigo, "Fonts", "Chinese, Japanese and Korean text")
                     row(FAQTab(), "questionmark.circle.fill", .teal, "Help", "Answers to common problems")
                     row(AboutSettings(), "info.circle.fill", .gray, "About AppleDroid", "Version \(Bundle.main.version) · \(Bundle.main.commit)")
@@ -400,6 +401,9 @@ struct PerformanceSettings: View {
     @State private var sound = UserDefaults.standard.bool(forKey: "husk.sound")
     @State private var soundDevice =
         UserDefaults.standard.object(forKey: "husk.soundDevice") as? Bool ?? true
+    @AppStorage(AppleDroidPerf.overlayKey) private var fpsOverlay = true
+    @AppStorage(AppleDroidPerf.capKey) private var fpsCap = 0
+    @AppStorage(AppleDroidPerf.batterySaverKey) private var batterySaver = false
 
     private func entitlementRow(_ title: String, _ name: String) -> some View {
         let on = huskHasEntitlement(name)
@@ -416,6 +420,22 @@ struct PerformanceSettings: View {
                 Text("Memory")
             } footer: {
                 Text("What this install was signed with. If one is Off, big games can close early: sign AppleDroid with a method that keeps these entitlements.")
+            }
+            Section {
+                Toggle("FPS overlay", isOn: $fpsOverlay)
+                Picker("FPS cap", selection: $fpsCap) {
+                    Text("30").tag(30)
+                    Text("60").tag(60)
+                    Text("120").tag(120)
+                    Text("Unlimited").tag(0)
+                }
+                Toggle("Battery saver", isOn: $batterySaver)
+            } header: {
+                Text("Display")
+            } footer: {
+                Text("The overlay is the frame-rate readout over a running game; each game can also turn its own off. "
+                   + "The cap limits how fast frames are presented. Battery saver caps at 30 fps and 1.5x resolution. "
+                   + "Applies the next time a game starts.")
             }
             Section {
                 Picker("Renderer", selection: $gpuMode) {

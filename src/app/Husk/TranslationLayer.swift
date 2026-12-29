@@ -788,6 +788,7 @@ struct TLClassicAttemptView: View {
     @State private var settings: TLAppSettings
     @State private var uiHidden: Bool
     @State private var hint = false
+    @State private var shotSaved = false
     private let cleanLayout: Bool
     private var showLog: Bool { get { showLogSetting && devInfo } nonmutating set { showLogSetting = newValue } }
 
@@ -820,7 +821,7 @@ struct TLClassicAttemptView: View {
                     bar.opacity(uiHidden ? 0 : 1).allowsHitTesting(!uiHidden)
                 }
                 ZStack {
-                    TLScreenView(showsStats: settings.showStats && !uiHidden, onThreeFingerTap: { toggleInterface() })
+                    TLScreenView(showsStats: settings.showStats && AppleDroidPerf.overlayOn && !uiHidden, onThreeFingerTap: { toggleInterface() })
                     if !runner.isRunning, runner.frameCount == 0 {
                         VStack(spacing: 10) {
                             if runner.isDone {
@@ -881,6 +882,16 @@ struct TLClassicAttemptView: View {
             Text(runner.isRunning ? app.label : runner.statusText)
                 .font(.system(size: 12, weight: .medium)).foregroundStyle(.white.opacity(0.85)).lineLimit(1)
             Spacer()
+            Button {
+                if AppleDroidScreenshot.capture() {
+                    shotSaved = true
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) { shotSaved = false }
+                }
+            } label: {
+                Label(shotSaved ? "Saved" : "Shot", systemImage: shotSaved ? "checkmark" : "camera")
+                    .font(.system(size: 12, weight: .semibold))
+            }
+            .tint(shotSaved ? .green : .white)
             if devInfo {
                 Button { withAnimation(.snappy(duration: 0.25)) { showLog.toggle() } } label: {
                     Text(showLog ? "Hide log" : "Log").font(.system(size: 12, weight: .semibold))
