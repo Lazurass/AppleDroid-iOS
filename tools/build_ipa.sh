@@ -69,10 +69,19 @@ rm -f /tmp/appledroid-build-status
 { HUSK_KERNARIUM=0 bash scripts/ci_build.sh "$OUT"; echo $? > /tmp/appledroid-build-status; } 2>&1 | tee /tmp/appledroid-build.log | tail -80
 STATUS="$(cat /tmp/appledroid-build-status 2>/dev/null || echo 1)"
 if [ "$STATUS" != "0" ]; then
-    grep -E "error:|BUILD FAILED|FAILED:|fatal error" /tmp/appledroid-build.log | head -30 | while IFS= read -r line; do
-        echo "::error::$line"
+    # Annotations are the only failure detail readable without sign-in, so
+    # spend them on the END of the log: configure-probe errors early in the
+    # log (meson testfile.c, linker probes) are noise, not the failure.
+    echo "::error::Last build stage: $(grep -E '^#####' /tmp/appledroid-build.log | tail -1)"
+    grep -E "error:|BUILD FAILED|FAILED:|fatal error" /tmp/appledroid-build.log \
+        | grep -v -E "meson-private|testfile\.c|/T/tmp" | tail -15 | while IFS= read -r line; do
+        echo "::error::$(printf '%s' "$line" | sed 's/%/%25/g')"
     done
-    echo "::error::AppleDroid build failed with status $STATUS; see the log above"
+    echo "----- last 60 log lines -----"
+    tail -60 /tmp/appledroid-build.log | while IFS= read -r line; do
+        echo "::error::TAIL: $(printf '%s' "$line" | sed 's/%/%25/g')"
+    done
+    echo "::error::AppleDroid build failed with status $STATUS"
     exit "$STATUS"
 fi
 test -f "$OUT"
