@@ -1,0 +1,102 @@
+#!/bin/sh
+# AppleDroid unsigned IPA build. All build logic lives here so the GitHub
+# workflow file never needs editing again. Invoked as: sh tools/build_ipa.sh
+#
+# AppleDroid is a fork of Husk (Leviidev/Husk, GPL-2.0-or-later). The heavy
+# lifting is upstream scripts/ci_build.sh: it fetches QEMU, ANGLE, MoltenVK
+# and friends, cross-compiles them for iOS arm64, then packages the IPA.
+# The PS4 layer is not built (external trees, Android-only fork) and the
+# Kernarium Android 17 runtime stays off (opt-in upstream, ~170 MB).
+set -eu
+cd "$(dirname "$0")/.."
+ROOT="$(pwd)"
+OUT="$ROOT/build/AppleDroid-unsigned.ipa"
+mkdir -p build
+
+# Snapshot pushes strip executable bits; upstream ci_build.sh calls
+# ./scripts/*.sh directly, so restore them first.
+chmod +x scripts/*.sh
+
+# Binary files (app icons, StikJIT, libFilePickerFix) travel as .b64 text
+# because the connector snapshot push cannot carry binary contents.
+python3 tools/decode_binaries.py
+
+echo "== Host tools =="
+# meson/ninja/pkg-config/qemu-img: Homebrew bottles on the arm64 runner.
+# (On Intel there are no bottles and qemu would build from source for ages,
+# which is why this app does not use the macos-26-intel sibling runner.)
+for pair in "meson meson" "ninja ninja" "pkg-config pkg-config" "qemu-img qemu"; do
+    set -- $pair
+    if command -v "$1" >/dev/null 2>&1; then
+        echo "ok $1"
+    else
+        echo "installing $2"
+        brew install "$2"
+    fi
+done
+
+# XcodeGen from the pinned prebuilt release zip, never brew-built.
+# Keep bin and share together: copying only the binary breaks presets.
+if command -v xcodegen >/dev/null 2>&1; then
+    echo "ok xcodegen"
+else
+    echo "installing xcodegen 2.49.1 (prebuilt)"
+    curl -fL --retry 3 -o /tmp/xcodegen.zip \
+        "https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip"
+    rm -rf /tmp/xcodegen-dist
+    mkdir -p /tmp/xcodegen-dist
+    unzip -q /tmp/xcodegen.zip -d /tmp/xcodegen-dist
+    XCODEGEN_BIN="$(find /tmp/xcodegen-dist -type f -name xcodegen -path '*/bin/*' | head -1)"
+    test -n "$XCODEGEN_BIN"
+    PATH="$(dirname "$XCODEGEN_BIN"):$PATH"
+    export PATH
+    xcodegen --version
+fi
+
+# Rust for the on-device pairing crate (scripts/build_rppairing_ios.sh).
+export PATH="$HOME/.cargo/bin:$PATH"
+if ! command -v rustup >/dev/null 2>&1; then
+    echo "installing rustup"
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+fi
+rustup target add aarch64-apple-ios
+cargo --version
+
+echo "== Build (upstream ci_build, no PS4, no Kernarium) =="
+echo "NOTE: PS4 layer not included. Kernarium Android 17 not included."
+echo "NOTE: java-runtime/android-system are not built in CI (need a LineageOS image); Java-only apps may not start."
+rm -f /tmp/appledroid-build-status
+{ HUSK_KERNARIUM=0 bash scripts/ci_build.sh "$OUT"; echo $? > /tmp/appledroid-build-status; } 2>&1 | tee /tmp/appledroid-build.log | tail -80
+STATUS="$(cat /tmp/appledroid-build-status 2>/dev/null || echo 1)"
+if [ "$STATUS" != "0" ]; then
+    grep -E "error:|BUILD FAILED|FAILED:|fatal error" /tmp/appledroid-build.log | head -30 | while IFS= read -r line; do
+        echo "::error::$line"
+    done
+    echo "::error::AppleDroid build failed with status $STATUS; see the log above"
+    exit "$STATUS"
+fi
+test -f "$OUT"
+ls -lh "$OUT"
+unzip -l "$OUT" | grep -E "Payload/[^/]+\.app/Info.plist|libqemu|libANGLE" | head -10 || true
+
+echo "== Publish prerelease =="
+if [ "${GITHUB_ACTIONS:-}" = "true" ] && [ -n "${GH_TOKEN:-}" ]; then
+    TAG="beta-${GITHUB_RUN_NUMBER:-0}"
+    NOTES=/tmp/appledroid-notes.md
+    printf '%s\n' \
+        "AppleDroid v0.1 ($TAG) — Android apps and games on iPhone." \
+        "" \
+        "Fork of Husk by Leviidev (GPL-2.0-or-later), based on Husk 3.5.1." \
+        "Unsigned IPA: sideload with SideStore, AltStore or TrollStore." \
+        "" \
+        "Not included in this build: PS4 layer, Kernarium Android 17 runtime, bundled Java runtime (Java-only apps may not start)." \
+        > "$NOTES"
+    gh release create "$TAG" "$OUT" \
+        --repo "${GITHUB_REPOSITORY}" \
+        --title "AppleDroid v0.1 ($TAG)" \
+        --notes-file "$NOTES" \
+        --prerelease
+    echo "published $TAG"
+else
+    echo "not in GitHub Actions; skipping release publish"
+fi
