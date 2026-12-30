@@ -3,10 +3,10 @@ package android.service.controls.actions;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ModeAction extends android.service.controls.actions.ControlAction {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public ModeAction(java.lang.String p0, int p1) { super(); }
     public ModeAction(java.lang.String p0, int p1, java.lang.String p2) { super(); }
-    public int getActionType() { return (huskProps.get("ActionType") instanceof Integer ? (Integer) huskProps.get("ActionType") : 0); }
-    public int getNewMode() { return (huskProps.get("NewMode") instanceof Integer ? (Integer) huskProps.get("NewMode") : 0); }
+    public int getActionType() { return (appleDroidProps.get("ActionType") instanceof Integer ? (Integer) appleDroidProps.get("ActionType") : 0); }
+    public int getNewMode() { return (appleDroidProps.get("NewMode") instanceof Integer ? (Integer) appleDroidProps.get("NewMode") : 0); }
     ModeAction() { this((java.lang.String) null, (int) 0); }
 }

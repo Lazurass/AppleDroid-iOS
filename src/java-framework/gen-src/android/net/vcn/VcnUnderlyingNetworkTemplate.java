@@ -3,7 +3,7 @@ package android.net.vcn;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class VcnUnderlyingNetworkTemplate {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int DEFAULT_MIN_BANDWIDTH_KBPS = 0;
     public static final int MATCH_ANY = 0;
     public static final int MATCH_FORBIDDEN = 2;
@@ -11,11 +11,11 @@ public abstract class VcnUnderlyingNetworkTemplate {
     public static android.net.vcn.VcnUnderlyingNetworkTemplate fromPersistableBundle(android.os.PersistableBundle p0) { return null; }
     public void dump(android.net.connectivity.android.util.IndentingPrintWriter p0) {}
     public abstract java.util.Map getCapabilitiesMatchCriteria();
-    public int getMetered() { return (huskProps.get("Metered") instanceof Integer ? (Integer) huskProps.get("Metered") : 0); }
-    public int getMinEntryDownstreamBandwidthKbps() { return (huskProps.get("MinEntryDownstreamBandwidthKbps") instanceof Integer ? (Integer) huskProps.get("MinEntryDownstreamBandwidthKbps") : 0); }
-    public int getMinEntryUpstreamBandwidthKbps() { return (huskProps.get("MinEntryUpstreamBandwidthKbps") instanceof Integer ? (Integer) huskProps.get("MinEntryUpstreamBandwidthKbps") : 0); }
-    public int getMinExitDownstreamBandwidthKbps() { return (huskProps.get("MinExitDownstreamBandwidthKbps") instanceof Integer ? (Integer) huskProps.get("MinExitDownstreamBandwidthKbps") : 0); }
-    public int getMinExitUpstreamBandwidthKbps() { return (huskProps.get("MinExitUpstreamBandwidthKbps") instanceof Integer ? (Integer) huskProps.get("MinExitUpstreamBandwidthKbps") : 0); }
+    public int getMetered() { return (appleDroidProps.get("Metered") instanceof Integer ? (Integer) appleDroidProps.get("Metered") : 0); }
+    public int getMinEntryDownstreamBandwidthKbps() { return (appleDroidProps.get("MinEntryDownstreamBandwidthKbps") instanceof Integer ? (Integer) appleDroidProps.get("MinEntryDownstreamBandwidthKbps") : 0); }
+    public int getMinEntryUpstreamBandwidthKbps() { return (appleDroidProps.get("MinEntryUpstreamBandwidthKbps") instanceof Integer ? (Integer) appleDroidProps.get("MinEntryUpstreamBandwidthKbps") : 0); }
+    public int getMinExitDownstreamBandwidthKbps() { return (appleDroidProps.get("MinExitDownstreamBandwidthKbps") instanceof Integer ? (Integer) appleDroidProps.get("MinExitDownstreamBandwidthKbps") : 0); }
+    public int getMinExitUpstreamBandwidthKbps() { return (appleDroidProps.get("MinExitUpstreamBandwidthKbps") instanceof Integer ? (Integer) appleDroidProps.get("MinExitUpstreamBandwidthKbps") : 0); }
     protected void validate() {}
     protected VcnUnderlyingNetworkTemplate() {}
 }

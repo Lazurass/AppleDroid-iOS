@@ -3,7 +3,7 @@ package android.net;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class IpSecAlgorithm implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static java.util.Map ALGO_TO_REQUIRED_FIRST_SDK;
     public static final java.lang.String AUTH_AES_CMAC = "cmac(aes)";
     public static final java.lang.String AUTH_AES_XCBC = "xcbc(aes)";
@@ -14,7 +14,7 @@ public final class IpSecAlgorithm implements android.os.Parcelable {
     public static final java.lang.String AUTH_HMAC_SHA256 = "hmac(sha256)";
     public static final java.lang.String AUTH_HMAC_SHA384 = "hmac(sha384)";
     public static final java.lang.String AUTH_HMAC_SHA512 = "hmac(sha512)";
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(IpSecAlgorithm.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(IpSecAlgorithm.class);
     public static final java.lang.String CRYPT_AES_CBC = "cbc(aes)";
     public static final java.lang.String CRYPT_AES_CTR = "rfc3686(ctr(aes))";
     public static final java.lang.String CRYPT_NULL = "ecb(cipher_null)";
@@ -24,12 +24,12 @@ public final class IpSecAlgorithm implements android.os.Parcelable {
     public static java.util.Set getSupportedAlgorithms() { return new java.util.HashSet(); }
     public static java.util.Set loadAlgos(android.content.res.Resources p0) { return new java.util.HashSet(); }
     public int describeContents() { return 0; }
-    public byte[] getKey() { return (byte[]) huskProps.get("Key"); }
-    public java.lang.String getName() { return (java.lang.String) huskProps.get("Name"); }
-    public int getTruncationLengthBits() { return (huskProps.get("TruncationLengthBits") instanceof Integer ? (Integer) huskProps.get("TruncationLengthBits") : 0); }
-    public boolean isAead() { return (huskProps.get("Aead") instanceof Boolean ? (Boolean) huskProps.get("Aead") : false); }
-    public boolean isAuthentication() { return (huskProps.get("Authentication") instanceof Boolean ? (Boolean) huskProps.get("Authentication") : false); }
-    public boolean isEncryption() { return (huskProps.get("Encryption") instanceof Boolean ? (Boolean) huskProps.get("Encryption") : false); }
+    public byte[] getKey() { return (byte[]) appleDroidProps.get("Key"); }
+    public java.lang.String getName() { return (java.lang.String) appleDroidProps.get("Name"); }
+    public int getTruncationLengthBits() { return (appleDroidProps.get("TruncationLengthBits") instanceof Integer ? (Integer) appleDroidProps.get("TruncationLengthBits") : 0); }
+    public boolean isAead() { return (appleDroidProps.get("Aead") instanceof Boolean ? (Boolean) appleDroidProps.get("Aead") : false); }
+    public boolean isAuthentication() { return (appleDroidProps.get("Authentication") instanceof Boolean ? (Boolean) appleDroidProps.get("Authentication") : false); }
+    public boolean isEncryption() { return (appleDroidProps.get("Encryption") instanceof Boolean ? (Boolean) appleDroidProps.get("Encryption") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     IpSecAlgorithm() { this((java.lang.String) null, (byte[]) null); }
 }

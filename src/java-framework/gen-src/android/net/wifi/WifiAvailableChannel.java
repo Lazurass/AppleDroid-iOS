@@ -3,8 +3,8 @@ package android.net.wifi;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class WifiAvailableChannel implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(WifiAvailableChannel.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(WifiAvailableChannel.class);
     public static final int FILTER_CELLULAR_COEXISTENCE = 1;
     public static final int FILTER_CONCURRENCY = 2;
     public static final int FILTER_NAN_INSTANT_MODE = 4;
@@ -19,9 +19,9 @@ public final class WifiAvailableChannel implements android.os.Parcelable {
     public WifiAvailableChannel(int p0, int p1, int p2) {}
     public static int getUsableFilter() { return 0; }
     public int describeContents() { return 0; }
-    public int getChannelWidth() { return (huskProps.get("ChannelWidth") instanceof Integer ? (Integer) huskProps.get("ChannelWidth") : 0); }
-    public int getFrequencyMhz() { return (huskProps.get("FrequencyMhz") instanceof Integer ? (Integer) huskProps.get("FrequencyMhz") : 0); }
-    public int getOperationalModes() { return (huskProps.get("OperationalModes") instanceof Integer ? (Integer) huskProps.get("OperationalModes") : 0); }
+    public int getChannelWidth() { return (appleDroidProps.get("ChannelWidth") instanceof Integer ? (Integer) appleDroidProps.get("ChannelWidth") : 0); }
+    public int getFrequencyMhz() { return (appleDroidProps.get("FrequencyMhz") instanceof Integer ? (Integer) appleDroidProps.get("FrequencyMhz") : 0); }
+    public int getOperationalModes() { return (appleDroidProps.get("OperationalModes") instanceof Integer ? (Integer) appleDroidProps.get("OperationalModes") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     WifiAvailableChannel() { this((int) 0, (int) 0); }
 }

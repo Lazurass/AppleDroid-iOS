@@ -3,13 +3,13 @@ package android.service.controls.templates;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class RangeTemplate extends android.service.controls.templates.ControlTemplate {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public RangeTemplate(java.lang.String p0, float p1, float p2, float p3, float p4, java.lang.CharSequence p5) { super(); }
-    public float getCurrentValue() { return (huskProps.get("CurrentValue") instanceof Float ? (Float) huskProps.get("CurrentValue") : 0f); }
-    public java.lang.CharSequence getFormatString() { return (java.lang.CharSequence) huskProps.get("FormatString"); }
-    public float getMaxValue() { return (huskProps.get("MaxValue") instanceof Float ? (Float) huskProps.get("MaxValue") : 0f); }
-    public float getMinValue() { return (huskProps.get("MinValue") instanceof Float ? (Float) huskProps.get("MinValue") : 0f); }
-    public float getStepValue() { return (huskProps.get("StepValue") instanceof Float ? (Float) huskProps.get("StepValue") : 0f); }
-    public int getTemplateType() { return (huskProps.get("TemplateType") instanceof Integer ? (Integer) huskProps.get("TemplateType") : 0); }
+    public float getCurrentValue() { return (appleDroidProps.get("CurrentValue") instanceof Float ? (Float) appleDroidProps.get("CurrentValue") : 0f); }
+    public java.lang.CharSequence getFormatString() { return (java.lang.CharSequence) appleDroidProps.get("FormatString"); }
+    public float getMaxValue() { return (appleDroidProps.get("MaxValue") instanceof Float ? (Float) appleDroidProps.get("MaxValue") : 0f); }
+    public float getMinValue() { return (appleDroidProps.get("MinValue") instanceof Float ? (Float) appleDroidProps.get("MinValue") : 0f); }
+    public float getStepValue() { return (appleDroidProps.get("StepValue") instanceof Float ? (Float) appleDroidProps.get("StepValue") : 0f); }
+    public int getTemplateType() { return (appleDroidProps.get("TemplateType") instanceof Integer ? (Integer) appleDroidProps.get("TemplateType") : 0); }
     RangeTemplate() { this((java.lang.String) null, (float) 0f, (float) 0f, (float) 0f, (float) 0f, (java.lang.CharSequence) null); }
 }

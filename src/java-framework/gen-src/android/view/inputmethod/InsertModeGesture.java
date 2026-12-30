@@ -3,19 +3,19 @@ package android.view.inputmethod;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class InsertModeGesture extends android.view.inputmethod.CancellableHandwritingGesture implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(InsertModeGesture.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(InsertModeGesture.class);
     public int describeContents() { return 0; }
-    public android.os.CancellationSignal getCancellationSignal() { return (android.os.CancellationSignal) huskProps.get("CancellationSignal"); }
-    public android.graphics.PointF getInsertionPoint() { return (android.graphics.PointF) huskProps.get("InsertionPoint"); }
+    public android.os.CancellationSignal getCancellationSignal() { return (android.os.CancellationSignal) appleDroidProps.get("CancellationSignal"); }
+    public android.graphics.PointF getInsertionPoint() { return (android.graphics.PointF) appleDroidProps.get("InsertionPoint"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected InsertModeGesture() { super(); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public android.view.inputmethod.InsertModeGesture build() { return null; }
-        public android.view.inputmethod.InsertModeGesture.Builder setCancellationSignal(android.os.CancellationSignal p0) { huskProps.put("CancellationSignal", p0); return this; }
-        public android.view.inputmethod.InsertModeGesture.Builder setFallbackText(java.lang.String p0) { huskProps.put("FallbackText", p0); return this; }
-        public android.view.inputmethod.InsertModeGesture.Builder setInsertionPoint(android.graphics.PointF p0) { huskProps.put("InsertionPoint", p0); return this; }
+        public android.view.inputmethod.InsertModeGesture.Builder setCancellationSignal(android.os.CancellationSignal p0) { appleDroidProps.put("CancellationSignal", p0); return this; }
+        public android.view.inputmethod.InsertModeGesture.Builder setFallbackText(java.lang.String p0) { appleDroidProps.put("FallbackText", p0); return this; }
+        public android.view.inputmethod.InsertModeGesture.Builder setInsertionPoint(android.graphics.PointF p0) { appleDroidProps.put("InsertionPoint", p0); return this; }
     }
 }

@@ -3,8 +3,8 @@ package android.view.inputmethod;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class TextBoundsInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(TextBoundsInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(TextBoundsInfo.class);
     public static final int FLAG_CHARACTER_LINEFEED = 2;
     public static final int FLAG_CHARACTER_PUNCTUATION = 4;
     public static final int FLAG_CHARACTER_WHITESPACE = 1;
@@ -14,30 +14,30 @@ public final class TextBoundsInfo implements android.os.Parcelable {
     public int getCharacterBidiLevel(int p0) { return 0; }
     public void getCharacterBounds(int p0, android.graphics.RectF p1) {}
     public int getCharacterFlags(int p0) { return 0; }
-    public int getEndIndex() { return (huskProps.get("EndIndex") instanceof Integer ? (Integer) huskProps.get("EndIndex") : 0); }
-    public android.text.SegmentFinder getGraphemeSegmentFinder() { return (android.text.SegmentFinder) huskProps.get("GraphemeSegmentFinder"); }
-    public android.text.SegmentFinder getLineSegmentFinder() { return (android.text.SegmentFinder) huskProps.get("LineSegmentFinder"); }
+    public int getEndIndex() { return (appleDroidProps.get("EndIndex") instanceof Integer ? (Integer) appleDroidProps.get("EndIndex") : 0); }
+    public android.text.SegmentFinder getGraphemeSegmentFinder() { return (android.text.SegmentFinder) appleDroidProps.get("GraphemeSegmentFinder"); }
+    public android.text.SegmentFinder getLineSegmentFinder() { return (android.text.SegmentFinder) appleDroidProps.get("LineSegmentFinder"); }
     public void getMatrix(android.graphics.Matrix p0) {}
     public int getOffsetForPosition(float p0, float p1) { return 0; }
     public int[] getRangeForRect(android.graphics.RectF p0, android.text.SegmentFinder p1, android.text.Layout.TextInclusionStrategy p2) { return null; }
-    public int getStartIndex() { return (huskProps.get("StartIndex") instanceof Integer ? (Integer) huskProps.get("StartIndex") : 0); }
-    public android.text.SegmentFinder getWordSegmentFinder() { return (android.text.SegmentFinder) huskProps.get("WordSegmentFinder"); }
+    public int getStartIndex() { return (appleDroidProps.get("StartIndex") instanceof Integer ? (Integer) appleDroidProps.get("StartIndex") : 0); }
+    public android.text.SegmentFinder getWordSegmentFinder() { return (android.text.SegmentFinder) appleDroidProps.get("WordSegmentFinder"); }
     public android.os.Bundle toBundle() { return null; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected TextBoundsInfo() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(int p0, int p1) {}
-        public android.view.inputmethod.TextBoundsInfo build() { android.view.inputmethod.TextBoundsInfo x = new android.view.inputmethod.TextBoundsInfo(); x.huskProps.putAll(huskProps); return x; }
+        public android.view.inputmethod.TextBoundsInfo build() { android.view.inputmethod.TextBoundsInfo x = new android.view.inputmethod.TextBoundsInfo(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.view.inputmethod.TextBoundsInfo.Builder clear() { return this; }
-        public android.view.inputmethod.TextBoundsInfo.Builder setCharacterBidiLevel(int[] p0) { huskProps.put("CharacterBidiLevel", p0); return this; }
-        public android.view.inputmethod.TextBoundsInfo.Builder setCharacterBounds(float[] p0) { huskProps.put("CharacterBounds", p0); return this; }
-        public android.view.inputmethod.TextBoundsInfo.Builder setCharacterFlags(int[] p0) { huskProps.put("CharacterFlags", p0); return this; }
-        public android.view.inputmethod.TextBoundsInfo.Builder setGraphemeSegmentFinder(android.text.SegmentFinder p0) { huskProps.put("GraphemeSegmentFinder", p0); return this; }
-        public android.view.inputmethod.TextBoundsInfo.Builder setLineSegmentFinder(android.text.SegmentFinder p0) { huskProps.put("LineSegmentFinder", p0); return this; }
-        public android.view.inputmethod.TextBoundsInfo.Builder setMatrix(android.graphics.Matrix p0) { huskProps.put("Matrix", p0); return this; }
+        public android.view.inputmethod.TextBoundsInfo.Builder setCharacterBidiLevel(int[] p0) { appleDroidProps.put("CharacterBidiLevel", p0); return this; }
+        public android.view.inputmethod.TextBoundsInfo.Builder setCharacterBounds(float[] p0) { appleDroidProps.put("CharacterBounds", p0); return this; }
+        public android.view.inputmethod.TextBoundsInfo.Builder setCharacterFlags(int[] p0) { appleDroidProps.put("CharacterFlags", p0); return this; }
+        public android.view.inputmethod.TextBoundsInfo.Builder setGraphemeSegmentFinder(android.text.SegmentFinder p0) { appleDroidProps.put("GraphemeSegmentFinder", p0); return this; }
+        public android.view.inputmethod.TextBoundsInfo.Builder setLineSegmentFinder(android.text.SegmentFinder p0) { appleDroidProps.put("LineSegmentFinder", p0); return this; }
+        public android.view.inputmethod.TextBoundsInfo.Builder setMatrix(android.graphics.Matrix p0) { appleDroidProps.put("Matrix", p0); return this; }
         public android.view.inputmethod.TextBoundsInfo.Builder setStartAndEnd(int p0, int p1) { return this; }
-        public android.view.inputmethod.TextBoundsInfo.Builder setWordSegmentFinder(android.text.SegmentFinder p0) { huskProps.put("WordSegmentFinder", p0); return this; }
+        public android.view.inputmethod.TextBoundsInfo.Builder setWordSegmentFinder(android.text.SegmentFinder p0) { appleDroidProps.put("WordSegmentFinder", p0); return this; }
         Builder() { this((int) 0, (int) 0); }
     }
 }

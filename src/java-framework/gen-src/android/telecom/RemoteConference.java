@@ -3,31 +3,31 @@ package android.telecom;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class RemoteConference {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static android.telecom.RemoteConference failure(android.telecom.DisconnectCause p0) { return new RemoteConference(); }
     public void disconnect() {}
-    public java.util.List getConferenceableConnections() { return (huskProps.get("ConferenceableConnections") != null ? (java.util.List) huskProps.get("ConferenceableConnections") : new java.util.ArrayList()); }
-    public int getConnectionCapabilities() { return (huskProps.get("ConnectionCapabilities") instanceof Integer ? (Integer) huskProps.get("ConnectionCapabilities") : 0); }
-    public int getConnectionProperties() { return (huskProps.get("ConnectionProperties") instanceof Integer ? (Integer) huskProps.get("ConnectionProperties") : 0); }
-    public java.util.List getConnections() { return (huskProps.get("Connections") != null ? (java.util.List) huskProps.get("Connections") : new java.util.ArrayList()); }
-    public android.telecom.DisconnectCause getDisconnectCause() { return (android.telecom.DisconnectCause) huskProps.get("DisconnectCause"); }
-    public android.os.Bundle getExtras() { return (android.os.Bundle) huskProps.get("Extras"); }
-    public int getState() { return (huskProps.get("State") instanceof Integer ? (Integer) huskProps.get("State") : 0); }
+    public java.util.List getConferenceableConnections() { return (appleDroidProps.get("ConferenceableConnections") != null ? (java.util.List) appleDroidProps.get("ConferenceableConnections") : new java.util.ArrayList()); }
+    public int getConnectionCapabilities() { return (appleDroidProps.get("ConnectionCapabilities") instanceof Integer ? (Integer) appleDroidProps.get("ConnectionCapabilities") : 0); }
+    public int getConnectionProperties() { return (appleDroidProps.get("ConnectionProperties") instanceof Integer ? (Integer) appleDroidProps.get("ConnectionProperties") : 0); }
+    public java.util.List getConnections() { return (appleDroidProps.get("Connections") != null ? (java.util.List) appleDroidProps.get("Connections") : new java.util.ArrayList()); }
+    public android.telecom.DisconnectCause getDisconnectCause() { return (android.telecom.DisconnectCause) appleDroidProps.get("DisconnectCause"); }
+    public android.os.Bundle getExtras() { return (android.os.Bundle) appleDroidProps.get("Extras"); }
+    public int getState() { return (appleDroidProps.get("State") instanceof Integer ? (Integer) appleDroidProps.get("State") : 0); }
     public void hold() {}
     public void merge() {}
     public void playDtmfTone(char p0) {}
     public void registerCallback(android.telecom.RemoteConference.Callback p0) {}
     public void registerCallback(android.telecom.RemoteConference.Callback p0, android.os.Handler p1) {}
     public void separate(android.telecom.RemoteConnection p0) {}
-    public void setAudioState(android.telecom.AudioState p0) { huskProps.put("AudioState", p0); }
-    public void setCallAudioState(android.telecom.CallAudioState p0) { huskProps.put("CallAudioState", p0); }
+    public void setAudioState(android.telecom.AudioState p0) { appleDroidProps.put("AudioState", p0); }
+    public void setCallAudioState(android.telecom.CallAudioState p0) { appleDroidProps.put("CallAudioState", p0); }
     public void stopDtmfTone() {}
     public void swap() {}
     public void unhold() {}
     public void unregisterCallback(android.telecom.RemoteConference.Callback p0) {}
     protected RemoteConference() {}
     public static abstract class Callback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Callback() {}
         public void onConferenceableConnectionsChanged(android.telecom.RemoteConference p0, java.util.List p1) {}
         public void onConnectionAdded(android.telecom.RemoteConference p0, android.telecom.RemoteConnection p1) {}

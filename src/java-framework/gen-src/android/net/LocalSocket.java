@@ -3,7 +3,7 @@ package android.net;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class LocalSocket implements java.io.Closeable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int SOCKET_DGRAM = 1;
     public static final int SOCKET_SEQPACKET = 3;
     public static final int SOCKET_STREAM = 2;
@@ -14,25 +14,25 @@ public class LocalSocket implements java.io.Closeable {
     public void close() {}
     public void connect(android.net.LocalSocketAddress p0) {}
     public void connect(android.net.LocalSocketAddress p0, int p1) {}
-    public java.io.FileDescriptor[] getAncillaryFileDescriptors() { return (java.io.FileDescriptor[]) huskProps.get("AncillaryFileDescriptors"); }
-    public java.io.FileDescriptor getFileDescriptor() { return (java.io.FileDescriptor) huskProps.get("FileDescriptor"); }
-    public java.io.InputStream getInputStream() { return (java.io.InputStream) huskProps.get("InputStream"); }
-    public android.net.LocalSocketAddress getLocalSocketAddress() { return (android.net.LocalSocketAddress) huskProps.get("LocalSocketAddress"); }
-    public java.io.OutputStream getOutputStream() { return (java.io.OutputStream) huskProps.get("OutputStream"); }
-    public android.net.Credentials getPeerCredentials() { return (android.net.Credentials) huskProps.get("PeerCredentials"); }
-    public int getReceiveBufferSize() { return (huskProps.get("ReceiveBufferSize") instanceof Integer ? (Integer) huskProps.get("ReceiveBufferSize") : 0); }
-    public android.net.LocalSocketAddress getRemoteSocketAddress() { return (android.net.LocalSocketAddress) huskProps.get("RemoteSocketAddress"); }
-    public int getSendBufferSize() { return (huskProps.get("SendBufferSize") instanceof Integer ? (Integer) huskProps.get("SendBufferSize") : 0); }
-    public int getSoTimeout() { return (huskProps.get("SoTimeout") instanceof Integer ? (Integer) huskProps.get("SoTimeout") : 0); }
-    public boolean isBound() { return (huskProps.get("Bound") instanceof Boolean ? (Boolean) huskProps.get("Bound") : false); }
-    public boolean isClosed() { return (huskProps.get("Closed") instanceof Boolean ? (Boolean) huskProps.get("Closed") : false); }
-    public boolean isConnected() { return (huskProps.get("Connected") instanceof Boolean ? (Boolean) huskProps.get("Connected") : false); }
-    public boolean isInputShutdown() { return (huskProps.get("InputShutdown") instanceof Boolean ? (Boolean) huskProps.get("InputShutdown") : false); }
-    public boolean isOutputShutdown() { return (huskProps.get("OutputShutdown") instanceof Boolean ? (Boolean) huskProps.get("OutputShutdown") : false); }
-    public void setFileDescriptorsForSend(java.io.FileDescriptor[] p0) { huskProps.put("FileDescriptorsForSend", p0); }
-    public void setReceiveBufferSize(int p0) { huskProps.put("ReceiveBufferSize", Integer.valueOf(p0)); }
-    public void setSendBufferSize(int p0) { huskProps.put("SendBufferSize", Integer.valueOf(p0)); }
-    public void setSoTimeout(int p0) { huskProps.put("SoTimeout", Integer.valueOf(p0)); }
+    public java.io.FileDescriptor[] getAncillaryFileDescriptors() { return (java.io.FileDescriptor[]) appleDroidProps.get("AncillaryFileDescriptors"); }
+    public java.io.FileDescriptor getFileDescriptor() { return (java.io.FileDescriptor) appleDroidProps.get("FileDescriptor"); }
+    public java.io.InputStream getInputStream() { return (java.io.InputStream) appleDroidProps.get("InputStream"); }
+    public android.net.LocalSocketAddress getLocalSocketAddress() { return (android.net.LocalSocketAddress) appleDroidProps.get("LocalSocketAddress"); }
+    public java.io.OutputStream getOutputStream() { return (java.io.OutputStream) appleDroidProps.get("OutputStream"); }
+    public android.net.Credentials getPeerCredentials() { return (android.net.Credentials) appleDroidProps.get("PeerCredentials"); }
+    public int getReceiveBufferSize() { return (appleDroidProps.get("ReceiveBufferSize") instanceof Integer ? (Integer) appleDroidProps.get("ReceiveBufferSize") : 0); }
+    public android.net.LocalSocketAddress getRemoteSocketAddress() { return (android.net.LocalSocketAddress) appleDroidProps.get("RemoteSocketAddress"); }
+    public int getSendBufferSize() { return (appleDroidProps.get("SendBufferSize") instanceof Integer ? (Integer) appleDroidProps.get("SendBufferSize") : 0); }
+    public int getSoTimeout() { return (appleDroidProps.get("SoTimeout") instanceof Integer ? (Integer) appleDroidProps.get("SoTimeout") : 0); }
+    public boolean isBound() { return (appleDroidProps.get("Bound") instanceof Boolean ? (Boolean) appleDroidProps.get("Bound") : false); }
+    public boolean isClosed() { return (appleDroidProps.get("Closed") instanceof Boolean ? (Boolean) appleDroidProps.get("Closed") : false); }
+    public boolean isConnected() { return (appleDroidProps.get("Connected") instanceof Boolean ? (Boolean) appleDroidProps.get("Connected") : false); }
+    public boolean isInputShutdown() { return (appleDroidProps.get("InputShutdown") instanceof Boolean ? (Boolean) appleDroidProps.get("InputShutdown") : false); }
+    public boolean isOutputShutdown() { return (appleDroidProps.get("OutputShutdown") instanceof Boolean ? (Boolean) appleDroidProps.get("OutputShutdown") : false); }
+    public void setFileDescriptorsForSend(java.io.FileDescriptor[] p0) { appleDroidProps.put("FileDescriptorsForSend", p0); }
+    public void setReceiveBufferSize(int p0) { appleDroidProps.put("ReceiveBufferSize", Integer.valueOf(p0)); }
+    public void setSendBufferSize(int p0) { appleDroidProps.put("SendBufferSize", Integer.valueOf(p0)); }
+    public void setSoTimeout(int p0) { appleDroidProps.put("SoTimeout", Integer.valueOf(p0)); }
     public void shutdownInput() {}
     public void shutdownOutput() {}
 }

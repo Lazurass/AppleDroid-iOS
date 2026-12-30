@@ -3,10 +3,10 @@ package android.renderscript;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class BaseObj {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public void destroy() {}
     protected void finalize() {}
-    public java.lang.String getName() { return (java.lang.String) huskProps.get("Name"); }
-    public void setName(java.lang.String p0) { huskProps.put("Name", p0); }
+    public java.lang.String getName() { return (java.lang.String) appleDroidProps.get("Name"); }
+    public void setName(java.lang.String p0) { appleDroidProps.put("Name", p0); }
     protected BaseObj() {}
 }

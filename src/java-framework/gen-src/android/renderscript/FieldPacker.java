@@ -3,7 +3,7 @@ package android.renderscript;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class FieldPacker {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public FieldPacker(int p0) {}
     public FieldPacker(byte[] p0) {}
     public void addBoolean(boolean p0) {}
@@ -52,8 +52,8 @@ public class FieldPacker {
     public void addU8(android.renderscript.Short4 p0) {}
     public void addU8(short p0) {}
     public void align(int p0) {}
-    public byte[] getData() { return (byte[]) huskProps.get("Data"); }
-    public int getPos() { return (huskProps.get("Pos") instanceof Integer ? (Integer) huskProps.get("Pos") : 0); }
+    public byte[] getData() { return (byte[]) appleDroidProps.get("Data"); }
+    public int getPos() { return (appleDroidProps.get("Pos") instanceof Integer ? (Integer) appleDroidProps.get("Pos") : 0); }
     public void reset() {}
     public void reset(int p0) {}
     public void skip(int p0) {}

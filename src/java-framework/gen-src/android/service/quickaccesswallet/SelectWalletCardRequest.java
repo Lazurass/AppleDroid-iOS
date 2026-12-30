@@ -3,11 +3,11 @@ package android.service.quickaccesswallet;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SelectWalletCardRequest implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SelectWalletCardRequest.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SelectWalletCardRequest.class);
     public SelectWalletCardRequest(java.lang.String p0) {}
     public int describeContents() { return 0; }
-    public java.lang.String getCardId() { return (java.lang.String) huskProps.get("CardId"); }
+    public java.lang.String getCardId() { return (java.lang.String) appleDroidProps.get("CardId"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     SelectWalletCardRequest() { this((java.lang.String) null); }
 }

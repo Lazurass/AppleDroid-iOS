@@ -3,15 +3,15 @@ package android.os.health;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class TimerStat implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(TimerStat.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(TimerStat.class);
     public TimerStat() {}
     public TimerStat(int p0, long p1) {}
     public TimerStat(android.os.Parcel p0) {}
     public int describeContents() { return 0; }
-    public int getCount() { return (huskProps.get("Count") instanceof Integer ? (Integer) huskProps.get("Count") : 0); }
-    public long getTime() { return (huskProps.get("Time") instanceof Long ? (Long) huskProps.get("Time") : 0L); }
-    public void setCount(int p0) { huskProps.put("Count", Integer.valueOf(p0)); }
-    public void setTime(long p0) { huskProps.put("Time", Long.valueOf(p0)); }
+    public int getCount() { return (appleDroidProps.get("Count") instanceof Integer ? (Integer) appleDroidProps.get("Count") : 0); }
+    public long getTime() { return (appleDroidProps.get("Time") instanceof Long ? (Long) appleDroidProps.get("Time") : 0L); }
+    public void setCount(int p0) { appleDroidProps.put("Count", Integer.valueOf(p0)); }
+    public void setTime(long p0) { appleDroidProps.put("Time", Long.valueOf(p0)); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
 }

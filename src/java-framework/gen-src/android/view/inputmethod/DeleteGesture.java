@@ -3,19 +3,19 @@ package android.view.inputmethod;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class DeleteGesture extends android.view.inputmethod.PreviewableHandwritingGesture implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(DeleteGesture.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(DeleteGesture.class);
     public int describeContents() { return 0; }
-    public android.graphics.RectF getDeletionArea() { return (android.graphics.RectF) huskProps.get("DeletionArea"); }
-    public int getGranularity() { return (huskProps.get("Granularity") instanceof Integer ? (Integer) huskProps.get("Granularity") : 0); }
+    public android.graphics.RectF getDeletionArea() { return (android.graphics.RectF) appleDroidProps.get("DeletionArea"); }
+    public int getGranularity() { return (appleDroidProps.get("Granularity") instanceof Integer ? (Integer) appleDroidProps.get("Granularity") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected DeleteGesture() { super(); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.view.inputmethod.DeleteGesture build() { android.view.inputmethod.DeleteGesture x = new android.view.inputmethod.DeleteGesture(); x.huskProps.putAll(huskProps); return x; }
-        public android.view.inputmethod.DeleteGesture.Builder setDeletionArea(android.graphics.RectF p0) { huskProps.put("DeletionArea", p0); return this; }
-        public android.view.inputmethod.DeleteGesture.Builder setFallbackText(java.lang.String p0) { huskProps.put("FallbackText", p0); return this; }
-        public android.view.inputmethod.DeleteGesture.Builder setGranularity(int p0) { huskProps.put("Granularity", Integer.valueOf(p0)); return this; }
+        public android.view.inputmethod.DeleteGesture build() { android.view.inputmethod.DeleteGesture x = new android.view.inputmethod.DeleteGesture(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.view.inputmethod.DeleteGesture.Builder setDeletionArea(android.graphics.RectF p0) { appleDroidProps.put("DeletionArea", p0); return this; }
+        public android.view.inputmethod.DeleteGesture.Builder setFallbackText(java.lang.String p0) { appleDroidProps.put("FallbackText", p0); return this; }
+        public android.view.inputmethod.DeleteGesture.Builder setGranularity(int p0) { appleDroidProps.put("Granularity", Integer.valueOf(p0)); return this; }
     }
 }

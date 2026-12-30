@@ -3,8 +3,8 @@ package android.telephony;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class VisualVoicemailSmsFilterSettings implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(VisualVoicemailSmsFilterSettings.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(VisualVoicemailSmsFilterSettings.class);
     public static final java.lang.String DEFAULT_CLIENT_PREFIX = "//VVM";
     public static final int DEFAULT_DESTINATION_PORT = -1;
     public static java.util.List DEFAULT_ORIGINATING_NUMBERS;
@@ -20,12 +20,12 @@ public final class VisualVoicemailSmsFilterSettings implements android.os.Parcel
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected VisualVoicemailSmsFilterSettings() {}
     public static class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.telephony.VisualVoicemailSmsFilterSettings build() { android.telephony.VisualVoicemailSmsFilterSettings x = new android.telephony.VisualVoicemailSmsFilterSettings(); x.huskProps.putAll(huskProps); return x; }
-        public android.telephony.VisualVoicemailSmsFilterSettings.Builder setClientPrefix(java.lang.String p0) { huskProps.put("ClientPrefix", p0); return this; }
-        public android.telephony.VisualVoicemailSmsFilterSettings.Builder setDestinationPort(int p0) { huskProps.put("DestinationPort", Integer.valueOf(p0)); return this; }
-        public android.telephony.VisualVoicemailSmsFilterSettings.Builder setOriginatingNumbers(java.util.List p0) { huskProps.put("OriginatingNumbers", p0); return this; }
-        public android.telephony.VisualVoicemailSmsFilterSettings.Builder setPackageName(java.lang.String p0) { huskProps.put("PackageName", p0); return this; }
+        public android.telephony.VisualVoicemailSmsFilterSettings build() { android.telephony.VisualVoicemailSmsFilterSettings x = new android.telephony.VisualVoicemailSmsFilterSettings(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.telephony.VisualVoicemailSmsFilterSettings.Builder setClientPrefix(java.lang.String p0) { appleDroidProps.put("ClientPrefix", p0); return this; }
+        public android.telephony.VisualVoicemailSmsFilterSettings.Builder setDestinationPort(int p0) { appleDroidProps.put("DestinationPort", Integer.valueOf(p0)); return this; }
+        public android.telephony.VisualVoicemailSmsFilterSettings.Builder setOriginatingNumbers(java.util.List p0) { appleDroidProps.put("OriginatingNumbers", p0); return this; }
+        public android.telephony.VisualVoicemailSmsFilterSettings.Builder setPackageName(java.lang.String p0) { appleDroidProps.put("PackageName", p0); return this; }
     }
 }

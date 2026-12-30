@@ -3,11 +3,11 @@ package android.net.wifi.rtt;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ResponderLocation implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int ALTITUDE_FLOORS = 2;
     public static final int ALTITUDE_METERS = 1;
     public static final int ALTITUDE_UNDEFINED = 0;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ResponderLocation.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ResponderLocation.class);
     public static final int DATUM_NAD83_MLLW = 3;
     public static final int DATUM_NAD83_NAV88 = 2;
     public static final int DATUM_UNDEFINED = 0;
@@ -19,33 +19,33 @@ public final class ResponderLocation implements android.os.Parcelable {
     public static final int LOCATION_VARIABLE = 1;
     public ResponderLocation(byte[] p0, byte[] p1) {}
     public int describeContents() { return 0; }
-    public double getAltitude() { return (huskProps.get("Altitude") instanceof Double ? (Double) huskProps.get("Altitude") : 0d); }
-    public int getAltitudeType() { return (huskProps.get("AltitudeType") instanceof Integer ? (Integer) huskProps.get("AltitudeType") : 0); }
-    public double getAltitudeUncertainty() { return (huskProps.get("AltitudeUncertainty") instanceof Double ? (Double) huskProps.get("AltitudeUncertainty") : 0d); }
-    public java.lang.String getCivicLocationCountryCode() { return (java.lang.String) huskProps.get("CivicLocationCountryCode"); }
+    public double getAltitude() { return (appleDroidProps.get("Altitude") instanceof Double ? (Double) appleDroidProps.get("Altitude") : 0d); }
+    public int getAltitudeType() { return (appleDroidProps.get("AltitudeType") instanceof Integer ? (Integer) appleDroidProps.get("AltitudeType") : 0); }
+    public double getAltitudeUncertainty() { return (appleDroidProps.get("AltitudeUncertainty") instanceof Double ? (Double) appleDroidProps.get("AltitudeUncertainty") : 0d); }
+    public java.lang.String getCivicLocationCountryCode() { return (java.lang.String) appleDroidProps.get("CivicLocationCountryCode"); }
     public java.lang.String getCivicLocationElementValue(int p0) { return null; }
-    public java.util.List getColocatedBssids() { return (huskProps.get("ColocatedBssids") != null ? (java.util.List) huskProps.get("ColocatedBssids") : new java.util.ArrayList()); }
-    public int getDatum() { return (huskProps.get("Datum") instanceof Integer ? (Integer) huskProps.get("Datum") : 0); }
-    public boolean getDependentStationIndication() { return (huskProps.get("DependentStationIndication") instanceof Boolean ? (Boolean) huskProps.get("DependentStationIndication") : false); }
-    public int getExpectedToMove() { return (huskProps.get("ExpectedToMove") instanceof Integer ? (Integer) huskProps.get("ExpectedToMove") : 0); }
-    public boolean getExtraInfoOnAssociationIndication() { return (huskProps.get("ExtraInfoOnAssociationIndication") instanceof Boolean ? (Boolean) huskProps.get("ExtraInfoOnAssociationIndication") : false); }
-    public double getFloorNumber() { return (huskProps.get("FloorNumber") instanceof Double ? (Double) huskProps.get("FloorNumber") : 0d); }
-    public double getHeightAboveFloorMeters() { return (huskProps.get("HeightAboveFloorMeters") instanceof Double ? (Double) huskProps.get("HeightAboveFloorMeters") : 0d); }
-    public double getHeightAboveFloorUncertaintyMeters() { return (huskProps.get("HeightAboveFloorUncertaintyMeters") instanceof Double ? (Double) huskProps.get("HeightAboveFloorUncertaintyMeters") : 0d); }
-    public double getLatitude() { return (huskProps.get("Latitude") instanceof Double ? (Double) huskProps.get("Latitude") : 0d); }
-    public double getLatitudeUncertainty() { return (huskProps.get("LatitudeUncertainty") instanceof Double ? (Double) huskProps.get("LatitudeUncertainty") : 0d); }
-    public int getLciVersion() { return (huskProps.get("LciVersion") instanceof Integer ? (Integer) huskProps.get("LciVersion") : 0); }
-    public double getLongitude() { return (huskProps.get("Longitude") instanceof Double ? (Double) huskProps.get("Longitude") : 0d); }
-    public double getLongitudeUncertainty() { return (huskProps.get("LongitudeUncertainty") instanceof Double ? (Double) huskProps.get("LongitudeUncertainty") : 0d); }
-    public java.lang.String getMapImageMimeType() { return (java.lang.String) huskProps.get("MapImageMimeType"); }
-    public android.net.Uri getMapImageUri() { return (android.net.Uri) huskProps.get("MapImageUri"); }
-    public boolean getRegisteredLocationAgreementIndication() { return (huskProps.get("RegisteredLocationAgreementIndication") instanceof Boolean ? (Boolean) huskProps.get("RegisteredLocationAgreementIndication") : false); }
-    public boolean getRegisteredLocationDseIndication() { return (huskProps.get("RegisteredLocationDseIndication") instanceof Boolean ? (Boolean) huskProps.get("RegisteredLocationDseIndication") : false); }
-    public boolean getRetentionExpiresIndication() { return (huskProps.get("RetentionExpiresIndication") instanceof Boolean ? (Boolean) huskProps.get("RetentionExpiresIndication") : false); }
-    public boolean getRetransmitPolicyIndication() { return (huskProps.get("RetransmitPolicyIndication") instanceof Boolean ? (Boolean) huskProps.get("RetransmitPolicyIndication") : false); }
-    public boolean isLciSubelementValid() { return (huskProps.get("LciSubelementValid") instanceof Boolean ? (Boolean) huskProps.get("LciSubelementValid") : false); }
-    public boolean isValid() { return (huskProps.get("Valid") instanceof Boolean ? (Boolean) huskProps.get("Valid") : false); }
-    public boolean isZaxisSubelementValid() { return (huskProps.get("ZaxisSubelementValid") instanceof Boolean ? (Boolean) huskProps.get("ZaxisSubelementValid") : false); }
+    public java.util.List getColocatedBssids() { return (appleDroidProps.get("ColocatedBssids") != null ? (java.util.List) appleDroidProps.get("ColocatedBssids") : new java.util.ArrayList()); }
+    public int getDatum() { return (appleDroidProps.get("Datum") instanceof Integer ? (Integer) appleDroidProps.get("Datum") : 0); }
+    public boolean getDependentStationIndication() { return (appleDroidProps.get("DependentStationIndication") instanceof Boolean ? (Boolean) appleDroidProps.get("DependentStationIndication") : false); }
+    public int getExpectedToMove() { return (appleDroidProps.get("ExpectedToMove") instanceof Integer ? (Integer) appleDroidProps.get("ExpectedToMove") : 0); }
+    public boolean getExtraInfoOnAssociationIndication() { return (appleDroidProps.get("ExtraInfoOnAssociationIndication") instanceof Boolean ? (Boolean) appleDroidProps.get("ExtraInfoOnAssociationIndication") : false); }
+    public double getFloorNumber() { return (appleDroidProps.get("FloorNumber") instanceof Double ? (Double) appleDroidProps.get("FloorNumber") : 0d); }
+    public double getHeightAboveFloorMeters() { return (appleDroidProps.get("HeightAboveFloorMeters") instanceof Double ? (Double) appleDroidProps.get("HeightAboveFloorMeters") : 0d); }
+    public double getHeightAboveFloorUncertaintyMeters() { return (appleDroidProps.get("HeightAboveFloorUncertaintyMeters") instanceof Double ? (Double) appleDroidProps.get("HeightAboveFloorUncertaintyMeters") : 0d); }
+    public double getLatitude() { return (appleDroidProps.get("Latitude") instanceof Double ? (Double) appleDroidProps.get("Latitude") : 0d); }
+    public double getLatitudeUncertainty() { return (appleDroidProps.get("LatitudeUncertainty") instanceof Double ? (Double) appleDroidProps.get("LatitudeUncertainty") : 0d); }
+    public int getLciVersion() { return (appleDroidProps.get("LciVersion") instanceof Integer ? (Integer) appleDroidProps.get("LciVersion") : 0); }
+    public double getLongitude() { return (appleDroidProps.get("Longitude") instanceof Double ? (Double) appleDroidProps.get("Longitude") : 0d); }
+    public double getLongitudeUncertainty() { return (appleDroidProps.get("LongitudeUncertainty") instanceof Double ? (Double) appleDroidProps.get("LongitudeUncertainty") : 0d); }
+    public java.lang.String getMapImageMimeType() { return (java.lang.String) appleDroidProps.get("MapImageMimeType"); }
+    public android.net.Uri getMapImageUri() { return (android.net.Uri) appleDroidProps.get("MapImageUri"); }
+    public boolean getRegisteredLocationAgreementIndication() { return (appleDroidProps.get("RegisteredLocationAgreementIndication") instanceof Boolean ? (Boolean) appleDroidProps.get("RegisteredLocationAgreementIndication") : false); }
+    public boolean getRegisteredLocationDseIndication() { return (appleDroidProps.get("RegisteredLocationDseIndication") instanceof Boolean ? (Boolean) appleDroidProps.get("RegisteredLocationDseIndication") : false); }
+    public boolean getRetentionExpiresIndication() { return (appleDroidProps.get("RetentionExpiresIndication") instanceof Boolean ? (Boolean) appleDroidProps.get("RetentionExpiresIndication") : false); }
+    public boolean getRetransmitPolicyIndication() { return (appleDroidProps.get("RetransmitPolicyIndication") instanceof Boolean ? (Boolean) appleDroidProps.get("RetransmitPolicyIndication") : false); }
+    public boolean isLciSubelementValid() { return (appleDroidProps.get("LciSubelementValid") instanceof Boolean ? (Boolean) appleDroidProps.get("LciSubelementValid") : false); }
+    public boolean isValid() { return (appleDroidProps.get("Valid") instanceof Boolean ? (Boolean) appleDroidProps.get("Valid") : false); }
+    public boolean isZaxisSubelementValid() { return (appleDroidProps.get("ZaxisSubelementValid") instanceof Boolean ? (Boolean) appleDroidProps.get("ZaxisSubelementValid") : false); }
     public void setCivicLocationSubelementDefaults() {}
     public android.location.Address toCivicLocationAddress() { return null; }
     public android.util.SparseArray toCivicLocationSparseArray() { return null; }

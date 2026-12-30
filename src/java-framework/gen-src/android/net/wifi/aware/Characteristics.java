@@ -3,8 +3,8 @@ package android.net.wifi.aware;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Characteristics implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(Characteristics.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(Characteristics.class);
     public static final java.lang.String KEY_IS_INSTANT_COMMUNICATION_MODE_SUPPORTED = "key_is_instant_communication_mode_supported";
     public static final java.lang.String KEY_MAX_MATCH_FILTER_LENGTH = "key_max_match_filter_length";
     public static final java.lang.String KEY_MAX_NDI_NUMBER = "key_max_ndi_number";
@@ -34,21 +34,21 @@ public final class Characteristics implements android.os.Parcelable {
     public static int WIFI_AWARE_CIPHER_SUITE_NONE;
     public Characteristics(android.os.Bundle p0) {}
     public int describeContents() { return 0; }
-    public int getMaxMatchFilterLength() { return (huskProps.get("MaxMatchFilterLength") instanceof Integer ? (Integer) huskProps.get("MaxMatchFilterLength") : 0); }
-    public int getMaxServiceNameLength() { return (huskProps.get("MaxServiceNameLength") instanceof Integer ? (Integer) huskProps.get("MaxServiceNameLength") : 0); }
-    public int getMaxServiceSpecificInfoLength() { return (huskProps.get("MaxServiceSpecificInfoLength") instanceof Integer ? (Integer) huskProps.get("MaxServiceSpecificInfoLength") : 0); }
-    public int getMaxSupportedRangingPacketBandwidth() { return (huskProps.get("MaxSupportedRangingPacketBandwidth") instanceof Integer ? (Integer) huskProps.get("MaxSupportedRangingPacketBandwidth") : 0); }
-    public int getMaxSupportedRxChains() { return (huskProps.get("MaxSupportedRxChains") instanceof Integer ? (Integer) huskProps.get("MaxSupportedRxChains") : 0); }
-    public int getNumberOfSupportedDataInterfaces() { return (huskProps.get("NumberOfSupportedDataInterfaces") instanceof Integer ? (Integer) huskProps.get("NumberOfSupportedDataInterfaces") : 0); }
-    public int getNumberOfSupportedDataPaths() { return (huskProps.get("NumberOfSupportedDataPaths") instanceof Integer ? (Integer) huskProps.get("NumberOfSupportedDataPaths") : 0); }
-    public int getNumberOfSupportedPublishSessions() { return (huskProps.get("NumberOfSupportedPublishSessions") instanceof Integer ? (Integer) huskProps.get("NumberOfSupportedPublishSessions") : 0); }
-    public int getNumberOfSupportedSubscribeSessions() { return (huskProps.get("NumberOfSupportedSubscribeSessions") instanceof Integer ? (Integer) huskProps.get("NumberOfSupportedSubscribeSessions") : 0); }
-    public int getSupportedCipherSuites() { return (huskProps.get("SupportedCipherSuites") instanceof Integer ? (Integer) huskProps.get("SupportedCipherSuites") : 0); }
-    public int getSupportedPairingCipherSuites() { return (huskProps.get("SupportedPairingCipherSuites") instanceof Integer ? (Integer) huskProps.get("SupportedPairingCipherSuites") : 0); }
-    public boolean isAwarePairingSupported() { return (huskProps.get("AwarePairingSupported") instanceof Boolean ? (Boolean) huskProps.get("AwarePairingSupported") : false); }
-    public boolean isInstantCommunicationModeSupported() { return (huskProps.get("InstantCommunicationModeSupported") instanceof Boolean ? (Boolean) huskProps.get("InstantCommunicationModeSupported") : false); }
-    public boolean isPeriodicRangingSupported() { return (huskProps.get("PeriodicRangingSupported") instanceof Boolean ? (Boolean) huskProps.get("PeriodicRangingSupported") : false); }
-    public boolean isSuspensionSupported() { return (huskProps.get("SuspensionSupported") instanceof Boolean ? (Boolean) huskProps.get("SuspensionSupported") : false); }
+    public int getMaxMatchFilterLength() { return (appleDroidProps.get("MaxMatchFilterLength") instanceof Integer ? (Integer) appleDroidProps.get("MaxMatchFilterLength") : 0); }
+    public int getMaxServiceNameLength() { return (appleDroidProps.get("MaxServiceNameLength") instanceof Integer ? (Integer) appleDroidProps.get("MaxServiceNameLength") : 0); }
+    public int getMaxServiceSpecificInfoLength() { return (appleDroidProps.get("MaxServiceSpecificInfoLength") instanceof Integer ? (Integer) appleDroidProps.get("MaxServiceSpecificInfoLength") : 0); }
+    public int getMaxSupportedRangingPacketBandwidth() { return (appleDroidProps.get("MaxSupportedRangingPacketBandwidth") instanceof Integer ? (Integer) appleDroidProps.get("MaxSupportedRangingPacketBandwidth") : 0); }
+    public int getMaxSupportedRxChains() { return (appleDroidProps.get("MaxSupportedRxChains") instanceof Integer ? (Integer) appleDroidProps.get("MaxSupportedRxChains") : 0); }
+    public int getNumberOfSupportedDataInterfaces() { return (appleDroidProps.get("NumberOfSupportedDataInterfaces") instanceof Integer ? (Integer) appleDroidProps.get("NumberOfSupportedDataInterfaces") : 0); }
+    public int getNumberOfSupportedDataPaths() { return (appleDroidProps.get("NumberOfSupportedDataPaths") instanceof Integer ? (Integer) appleDroidProps.get("NumberOfSupportedDataPaths") : 0); }
+    public int getNumberOfSupportedPublishSessions() { return (appleDroidProps.get("NumberOfSupportedPublishSessions") instanceof Integer ? (Integer) appleDroidProps.get("NumberOfSupportedPublishSessions") : 0); }
+    public int getNumberOfSupportedSubscribeSessions() { return (appleDroidProps.get("NumberOfSupportedSubscribeSessions") instanceof Integer ? (Integer) appleDroidProps.get("NumberOfSupportedSubscribeSessions") : 0); }
+    public int getSupportedCipherSuites() { return (appleDroidProps.get("SupportedCipherSuites") instanceof Integer ? (Integer) appleDroidProps.get("SupportedCipherSuites") : 0); }
+    public int getSupportedPairingCipherSuites() { return (appleDroidProps.get("SupportedPairingCipherSuites") instanceof Integer ? (Integer) appleDroidProps.get("SupportedPairingCipherSuites") : 0); }
+    public boolean isAwarePairingSupported() { return (appleDroidProps.get("AwarePairingSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("AwarePairingSupported") : false); }
+    public boolean isInstantCommunicationModeSupported() { return (appleDroidProps.get("InstantCommunicationModeSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("InstantCommunicationModeSupported") : false); }
+    public boolean isPeriodicRangingSupported() { return (appleDroidProps.get("PeriodicRangingSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("PeriodicRangingSupported") : false); }
+    public boolean isSuspensionSupported() { return (appleDroidProps.get("SuspensionSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("SuspensionSupported") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     Characteristics() { this((android.os.Bundle) null); }
 }

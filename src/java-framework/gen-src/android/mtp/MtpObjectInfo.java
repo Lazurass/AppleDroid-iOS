@@ -3,60 +3,60 @@ package android.mtp;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class MtpObjectInfo {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public int getAssociationDesc() { return (huskProps.get("AssociationDesc") instanceof Integer ? (Integer) huskProps.get("AssociationDesc") : 0); }
-    public int getAssociationType() { return (huskProps.get("AssociationType") instanceof Integer ? (Integer) huskProps.get("AssociationType") : 0); }
-    public int getCompressedSize() { return (huskProps.get("CompressedSize") instanceof Integer ? (Integer) huskProps.get("CompressedSize") : 0); }
-    public long getCompressedSizeLong() { return (huskProps.get("CompressedSizeLong") instanceof Long ? (Long) huskProps.get("CompressedSizeLong") : 0L); }
-    public long getDateCreated() { return (huskProps.get("DateCreated") instanceof Long ? (Long) huskProps.get("DateCreated") : 0L); }
-    public long getDateModified() { return (huskProps.get("DateModified") instanceof Long ? (Long) huskProps.get("DateModified") : 0L); }
-    public int getFormat() { return (huskProps.get("Format") instanceof Integer ? (Integer) huskProps.get("Format") : 0); }
-    public int getImagePixDepth() { return (huskProps.get("ImagePixDepth") instanceof Integer ? (Integer) huskProps.get("ImagePixDepth") : 0); }
-    public long getImagePixDepthLong() { return (huskProps.get("ImagePixDepthLong") instanceof Long ? (Long) huskProps.get("ImagePixDepthLong") : 0L); }
-    public int getImagePixHeight() { return (huskProps.get("ImagePixHeight") instanceof Integer ? (Integer) huskProps.get("ImagePixHeight") : 0); }
-    public long getImagePixHeightLong() { return (huskProps.get("ImagePixHeightLong") instanceof Long ? (Long) huskProps.get("ImagePixHeightLong") : 0L); }
-    public int getImagePixWidth() { return (huskProps.get("ImagePixWidth") instanceof Integer ? (Integer) huskProps.get("ImagePixWidth") : 0); }
-    public long getImagePixWidthLong() { return (huskProps.get("ImagePixWidthLong") instanceof Long ? (Long) huskProps.get("ImagePixWidthLong") : 0L); }
-    public java.lang.String getKeywords() { return (java.lang.String) huskProps.get("Keywords"); }
-    public java.lang.String getName() { return (java.lang.String) huskProps.get("Name"); }
-    public int getObjectHandle() { return (huskProps.get("ObjectHandle") instanceof Integer ? (Integer) huskProps.get("ObjectHandle") : 0); }
-    public int getParent() { return (huskProps.get("Parent") instanceof Integer ? (Integer) huskProps.get("Parent") : 0); }
-    public int getProtectionStatus() { return (huskProps.get("ProtectionStatus") instanceof Integer ? (Integer) huskProps.get("ProtectionStatus") : 0); }
-    public int getSequenceNumber() { return (huskProps.get("SequenceNumber") instanceof Integer ? (Integer) huskProps.get("SequenceNumber") : 0); }
-    public long getSequenceNumberLong() { return (huskProps.get("SequenceNumberLong") instanceof Long ? (Long) huskProps.get("SequenceNumberLong") : 0L); }
-    public int getStorageId() { return (huskProps.get("StorageId") instanceof Integer ? (Integer) huskProps.get("StorageId") : 0); }
-    public int getThumbCompressedSize() { return (huskProps.get("ThumbCompressedSize") instanceof Integer ? (Integer) huskProps.get("ThumbCompressedSize") : 0); }
-    public long getThumbCompressedSizeLong() { return (huskProps.get("ThumbCompressedSizeLong") instanceof Long ? (Long) huskProps.get("ThumbCompressedSizeLong") : 0L); }
-    public int getThumbFormat() { return (huskProps.get("ThumbFormat") instanceof Integer ? (Integer) huskProps.get("ThumbFormat") : 0); }
-    public int getThumbPixHeight() { return (huskProps.get("ThumbPixHeight") instanceof Integer ? (Integer) huskProps.get("ThumbPixHeight") : 0); }
-    public long getThumbPixHeightLong() { return (huskProps.get("ThumbPixHeightLong") instanceof Long ? (Long) huskProps.get("ThumbPixHeightLong") : 0L); }
-    public int getThumbPixWidth() { return (huskProps.get("ThumbPixWidth") instanceof Integer ? (Integer) huskProps.get("ThumbPixWidth") : 0); }
-    public long getThumbPixWidthLong() { return (huskProps.get("ThumbPixWidthLong") instanceof Long ? (Long) huskProps.get("ThumbPixWidthLong") : 0L); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public int getAssociationDesc() { return (appleDroidProps.get("AssociationDesc") instanceof Integer ? (Integer) appleDroidProps.get("AssociationDesc") : 0); }
+    public int getAssociationType() { return (appleDroidProps.get("AssociationType") instanceof Integer ? (Integer) appleDroidProps.get("AssociationType") : 0); }
+    public int getCompressedSize() { return (appleDroidProps.get("CompressedSize") instanceof Integer ? (Integer) appleDroidProps.get("CompressedSize") : 0); }
+    public long getCompressedSizeLong() { return (appleDroidProps.get("CompressedSizeLong") instanceof Long ? (Long) appleDroidProps.get("CompressedSizeLong") : 0L); }
+    public long getDateCreated() { return (appleDroidProps.get("DateCreated") instanceof Long ? (Long) appleDroidProps.get("DateCreated") : 0L); }
+    public long getDateModified() { return (appleDroidProps.get("DateModified") instanceof Long ? (Long) appleDroidProps.get("DateModified") : 0L); }
+    public int getFormat() { return (appleDroidProps.get("Format") instanceof Integer ? (Integer) appleDroidProps.get("Format") : 0); }
+    public int getImagePixDepth() { return (appleDroidProps.get("ImagePixDepth") instanceof Integer ? (Integer) appleDroidProps.get("ImagePixDepth") : 0); }
+    public long getImagePixDepthLong() { return (appleDroidProps.get("ImagePixDepthLong") instanceof Long ? (Long) appleDroidProps.get("ImagePixDepthLong") : 0L); }
+    public int getImagePixHeight() { return (appleDroidProps.get("ImagePixHeight") instanceof Integer ? (Integer) appleDroidProps.get("ImagePixHeight") : 0); }
+    public long getImagePixHeightLong() { return (appleDroidProps.get("ImagePixHeightLong") instanceof Long ? (Long) appleDroidProps.get("ImagePixHeightLong") : 0L); }
+    public int getImagePixWidth() { return (appleDroidProps.get("ImagePixWidth") instanceof Integer ? (Integer) appleDroidProps.get("ImagePixWidth") : 0); }
+    public long getImagePixWidthLong() { return (appleDroidProps.get("ImagePixWidthLong") instanceof Long ? (Long) appleDroidProps.get("ImagePixWidthLong") : 0L); }
+    public java.lang.String getKeywords() { return (java.lang.String) appleDroidProps.get("Keywords"); }
+    public java.lang.String getName() { return (java.lang.String) appleDroidProps.get("Name"); }
+    public int getObjectHandle() { return (appleDroidProps.get("ObjectHandle") instanceof Integer ? (Integer) appleDroidProps.get("ObjectHandle") : 0); }
+    public int getParent() { return (appleDroidProps.get("Parent") instanceof Integer ? (Integer) appleDroidProps.get("Parent") : 0); }
+    public int getProtectionStatus() { return (appleDroidProps.get("ProtectionStatus") instanceof Integer ? (Integer) appleDroidProps.get("ProtectionStatus") : 0); }
+    public int getSequenceNumber() { return (appleDroidProps.get("SequenceNumber") instanceof Integer ? (Integer) appleDroidProps.get("SequenceNumber") : 0); }
+    public long getSequenceNumberLong() { return (appleDroidProps.get("SequenceNumberLong") instanceof Long ? (Long) appleDroidProps.get("SequenceNumberLong") : 0L); }
+    public int getStorageId() { return (appleDroidProps.get("StorageId") instanceof Integer ? (Integer) appleDroidProps.get("StorageId") : 0); }
+    public int getThumbCompressedSize() { return (appleDroidProps.get("ThumbCompressedSize") instanceof Integer ? (Integer) appleDroidProps.get("ThumbCompressedSize") : 0); }
+    public long getThumbCompressedSizeLong() { return (appleDroidProps.get("ThumbCompressedSizeLong") instanceof Long ? (Long) appleDroidProps.get("ThumbCompressedSizeLong") : 0L); }
+    public int getThumbFormat() { return (appleDroidProps.get("ThumbFormat") instanceof Integer ? (Integer) appleDroidProps.get("ThumbFormat") : 0); }
+    public int getThumbPixHeight() { return (appleDroidProps.get("ThumbPixHeight") instanceof Integer ? (Integer) appleDroidProps.get("ThumbPixHeight") : 0); }
+    public long getThumbPixHeightLong() { return (appleDroidProps.get("ThumbPixHeightLong") instanceof Long ? (Long) appleDroidProps.get("ThumbPixHeightLong") : 0L); }
+    public int getThumbPixWidth() { return (appleDroidProps.get("ThumbPixWidth") instanceof Integer ? (Integer) appleDroidProps.get("ThumbPixWidth") : 0); }
+    public long getThumbPixWidthLong() { return (appleDroidProps.get("ThumbPixWidthLong") instanceof Long ? (Long) appleDroidProps.get("ThumbPixWidthLong") : 0L); }
     protected MtpObjectInfo() {}
     public static class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public Builder(android.mtp.MtpObjectInfo p0) {}
-        public android.mtp.MtpObjectInfo build() { android.mtp.MtpObjectInfo x = new android.mtp.MtpObjectInfo(); x.huskProps.putAll(huskProps); return x; }
-        public android.mtp.MtpObjectInfo.Builder setAssociationDesc(int p0) { huskProps.put("AssociationDesc", Integer.valueOf(p0)); return this; }
-        public android.mtp.MtpObjectInfo.Builder setAssociationType(int p0) { huskProps.put("AssociationType", Integer.valueOf(p0)); return this; }
-        public android.mtp.MtpObjectInfo.Builder setCompressedSize(long p0) { huskProps.put("CompressedSize", Long.valueOf(p0)); return this; }
-        public android.mtp.MtpObjectInfo.Builder setDateCreated(long p0) { huskProps.put("DateCreated", Long.valueOf(p0)); return this; }
-        public android.mtp.MtpObjectInfo.Builder setDateModified(long p0) { huskProps.put("DateModified", Long.valueOf(p0)); return this; }
-        public android.mtp.MtpObjectInfo.Builder setFormat(int p0) { huskProps.put("Format", Integer.valueOf(p0)); return this; }
-        public android.mtp.MtpObjectInfo.Builder setImagePixDepth(long p0) { huskProps.put("ImagePixDepth", Long.valueOf(p0)); return this; }
-        public android.mtp.MtpObjectInfo.Builder setImagePixHeight(long p0) { huskProps.put("ImagePixHeight", Long.valueOf(p0)); return this; }
-        public android.mtp.MtpObjectInfo.Builder setImagePixWidth(long p0) { huskProps.put("ImagePixWidth", Long.valueOf(p0)); return this; }
-        public android.mtp.MtpObjectInfo.Builder setKeywords(java.lang.String p0) { huskProps.put("Keywords", p0); return this; }
-        public android.mtp.MtpObjectInfo.Builder setName(java.lang.String p0) { huskProps.put("Name", p0); return this; }
-        public android.mtp.MtpObjectInfo.Builder setObjectHandle(int p0) { huskProps.put("ObjectHandle", Integer.valueOf(p0)); return this; }
-        public android.mtp.MtpObjectInfo.Builder setParent(int p0) { huskProps.put("Parent", Integer.valueOf(p0)); return this; }
-        public android.mtp.MtpObjectInfo.Builder setProtectionStatus(int p0) { huskProps.put("ProtectionStatus", Integer.valueOf(p0)); return this; }
-        public android.mtp.MtpObjectInfo.Builder setSequenceNumber(long p0) { huskProps.put("SequenceNumber", Long.valueOf(p0)); return this; }
-        public android.mtp.MtpObjectInfo.Builder setStorageId(int p0) { huskProps.put("StorageId", Integer.valueOf(p0)); return this; }
-        public android.mtp.MtpObjectInfo.Builder setThumbCompressedSize(long p0) { huskProps.put("ThumbCompressedSize", Long.valueOf(p0)); return this; }
-        public android.mtp.MtpObjectInfo.Builder setThumbFormat(int p0) { huskProps.put("ThumbFormat", Integer.valueOf(p0)); return this; }
-        public android.mtp.MtpObjectInfo.Builder setThumbPixHeight(long p0) { huskProps.put("ThumbPixHeight", Long.valueOf(p0)); return this; }
-        public android.mtp.MtpObjectInfo.Builder setThumbPixWidth(long p0) { huskProps.put("ThumbPixWidth", Long.valueOf(p0)); return this; }
+        public android.mtp.MtpObjectInfo build() { android.mtp.MtpObjectInfo x = new android.mtp.MtpObjectInfo(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.mtp.MtpObjectInfo.Builder setAssociationDesc(int p0) { appleDroidProps.put("AssociationDesc", Integer.valueOf(p0)); return this; }
+        public android.mtp.MtpObjectInfo.Builder setAssociationType(int p0) { appleDroidProps.put("AssociationType", Integer.valueOf(p0)); return this; }
+        public android.mtp.MtpObjectInfo.Builder setCompressedSize(long p0) { appleDroidProps.put("CompressedSize", Long.valueOf(p0)); return this; }
+        public android.mtp.MtpObjectInfo.Builder setDateCreated(long p0) { appleDroidProps.put("DateCreated", Long.valueOf(p0)); return this; }
+        public android.mtp.MtpObjectInfo.Builder setDateModified(long p0) { appleDroidProps.put("DateModified", Long.valueOf(p0)); return this; }
+        public android.mtp.MtpObjectInfo.Builder setFormat(int p0) { appleDroidProps.put("Format", Integer.valueOf(p0)); return this; }
+        public android.mtp.MtpObjectInfo.Builder setImagePixDepth(long p0) { appleDroidProps.put("ImagePixDepth", Long.valueOf(p0)); return this; }
+        public android.mtp.MtpObjectInfo.Builder setImagePixHeight(long p0) { appleDroidProps.put("ImagePixHeight", Long.valueOf(p0)); return this; }
+        public android.mtp.MtpObjectInfo.Builder setImagePixWidth(long p0) { appleDroidProps.put("ImagePixWidth", Long.valueOf(p0)); return this; }
+        public android.mtp.MtpObjectInfo.Builder setKeywords(java.lang.String p0) { appleDroidProps.put("Keywords", p0); return this; }
+        public android.mtp.MtpObjectInfo.Builder setName(java.lang.String p0) { appleDroidProps.put("Name", p0); return this; }
+        public android.mtp.MtpObjectInfo.Builder setObjectHandle(int p0) { appleDroidProps.put("ObjectHandle", Integer.valueOf(p0)); return this; }
+        public android.mtp.MtpObjectInfo.Builder setParent(int p0) { appleDroidProps.put("Parent", Integer.valueOf(p0)); return this; }
+        public android.mtp.MtpObjectInfo.Builder setProtectionStatus(int p0) { appleDroidProps.put("ProtectionStatus", Integer.valueOf(p0)); return this; }
+        public android.mtp.MtpObjectInfo.Builder setSequenceNumber(long p0) { appleDroidProps.put("SequenceNumber", Long.valueOf(p0)); return this; }
+        public android.mtp.MtpObjectInfo.Builder setStorageId(int p0) { appleDroidProps.put("StorageId", Integer.valueOf(p0)); return this; }
+        public android.mtp.MtpObjectInfo.Builder setThumbCompressedSize(long p0) { appleDroidProps.put("ThumbCompressedSize", Long.valueOf(p0)); return this; }
+        public android.mtp.MtpObjectInfo.Builder setThumbFormat(int p0) { appleDroidProps.put("ThumbFormat", Integer.valueOf(p0)); return this; }
+        public android.mtp.MtpObjectInfo.Builder setThumbPixHeight(long p0) { appleDroidProps.put("ThumbPixHeight", Long.valueOf(p0)); return this; }
+        public android.mtp.MtpObjectInfo.Builder setThumbPixWidth(long p0) { appleDroidProps.put("ThumbPixWidth", Long.valueOf(p0)); return this; }
     }
 }

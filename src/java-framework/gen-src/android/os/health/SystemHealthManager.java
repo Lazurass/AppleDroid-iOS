@@ -3,16 +3,16 @@ package android.os.health;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class SystemHealthManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public SystemHealthManager() {}
     public static android.os.health.SystemHealthManager from(android.content.Context p0) { return new SystemHealthManager(); }
     public float getCpuHeadroom(android.os.CpuHeadroomParams p0) { return 0f; }
-    public android.util.Pair getCpuHeadroomCalculationWindowRange() { return (android.util.Pair) huskProps.get("CpuHeadroomCalculationWindowRange"); }
-    public long getCpuHeadroomMinIntervalMillis() { return (huskProps.get("CpuHeadroomMinIntervalMillis") instanceof Long ? (Long) huskProps.get("CpuHeadroomMinIntervalMillis") : 0L); }
+    public android.util.Pair getCpuHeadroomCalculationWindowRange() { return (android.util.Pair) appleDroidProps.get("CpuHeadroomCalculationWindowRange"); }
+    public long getCpuHeadroomMinIntervalMillis() { return (appleDroidProps.get("CpuHeadroomMinIntervalMillis") instanceof Long ? (Long) appleDroidProps.get("CpuHeadroomMinIntervalMillis") : 0L); }
     public float getGpuHeadroom(android.os.GpuHeadroomParams p0) { return 0f; }
-    public android.util.Pair getGpuHeadroomCalculationWindowRange() { return (android.util.Pair) huskProps.get("GpuHeadroomCalculationWindowRange"); }
-    public long getGpuHeadroomMinIntervalMillis() { return (huskProps.get("GpuHeadroomMinIntervalMillis") instanceof Long ? (Long) huskProps.get("GpuHeadroomMinIntervalMillis") : 0L); }
-    public int getMaxCpuHeadroomTidsSize() { return (huskProps.get("MaxCpuHeadroomTidsSize") instanceof Integer ? (Integer) huskProps.get("MaxCpuHeadroomTidsSize") : 0); }
+    public android.util.Pair getGpuHeadroomCalculationWindowRange() { return (android.util.Pair) appleDroidProps.get("GpuHeadroomCalculationWindowRange"); }
+    public long getGpuHeadroomMinIntervalMillis() { return (appleDroidProps.get("GpuHeadroomMinIntervalMillis") instanceof Long ? (Long) appleDroidProps.get("GpuHeadroomMinIntervalMillis") : 0L); }
+    public int getMaxCpuHeadroomTidsSize() { return (appleDroidProps.get("MaxCpuHeadroomTidsSize") instanceof Integer ? (Integer) appleDroidProps.get("MaxCpuHeadroomTidsSize") : 0); }
     public void getPowerMonitorReadings(java.util.List p0, java.util.concurrent.Executor p1, android.os.OutcomeReceiver p2) {}
     public void getSupportedPowerMonitors(java.util.concurrent.Executor p0, java.util.function.Consumer p1) {}
     public android.os.health.HealthStats takeMyUidSnapshot() { return null; }

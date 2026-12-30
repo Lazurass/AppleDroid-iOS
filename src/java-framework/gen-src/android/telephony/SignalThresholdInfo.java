@@ -3,8 +3,8 @@ package android.telephony;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SignalThresholdInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SignalThresholdInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SignalThresholdInfo.class);
     public static final int HYSTERESIS_DB_MINIMUM = 0;
     public static final int HYSTERESIS_MS_DISABLED = 0;
     public static final int MAXIMUM_NUMBER_OF_THRESHOLDS_ALLOWED = 4;
@@ -40,24 +40,24 @@ public final class SignalThresholdInfo implements android.os.Parcelable {
     public static int getMaximumNumberOfThresholdsAllowed() { return 0; }
     public static int getMinimumNumberOfThresholdsAllowed() { return 0; }
     public int describeContents() { return 0; }
-    public int getHysteresisDb() { return (huskProps.get("HysteresisDb") instanceof Integer ? (Integer) huskProps.get("HysteresisDb") : 0); }
-    public int getHysteresisMs() { return (huskProps.get("HysteresisMs") instanceof Integer ? (Integer) huskProps.get("HysteresisMs") : 0); }
-    public int getRadioAccessNetworkType() { return (huskProps.get("RadioAccessNetworkType") instanceof Integer ? (Integer) huskProps.get("RadioAccessNetworkType") : 0); }
-    public int getSignalMeasurementType() { return (huskProps.get("SignalMeasurementType") instanceof Integer ? (Integer) huskProps.get("SignalMeasurementType") : 0); }
-    public int[] getThresholds() { return (int[]) huskProps.get("Thresholds"); }
-    public boolean isEnabled() { return (huskProps.get("Enabled") instanceof Boolean ? (Boolean) huskProps.get("Enabled") : false); }
+    public int getHysteresisDb() { return (appleDroidProps.get("HysteresisDb") instanceof Integer ? (Integer) appleDroidProps.get("HysteresisDb") : 0); }
+    public int getHysteresisMs() { return (appleDroidProps.get("HysteresisMs") instanceof Integer ? (Integer) appleDroidProps.get("HysteresisMs") : 0); }
+    public int getRadioAccessNetworkType() { return (appleDroidProps.get("RadioAccessNetworkType") instanceof Integer ? (Integer) appleDroidProps.get("RadioAccessNetworkType") : 0); }
+    public int getSignalMeasurementType() { return (appleDroidProps.get("SignalMeasurementType") instanceof Integer ? (Integer) appleDroidProps.get("SignalMeasurementType") : 0); }
+    public int[] getThresholds() { return (int[]) appleDroidProps.get("Thresholds"); }
+    public boolean isEnabled() { return (appleDroidProps.get("Enabled") instanceof Boolean ? (Boolean) appleDroidProps.get("Enabled") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected SignalThresholdInfo() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.telephony.SignalThresholdInfo build() { android.telephony.SignalThresholdInfo x = new android.telephony.SignalThresholdInfo(); x.huskProps.putAll(huskProps); return x; }
-        public android.telephony.SignalThresholdInfo.Builder setHysteresisDb(int p0) { huskProps.put("HysteresisDb", Integer.valueOf(p0)); return this; }
-        public android.telephony.SignalThresholdInfo.Builder setHysteresisMs(int p0) { huskProps.put("HysteresisMs", Integer.valueOf(p0)); return this; }
-        public android.telephony.SignalThresholdInfo.Builder setIsEnabled(boolean p0) { huskProps.put("IsEnabled", Boolean.valueOf(p0)); huskProps.put("Enabled", Boolean.valueOf(p0)); return this; }
-        public android.telephony.SignalThresholdInfo.Builder setRadioAccessNetworkType(int p0) { huskProps.put("RadioAccessNetworkType", Integer.valueOf(p0)); return this; }
-        public android.telephony.SignalThresholdInfo.Builder setSignalMeasurementType(int p0) { huskProps.put("SignalMeasurementType", Integer.valueOf(p0)); return this; }
-        public android.telephony.SignalThresholdInfo.Builder setThresholds(int[] p0) { huskProps.put("Thresholds", p0); return this; }
+        public android.telephony.SignalThresholdInfo build() { android.telephony.SignalThresholdInfo x = new android.telephony.SignalThresholdInfo(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.telephony.SignalThresholdInfo.Builder setHysteresisDb(int p0) { appleDroidProps.put("HysteresisDb", Integer.valueOf(p0)); return this; }
+        public android.telephony.SignalThresholdInfo.Builder setHysteresisMs(int p0) { appleDroidProps.put("HysteresisMs", Integer.valueOf(p0)); return this; }
+        public android.telephony.SignalThresholdInfo.Builder setIsEnabled(boolean p0) { appleDroidProps.put("IsEnabled", Boolean.valueOf(p0)); appleDroidProps.put("Enabled", Boolean.valueOf(p0)); return this; }
+        public android.telephony.SignalThresholdInfo.Builder setRadioAccessNetworkType(int p0) { appleDroidProps.put("RadioAccessNetworkType", Integer.valueOf(p0)); return this; }
+        public android.telephony.SignalThresholdInfo.Builder setSignalMeasurementType(int p0) { appleDroidProps.put("SignalMeasurementType", Integer.valueOf(p0)); return this; }
+        public android.telephony.SignalThresholdInfo.Builder setThresholds(int[] p0) { appleDroidProps.put("Thresholds", p0); return this; }
         public android.telephony.SignalThresholdInfo.Builder setThresholds(int[] p0, boolean p1) { return this; }
     }
 }

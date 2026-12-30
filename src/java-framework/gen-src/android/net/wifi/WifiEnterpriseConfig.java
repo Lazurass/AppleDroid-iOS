@@ -3,7 +3,7 @@ package android.net.wifi;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class WifiEnterpriseConfig implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String ALTSUBJECT_MATCH_KEY = "altsubject_match";
     public static final java.lang.String ANON_IDENTITY_KEY = "anonymous_identity";
     public static final java.lang.String CA_CERT_ALIAS_DELIMITER = " ";
@@ -12,7 +12,7 @@ public class WifiEnterpriseConfig implements android.os.Parcelable {
     public static final java.lang.String CA_PATH_KEY = "ca_path";
     public static final java.lang.String CLIENT_CERT_KEY = "client_cert";
     public static final java.lang.String CLIENT_CERT_PREFIX = "keystore://USRCERT_";
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(WifiEnterpriseConfig.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(WifiEnterpriseConfig.class);
     public static final java.lang.String DECORATED_IDENTITY_PREFIX_KEY = "decorated_username_prefix";
     public static final java.lang.String DOM_SUFFIX_MATCH_KEY = "domain_suffix_match";
     public static final java.lang.String EAP_ERP = "eap_erp";
@@ -66,87 +66,87 @@ public class WifiEnterpriseConfig implements android.os.Parcelable {
     public void copyFromExternal(android.net.wifi.WifiEnterpriseConfig p0, java.lang.String p1) {}
     public int describeContents() { return 0; }
     public void enableTrustOnFirstUse(boolean p0) {}
-    public java.lang.String getAltSubjectMatch() { return (java.lang.String) huskProps.get("AltSubjectMatch"); }
-    public java.lang.String getAnonymousIdentity() { return (java.lang.String) huskProps.get("AnonymousIdentity"); }
-    public java.security.cert.X509Certificate getCaCertificate() { return (java.security.cert.X509Certificate) huskProps.get("CaCertificate"); }
-    public java.lang.String getCaCertificateAlias() { return (java.lang.String) huskProps.get("CaCertificateAlias"); }
-    public java.lang.String[] getCaCertificateAliases() { return (java.lang.String[]) huskProps.get("CaCertificateAliases"); }
-    public java.security.cert.X509Certificate[] getCaCertificates() { return (java.security.cert.X509Certificate[]) huskProps.get("CaCertificates"); }
-    public java.lang.String getCaPath() { return (java.lang.String) huskProps.get("CaPath"); }
-    public java.security.cert.X509Certificate getClientCertificate() { return (java.security.cert.X509Certificate) huskProps.get("ClientCertificate"); }
-    public java.lang.String getClientCertificateAlias() { return (java.lang.String) huskProps.get("ClientCertificateAlias"); }
-    public java.security.cert.X509Certificate[] getClientCertificateChain() { return (java.security.cert.X509Certificate[]) huskProps.get("ClientCertificateChain"); }
-    public java.lang.String getClientKeyPairAlias() { return (java.lang.String) huskProps.get("ClientKeyPairAlias"); }
-    public java.lang.String getClientKeyPairAliasInternal() { return (java.lang.String) huskProps.get("ClientKeyPairAliasInternal"); }
-    public java.security.PrivateKey getClientPrivateKey() { return (java.security.PrivateKey) huskProps.get("ClientPrivateKey"); }
-    public java.lang.String getDecoratedIdentityPrefix() { return (java.lang.String) huskProps.get("DecoratedIdentityPrefix"); }
-    public java.lang.String getDomainSuffixMatch() { return (java.lang.String) huskProps.get("DomainSuffixMatch"); }
-    public int getEapMethod() { return (huskProps.get("EapMethod") instanceof Integer ? (Integer) huskProps.get("EapMethod") : 0); }
+    public java.lang.String getAltSubjectMatch() { return (java.lang.String) appleDroidProps.get("AltSubjectMatch"); }
+    public java.lang.String getAnonymousIdentity() { return (java.lang.String) appleDroidProps.get("AnonymousIdentity"); }
+    public java.security.cert.X509Certificate getCaCertificate() { return (java.security.cert.X509Certificate) appleDroidProps.get("CaCertificate"); }
+    public java.lang.String getCaCertificateAlias() { return (java.lang.String) appleDroidProps.get("CaCertificateAlias"); }
+    public java.lang.String[] getCaCertificateAliases() { return (java.lang.String[]) appleDroidProps.get("CaCertificateAliases"); }
+    public java.security.cert.X509Certificate[] getCaCertificates() { return (java.security.cert.X509Certificate[]) appleDroidProps.get("CaCertificates"); }
+    public java.lang.String getCaPath() { return (java.lang.String) appleDroidProps.get("CaPath"); }
+    public java.security.cert.X509Certificate getClientCertificate() { return (java.security.cert.X509Certificate) appleDroidProps.get("ClientCertificate"); }
+    public java.lang.String getClientCertificateAlias() { return (java.lang.String) appleDroidProps.get("ClientCertificateAlias"); }
+    public java.security.cert.X509Certificate[] getClientCertificateChain() { return (java.security.cert.X509Certificate[]) appleDroidProps.get("ClientCertificateChain"); }
+    public java.lang.String getClientKeyPairAlias() { return (java.lang.String) appleDroidProps.get("ClientKeyPairAlias"); }
+    public java.lang.String getClientKeyPairAliasInternal() { return (java.lang.String) appleDroidProps.get("ClientKeyPairAliasInternal"); }
+    public java.security.PrivateKey getClientPrivateKey() { return (java.security.PrivateKey) appleDroidProps.get("ClientPrivateKey"); }
+    public java.lang.String getDecoratedIdentityPrefix() { return (java.lang.String) appleDroidProps.get("DecoratedIdentityPrefix"); }
+    public java.lang.String getDomainSuffixMatch() { return (java.lang.String) appleDroidProps.get("DomainSuffixMatch"); }
+    public int getEapMethod() { return (appleDroidProps.get("EapMethod") instanceof Integer ? (Integer) appleDroidProps.get("EapMethod") : 0); }
     public java.lang.String getFieldValue(java.lang.String p0) { return null; }
-    public java.lang.String getIdentity() { return (java.lang.String) huskProps.get("Identity"); }
+    public java.lang.String getIdentity() { return (java.lang.String) appleDroidProps.get("Identity"); }
     public java.lang.String getKeyId(android.net.wifi.WifiEnterpriseConfig p0) { return null; }
-    public int getMinimumTlsVersion() { return (huskProps.get("MinimumTlsVersion") instanceof Integer ? (Integer) huskProps.get("MinimumTlsVersion") : 0); }
-    public int getOcsp() { return (huskProps.get("Ocsp") instanceof Integer ? (Integer) huskProps.get("Ocsp") : 0); }
-    public java.lang.String getPassword() { return (java.lang.String) huskProps.get("Password"); }
-    public int getPhase2Method() { return (huskProps.get("Phase2Method") instanceof Integer ? (Integer) huskProps.get("Phase2Method") : 0); }
-    public java.lang.String getPlmn() { return (java.lang.String) huskProps.get("Plmn"); }
-    public java.lang.String getRealm() { return (java.lang.String) huskProps.get("Realm"); }
-    public long getSelectedRcoi() { return (huskProps.get("SelectedRcoi") instanceof Long ? (Long) huskProps.get("SelectedRcoi") : 0L); }
-    public boolean getStrictConservativePeerMode() { return (huskProps.get("StrictConservativePeerMode") instanceof Boolean ? (Boolean) huskProps.get("StrictConservativePeerMode") : false); }
-    public java.lang.String getSubjectMatch() { return (java.lang.String) huskProps.get("SubjectMatch"); }
-    public int getTofuConnectionState() { return (huskProps.get("TofuConnectionState") instanceof Integer ? (Integer) huskProps.get("TofuConnectionState") : 0); }
-    public int getTofuDialogState() { return (huskProps.get("TofuDialogState") instanceof Integer ? (Integer) huskProps.get("TofuDialogState") : 0); }
-    public java.lang.String getWapiCertSuite() { return (java.lang.String) huskProps.get("WapiCertSuite"); }
+    public int getMinimumTlsVersion() { return (appleDroidProps.get("MinimumTlsVersion") instanceof Integer ? (Integer) appleDroidProps.get("MinimumTlsVersion") : 0); }
+    public int getOcsp() { return (appleDroidProps.get("Ocsp") instanceof Integer ? (Integer) appleDroidProps.get("Ocsp") : 0); }
+    public java.lang.String getPassword() { return (java.lang.String) appleDroidProps.get("Password"); }
+    public int getPhase2Method() { return (appleDroidProps.get("Phase2Method") instanceof Integer ? (Integer) appleDroidProps.get("Phase2Method") : 0); }
+    public java.lang.String getPlmn() { return (java.lang.String) appleDroidProps.get("Plmn"); }
+    public java.lang.String getRealm() { return (java.lang.String) appleDroidProps.get("Realm"); }
+    public long getSelectedRcoi() { return (appleDroidProps.get("SelectedRcoi") instanceof Long ? (Long) appleDroidProps.get("SelectedRcoi") : 0L); }
+    public boolean getStrictConservativePeerMode() { return (appleDroidProps.get("StrictConservativePeerMode") instanceof Boolean ? (Boolean) appleDroidProps.get("StrictConservativePeerMode") : false); }
+    public java.lang.String getSubjectMatch() { return (java.lang.String) appleDroidProps.get("SubjectMatch"); }
+    public int getTofuConnectionState() { return (appleDroidProps.get("TofuConnectionState") instanceof Integer ? (Integer) appleDroidProps.get("TofuConnectionState") : 0); }
+    public int getTofuDialogState() { return (appleDroidProps.get("TofuDialogState") instanceof Integer ? (Integer) appleDroidProps.get("TofuDialogState") : 0); }
+    public java.lang.String getWapiCertSuite() { return (java.lang.String) appleDroidProps.get("WapiCertSuite"); }
     public boolean hasCaCertificate() { return false; }
     public void initIsAppInstalledCaCert(boolean p0) {}
     public void initIsAppInstalledDeviceKeyAndCert(boolean p0) {}
-    public boolean isAppInstalledCaCert() { return (huskProps.get("AppInstalledCaCert") instanceof Boolean ? (Boolean) huskProps.get("AppInstalledCaCert") : false); }
-    public boolean isAppInstalledDeviceKeyAndCert() { return (huskProps.get("AppInstalledDeviceKeyAndCert") instanceof Boolean ? (Boolean) huskProps.get("AppInstalledDeviceKeyAndCert") : false); }
-    public boolean isAuthenticationSimBased() { return (huskProps.get("AuthenticationSimBased") instanceof Boolean ? (Boolean) huskProps.get("AuthenticationSimBased") : false); }
-    public boolean isEapMethodServerCertUsed() { return (huskProps.get("EapMethodServerCertUsed") instanceof Boolean ? (Boolean) huskProps.get("EapMethodServerCertUsed") : false); }
-    public boolean isMandatoryParameterSetForServerCertValidation() { return (huskProps.get("MandatoryParameterSetForServerCertValidation") instanceof Boolean ? (Boolean) huskProps.get("MandatoryParameterSetForServerCertValidation") : false); }
-    public boolean isServerCertValidationEnabled() { return (huskProps.get("ServerCertValidationEnabled") instanceof Boolean ? (Boolean) huskProps.get("ServerCertValidationEnabled") : false); }
-    public boolean isTrustOnFirstUseEnabled() { return (huskProps.get("TrustOnFirstUseEnabled") instanceof Boolean ? (Boolean) huskProps.get("TrustOnFirstUseEnabled") : false); }
-    public boolean isUserApproveNoCaCert() { return (huskProps.get("UserApproveNoCaCert") instanceof Boolean ? (Boolean) huskProps.get("UserApproveNoCaCert") : false); }
+    public boolean isAppInstalledCaCert() { return (appleDroidProps.get("AppInstalledCaCert") instanceof Boolean ? (Boolean) appleDroidProps.get("AppInstalledCaCert") : false); }
+    public boolean isAppInstalledDeviceKeyAndCert() { return (appleDroidProps.get("AppInstalledDeviceKeyAndCert") instanceof Boolean ? (Boolean) appleDroidProps.get("AppInstalledDeviceKeyAndCert") : false); }
+    public boolean isAuthenticationSimBased() { return (appleDroidProps.get("AuthenticationSimBased") instanceof Boolean ? (Boolean) appleDroidProps.get("AuthenticationSimBased") : false); }
+    public boolean isEapMethodServerCertUsed() { return (appleDroidProps.get("EapMethodServerCertUsed") instanceof Boolean ? (Boolean) appleDroidProps.get("EapMethodServerCertUsed") : false); }
+    public boolean isMandatoryParameterSetForServerCertValidation() { return (appleDroidProps.get("MandatoryParameterSetForServerCertValidation") instanceof Boolean ? (Boolean) appleDroidProps.get("MandatoryParameterSetForServerCertValidation") : false); }
+    public boolean isServerCertValidationEnabled() { return (appleDroidProps.get("ServerCertValidationEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("ServerCertValidationEnabled") : false); }
+    public boolean isTrustOnFirstUseEnabled() { return (appleDroidProps.get("TrustOnFirstUseEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("TrustOnFirstUseEnabled") : false); }
+    public boolean isUserApproveNoCaCert() { return (appleDroidProps.get("UserApproveNoCaCert") instanceof Boolean ? (Boolean) appleDroidProps.get("UserApproveNoCaCert") : false); }
     public void loadFromSupplicant(android.net.wifi.WifiEnterpriseConfig.SupplicantLoader p0) {}
     public void resetCaCertificate() {}
     public void resetClientKeyEntry() {}
     public boolean saveToSupplicant(android.net.wifi.WifiEnterpriseConfig.SupplicantSaver p0) { return false; }
-    public void setAltSubjectMatch(java.lang.String p0) { huskProps.put("AltSubjectMatch", p0); }
-    public void setAnonymousIdentity(java.lang.String p0) { huskProps.put("AnonymousIdentity", p0); }
-    public void setCaCertificate(java.security.cert.X509Certificate p0) { huskProps.put("CaCertificate", p0); }
-    public void setCaCertificateAlias(java.lang.String p0) { huskProps.put("CaCertificateAlias", p0); }
-    public void setCaCertificateAliases(java.lang.String[] p0) { huskProps.put("CaCertificateAliases", p0); }
-    public void setCaCertificateForTrustOnFirstUse(java.security.cert.X509Certificate p0) { huskProps.put("CaCertificateForTrustOnFirstUse", p0); }
-    public void setCaCertificates(java.security.cert.X509Certificate[] p0) { huskProps.put("CaCertificates", p0); }
-    public void setCaPath(java.lang.String p0) { huskProps.put("CaPath", p0); }
-    public void setClientCertificateAlias(java.lang.String p0) { huskProps.put("ClientCertificateAlias", p0); }
+    public void setAltSubjectMatch(java.lang.String p0) { appleDroidProps.put("AltSubjectMatch", p0); }
+    public void setAnonymousIdentity(java.lang.String p0) { appleDroidProps.put("AnonymousIdentity", p0); }
+    public void setCaCertificate(java.security.cert.X509Certificate p0) { appleDroidProps.put("CaCertificate", p0); }
+    public void setCaCertificateAlias(java.lang.String p0) { appleDroidProps.put("CaCertificateAlias", p0); }
+    public void setCaCertificateAliases(java.lang.String[] p0) { appleDroidProps.put("CaCertificateAliases", p0); }
+    public void setCaCertificateForTrustOnFirstUse(java.security.cert.X509Certificate p0) { appleDroidProps.put("CaCertificateForTrustOnFirstUse", p0); }
+    public void setCaCertificates(java.security.cert.X509Certificate[] p0) { appleDroidProps.put("CaCertificates", p0); }
+    public void setCaPath(java.lang.String p0) { appleDroidProps.put("CaPath", p0); }
+    public void setClientCertificateAlias(java.lang.String p0) { appleDroidProps.put("ClientCertificateAlias", p0); }
     public void setClientKeyEntry(java.security.PrivateKey p0, java.security.cert.X509Certificate p1) {}
     public void setClientKeyEntryWithCertificateChain(java.security.PrivateKey p0, java.security.cert.X509Certificate[] p1) {}
-    public void setClientKeyPairAlias(java.lang.String p0) { huskProps.put("ClientKeyPairAlias", p0); }
-    public void setDecoratedIdentityPrefix(java.lang.String p0) { huskProps.put("DecoratedIdentityPrefix", p0); }
-    public void setDomainSuffixMatch(java.lang.String p0) { huskProps.put("DomainSuffixMatch", p0); }
-    public void setEapMethod(int p0) { huskProps.put("EapMethod", Integer.valueOf(p0)); }
+    public void setClientKeyPairAlias(java.lang.String p0) { appleDroidProps.put("ClientKeyPairAlias", p0); }
+    public void setDecoratedIdentityPrefix(java.lang.String p0) { appleDroidProps.put("DecoratedIdentityPrefix", p0); }
+    public void setDomainSuffixMatch(java.lang.String p0) { appleDroidProps.put("DomainSuffixMatch", p0); }
+    public void setEapMethod(int p0) { appleDroidProps.put("EapMethod", Integer.valueOf(p0)); }
     public void setFieldValue(java.lang.String p0, java.lang.String p1) {}
-    public void setIdentity(java.lang.String p0) { huskProps.put("Identity", p0); }
-    public void setMinimumTlsVersion(int p0) { huskProps.put("MinimumTlsVersion", Integer.valueOf(p0)); }
-    public void setOcsp(int p0) { huskProps.put("Ocsp", Integer.valueOf(p0)); }
-    public void setPassword(java.lang.String p0) { huskProps.put("Password", p0); }
-    public void setPhase2Method(int p0) { huskProps.put("Phase2Method", Integer.valueOf(p0)); }
-    public void setPlmn(java.lang.String p0) { huskProps.put("Plmn", p0); }
-    public void setRealm(java.lang.String p0) { huskProps.put("Realm", p0); }
-    public void setSelectedRcoi(long p0) { huskProps.put("SelectedRcoi", Long.valueOf(p0)); }
-    public void setServerCertificateHash(java.lang.String p0) { huskProps.put("ServerCertificateHash", p0); }
-    public void setStrictConservativePeerMode(boolean p0) { huskProps.put("StrictConservativePeerMode", Boolean.valueOf(p0)); }
-    public void setSubjectMatch(java.lang.String p0) { huskProps.put("SubjectMatch", p0); }
-    public void setTofuConnectionState(int p0) { huskProps.put("TofuConnectionState", Integer.valueOf(p0)); }
-    public void setTofuDialogApproved(boolean p0) { huskProps.put("TofuDialogApproved", Boolean.valueOf(p0)); }
-    public void setTofuDialogState(int p0) { huskProps.put("TofuDialogState", Integer.valueOf(p0)); }
-    public void setUserApproveNoCaCert(boolean p0) { huskProps.put("UserApproveNoCaCert", Boolean.valueOf(p0)); }
-    public void setWapiCertSuite(java.lang.String p0) { huskProps.put("WapiCertSuite", p0); }
+    public void setIdentity(java.lang.String p0) { appleDroidProps.put("Identity", p0); }
+    public void setMinimumTlsVersion(int p0) { appleDroidProps.put("MinimumTlsVersion", Integer.valueOf(p0)); }
+    public void setOcsp(int p0) { appleDroidProps.put("Ocsp", Integer.valueOf(p0)); }
+    public void setPassword(java.lang.String p0) { appleDroidProps.put("Password", p0); }
+    public void setPhase2Method(int p0) { appleDroidProps.put("Phase2Method", Integer.valueOf(p0)); }
+    public void setPlmn(java.lang.String p0) { appleDroidProps.put("Plmn", p0); }
+    public void setRealm(java.lang.String p0) { appleDroidProps.put("Realm", p0); }
+    public void setSelectedRcoi(long p0) { appleDroidProps.put("SelectedRcoi", Long.valueOf(p0)); }
+    public void setServerCertificateHash(java.lang.String p0) { appleDroidProps.put("ServerCertificateHash", p0); }
+    public void setStrictConservativePeerMode(boolean p0) { appleDroidProps.put("StrictConservativePeerMode", Boolean.valueOf(p0)); }
+    public void setSubjectMatch(java.lang.String p0) { appleDroidProps.put("SubjectMatch", p0); }
+    public void setTofuConnectionState(int p0) { appleDroidProps.put("TofuConnectionState", Integer.valueOf(p0)); }
+    public void setTofuDialogApproved(boolean p0) { appleDroidProps.put("TofuDialogApproved", Boolean.valueOf(p0)); }
+    public void setTofuDialogState(int p0) { appleDroidProps.put("TofuDialogState", Integer.valueOf(p0)); }
+    public void setUserApproveNoCaCert(boolean p0) { appleDroidProps.put("UserApproveNoCaCert", Boolean.valueOf(p0)); }
+    public void setWapiCertSuite(java.lang.String p0) { appleDroidProps.put("WapiCertSuite", p0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     public static final class Eap {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int AKA = 5;
         public static final int AKA_PRIME = 6;
         public static final int NONE = -1;
@@ -161,7 +161,7 @@ public class WifiEnterpriseConfig implements android.os.Parcelable {
         protected Eap() {}
     }
     public static final class Phase2 {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int AKA = 6;
         public static final int AKA_PRIME = 7;
         public static final int GTC = 4;

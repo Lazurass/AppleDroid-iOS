@@ -3,13 +3,13 @@ package android.view.translation;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class TranslationSpec implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(TranslationSpec.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(TranslationSpec.class);
     public static final int DATA_FORMAT_TEXT = 1;
     public TranslationSpec(java.lang.String p0, int p1) {}
     public int describeContents() { return 0; }
-    public int getDataFormat() { return (huskProps.get("DataFormat") instanceof Integer ? (Integer) huskProps.get("DataFormat") : 0); }
-    public java.lang.String getLanguage() { return (java.lang.String) huskProps.get("Language"); }
+    public int getDataFormat() { return (appleDroidProps.get("DataFormat") instanceof Integer ? (Integer) appleDroidProps.get("DataFormat") : 0); }
+    public java.lang.String getLanguage() { return (java.lang.String) appleDroidProps.get("Language"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     TranslationSpec() { this((java.lang.String) null, (int) 0); }
 }

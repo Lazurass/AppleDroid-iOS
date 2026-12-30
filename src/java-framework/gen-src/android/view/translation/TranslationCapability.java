@@ -3,8 +3,8 @@ package android.view.translation;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class TranslationCapability implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(TranslationCapability.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(TranslationCapability.class);
     public static final int STATE_AVAILABLE_TO_DOWNLOAD = 1;
     public static final int STATE_DOWNLOADING = 2;
     public static final int STATE_NOT_AVAILABLE = 4;
@@ -13,11 +13,11 @@ public final class TranslationCapability implements android.os.Parcelable {
     public TranslationCapability(int p0, android.view.translation.TranslationSpec p1, android.view.translation.TranslationSpec p2, boolean p3, int p4) {}
     public static java.lang.String modelStateToString(int p0) { return null; }
     public int describeContents() { return 0; }
-    public android.view.translation.TranslationSpec getSourceSpec() { return (android.view.translation.TranslationSpec) huskProps.get("SourceSpec"); }
-    public int getState() { return (huskProps.get("State") instanceof Integer ? (Integer) huskProps.get("State") : 0); }
-    public int getSupportedTranslationFlags() { return (huskProps.get("SupportedTranslationFlags") instanceof Integer ? (Integer) huskProps.get("SupportedTranslationFlags") : 0); }
-    public android.view.translation.TranslationSpec getTargetSpec() { return (android.view.translation.TranslationSpec) huskProps.get("TargetSpec"); }
-    public boolean isUiTranslationEnabled() { return (huskProps.get("UiTranslationEnabled") instanceof Boolean ? (Boolean) huskProps.get("UiTranslationEnabled") : false); }
+    public android.view.translation.TranslationSpec getSourceSpec() { return (android.view.translation.TranslationSpec) appleDroidProps.get("SourceSpec"); }
+    public int getState() { return (appleDroidProps.get("State") instanceof Integer ? (Integer) appleDroidProps.get("State") : 0); }
+    public int getSupportedTranslationFlags() { return (appleDroidProps.get("SupportedTranslationFlags") instanceof Integer ? (Integer) appleDroidProps.get("SupportedTranslationFlags") : 0); }
+    public android.view.translation.TranslationSpec getTargetSpec() { return (android.view.translation.TranslationSpec) appleDroidProps.get("TargetSpec"); }
+    public boolean isUiTranslationEnabled() { return (appleDroidProps.get("UiTranslationEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("UiTranslationEnabled") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     TranslationCapability() { this((int) 0, (android.view.translation.TranslationSpec) null, (android.view.translation.TranslationSpec) null, (boolean) false, (int) 0); }
 }

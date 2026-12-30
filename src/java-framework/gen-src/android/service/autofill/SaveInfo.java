@@ -3,8 +3,8 @@ package android.service.autofill;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SaveInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SaveInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SaveInfo.class);
     public static final int FLAG_DELAY_SAVE = 4;
     public static final int FLAG_DONT_SAVE_ON_FINISH = 2;
     public static final int FLAG_SAVE_ON_ALL_VIEWS_INVISIBLE = 1;
@@ -24,35 +24,35 @@ public final class SaveInfo implements android.os.Parcelable {
     public static final int SAVE_DATA_TYPE_USERNAME = 8;
     public static android.service.autofill.SaveInfo copy(android.service.autofill.SaveInfo p0, android.view.autofill.AutofillId[] p1) { return new SaveInfo(); }
     public int describeContents() { return 0; }
-    public android.service.autofill.CustomDescription getCustomDescription() { return (android.service.autofill.CustomDescription) huskProps.get("CustomDescription"); }
-    public java.lang.CharSequence getDescription() { return (java.lang.CharSequence) huskProps.get("Description"); }
-    public int getFlags() { return (huskProps.get("Flags") instanceof Integer ? (Integer) huskProps.get("Flags") : 0); }
-    public android.content.IntentSender getNegativeActionListener() { return (android.content.IntentSender) huskProps.get("NegativeActionListener"); }
-    public int getNegativeActionStyle() { return (huskProps.get("NegativeActionStyle") instanceof Integer ? (Integer) huskProps.get("NegativeActionStyle") : 0); }
-    public android.view.autofill.AutofillId[] getOptionalIds() { return (android.view.autofill.AutofillId[]) huskProps.get("OptionalIds"); }
-    public int getPositiveActionStyle() { return (huskProps.get("PositiveActionStyle") instanceof Integer ? (Integer) huskProps.get("PositiveActionStyle") : 0); }
-    public android.view.autofill.AutofillId[] getRequiredIds() { return (android.view.autofill.AutofillId[]) huskProps.get("RequiredIds"); }
-    public android.service.autofill.InternalSanitizer[] getSanitizerKeys() { return (android.service.autofill.InternalSanitizer[]) huskProps.get("SanitizerKeys"); }
-    public android.view.autofill.AutofillId[][] getSanitizerValues() { return (android.view.autofill.AutofillId[][]) huskProps.get("SanitizerValues"); }
-    public android.view.autofill.AutofillId getTriggerId() { return (android.view.autofill.AutofillId) huskProps.get("TriggerId"); }
-    public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
-    public android.service.autofill.InternalValidator getValidator() { return (android.service.autofill.InternalValidator) huskProps.get("Validator"); }
+    public android.service.autofill.CustomDescription getCustomDescription() { return (android.service.autofill.CustomDescription) appleDroidProps.get("CustomDescription"); }
+    public java.lang.CharSequence getDescription() { return (java.lang.CharSequence) appleDroidProps.get("Description"); }
+    public int getFlags() { return (appleDroidProps.get("Flags") instanceof Integer ? (Integer) appleDroidProps.get("Flags") : 0); }
+    public android.content.IntentSender getNegativeActionListener() { return (android.content.IntentSender) appleDroidProps.get("NegativeActionListener"); }
+    public int getNegativeActionStyle() { return (appleDroidProps.get("NegativeActionStyle") instanceof Integer ? (Integer) appleDroidProps.get("NegativeActionStyle") : 0); }
+    public android.view.autofill.AutofillId[] getOptionalIds() { return (android.view.autofill.AutofillId[]) appleDroidProps.get("OptionalIds"); }
+    public int getPositiveActionStyle() { return (appleDroidProps.get("PositiveActionStyle") instanceof Integer ? (Integer) appleDroidProps.get("PositiveActionStyle") : 0); }
+    public android.view.autofill.AutofillId[] getRequiredIds() { return (android.view.autofill.AutofillId[]) appleDroidProps.get("RequiredIds"); }
+    public android.service.autofill.InternalSanitizer[] getSanitizerKeys() { return (android.service.autofill.InternalSanitizer[]) appleDroidProps.get("SanitizerKeys"); }
+    public android.view.autofill.AutofillId[][] getSanitizerValues() { return (android.view.autofill.AutofillId[][]) appleDroidProps.get("SanitizerValues"); }
+    public android.view.autofill.AutofillId getTriggerId() { return (android.view.autofill.AutofillId) appleDroidProps.get("TriggerId"); }
+    public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
+    public android.service.autofill.InternalValidator getValidator() { return (android.service.autofill.InternalValidator) appleDroidProps.get("Validator"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected SaveInfo() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(int p0) {}
         public Builder(int p0, android.view.autofill.AutofillId[] p1) {}
         public android.service.autofill.SaveInfo.Builder addSanitizer(android.service.autofill.Sanitizer p0, android.view.autofill.AutofillId[] p1) { return this; }
-        public android.service.autofill.SaveInfo build() { android.service.autofill.SaveInfo x = new android.service.autofill.SaveInfo(); x.huskProps.putAll(huskProps); return x; }
-        public android.service.autofill.SaveInfo.Builder setCustomDescription(android.service.autofill.CustomDescription p0) { huskProps.put("CustomDescription", p0); return this; }
-        public android.service.autofill.SaveInfo.Builder setDescription(java.lang.CharSequence p0) { huskProps.put("Description", p0); return this; }
-        public android.service.autofill.SaveInfo.Builder setFlags(int p0) { huskProps.put("Flags", Integer.valueOf(p0)); return this; }
+        public android.service.autofill.SaveInfo build() { android.service.autofill.SaveInfo x = new android.service.autofill.SaveInfo(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.service.autofill.SaveInfo.Builder setCustomDescription(android.service.autofill.CustomDescription p0) { appleDroidProps.put("CustomDescription", p0); return this; }
+        public android.service.autofill.SaveInfo.Builder setDescription(java.lang.CharSequence p0) { appleDroidProps.put("Description", p0); return this; }
+        public android.service.autofill.SaveInfo.Builder setFlags(int p0) { appleDroidProps.put("Flags", Integer.valueOf(p0)); return this; }
         public android.service.autofill.SaveInfo.Builder setNegativeAction(int p0, android.content.IntentSender p1) { return this; }
-        public android.service.autofill.SaveInfo.Builder setOptionalIds(android.view.autofill.AutofillId[] p0) { huskProps.put("OptionalIds", p0); return this; }
-        public android.service.autofill.SaveInfo.Builder setPositiveAction(int p0) { huskProps.put("PositiveAction", Integer.valueOf(p0)); return this; }
-        public android.service.autofill.SaveInfo.Builder setTriggerId(android.view.autofill.AutofillId p0) { huskProps.put("TriggerId", p0); return this; }
-        public android.service.autofill.SaveInfo.Builder setValidator(android.service.autofill.Validator p0) { huskProps.put("Validator", p0); return this; }
+        public android.service.autofill.SaveInfo.Builder setOptionalIds(android.view.autofill.AutofillId[] p0) { appleDroidProps.put("OptionalIds", p0); return this; }
+        public android.service.autofill.SaveInfo.Builder setPositiveAction(int p0) { appleDroidProps.put("PositiveAction", Integer.valueOf(p0)); return this; }
+        public android.service.autofill.SaveInfo.Builder setTriggerId(android.view.autofill.AutofillId p0) { appleDroidProps.put("TriggerId", p0); return this; }
+        public android.service.autofill.SaveInfo.Builder setValidator(android.service.autofill.Validator p0) { appleDroidProps.put("Validator", p0); return this; }
         Builder() { this((int) 0); }
     }
 }

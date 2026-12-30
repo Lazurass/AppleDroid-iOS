@@ -3,11 +3,11 @@ package android.security;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class FileIntegrityManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public FileIntegrityManager(android.content.Context p0, android.security.IFileIntegrityService p1) {}
     public byte[] getFsVerityDigest(java.io.File p0) { return null; }
-    public boolean isApkVeritySupported() { return (huskProps.get("ApkVeritySupported") instanceof Boolean ? (Boolean) huskProps.get("ApkVeritySupported") : false); }
+    public boolean isApkVeritySupported() { return (appleDroidProps.get("ApkVeritySupported") instanceof Boolean ? (Boolean) appleDroidProps.get("ApkVeritySupported") : false); }
     public boolean isAppSourceCertificateTrusted(java.security.cert.X509Certificate p0) { return false; }
-    public void setupFsVerity(java.io.File p0) { huskProps.put("upFsVerity", p0); }
+    public void setupFsVerity(java.io.File p0) { appleDroidProps.put("upFsVerity", p0); }
     FileIntegrityManager() { this((android.content.Context) null, (android.security.IFileIntegrityService) null); }
 }

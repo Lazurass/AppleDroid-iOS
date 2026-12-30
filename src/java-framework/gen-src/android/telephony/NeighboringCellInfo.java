@@ -3,8 +3,8 @@ package android.telephony;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class NeighboringCellInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(NeighboringCellInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(NeighboringCellInfo.class);
     public static final int UNKNOWN_CID = -1;
     public static final int UNKNOWN_RSSI = 99;
     public NeighboringCellInfo() {}
@@ -14,12 +14,12 @@ public class NeighboringCellInfo implements android.os.Parcelable {
     public NeighboringCellInfo(android.telephony.CellInfoGsm p0) {}
     public NeighboringCellInfo(android.telephony.CellInfoWcdma p0) {}
     public int describeContents() { return 0; }
-    public int getCid() { return (huskProps.get("Cid") instanceof Integer ? (Integer) huskProps.get("Cid") : 0); }
-    public int getLac() { return (huskProps.get("Lac") instanceof Integer ? (Integer) huskProps.get("Lac") : 0); }
-    public int getNetworkType() { return (huskProps.get("NetworkType") instanceof Integer ? (Integer) huskProps.get("NetworkType") : 0); }
-    public int getPsc() { return (huskProps.get("Psc") instanceof Integer ? (Integer) huskProps.get("Psc") : 0); }
-    public int getRssi() { return (huskProps.get("Rssi") instanceof Integer ? (Integer) huskProps.get("Rssi") : 0); }
-    public void setCid(int p0) { huskProps.put("Cid", Integer.valueOf(p0)); }
-    public void setRssi(int p0) { huskProps.put("Rssi", Integer.valueOf(p0)); }
+    public int getCid() { return (appleDroidProps.get("Cid") instanceof Integer ? (Integer) appleDroidProps.get("Cid") : 0); }
+    public int getLac() { return (appleDroidProps.get("Lac") instanceof Integer ? (Integer) appleDroidProps.get("Lac") : 0); }
+    public int getNetworkType() { return (appleDroidProps.get("NetworkType") instanceof Integer ? (Integer) appleDroidProps.get("NetworkType") : 0); }
+    public int getPsc() { return (appleDroidProps.get("Psc") instanceof Integer ? (Integer) appleDroidProps.get("Psc") : 0); }
+    public int getRssi() { return (appleDroidProps.get("Rssi") instanceof Integer ? (Integer) appleDroidProps.get("Rssi") : 0); }
+    public void setCid(int p0) { appleDroidProps.put("Cid", Integer.valueOf(p0)); }
+    public void setRssi(int p0) { appleDroidProps.put("Rssi", Integer.valueOf(p0)); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
 }

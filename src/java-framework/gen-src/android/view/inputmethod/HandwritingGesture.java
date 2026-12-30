@@ -3,7 +3,7 @@ package android.view.inputmethod;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class HandwritingGesture {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int GESTURE_TYPE_DELETE = 4;
     public static final int GESTURE_TYPE_DELETE_RANGE = 64;
     public static final int GESTURE_TYPE_INSERT = 2;
@@ -16,8 +16,8 @@ public abstract class HandwritingGesture {
     public static final int GRANULARITY_CHARACTER = 2;
     public static final int GRANULARITY_WORD = 1;
     public static android.view.inputmethod.HandwritingGesture fromByteArray(byte[] p0) { return null; }
-    public java.lang.String getFallbackText() { return (java.lang.String) huskProps.get("FallbackText"); }
-    public int getGestureType() { return (huskProps.get("GestureType") instanceof Integer ? (Integer) huskProps.get("GestureType") : 0); }
+    public java.lang.String getFallbackText() { return (java.lang.String) appleDroidProps.get("FallbackText"); }
+    public int getGestureType() { return (appleDroidProps.get("GestureType") instanceof Integer ? (Integer) appleDroidProps.get("GestureType") : 0); }
     public byte[] toByteArray() { return null; }
     protected HandwritingGesture() {}
 }

@@ -3,8 +3,8 @@ package android.nfc;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class NfcManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public NfcManager(android.content.Context p0) {}
-    public android.nfc.NfcAdapter getDefaultAdapter() { return (android.nfc.NfcAdapter) huskProps.get("DefaultAdapter"); }
+    public android.nfc.NfcAdapter getDefaultAdapter() { return (android.nfc.NfcAdapter) appleDroidProps.get("DefaultAdapter"); }
     NfcManager() { this((android.content.Context) null); }
 }

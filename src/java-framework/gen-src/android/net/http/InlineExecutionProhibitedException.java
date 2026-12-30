@@ -3,6 +3,6 @@ package android.net.http;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class InlineExecutionProhibitedException extends java.util.concurrent.RejectedExecutionException {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public InlineExecutionProhibitedException() { super(); }
 }

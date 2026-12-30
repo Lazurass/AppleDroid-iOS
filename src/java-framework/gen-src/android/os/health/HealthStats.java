@@ -3,26 +3,26 @@ package android.os.health;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class HealthStats {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public HealthStats(android.os.Parcel p0) {}
-    public java.lang.String getDataType() { return (java.lang.String) huskProps.get("DataType"); }
+    public java.lang.String getDataType() { return (java.lang.String) appleDroidProps.get("DataType"); }
     public long getMeasurement(int p0) { return 0L; }
     public int getMeasurementKeyAt(int p0) { return 0; }
-    public int getMeasurementKeyCount() { return (huskProps.get("MeasurementKeyCount") instanceof Integer ? (Integer) huskProps.get("MeasurementKeyCount") : 0); }
+    public int getMeasurementKeyCount() { return (appleDroidProps.get("MeasurementKeyCount") instanceof Integer ? (Integer) appleDroidProps.get("MeasurementKeyCount") : 0); }
     public java.util.Map getMeasurements(int p0) { return new java.util.HashMap(); }
     public int getMeasurementsKeyAt(int p0) { return 0; }
-    public int getMeasurementsKeyCount() { return (huskProps.get("MeasurementsKeyCount") instanceof Integer ? (Integer) huskProps.get("MeasurementsKeyCount") : 0); }
+    public int getMeasurementsKeyCount() { return (appleDroidProps.get("MeasurementsKeyCount") instanceof Integer ? (Integer) appleDroidProps.get("MeasurementsKeyCount") : 0); }
     public java.util.Map getStats(int p0) { return new java.util.HashMap(); }
     public int getStatsKeyAt(int p0) { return 0; }
-    public int getStatsKeyCount() { return (huskProps.get("StatsKeyCount") instanceof Integer ? (Integer) huskProps.get("StatsKeyCount") : 0); }
+    public int getStatsKeyCount() { return (appleDroidProps.get("StatsKeyCount") instanceof Integer ? (Integer) appleDroidProps.get("StatsKeyCount") : 0); }
     public android.os.health.TimerStat getTimer(int p0) { return null; }
     public int getTimerCount(int p0) { return 0; }
     public int getTimerKeyAt(int p0) { return 0; }
-    public int getTimerKeyCount() { return (huskProps.get("TimerKeyCount") instanceof Integer ? (Integer) huskProps.get("TimerKeyCount") : 0); }
+    public int getTimerKeyCount() { return (appleDroidProps.get("TimerKeyCount") instanceof Integer ? (Integer) appleDroidProps.get("TimerKeyCount") : 0); }
     public long getTimerTime(int p0) { return 0L; }
     public java.util.Map getTimers(int p0) { return new java.util.HashMap(); }
     public int getTimersKeyAt(int p0) { return 0; }
-    public int getTimersKeyCount() { return (huskProps.get("TimersKeyCount") instanceof Integer ? (Integer) huskProps.get("TimersKeyCount") : 0); }
+    public int getTimersKeyCount() { return (appleDroidProps.get("TimersKeyCount") instanceof Integer ? (Integer) appleDroidProps.get("TimersKeyCount") : 0); }
     public boolean hasMeasurement(int p0) { return false; }
     public boolean hasMeasurements(int p0) { return false; }
     public boolean hasStats(int p0) { return false; }

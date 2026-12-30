@@ -3,21 +3,21 @@ package android.net.http;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class ConnectionMigrationOptions {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int MIGRATION_OPTION_DISABLED = 2;
     public static final int MIGRATION_OPTION_ENABLED = 1;
     public static int MIGRATION_OPTION_UNSPECIFIED;
     public static android.net.http.ConnectionMigrationOptions.Builder builder() { return new android.net.http.ConnectionMigrationOptions.Builder(); }
-    public int getAllowNonDefaultNetworkUsage() { return (huskProps.get("AllowNonDefaultNetworkUsage") instanceof Integer ? (Integer) huskProps.get("AllowNonDefaultNetworkUsage") : 0); }
-    public int getDefaultNetworkMigration() { return (huskProps.get("DefaultNetworkMigration") instanceof Integer ? (Integer) huskProps.get("DefaultNetworkMigration") : 0); }
-    public int getPathDegradationMigration() { return (huskProps.get("PathDegradationMigration") instanceof Integer ? (Integer) huskProps.get("PathDegradationMigration") : 0); }
+    public int getAllowNonDefaultNetworkUsage() { return (appleDroidProps.get("AllowNonDefaultNetworkUsage") instanceof Integer ? (Integer) appleDroidProps.get("AllowNonDefaultNetworkUsage") : 0); }
+    public int getDefaultNetworkMigration() { return (appleDroidProps.get("DefaultNetworkMigration") instanceof Integer ? (Integer) appleDroidProps.get("DefaultNetworkMigration") : 0); }
+    public int getPathDegradationMigration() { return (appleDroidProps.get("PathDegradationMigration") instanceof Integer ? (Integer) appleDroidProps.get("PathDegradationMigration") : 0); }
     protected ConnectionMigrationOptions() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.net.http.ConnectionMigrationOptions build() { android.net.http.ConnectionMigrationOptions x = new android.net.http.ConnectionMigrationOptions(); x.huskProps.putAll(huskProps); return x; }
-        public android.net.http.ConnectionMigrationOptions.Builder setAllowNonDefaultNetworkUsage(int p0) { huskProps.put("AllowNonDefaultNetworkUsage", Integer.valueOf(p0)); return this; }
-        public android.net.http.ConnectionMigrationOptions.Builder setDefaultNetworkMigration(int p0) { huskProps.put("DefaultNetworkMigration", Integer.valueOf(p0)); return this; }
-        public android.net.http.ConnectionMigrationOptions.Builder setPathDegradationMigration(int p0) { huskProps.put("PathDegradationMigration", Integer.valueOf(p0)); return this; }
+        public android.net.http.ConnectionMigrationOptions build() { android.net.http.ConnectionMigrationOptions x = new android.net.http.ConnectionMigrationOptions(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.net.http.ConnectionMigrationOptions.Builder setAllowNonDefaultNetworkUsage(int p0) { appleDroidProps.put("AllowNonDefaultNetworkUsage", Integer.valueOf(p0)); return this; }
+        public android.net.http.ConnectionMigrationOptions.Builder setDefaultNetworkMigration(int p0) { appleDroidProps.put("DefaultNetworkMigration", Integer.valueOf(p0)); return this; }
+        public android.net.http.ConnectionMigrationOptions.Builder setPathDegradationMigration(int p0) { appleDroidProps.put("PathDegradationMigration", Integer.valueOf(p0)); return this; }
     }
 }

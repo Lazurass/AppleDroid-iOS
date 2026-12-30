@@ -3,15 +3,15 @@ package android.security;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class KeyStoreParameter implements java.security.KeyStore.ProtectionParameter {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public int getFlags() { return (huskProps.get("Flags") instanceof Integer ? (Integer) huskProps.get("Flags") : 0); }
-    public boolean isEncryptionRequired() { return (huskProps.get("EncryptionRequired") instanceof Boolean ? (Boolean) huskProps.get("EncryptionRequired") : false); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public int getFlags() { return (appleDroidProps.get("Flags") instanceof Integer ? (Integer) appleDroidProps.get("Flags") : 0); }
+    public boolean isEncryptionRequired() { return (appleDroidProps.get("EncryptionRequired") instanceof Boolean ? (Boolean) appleDroidProps.get("EncryptionRequired") : false); }
     protected KeyStoreParameter() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.content.Context p0) {}
-        public android.security.KeyStoreParameter build() { android.security.KeyStoreParameter x = new android.security.KeyStoreParameter(); x.huskProps.putAll(huskProps); return x; }
-        public android.security.KeyStoreParameter.Builder setEncryptionRequired(boolean p0) { huskProps.put("EncryptionRequired", Boolean.valueOf(p0)); return this; }
+        public android.security.KeyStoreParameter build() { android.security.KeyStoreParameter x = new android.security.KeyStoreParameter(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.security.KeyStoreParameter.Builder setEncryptionRequired(boolean p0) { appleDroidProps.put("EncryptionRequired", Boolean.valueOf(p0)); return this; }
         Builder() { this((android.content.Context) null); }
     }
 }

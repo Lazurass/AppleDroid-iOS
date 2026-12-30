@@ -3,19 +3,19 @@ package android.view.inputmethod;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SelectGesture extends android.view.inputmethod.PreviewableHandwritingGesture implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SelectGesture.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SelectGesture.class);
     public int describeContents() { return 0; }
-    public int getGranularity() { return (huskProps.get("Granularity") instanceof Integer ? (Integer) huskProps.get("Granularity") : 0); }
-    public android.graphics.RectF getSelectionArea() { return (android.graphics.RectF) huskProps.get("SelectionArea"); }
+    public int getGranularity() { return (appleDroidProps.get("Granularity") instanceof Integer ? (Integer) appleDroidProps.get("Granularity") : 0); }
+    public android.graphics.RectF getSelectionArea() { return (android.graphics.RectF) appleDroidProps.get("SelectionArea"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected SelectGesture() { super(); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.view.inputmethod.SelectGesture build() { android.view.inputmethod.SelectGesture x = new android.view.inputmethod.SelectGesture(); x.huskProps.putAll(huskProps); return x; }
-        public android.view.inputmethod.SelectGesture.Builder setFallbackText(java.lang.String p0) { huskProps.put("FallbackText", p0); return this; }
-        public android.view.inputmethod.SelectGesture.Builder setGranularity(int p0) { huskProps.put("Granularity", Integer.valueOf(p0)); return this; }
-        public android.view.inputmethod.SelectGesture.Builder setSelectionArea(android.graphics.RectF p0) { huskProps.put("SelectionArea", p0); return this; }
+        public android.view.inputmethod.SelectGesture build() { android.view.inputmethod.SelectGesture x = new android.view.inputmethod.SelectGesture(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.view.inputmethod.SelectGesture.Builder setFallbackText(java.lang.String p0) { appleDroidProps.put("FallbackText", p0); return this; }
+        public android.view.inputmethod.SelectGesture.Builder setGranularity(int p0) { appleDroidProps.put("Granularity", Integer.valueOf(p0)); return this; }
+        public android.view.inputmethod.SelectGesture.Builder setSelectionArea(android.graphics.RectF p0) { appleDroidProps.put("SelectionArea", p0); return this; }
     }
 }

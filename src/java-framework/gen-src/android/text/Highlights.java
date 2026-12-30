@@ -3,16 +3,16 @@ package android.text;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class Highlights {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public android.graphics.Paint getPaint(int p0) { return null; }
     public int[] getRanges(int p0) { return null; }
-    public int getSize() { return (huskProps.get("Size") instanceof Integer ? (Integer) huskProps.get("Size") : 0); }
+    public int getSize() { return (appleDroidProps.get("Size") instanceof Integer ? (Integer) appleDroidProps.get("Size") : 0); }
     protected Highlights() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public android.text.Highlights.Builder addRange(android.graphics.Paint p0, int p1, int p2) { return this; }
         public android.text.Highlights.Builder addRanges(android.graphics.Paint p0, int[] p1) { return this; }
-        public android.text.Highlights build() { android.text.Highlights x = new android.text.Highlights(); x.huskProps.putAll(huskProps); return x; }
+        public android.text.Highlights build() { android.text.Highlights x = new android.text.Highlights(); x.appleDroidProps.putAll(appleDroidProps); return x; }
     }
 }

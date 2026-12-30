@@ -3,14 +3,14 @@ package android.net;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class EthernetNetworkSpecifier extends android.net.NetworkSpecifier implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(EthernetNetworkSpecifier.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(EthernetNetworkSpecifier.class);
     public EthernetNetworkSpecifier(java.lang.String p0) { super(); }
     public EthernetNetworkSpecifier(java.lang.String p0, android.net.MacAddress p1) { super(); }
     public boolean canBeSatisfiedBy(android.net.NetworkSpecifier p0) { return false; }
     public int describeContents() { return 0; }
-    public java.lang.String getInterfaceName() { return (java.lang.String) huskProps.get("InterfaceName"); }
-    public android.net.MacAddress getMacAddress() { return (android.net.MacAddress) huskProps.get("MacAddress"); }
+    public java.lang.String getInterfaceName() { return (java.lang.String) appleDroidProps.get("InterfaceName"); }
+    public android.net.MacAddress getMacAddress() { return (android.net.MacAddress) appleDroidProps.get("MacAddress"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     EthernetNetworkSpecifier() { this((java.lang.String) null); }
 }

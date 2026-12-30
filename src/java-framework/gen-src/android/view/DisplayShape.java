@@ -3,8 +3,8 @@ package android.view;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class DisplayShape implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(DisplayShape.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(DisplayShape.class);
     public static android.view.DisplayShape NONE;
     public java.lang.String mDisplayShapeSpec;
     public static android.view.DisplayShape createDefaultDisplayShape(int p0, int p1, boolean p2) { return new DisplayShape(); }
@@ -12,10 +12,10 @@ public final class DisplayShape implements android.os.Parcelable {
     public static android.view.DisplayShape fromSpecString(java.lang.String p0, float p1, int p2, int p3) { return new DisplayShape(); }
     public static java.lang.String getSpecString(android.content.res.Resources p0, java.lang.String p1) { return null; }
     public int describeContents() { return 0; }
-    public android.graphics.Path getPath() { return (android.graphics.Path) huskProps.get("Path"); }
+    public android.graphics.Path getPath() { return (android.graphics.Path) appleDroidProps.get("Path"); }
     public android.view.DisplayShape setOffset(int p0, int p1) { return this; }
-    public android.view.DisplayShape setRotation(int p0) { huskProps.put("Rotation", Integer.valueOf(p0)); return this; }
-    public android.view.DisplayShape setScale(float p0) { huskProps.put("Scale", Float.valueOf(p0)); return this; }
+    public android.view.DisplayShape setRotation(int p0) { appleDroidProps.put("Rotation", Integer.valueOf(p0)); return this; }
+    public android.view.DisplayShape setScale(float p0) { appleDroidProps.put("Scale", Float.valueOf(p0)); return this; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected DisplayShape() {}
 }

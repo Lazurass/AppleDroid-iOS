@@ -3,31 +3,31 @@ package android.service.quicksettings;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Tile implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(Tile.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(Tile.class);
     public static final int STATE_ACTIVE = 2;
     public static final int STATE_INACTIVE = 1;
     public static final int STATE_UNAVAILABLE = 0;
     public Tile() {}
     public Tile(android.os.Parcel p0) {}
     public int describeContents() { return 0; }
-    public android.app.PendingIntent getActivityLaunchForClick() { return (android.app.PendingIntent) huskProps.get("ActivityLaunchForClick"); }
-    public java.lang.CharSequence getContentDescription() { return (java.lang.CharSequence) huskProps.get("ContentDescription"); }
-    public java.lang.CharSequence getCustomLabel() { return (java.lang.CharSequence) huskProps.get("CustomLabel"); }
-    public android.graphics.drawable.Icon getIcon() { return (android.graphics.drawable.Icon) huskProps.get("Icon"); }
-    public java.lang.CharSequence getLabel() { return (java.lang.CharSequence) huskProps.get("Label"); }
-    public int getState() { return (huskProps.get("State") instanceof Integer ? (Integer) huskProps.get("State") : 0); }
-    public java.lang.CharSequence getStateDescription() { return (java.lang.CharSequence) huskProps.get("StateDescription"); }
-    public java.lang.CharSequence getSubtitle() { return (java.lang.CharSequence) huskProps.get("Subtitle"); }
-    public void setActivityLaunchForClick(android.app.PendingIntent p0) { huskProps.put("ActivityLaunchForClick", p0); }
-    public void setContentDescription(java.lang.CharSequence p0) { huskProps.put("ContentDescription", p0); }
-    public void setDefaultLabel(java.lang.CharSequence p0) { huskProps.put("DefaultLabel", p0); }
-    public void setIcon(android.graphics.drawable.Icon p0) { huskProps.put("Icon", p0); }
-    public void setLabel(java.lang.CharSequence p0) { huskProps.put("Label", p0); }
+    public android.app.PendingIntent getActivityLaunchForClick() { return (android.app.PendingIntent) appleDroidProps.get("ActivityLaunchForClick"); }
+    public java.lang.CharSequence getContentDescription() { return (java.lang.CharSequence) appleDroidProps.get("ContentDescription"); }
+    public java.lang.CharSequence getCustomLabel() { return (java.lang.CharSequence) appleDroidProps.get("CustomLabel"); }
+    public android.graphics.drawable.Icon getIcon() { return (android.graphics.drawable.Icon) appleDroidProps.get("Icon"); }
+    public java.lang.CharSequence getLabel() { return (java.lang.CharSequence) appleDroidProps.get("Label"); }
+    public int getState() { return (appleDroidProps.get("State") instanceof Integer ? (Integer) appleDroidProps.get("State") : 0); }
+    public java.lang.CharSequence getStateDescription() { return (java.lang.CharSequence) appleDroidProps.get("StateDescription"); }
+    public java.lang.CharSequence getSubtitle() { return (java.lang.CharSequence) appleDroidProps.get("Subtitle"); }
+    public void setActivityLaunchForClick(android.app.PendingIntent p0) { appleDroidProps.put("ActivityLaunchForClick", p0); }
+    public void setContentDescription(java.lang.CharSequence p0) { appleDroidProps.put("ContentDescription", p0); }
+    public void setDefaultLabel(java.lang.CharSequence p0) { appleDroidProps.put("DefaultLabel", p0); }
+    public void setIcon(android.graphics.drawable.Icon p0) { appleDroidProps.put("Icon", p0); }
+    public void setLabel(java.lang.CharSequence p0) { appleDroidProps.put("Label", p0); }
     public void setService(android.service.quicksettings.IQSService p0, android.os.IBinder p1) {}
-    public void setState(int p0) { huskProps.put("State", Integer.valueOf(p0)); }
-    public void setStateDescription(java.lang.CharSequence p0) { huskProps.put("StateDescription", p0); }
-    public void setSubtitle(java.lang.CharSequence p0) { huskProps.put("Subtitle", p0); }
+    public void setState(int p0) { appleDroidProps.put("State", Integer.valueOf(p0)); }
+    public void setStateDescription(java.lang.CharSequence p0) { appleDroidProps.put("StateDescription", p0); }
+    public void setSubtitle(java.lang.CharSequence p0) { appleDroidProps.put("Subtitle", p0); }
     public void updateTile() {}
     public void writeToParcel(android.os.Parcel p0, int p1) {}
 }

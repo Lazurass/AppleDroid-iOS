@@ -3,6 +3,6 @@ package android.os.strictmode;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ExplicitGcViolation extends android.os.strictmode.Violation {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public ExplicitGcViolation() { super(); }
 }

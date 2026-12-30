@@ -3,7 +3,7 @@ package android.net.ipsec.ike;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class ChildSessionParams {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     protected static final int CHILD_HARD_LIFETIME_SEC_DEFAULT = 7200;
     protected static final int CHILD_HARD_LIFETIME_SEC_MAXIMUM = 14400;
     protected static final int CHILD_HARD_LIFETIME_SEC_MINIMUM = 300;
@@ -19,22 +19,22 @@ public abstract class ChildSessionParams {
     public static android.net.ipsec.ike.ChildSessionParams fromPersistableBundle(android.os.PersistableBundle p0) { return null; }
     protected static java.util.List getProposalsFromPersistableBundle(android.os.PersistableBundle p0) { return new java.util.ArrayList(); }
     protected static java.util.List getTsFromPersistableBundle(android.os.PersistableBundle p0, java.lang.String p1) { return new java.util.ArrayList(); }
-    public java.util.List getChildSaProposals() { return (huskProps.get("ChildSaProposals") != null ? (java.util.List) huskProps.get("ChildSaProposals") : new java.util.ArrayList()); }
-    public long getHardLifetimeMsInternal() { return (huskProps.get("HardLifetimeMsInternal") instanceof Long ? (Long) huskProps.get("HardLifetimeMsInternal") : 0L); }
-    public int getHardLifetimeSeconds() { return (huskProps.get("HardLifetimeSeconds") instanceof Integer ? (Integer) huskProps.get("HardLifetimeSeconds") : 0); }
-    public java.util.List getInboundTrafficSelectors() { return (huskProps.get("InboundTrafficSelectors") != null ? (java.util.List) huskProps.get("InboundTrafficSelectors") : new java.util.ArrayList()); }
-    public android.net.ipsec.ike.IkeTrafficSelector[] getInboundTrafficSelectorsInternal() { return (android.net.ipsec.ike.IkeTrafficSelector[]) huskProps.get("InboundTrafficSelectorsInternal"); }
-    public java.util.List getOutboundTrafficSelectors() { return (huskProps.get("OutboundTrafficSelectors") != null ? (java.util.List) huskProps.get("OutboundTrafficSelectors") : new java.util.ArrayList()); }
-    public android.net.ipsec.ike.IkeTrafficSelector[] getOutboundTrafficSelectorsInternal() { return (android.net.ipsec.ike.IkeTrafficSelector[]) huskProps.get("OutboundTrafficSelectorsInternal"); }
-    public java.util.List getSaProposals() { return (huskProps.get("SaProposals") != null ? (java.util.List) huskProps.get("SaProposals") : new java.util.ArrayList()); }
-    public android.net.ipsec.ike.ChildSaProposal[] getSaProposalsInternal() { return (android.net.ipsec.ike.ChildSaProposal[]) huskProps.get("SaProposalsInternal"); }
-    public long getSoftLifetimeMsInternal() { return (huskProps.get("SoftLifetimeMsInternal") instanceof Long ? (Long) huskProps.get("SoftLifetimeMsInternal") : 0L); }
-    public int getSoftLifetimeSeconds() { return (huskProps.get("SoftLifetimeSeconds") instanceof Integer ? (Integer) huskProps.get("SoftLifetimeSeconds") : 0); }
-    public boolean isTransportMode() { return (huskProps.get("TransportMode") instanceof Boolean ? (Boolean) huskProps.get("TransportMode") : false); }
+    public java.util.List getChildSaProposals() { return (appleDroidProps.get("ChildSaProposals") != null ? (java.util.List) appleDroidProps.get("ChildSaProposals") : new java.util.ArrayList()); }
+    public long getHardLifetimeMsInternal() { return (appleDroidProps.get("HardLifetimeMsInternal") instanceof Long ? (Long) appleDroidProps.get("HardLifetimeMsInternal") : 0L); }
+    public int getHardLifetimeSeconds() { return (appleDroidProps.get("HardLifetimeSeconds") instanceof Integer ? (Integer) appleDroidProps.get("HardLifetimeSeconds") : 0); }
+    public java.util.List getInboundTrafficSelectors() { return (appleDroidProps.get("InboundTrafficSelectors") != null ? (java.util.List) appleDroidProps.get("InboundTrafficSelectors") : new java.util.ArrayList()); }
+    public android.net.ipsec.ike.IkeTrafficSelector[] getInboundTrafficSelectorsInternal() { return (android.net.ipsec.ike.IkeTrafficSelector[]) appleDroidProps.get("InboundTrafficSelectorsInternal"); }
+    public java.util.List getOutboundTrafficSelectors() { return (appleDroidProps.get("OutboundTrafficSelectors") != null ? (java.util.List) appleDroidProps.get("OutboundTrafficSelectors") : new java.util.ArrayList()); }
+    public android.net.ipsec.ike.IkeTrafficSelector[] getOutboundTrafficSelectorsInternal() { return (android.net.ipsec.ike.IkeTrafficSelector[]) appleDroidProps.get("OutboundTrafficSelectorsInternal"); }
+    public java.util.List getSaProposals() { return (appleDroidProps.get("SaProposals") != null ? (java.util.List) appleDroidProps.get("SaProposals") : new java.util.ArrayList()); }
+    public android.net.ipsec.ike.ChildSaProposal[] getSaProposalsInternal() { return (android.net.ipsec.ike.ChildSaProposal[]) appleDroidProps.get("SaProposalsInternal"); }
+    public long getSoftLifetimeMsInternal() { return (appleDroidProps.get("SoftLifetimeMsInternal") instanceof Long ? (Long) appleDroidProps.get("SoftLifetimeMsInternal") : 0L); }
+    public int getSoftLifetimeSeconds() { return (appleDroidProps.get("SoftLifetimeSeconds") instanceof Integer ? (Integer) appleDroidProps.get("SoftLifetimeSeconds") : 0); }
+    public boolean isTransportMode() { return (appleDroidProps.get("TransportMode") instanceof Boolean ? (Boolean) appleDroidProps.get("TransportMode") : false); }
     public android.os.PersistableBundle toPersistableBundle() { return null; }
     ChildSessionParams() { this((android.net.ipsec.ike.IkeTrafficSelector[]) null, (android.net.ipsec.ike.IkeTrafficSelector[]) null, (android.net.ipsec.ike.ChildSaProposal[]) null, (int) 0, (int) 0, (boolean) false); }
     public static abstract class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         protected int mHardLifetimeSec;
         protected java.util.List mInboundTsList;
         protected java.util.List mOutboundTsList;

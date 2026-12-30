@@ -3,12 +3,12 @@ package android.telephony.mbms;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class FileInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(FileInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(FileInfo.class);
     public FileInfo(android.net.Uri p0, java.lang.String p1) {}
     public int describeContents() { return 0; }
-    public java.lang.String getMimeType() { return (java.lang.String) huskProps.get("MimeType"); }
-    public android.net.Uri getUri() { return (android.net.Uri) huskProps.get("Uri"); }
+    public java.lang.String getMimeType() { return (java.lang.String) appleDroidProps.get("MimeType"); }
+    public android.net.Uri getUri() { return (android.net.Uri) appleDroidProps.get("Uri"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     FileInfo() { this((android.net.Uri) null, (java.lang.String) null); }
 }

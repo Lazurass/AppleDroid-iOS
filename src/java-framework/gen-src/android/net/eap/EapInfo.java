@@ -3,8 +3,8 @@ package android.net.eap;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class EapInfo {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     protected EapInfo(int p0) {}
-    public int getEapMethodType() { return (huskProps.get("EapMethodType") instanceof Integer ? (Integer) huskProps.get("EapMethodType") : 0); }
+    public int getEapMethodType() { return (appleDroidProps.get("EapMethodType") instanceof Integer ? (Integer) appleDroidProps.get("EapMethodType") : 0); }
     EapInfo() { this((int) 0); }
 }

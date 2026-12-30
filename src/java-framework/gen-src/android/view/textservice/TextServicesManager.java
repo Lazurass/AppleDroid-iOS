@@ -3,16 +3,16 @@ package android.view.textservice;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class TextServicesManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static android.view.textservice.TextServicesManager createInstance(android.content.Context p0) { return new TextServicesManager(); }
     public static android.view.textservice.TextServicesManager getInstance() { return new TextServicesManager(); }
-    public android.view.textservice.SpellCheckerInfo getCurrentSpellChecker() { return (android.view.textservice.SpellCheckerInfo) huskProps.get("CurrentSpellChecker"); }
-    public android.view.textservice.SpellCheckerInfo getCurrentSpellCheckerInfo() { return (android.view.textservice.SpellCheckerInfo) huskProps.get("CurrentSpellCheckerInfo"); }
+    public android.view.textservice.SpellCheckerInfo getCurrentSpellChecker() { return (android.view.textservice.SpellCheckerInfo) appleDroidProps.get("CurrentSpellChecker"); }
+    public android.view.textservice.SpellCheckerInfo getCurrentSpellCheckerInfo() { return (android.view.textservice.SpellCheckerInfo) appleDroidProps.get("CurrentSpellCheckerInfo"); }
     public android.view.textservice.SpellCheckerSubtype getCurrentSpellCheckerSubtype(boolean p0) { return null; }
-    public java.util.List getEnabledSpellCheckerInfos() { return (huskProps.get("EnabledSpellCheckerInfos") != null ? (java.util.List) huskProps.get("EnabledSpellCheckerInfos") : new java.util.ArrayList()); }
-    public android.view.textservice.SpellCheckerInfo[] getEnabledSpellCheckers() { return (android.view.textservice.SpellCheckerInfo[]) huskProps.get("EnabledSpellCheckers"); }
-    public android.view.inputmethod.InputMethodManager getInputMethodManager() { return (android.view.inputmethod.InputMethodManager) huskProps.get("InputMethodManager"); }
-    public boolean isSpellCheckerEnabled() { return (huskProps.get("SpellCheckerEnabled") instanceof Boolean ? (Boolean) huskProps.get("SpellCheckerEnabled") : false); }
+    public java.util.List getEnabledSpellCheckerInfos() { return (appleDroidProps.get("EnabledSpellCheckerInfos") != null ? (java.util.List) appleDroidProps.get("EnabledSpellCheckerInfos") : new java.util.ArrayList()); }
+    public android.view.textservice.SpellCheckerInfo[] getEnabledSpellCheckers() { return (android.view.textservice.SpellCheckerInfo[]) appleDroidProps.get("EnabledSpellCheckers"); }
+    public android.view.inputmethod.InputMethodManager getInputMethodManager() { return (android.view.inputmethod.InputMethodManager) appleDroidProps.get("InputMethodManager"); }
+    public boolean isSpellCheckerEnabled() { return (appleDroidProps.get("SpellCheckerEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("SpellCheckerEnabled") : false); }
     public android.view.textservice.SpellCheckerSession newSpellCheckerSession(android.os.Bundle p0, java.util.Locale p1, android.view.textservice.SpellCheckerSession.SpellCheckerSessionListener p2, boolean p3) { return null; }
     public android.view.textservice.SpellCheckerSession newSpellCheckerSession(android.view.textservice.SpellCheckerSession.SpellCheckerSessionParams p0, java.util.concurrent.Executor p1, android.view.textservice.SpellCheckerSession.SpellCheckerSessionListener p2) { return null; }
     protected TextServicesManager() {}

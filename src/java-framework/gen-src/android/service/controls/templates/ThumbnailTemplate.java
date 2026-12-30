@@ -3,12 +3,12 @@ package android.service.controls.templates;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ThumbnailTemplate extends android.service.controls.templates.ControlTemplate {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public ThumbnailTemplate(java.lang.String p0, boolean p1, android.graphics.drawable.Icon p2, java.lang.CharSequence p3) { super(); }
-    public java.lang.CharSequence getContentDescription() { return (java.lang.CharSequence) huskProps.get("ContentDescription"); }
-    public int getTemplateType() { return (huskProps.get("TemplateType") instanceof Integer ? (Integer) huskProps.get("TemplateType") : 0); }
-    public android.graphics.drawable.Icon getThumbnail() { return (android.graphics.drawable.Icon) huskProps.get("Thumbnail"); }
-    public boolean isActive() { return (huskProps.get("Active") instanceof Boolean ? (Boolean) huskProps.get("Active") : false); }
+    public java.lang.CharSequence getContentDescription() { return (java.lang.CharSequence) appleDroidProps.get("ContentDescription"); }
+    public int getTemplateType() { return (appleDroidProps.get("TemplateType") instanceof Integer ? (Integer) appleDroidProps.get("TemplateType") : 0); }
+    public android.graphics.drawable.Icon getThumbnail() { return (android.graphics.drawable.Icon) appleDroidProps.get("Thumbnail"); }
+    public boolean isActive() { return (appleDroidProps.get("Active") instanceof Boolean ? (Boolean) appleDroidProps.get("Active") : false); }
     public void prepareTemplateForBinder(android.content.Context p0) {}
     ThumbnailTemplate() { this((java.lang.String) null, (boolean) false, (android.graphics.drawable.Icon) null, (java.lang.CharSequence) null); }
 }

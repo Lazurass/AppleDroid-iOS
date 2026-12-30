@@ -3,36 +3,36 @@ package android.print;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PrinterInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(PrinterInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(PrinterInfo.class);
     public static final int STATUS_BUSY = 2;
     public static final int STATUS_IDLE = 1;
     public static final int STATUS_UNAVAILABLE = 3;
     public int describeContents() { return 0; }
     public boolean equalsIgnoringStatus(android.print.PrinterInfo p0) { return false; }
-    public android.print.PrinterCapabilitiesInfo getCapabilities() { return (android.print.PrinterCapabilitiesInfo) huskProps.get("Capabilities"); }
-    public java.lang.String getDescription() { return (java.lang.String) huskProps.get("Description"); }
-    public boolean getHasCustomPrinterIcon() { return (huskProps.get("HasCustomPrinterIcon") instanceof Boolean ? (Boolean) huskProps.get("HasCustomPrinterIcon") : false); }
-    public android.print.PrinterId getId() { return (android.print.PrinterId) huskProps.get("Id"); }
-    public android.app.PendingIntent getInfoIntent() { return (android.app.PendingIntent) huskProps.get("InfoIntent"); }
-    public java.lang.String getName() { return (java.lang.String) huskProps.get("Name"); }
-    public int getStatus() { return (huskProps.get("Status") instanceof Integer ? (Integer) huskProps.get("Status") : 0); }
+    public android.print.PrinterCapabilitiesInfo getCapabilities() { return (android.print.PrinterCapabilitiesInfo) appleDroidProps.get("Capabilities"); }
+    public java.lang.String getDescription() { return (java.lang.String) appleDroidProps.get("Description"); }
+    public boolean getHasCustomPrinterIcon() { return (appleDroidProps.get("HasCustomPrinterIcon") instanceof Boolean ? (Boolean) appleDroidProps.get("HasCustomPrinterIcon") : false); }
+    public android.print.PrinterId getId() { return (android.print.PrinterId) appleDroidProps.get("Id"); }
+    public android.app.PendingIntent getInfoIntent() { return (android.app.PendingIntent) appleDroidProps.get("InfoIntent"); }
+    public java.lang.String getName() { return (java.lang.String) appleDroidProps.get("Name"); }
+    public int getStatus() { return (appleDroidProps.get("Status") instanceof Integer ? (Integer) appleDroidProps.get("Status") : 0); }
     public android.graphics.drawable.Drawable loadIcon(android.content.Context p0) { return null; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected PrinterInfo() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.print.PrinterId p0, java.lang.String p1, int p2) {}
         public Builder(android.print.PrinterInfo p0) {}
-        public android.print.PrinterInfo build() { android.print.PrinterInfo x = new android.print.PrinterInfo(); x.huskProps.putAll(huskProps); return x; }
+        public android.print.PrinterInfo build() { android.print.PrinterInfo x = new android.print.PrinterInfo(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.print.PrinterInfo.Builder incCustomPrinterIconGen() { return this; }
-        public android.print.PrinterInfo.Builder setCapabilities(android.print.PrinterCapabilitiesInfo p0) { huskProps.put("Capabilities", p0); return this; }
-        public android.print.PrinterInfo.Builder setDescription(java.lang.String p0) { huskProps.put("Description", p0); return this; }
-        public android.print.PrinterInfo.Builder setHasCustomPrinterIcon(boolean p0) { huskProps.put("HasCustomPrinterIcon", Boolean.valueOf(p0)); return this; }
-        public android.print.PrinterInfo.Builder setIconResourceId(int p0) { huskProps.put("IconResourceId", Integer.valueOf(p0)); return this; }
-        public android.print.PrinterInfo.Builder setInfoIntent(android.app.PendingIntent p0) { huskProps.put("InfoIntent", p0); return this; }
-        public android.print.PrinterInfo.Builder setName(java.lang.String p0) { huskProps.put("Name", p0); return this; }
-        public android.print.PrinterInfo.Builder setStatus(int p0) { huskProps.put("Status", Integer.valueOf(p0)); return this; }
+        public android.print.PrinterInfo.Builder setCapabilities(android.print.PrinterCapabilitiesInfo p0) { appleDroidProps.put("Capabilities", p0); return this; }
+        public android.print.PrinterInfo.Builder setDescription(java.lang.String p0) { appleDroidProps.put("Description", p0); return this; }
+        public android.print.PrinterInfo.Builder setHasCustomPrinterIcon(boolean p0) { appleDroidProps.put("HasCustomPrinterIcon", Boolean.valueOf(p0)); return this; }
+        public android.print.PrinterInfo.Builder setIconResourceId(int p0) { appleDroidProps.put("IconResourceId", Integer.valueOf(p0)); return this; }
+        public android.print.PrinterInfo.Builder setInfoIntent(android.app.PendingIntent p0) { appleDroidProps.put("InfoIntent", p0); return this; }
+        public android.print.PrinterInfo.Builder setName(java.lang.String p0) { appleDroidProps.put("Name", p0); return this; }
+        public android.print.PrinterInfo.Builder setStatus(int p0) { appleDroidProps.put("Status", Integer.valueOf(p0)); return this; }
         Builder() { this((android.print.PrinterInfo) null); }
     }
 }

@@ -3,17 +3,17 @@ package android.telephony;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class CellIdentityCdma extends android.telephony.CellIdentity {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(CellIdentityCdma.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(CellIdentityCdma.class);
     public CellIdentityCdma() { super((java.lang.String) null, (int) 0, (android.os.Parcel) null); }
     public CellIdentityCdma(int p0, int p1, int p2, int p3, int p4, java.lang.String p5, java.lang.String p6) { super((java.lang.String) null, (int) 0, (android.os.Parcel) null); }
     protected static android.telephony.CellIdentityCdma createFromParcelBody(android.os.Parcel p0) { return new CellIdentityCdma(); }
     public android.telephony.cdma.CdmaCellLocation asCellLocation() { return null; }
-    public int getBasestationId() { return (huskProps.get("BasestationId") instanceof Integer ? (Integer) huskProps.get("BasestationId") : 0); }
-    public int getLatitude() { return (huskProps.get("Latitude") instanceof Integer ? (Integer) huskProps.get("Latitude") : 0); }
-    public int getLongitude() { return (huskProps.get("Longitude") instanceof Integer ? (Integer) huskProps.get("Longitude") : 0); }
-    public int getNetworkId() { return (huskProps.get("NetworkId") instanceof Integer ? (Integer) huskProps.get("NetworkId") : 0); }
-    public int getSystemId() { return (huskProps.get("SystemId") instanceof Integer ? (Integer) huskProps.get("SystemId") : 0); }
+    public int getBasestationId() { return (appleDroidProps.get("BasestationId") instanceof Integer ? (Integer) appleDroidProps.get("BasestationId") : 0); }
+    public int getLatitude() { return (appleDroidProps.get("Latitude") instanceof Integer ? (Integer) appleDroidProps.get("Latitude") : 0); }
+    public int getLongitude() { return (appleDroidProps.get("Longitude") instanceof Integer ? (Integer) appleDroidProps.get("Longitude") : 0); }
+    public int getNetworkId() { return (appleDroidProps.get("NetworkId") instanceof Integer ? (Integer) appleDroidProps.get("NetworkId") : 0); }
+    public int getSystemId() { return (appleDroidProps.get("SystemId") instanceof Integer ? (Integer) appleDroidProps.get("SystemId") : 0); }
     public android.telephony.CellIdentityCdma sanitizeLocationInfo() { return this; }
     protected void updateGlobalCellId() {}
     public void writeToParcel(android.os.Parcel p0, int p1) {}

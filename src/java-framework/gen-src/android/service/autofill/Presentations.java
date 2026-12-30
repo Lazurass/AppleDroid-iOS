@@ -3,19 +3,19 @@ package android.service.autofill;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Presentations {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public android.widget.RemoteViews getDialogPresentation() { return (android.widget.RemoteViews) huskProps.get("DialogPresentation"); }
-    public android.service.autofill.InlinePresentation getInlinePresentation() { return (android.service.autofill.InlinePresentation) huskProps.get("InlinePresentation"); }
-    public android.service.autofill.InlinePresentation getInlineTooltipPresentation() { return (android.service.autofill.InlinePresentation) huskProps.get("InlineTooltipPresentation"); }
-    public android.widget.RemoteViews getMenuPresentation() { return (android.widget.RemoteViews) huskProps.get("MenuPresentation"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public android.widget.RemoteViews getDialogPresentation() { return (android.widget.RemoteViews) appleDroidProps.get("DialogPresentation"); }
+    public android.service.autofill.InlinePresentation getInlinePresentation() { return (android.service.autofill.InlinePresentation) appleDroidProps.get("InlinePresentation"); }
+    public android.service.autofill.InlinePresentation getInlineTooltipPresentation() { return (android.service.autofill.InlinePresentation) appleDroidProps.get("InlineTooltipPresentation"); }
+    public android.widget.RemoteViews getMenuPresentation() { return (android.widget.RemoteViews) appleDroidProps.get("MenuPresentation"); }
     protected Presentations() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.service.autofill.Presentations build() { android.service.autofill.Presentations x = new android.service.autofill.Presentations(); x.huskProps.putAll(huskProps); return x; }
-        public android.service.autofill.Presentations.Builder setDialogPresentation(android.widget.RemoteViews p0) { huskProps.put("DialogPresentation", p0); return this; }
-        public android.service.autofill.Presentations.Builder setInlinePresentation(android.service.autofill.InlinePresentation p0) { huskProps.put("InlinePresentation", p0); return this; }
-        public android.service.autofill.Presentations.Builder setInlineTooltipPresentation(android.service.autofill.InlinePresentation p0) { huskProps.put("InlineTooltipPresentation", p0); return this; }
-        public android.service.autofill.Presentations.Builder setMenuPresentation(android.widget.RemoteViews p0) { huskProps.put("MenuPresentation", p0); return this; }
+        public android.service.autofill.Presentations build() { android.service.autofill.Presentations x = new android.service.autofill.Presentations(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.service.autofill.Presentations.Builder setDialogPresentation(android.widget.RemoteViews p0) { appleDroidProps.put("DialogPresentation", p0); return this; }
+        public android.service.autofill.Presentations.Builder setInlinePresentation(android.service.autofill.InlinePresentation p0) { appleDroidProps.put("InlinePresentation", p0); return this; }
+        public android.service.autofill.Presentations.Builder setInlineTooltipPresentation(android.service.autofill.InlinePresentation p0) { appleDroidProps.put("InlineTooltipPresentation", p0); return this; }
+        public android.service.autofill.Presentations.Builder setMenuPresentation(android.widget.RemoteViews p0) { appleDroidProps.put("MenuPresentation", p0); return this; }
     }
 }

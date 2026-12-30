@@ -3,70 +3,70 @@ package android.service.autofill;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class FillResponse implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(FillResponse.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(FillResponse.class);
     public static final int FLAG_CREDENTIAL_MANAGER_RESPONSE = 8;
     public static final int FLAG_DELAY_FILL = 4;
     public static final int FLAG_DISABLE_ACTIVITY_ONLY = 2;
     public static final int FLAG_TRACK_CONTEXT_COMMITED = 1;
     public static android.service.autofill.FillResponse shallowCopy(android.service.autofill.FillResponse p0, java.util.List p1, android.service.autofill.SaveInfo p2) { return new FillResponse(); }
     public int describeContents() { return 0; }
-    public android.content.IntentSender getAuthentication() { return (android.content.IntentSender) huskProps.get("Authentication"); }
-    public android.view.autofill.AutofillId[] getAuthenticationIds() { return (android.view.autofill.AutofillId[]) huskProps.get("AuthenticationIds"); }
-    public int[] getCancelIds() { return (int[]) huskProps.get("CancelIds"); }
-    public android.os.Bundle getClientState() { return (android.os.Bundle) huskProps.get("ClientState"); }
-    public java.util.List getDatasets() { return (huskProps.get("Datasets") != null ? (java.util.List) huskProps.get("Datasets") : new java.util.ArrayList()); }
-    public java.util.Set getDetectedFieldClassifications() { return (huskProps.get("DetectedFieldClassifications") != null ? (java.util.Set) huskProps.get("DetectedFieldClassifications") : new java.util.HashSet()); }
-    public android.widget.RemoteViews getDialogHeader() { return (android.widget.RemoteViews) huskProps.get("DialogHeader"); }
-    public android.widget.RemoteViews getDialogPresentation() { return (android.widget.RemoteViews) huskProps.get("DialogPresentation"); }
-    public long getDisableDuration() { return (huskProps.get("DisableDuration") instanceof Long ? (Long) huskProps.get("DisableDuration") : 0L); }
-    public android.view.autofill.AutofillId[] getFieldClassificationIds() { return (android.view.autofill.AutofillId[]) huskProps.get("FieldClassificationIds"); }
-    public android.view.autofill.AutofillId[] getFillDialogTriggerIds() { return (android.view.autofill.AutofillId[]) huskProps.get("FillDialogTriggerIds"); }
-    public int getFlags() { return (huskProps.get("Flags") instanceof Integer ? (Integer) huskProps.get("Flags") : 0); }
-    public android.widget.RemoteViews getFooter() { return (android.widget.RemoteViews) huskProps.get("Footer"); }
-    public android.widget.RemoteViews getHeader() { return (android.widget.RemoteViews) huskProps.get("Header"); }
-    public int getIconResourceId() { return (huskProps.get("IconResourceId") instanceof Integer ? (Integer) huskProps.get("IconResourceId") : 0); }
-    public android.view.autofill.AutofillId[] getIgnoredIds() { return (android.view.autofill.AutofillId[]) huskProps.get("IgnoredIds"); }
-    public android.service.autofill.InlinePresentation getInlinePresentation() { return (android.service.autofill.InlinePresentation) huskProps.get("InlinePresentation"); }
-    public android.service.autofill.InlinePresentation getInlineTooltipPresentation() { return (android.service.autofill.InlinePresentation) huskProps.get("InlineTooltipPresentation"); }
-    public android.widget.RemoteViews getPresentation() { return (android.widget.RemoteViews) huskProps.get("Presentation"); }
-    public int getRequestId() { return (huskProps.get("RequestId") instanceof Integer ? (Integer) huskProps.get("RequestId") : 0); }
-    public android.service.autofill.SaveInfo getSaveInfo() { return (android.service.autofill.SaveInfo) huskProps.get("SaveInfo"); }
-    public int getServiceDisplayNameResourceId() { return (huskProps.get("ServiceDisplayNameResourceId") instanceof Integer ? (Integer) huskProps.get("ServiceDisplayNameResourceId") : 0); }
-    public boolean getShowFillDialogIcon() { return (huskProps.get("ShowFillDialogIcon") instanceof Boolean ? (Boolean) huskProps.get("ShowFillDialogIcon") : false); }
-    public boolean getShowSaveDialogIcon() { return (huskProps.get("ShowSaveDialogIcon") instanceof Boolean ? (Boolean) huskProps.get("ShowSaveDialogIcon") : false); }
-    public android.service.autofill.UserData getUserData() { return (android.service.autofill.UserData) huskProps.get("UserData"); }
-    public void setRequestId(int p0) { huskProps.put("RequestId", Integer.valueOf(p0)); }
+    public android.content.IntentSender getAuthentication() { return (android.content.IntentSender) appleDroidProps.get("Authentication"); }
+    public android.view.autofill.AutofillId[] getAuthenticationIds() { return (android.view.autofill.AutofillId[]) appleDroidProps.get("AuthenticationIds"); }
+    public int[] getCancelIds() { return (int[]) appleDroidProps.get("CancelIds"); }
+    public android.os.Bundle getClientState() { return (android.os.Bundle) appleDroidProps.get("ClientState"); }
+    public java.util.List getDatasets() { return (appleDroidProps.get("Datasets") != null ? (java.util.List) appleDroidProps.get("Datasets") : new java.util.ArrayList()); }
+    public java.util.Set getDetectedFieldClassifications() { return (appleDroidProps.get("DetectedFieldClassifications") != null ? (java.util.Set) appleDroidProps.get("DetectedFieldClassifications") : new java.util.HashSet()); }
+    public android.widget.RemoteViews getDialogHeader() { return (android.widget.RemoteViews) appleDroidProps.get("DialogHeader"); }
+    public android.widget.RemoteViews getDialogPresentation() { return (android.widget.RemoteViews) appleDroidProps.get("DialogPresentation"); }
+    public long getDisableDuration() { return (appleDroidProps.get("DisableDuration") instanceof Long ? (Long) appleDroidProps.get("DisableDuration") : 0L); }
+    public android.view.autofill.AutofillId[] getFieldClassificationIds() { return (android.view.autofill.AutofillId[]) appleDroidProps.get("FieldClassificationIds"); }
+    public android.view.autofill.AutofillId[] getFillDialogTriggerIds() { return (android.view.autofill.AutofillId[]) appleDroidProps.get("FillDialogTriggerIds"); }
+    public int getFlags() { return (appleDroidProps.get("Flags") instanceof Integer ? (Integer) appleDroidProps.get("Flags") : 0); }
+    public android.widget.RemoteViews getFooter() { return (android.widget.RemoteViews) appleDroidProps.get("Footer"); }
+    public android.widget.RemoteViews getHeader() { return (android.widget.RemoteViews) appleDroidProps.get("Header"); }
+    public int getIconResourceId() { return (appleDroidProps.get("IconResourceId") instanceof Integer ? (Integer) appleDroidProps.get("IconResourceId") : 0); }
+    public android.view.autofill.AutofillId[] getIgnoredIds() { return (android.view.autofill.AutofillId[]) appleDroidProps.get("IgnoredIds"); }
+    public android.service.autofill.InlinePresentation getInlinePresentation() { return (android.service.autofill.InlinePresentation) appleDroidProps.get("InlinePresentation"); }
+    public android.service.autofill.InlinePresentation getInlineTooltipPresentation() { return (android.service.autofill.InlinePresentation) appleDroidProps.get("InlineTooltipPresentation"); }
+    public android.widget.RemoteViews getPresentation() { return (android.widget.RemoteViews) appleDroidProps.get("Presentation"); }
+    public int getRequestId() { return (appleDroidProps.get("RequestId") instanceof Integer ? (Integer) appleDroidProps.get("RequestId") : 0); }
+    public android.service.autofill.SaveInfo getSaveInfo() { return (android.service.autofill.SaveInfo) appleDroidProps.get("SaveInfo"); }
+    public int getServiceDisplayNameResourceId() { return (appleDroidProps.get("ServiceDisplayNameResourceId") instanceof Integer ? (Integer) appleDroidProps.get("ServiceDisplayNameResourceId") : 0); }
+    public boolean getShowFillDialogIcon() { return (appleDroidProps.get("ShowFillDialogIcon") instanceof Boolean ? (Boolean) appleDroidProps.get("ShowFillDialogIcon") : false); }
+    public boolean getShowSaveDialogIcon() { return (appleDroidProps.get("ShowSaveDialogIcon") instanceof Boolean ? (Boolean) appleDroidProps.get("ShowSaveDialogIcon") : false); }
+    public android.service.autofill.UserData getUserData() { return (android.service.autofill.UserData) appleDroidProps.get("UserData"); }
+    public void setRequestId(int p0) { appleDroidProps.put("RequestId", Integer.valueOf(p0)); }
     public boolean supportsInlineSuggestions() { return false; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected FillResponse() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public android.service.autofill.FillResponse.Builder addDataset(android.service.autofill.Dataset p0) { return this; }
-        public android.service.autofill.FillResponse build() { android.service.autofill.FillResponse x = new android.service.autofill.FillResponse(); x.huskProps.putAll(huskProps); return x; }
+        public android.service.autofill.FillResponse build() { android.service.autofill.FillResponse x = new android.service.autofill.FillResponse(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.service.autofill.FillResponse.Builder disableAutofill(long p0) { return this; }
         public android.service.autofill.FillResponse.Builder setAuthentication(android.view.autofill.AutofillId[] p0, android.content.IntentSender p1, android.service.autofill.Presentations p2) { return this; }
         public android.service.autofill.FillResponse.Builder setAuthentication(android.view.autofill.AutofillId[] p0, android.content.IntentSender p1, android.widget.RemoteViews p2) { return this; }
         public android.service.autofill.FillResponse.Builder setAuthentication(android.view.autofill.AutofillId[] p0, android.content.IntentSender p1, android.widget.RemoteViews p2, android.service.autofill.InlinePresentation p3) { return this; }
         public android.service.autofill.FillResponse.Builder setAuthentication(android.view.autofill.AutofillId[] p0, android.content.IntentSender p1, android.widget.RemoteViews p2, android.service.autofill.InlinePresentation p3, android.service.autofill.InlinePresentation p4) { return this; }
-        public android.service.autofill.FillResponse.Builder setClientState(android.os.Bundle p0) { huskProps.put("ClientState", p0); return this; }
-        public android.service.autofill.FillResponse.Builder setDatasets(java.util.ArrayList p0) { huskProps.put("Datasets", p0); return this; }
-        public android.service.autofill.FillResponse.Builder setDetectedFieldClassifications(java.util.Set p0) { huskProps.put("DetectedFieldClassifications", p0); return this; }
-        public android.service.autofill.FillResponse.Builder setDialogHeader(android.widget.RemoteViews p0) { huskProps.put("DialogHeader", p0); return this; }
-        public android.service.autofill.FillResponse.Builder setDialogPendingIntent(android.app.PendingIntent p0) { huskProps.put("DialogPendingIntent", p0); return this; }
-        public android.service.autofill.FillResponse.Builder setFieldClassificationIds(android.view.autofill.AutofillId[] p0) { huskProps.put("FieldClassificationIds", p0); return this; }
-        public android.service.autofill.FillResponse.Builder setFillDialogTriggerIds(android.view.autofill.AutofillId[] p0) { huskProps.put("FillDialogTriggerIds", p0); return this; }
-        public android.service.autofill.FillResponse.Builder setFlags(int p0) { huskProps.put("Flags", Integer.valueOf(p0)); return this; }
-        public android.service.autofill.FillResponse.Builder setFooter(android.widget.RemoteViews p0) { huskProps.put("Footer", p0); return this; }
-        public android.service.autofill.FillResponse.Builder setHeader(android.widget.RemoteViews p0) { huskProps.put("Header", p0); return this; }
-        public android.service.autofill.FillResponse.Builder setIconResourceId(int p0) { huskProps.put("IconResourceId", Integer.valueOf(p0)); return this; }
-        public android.service.autofill.FillResponse.Builder setIgnoredIds(android.view.autofill.AutofillId[] p0) { huskProps.put("IgnoredIds", p0); return this; }
-        public android.service.autofill.FillResponse.Builder setPresentationCancelIds(int[] p0) { huskProps.put("PresentationCancelIds", p0); return this; }
-        public android.service.autofill.FillResponse.Builder setSaveInfo(android.service.autofill.SaveInfo p0) { huskProps.put("SaveInfo", p0); return this; }
-        public android.service.autofill.FillResponse.Builder setServiceDisplayNameResourceId(int p0) { huskProps.put("ServiceDisplayNameResourceId", Integer.valueOf(p0)); return this; }
-        public android.service.autofill.FillResponse.Builder setShowFillDialogIcon(boolean p0) { huskProps.put("ShowFillDialogIcon", Boolean.valueOf(p0)); return this; }
-        public android.service.autofill.FillResponse.Builder setShowSaveDialogIcon(boolean p0) { huskProps.put("ShowSaveDialogIcon", Boolean.valueOf(p0)); return this; }
-        public android.service.autofill.FillResponse.Builder setUserData(android.service.autofill.UserData p0) { huskProps.put("UserData", p0); return this; }
+        public android.service.autofill.FillResponse.Builder setClientState(android.os.Bundle p0) { appleDroidProps.put("ClientState", p0); return this; }
+        public android.service.autofill.FillResponse.Builder setDatasets(java.util.ArrayList p0) { appleDroidProps.put("Datasets", p0); return this; }
+        public android.service.autofill.FillResponse.Builder setDetectedFieldClassifications(java.util.Set p0) { appleDroidProps.put("DetectedFieldClassifications", p0); return this; }
+        public android.service.autofill.FillResponse.Builder setDialogHeader(android.widget.RemoteViews p0) { appleDroidProps.put("DialogHeader", p0); return this; }
+        public android.service.autofill.FillResponse.Builder setDialogPendingIntent(android.app.PendingIntent p0) { appleDroidProps.put("DialogPendingIntent", p0); return this; }
+        public android.service.autofill.FillResponse.Builder setFieldClassificationIds(android.view.autofill.AutofillId[] p0) { appleDroidProps.put("FieldClassificationIds", p0); return this; }
+        public android.service.autofill.FillResponse.Builder setFillDialogTriggerIds(android.view.autofill.AutofillId[] p0) { appleDroidProps.put("FillDialogTriggerIds", p0); return this; }
+        public android.service.autofill.FillResponse.Builder setFlags(int p0) { appleDroidProps.put("Flags", Integer.valueOf(p0)); return this; }
+        public android.service.autofill.FillResponse.Builder setFooter(android.widget.RemoteViews p0) { appleDroidProps.put("Footer", p0); return this; }
+        public android.service.autofill.FillResponse.Builder setHeader(android.widget.RemoteViews p0) { appleDroidProps.put("Header", p0); return this; }
+        public android.service.autofill.FillResponse.Builder setIconResourceId(int p0) { appleDroidProps.put("IconResourceId", Integer.valueOf(p0)); return this; }
+        public android.service.autofill.FillResponse.Builder setIgnoredIds(android.view.autofill.AutofillId[] p0) { appleDroidProps.put("IgnoredIds", p0); return this; }
+        public android.service.autofill.FillResponse.Builder setPresentationCancelIds(int[] p0) { appleDroidProps.put("PresentationCancelIds", p0); return this; }
+        public android.service.autofill.FillResponse.Builder setSaveInfo(android.service.autofill.SaveInfo p0) { appleDroidProps.put("SaveInfo", p0); return this; }
+        public android.service.autofill.FillResponse.Builder setServiceDisplayNameResourceId(int p0) { appleDroidProps.put("ServiceDisplayNameResourceId", Integer.valueOf(p0)); return this; }
+        public android.service.autofill.FillResponse.Builder setShowFillDialogIcon(boolean p0) { appleDroidProps.put("ShowFillDialogIcon", Boolean.valueOf(p0)); return this; }
+        public android.service.autofill.FillResponse.Builder setShowSaveDialogIcon(boolean p0) { appleDroidProps.put("ShowSaveDialogIcon", Boolean.valueOf(p0)); return this; }
+        public android.service.autofill.FillResponse.Builder setUserData(android.service.autofill.UserData p0) { appleDroidProps.put("UserData", p0); return this; }
     }
 }

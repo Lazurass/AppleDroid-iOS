@@ -3,14 +3,14 @@ package android.view;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class FrameStats {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final long UNDEFINED_TIME_NANO = -1L;
     protected long[] mFramesPresentedTimeNano;
     protected long mRefreshPeriodNano;
     public FrameStats() {}
-    public long getEndTimeNano() { return (huskProps.get("EndTimeNano") instanceof Long ? (Long) huskProps.get("EndTimeNano") : 0L); }
-    public int getFrameCount() { return (huskProps.get("FrameCount") instanceof Integer ? (Integer) huskProps.get("FrameCount") : 0); }
+    public long getEndTimeNano() { return (appleDroidProps.get("EndTimeNano") instanceof Long ? (Long) appleDroidProps.get("EndTimeNano") : 0L); }
+    public int getFrameCount() { return (appleDroidProps.get("FrameCount") instanceof Integer ? (Integer) appleDroidProps.get("FrameCount") : 0); }
     public long getFramePresentedTimeNano(int p0) { return 0L; }
-    public long getRefreshPeriodNano() { return (huskProps.get("RefreshPeriodNano") instanceof Long ? (Long) huskProps.get("RefreshPeriodNano") : 0L); }
-    public long getStartTimeNano() { return (huskProps.get("StartTimeNano") instanceof Long ? (Long) huskProps.get("StartTimeNano") : 0L); }
+    public long getRefreshPeriodNano() { return (appleDroidProps.get("RefreshPeriodNano") instanceof Long ? (Long) appleDroidProps.get("RefreshPeriodNano") : 0L); }
+    public long getStartTimeNano() { return (appleDroidProps.get("StartTimeNano") instanceof Long ? (Long) appleDroidProps.get("StartTimeNano") : 0L); }
 }

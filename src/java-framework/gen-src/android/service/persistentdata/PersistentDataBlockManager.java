@@ -3,21 +3,21 @@ package android.service.persistentdata;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class PersistentDataBlockManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int FLASH_LOCK_LOCKED = 1;
     public static final int FLASH_LOCK_UNKNOWN = -1;
     public static int FLASH_LOCK_UNLOCKED;
     public PersistentDataBlockManager(android.service.persistentdata.IPersistentDataBlockService p0) {}
     public boolean deactivateFactoryResetProtection(byte[] p0) { return false; }
-    public int getDataBlockSize() { return (huskProps.get("DataBlockSize") instanceof Integer ? (Integer) huskProps.get("DataBlockSize") : 0); }
-    public int getFlashLockState() { return (huskProps.get("FlashLockState") instanceof Integer ? (Integer) huskProps.get("FlashLockState") : 0); }
-    public long getMaximumDataBlockSize() { return (huskProps.get("MaximumDataBlockSize") instanceof Long ? (Long) huskProps.get("MaximumDataBlockSize") : 0L); }
-    public boolean getOemUnlockEnabled() { return (huskProps.get("OemUnlockEnabled") instanceof Boolean ? (Boolean) huskProps.get("OemUnlockEnabled") : false); }
-    public java.lang.String getPersistentDataPackageName() { return (java.lang.String) huskProps.get("PersistentDataPackageName"); }
-    public boolean isFactoryResetProtectionActive() { return (huskProps.get("FactoryResetProtectionActive") instanceof Boolean ? (Boolean) huskProps.get("FactoryResetProtectionActive") : false); }
+    public int getDataBlockSize() { return (appleDroidProps.get("DataBlockSize") instanceof Integer ? (Integer) appleDroidProps.get("DataBlockSize") : 0); }
+    public int getFlashLockState() { return (appleDroidProps.get("FlashLockState") instanceof Integer ? (Integer) appleDroidProps.get("FlashLockState") : 0); }
+    public long getMaximumDataBlockSize() { return (appleDroidProps.get("MaximumDataBlockSize") instanceof Long ? (Long) appleDroidProps.get("MaximumDataBlockSize") : 0L); }
+    public boolean getOemUnlockEnabled() { return (appleDroidProps.get("OemUnlockEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("OemUnlockEnabled") : false); }
+    public java.lang.String getPersistentDataPackageName() { return (java.lang.String) appleDroidProps.get("PersistentDataPackageName"); }
+    public boolean isFactoryResetProtectionActive() { return (appleDroidProps.get("FactoryResetProtectionActive") instanceof Boolean ? (Boolean) appleDroidProps.get("FactoryResetProtectionActive") : false); }
     public byte[] read() { return null; }
     public boolean setFactoryResetProtectionSecret(byte[] p0) { return false; }
-    public void setOemUnlockEnabled(boolean p0) { huskProps.put("OemUnlockEnabled", Boolean.valueOf(p0)); }
+    public void setOemUnlockEnabled(boolean p0) { appleDroidProps.put("OemUnlockEnabled", Boolean.valueOf(p0)); }
     public void wipe() {}
     public int write(byte[] p0) { return 0; }
     PersistentDataBlockManager() { this((android.service.persistentdata.IPersistentDataBlockService) null); }

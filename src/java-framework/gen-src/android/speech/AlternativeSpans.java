@@ -3,11 +3,11 @@ package android.speech;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AlternativeSpans implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AlternativeSpans.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AlternativeSpans.class);
     public AlternativeSpans(java.util.List p0) {}
     public int describeContents() { return 0; }
-    public java.util.List getSpans() { return (huskProps.get("Spans") != null ? (java.util.List) huskProps.get("Spans") : new java.util.ArrayList()); }
+    public java.util.List getSpans() { return (appleDroidProps.get("Spans") != null ? (java.util.List) appleDroidProps.get("Spans") : new java.util.ArrayList()); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     AlternativeSpans() { this((java.util.List) null); }
 }

@@ -3,10 +3,10 @@ package android.service.controls.actions;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class BooleanAction extends android.service.controls.actions.ControlAction {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public BooleanAction(java.lang.String p0, boolean p1) { super(); }
     public BooleanAction(java.lang.String p0, boolean p1, java.lang.String p2) { super(); }
-    public int getActionType() { return (huskProps.get("ActionType") instanceof Integer ? (Integer) huskProps.get("ActionType") : 0); }
-    public boolean getNewState() { return (huskProps.get("NewState") instanceof Boolean ? (Boolean) huskProps.get("NewState") : false); }
+    public int getActionType() { return (appleDroidProps.get("ActionType") instanceof Integer ? (Integer) appleDroidProps.get("ActionType") : 0); }
+    public boolean getNewState() { return (appleDroidProps.get("NewState") instanceof Boolean ? (Boolean) appleDroidProps.get("NewState") : false); }
     BooleanAction() { this((java.lang.String) null, (boolean) false); }
 }

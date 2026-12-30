@@ -3,18 +3,18 @@ package android.service.autofill;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class FillEventHistory implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(FillEventHistory.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(FillEventHistory.class);
     public FillEventHistory(int p0, android.os.Bundle p1) {}
     public void addEvent(android.service.autofill.FillEventHistory.Event p0) {}
     public int describeContents() { return 0; }
-    public android.os.Bundle getClientState() { return (android.os.Bundle) huskProps.get("ClientState"); }
-    public java.util.List getEvents() { return (huskProps.get("Events") != null ? (java.util.List) huskProps.get("Events") : new java.util.ArrayList()); }
-    public int getSessionId() { return (huskProps.get("SessionId") instanceof Integer ? (Integer) huskProps.get("SessionId") : 0); }
+    public android.os.Bundle getClientState() { return (android.os.Bundle) appleDroidProps.get("ClientState"); }
+    public java.util.List getEvents() { return (appleDroidProps.get("Events") != null ? (java.util.List) appleDroidProps.get("Events") : new java.util.ArrayList()); }
+    public int getSessionId() { return (appleDroidProps.get("SessionId") instanceof Integer ? (Integer) appleDroidProps.get("SessionId") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     FillEventHistory() { this((int) 0, (android.os.Bundle) null); }
     public static final class Event {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int NO_SAVE_UI_REASON_DATASET_MATCH = 6;
         public static final int NO_SAVE_UI_REASON_FIELD_VALIDATION_FAILED = 5;
         public static final int NO_SAVE_UI_REASON_HAS_EMPTY_REQUIRED = 3;
@@ -39,18 +39,18 @@ public final class FillEventHistory implements android.os.Parcelable {
         public Event(int p0, java.lang.String p1, android.os.Bundle p2, java.util.List p3, android.util.ArraySet p4, java.util.ArrayList p5, java.util.ArrayList p6, java.util.ArrayList p7, java.util.ArrayList p8, android.view.autofill.AutofillId[] p9, android.service.autofill.FieldClassification[] p10, int p11, int p12, android.view.autofill.AutofillId p13) {}
         public Event(int p0, java.lang.String p1, android.os.Bundle p2, java.util.List p3, android.util.ArraySet p4, java.util.ArrayList p5, java.util.ArrayList p6, java.util.ArrayList p7, java.util.ArrayList p8, android.view.autofill.AutofillId[] p9, android.service.autofill.FieldClassification[] p10, int p11, android.view.autofill.AutofillId p12) {}
         public Event(int p0, java.lang.String p1, android.os.Bundle p2, java.util.List p3, android.util.ArraySet p4, java.util.ArrayList p5, java.util.ArrayList p6, java.util.ArrayList p7, java.util.ArrayList p8, android.view.autofill.AutofillId[] p9, android.service.autofill.FieldClassification[] p10, android.view.autofill.AutofillId p11) {}
-        public java.util.Map getChangedFields() { return (huskProps.get("ChangedFields") != null ? (java.util.Map) huskProps.get("ChangedFields") : new java.util.HashMap()); }
-        public android.os.Bundle getClientState() { return (android.os.Bundle) huskProps.get("ClientState"); }
-        public java.lang.String getDatasetId() { return (java.lang.String) huskProps.get("DatasetId"); }
-        public java.util.Map getFieldsClassification() { return (huskProps.get("FieldsClassification") != null ? (java.util.Map) huskProps.get("FieldsClassification") : new java.util.HashMap()); }
-        public android.view.autofill.AutofillId getFocusedId() { return (android.view.autofill.AutofillId) huskProps.get("FocusedId"); }
-        public java.util.Set getIgnoredDatasetIds() { return (huskProps.get("IgnoredDatasetIds") != null ? (java.util.Set) huskProps.get("IgnoredDatasetIds") : new java.util.HashSet()); }
-        public java.util.Map getManuallyEnteredField() { return (huskProps.get("ManuallyEnteredField") != null ? (java.util.Map) huskProps.get("ManuallyEnteredField") : new java.util.HashMap()); }
-        public int getNoSaveUiReason() { return (huskProps.get("NoSaveUiReason") instanceof Integer ? (Integer) huskProps.get("NoSaveUiReason") : 0); }
-        public java.util.Set getSelectedDatasetIds() { return (huskProps.get("SelectedDatasetIds") != null ? (java.util.Set) huskProps.get("SelectedDatasetIds") : new java.util.HashSet()); }
-        public java.util.Set getShownDatasetIds() { return (huskProps.get("ShownDatasetIds") != null ? (java.util.Set) huskProps.get("ShownDatasetIds") : new java.util.HashSet()); }
-        public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
-        public int getUiType() { return (huskProps.get("UiType") instanceof Integer ? (Integer) huskProps.get("UiType") : 0); }
+        public java.util.Map getChangedFields() { return (appleDroidProps.get("ChangedFields") != null ? (java.util.Map) appleDroidProps.get("ChangedFields") : new java.util.HashMap()); }
+        public android.os.Bundle getClientState() { return (android.os.Bundle) appleDroidProps.get("ClientState"); }
+        public java.lang.String getDatasetId() { return (java.lang.String) appleDroidProps.get("DatasetId"); }
+        public java.util.Map getFieldsClassification() { return (appleDroidProps.get("FieldsClassification") != null ? (java.util.Map) appleDroidProps.get("FieldsClassification") : new java.util.HashMap()); }
+        public android.view.autofill.AutofillId getFocusedId() { return (android.view.autofill.AutofillId) appleDroidProps.get("FocusedId"); }
+        public java.util.Set getIgnoredDatasetIds() { return (appleDroidProps.get("IgnoredDatasetIds") != null ? (java.util.Set) appleDroidProps.get("IgnoredDatasetIds") : new java.util.HashSet()); }
+        public java.util.Map getManuallyEnteredField() { return (appleDroidProps.get("ManuallyEnteredField") != null ? (java.util.Map) appleDroidProps.get("ManuallyEnteredField") : new java.util.HashMap()); }
+        public int getNoSaveUiReason() { return (appleDroidProps.get("NoSaveUiReason") instanceof Integer ? (Integer) appleDroidProps.get("NoSaveUiReason") : 0); }
+        public java.util.Set getSelectedDatasetIds() { return (appleDroidProps.get("SelectedDatasetIds") != null ? (java.util.Set) appleDroidProps.get("SelectedDatasetIds") : new java.util.HashSet()); }
+        public java.util.Set getShownDatasetIds() { return (appleDroidProps.get("ShownDatasetIds") != null ? (java.util.Set) appleDroidProps.get("ShownDatasetIds") : new java.util.HashSet()); }
+        public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
+        public int getUiType() { return (appleDroidProps.get("UiType") instanceof Integer ? (Integer) appleDroidProps.get("UiType") : 0); }
         Event() { this((int) 0, (java.lang.String) null, (android.os.Bundle) null, (java.util.List) null, (android.util.ArraySet) null, (java.util.ArrayList) null, (java.util.ArrayList) null, (java.util.ArrayList) null, (java.util.ArrayList) null, (android.view.autofill.AutofillId[]) null, (android.service.autofill.FieldClassification[]) null, (android.view.autofill.AutofillId) null); }
     }
 }

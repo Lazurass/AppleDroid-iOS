@@ -3,7 +3,7 @@ package android.renderscript;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class RSIllegalArgumentException extends android.renderscript.RSRuntimeException {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public RSIllegalArgumentException(java.lang.String p0) { super(p0); }
     RSIllegalArgumentException() { this((java.lang.String) null); }
 }

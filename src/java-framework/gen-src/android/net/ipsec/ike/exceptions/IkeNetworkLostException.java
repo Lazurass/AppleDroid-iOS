@@ -3,9 +3,9 @@ package android.net.ipsec.ike.exceptions;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class IkeNetworkLostException extends android.net.ipsec.ike.exceptions.IkeNonProtocolException {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public IkeNetworkLostException(android.net.Network p0) { super(); }
-    public int getMetricsErrorCode() { return (huskProps.get("MetricsErrorCode") instanceof Integer ? (Integer) huskProps.get("MetricsErrorCode") : 0); }
-    public android.net.Network getNetwork() { return (android.net.Network) huskProps.get("Network"); }
+    public int getMetricsErrorCode() { return (appleDroidProps.get("MetricsErrorCode") instanceof Integer ? (Integer) appleDroidProps.get("MetricsErrorCode") : 0); }
+    public android.net.Network getNetwork() { return (android.net.Network) appleDroidProps.get("Network"); }
     IkeNetworkLostException() { this((android.net.Network) null); }
 }

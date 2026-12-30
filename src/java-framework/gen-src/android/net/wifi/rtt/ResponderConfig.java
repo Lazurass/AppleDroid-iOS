@@ -3,14 +3,14 @@ package android.net.wifi.rtt;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ResponderConfig implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int CHANNEL_WIDTH_160MHZ = 3;
     public static final int CHANNEL_WIDTH_20MHZ = 0;
     public static final int CHANNEL_WIDTH_320MHZ = 5;
     public static final int CHANNEL_WIDTH_40MHZ = 1;
     public static final int CHANNEL_WIDTH_80MHZ = 2;
     public static final int CHANNEL_WIDTH_80MHZ_PLUS_MHZ = 4;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ResponderConfig.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ResponderConfig.class);
     public static final int PREAMBLE_EHT = 4;
     public static final int PREAMBLE_HE = 3;
     public static final int PREAMBLE_HT = 1;
@@ -43,41 +43,41 @@ public final class ResponderConfig implements android.os.Parcelable {
     public static int translateFromScanResultToLocalChannelWidth(int p0) { return 0; }
     public static int translateFromScanResultToLocalPreamble(int p0) { return 0; }
     public int describeContents() { return 0; }
-    public int getCenterFreq0Mhz() { return (huskProps.get("CenterFreq0Mhz") instanceof Integer ? (Integer) huskProps.get("CenterFreq0Mhz") : 0); }
-    public int getCenterFreq1Mhz() { return (huskProps.get("CenterFreq1Mhz") instanceof Integer ? (Integer) huskProps.get("CenterFreq1Mhz") : 0); }
-    public int getChannelWidth() { return (huskProps.get("ChannelWidth") instanceof Integer ? (Integer) huskProps.get("ChannelWidth") : 0); }
-    public int getFrequencyMhz() { return (huskProps.get("FrequencyMhz") instanceof Integer ? (Integer) huskProps.get("FrequencyMhz") : 0); }
-    public android.net.MacAddress getMacAddress() { return (android.net.MacAddress) huskProps.get("MacAddress"); }
-    public long getNtbMaxTimeBetweenMeasurementsMicros() { return (huskProps.get("NtbMaxTimeBetweenMeasurementsMicros") instanceof Long ? (Long) huskProps.get("NtbMaxTimeBetweenMeasurementsMicros") : 0L); }
-    public long getNtbMinTimeBetweenMeasurementsMicros() { return (huskProps.get("NtbMinTimeBetweenMeasurementsMicros") instanceof Long ? (Long) huskProps.get("NtbMinTimeBetweenMeasurementsMicros") : 0L); }
-    public android.net.wifi.aware.PeerHandle getPeerHandle() { return (android.net.wifi.aware.PeerHandle) huskProps.get("PeerHandle"); }
-    public int getPreamble() { return (huskProps.get("Preamble") instanceof Integer ? (Integer) huskProps.get("Preamble") : 0); }
-    public int getResponderType() { return (huskProps.get("ResponderType") instanceof Integer ? (Integer) huskProps.get("ResponderType") : 0); }
-    public android.net.wifi.rtt.SecureRangingConfig getSecureRangingConfig() { return (android.net.wifi.rtt.SecureRangingConfig) huskProps.get("SecureRangingConfig"); }
-    public boolean is80211azNtbSupported() { return (huskProps.get("80211azNtbSupported") instanceof Boolean ? (Boolean) huskProps.get("80211azNtbSupported") : false); }
-    public boolean is80211mcSupported() { return (huskProps.get("80211mcSupported") instanceof Boolean ? (Boolean) huskProps.get("80211mcSupported") : false); }
+    public int getCenterFreq0Mhz() { return (appleDroidProps.get("CenterFreq0Mhz") instanceof Integer ? (Integer) appleDroidProps.get("CenterFreq0Mhz") : 0); }
+    public int getCenterFreq1Mhz() { return (appleDroidProps.get("CenterFreq1Mhz") instanceof Integer ? (Integer) appleDroidProps.get("CenterFreq1Mhz") : 0); }
+    public int getChannelWidth() { return (appleDroidProps.get("ChannelWidth") instanceof Integer ? (Integer) appleDroidProps.get("ChannelWidth") : 0); }
+    public int getFrequencyMhz() { return (appleDroidProps.get("FrequencyMhz") instanceof Integer ? (Integer) appleDroidProps.get("FrequencyMhz") : 0); }
+    public android.net.MacAddress getMacAddress() { return (android.net.MacAddress) appleDroidProps.get("MacAddress"); }
+    public long getNtbMaxTimeBetweenMeasurementsMicros() { return (appleDroidProps.get("NtbMaxTimeBetweenMeasurementsMicros") instanceof Long ? (Long) appleDroidProps.get("NtbMaxTimeBetweenMeasurementsMicros") : 0L); }
+    public long getNtbMinTimeBetweenMeasurementsMicros() { return (appleDroidProps.get("NtbMinTimeBetweenMeasurementsMicros") instanceof Long ? (Long) appleDroidProps.get("NtbMinTimeBetweenMeasurementsMicros") : 0L); }
+    public android.net.wifi.aware.PeerHandle getPeerHandle() { return (android.net.wifi.aware.PeerHandle) appleDroidProps.get("PeerHandle"); }
+    public int getPreamble() { return (appleDroidProps.get("Preamble") instanceof Integer ? (Integer) appleDroidProps.get("Preamble") : 0); }
+    public int getResponderType() { return (appleDroidProps.get("ResponderType") instanceof Integer ? (Integer) appleDroidProps.get("ResponderType") : 0); }
+    public android.net.wifi.rtt.SecureRangingConfig getSecureRangingConfig() { return (android.net.wifi.rtt.SecureRangingConfig) appleDroidProps.get("SecureRangingConfig"); }
+    public boolean is80211azNtbSupported() { return (appleDroidProps.get("80211azNtbSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("80211azNtbSupported") : false); }
+    public boolean is80211mcSupported() { return (appleDroidProps.get("80211mcSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("80211mcSupported") : false); }
     public boolean isValid(boolean p0) { return false; }
-    public void setNtbMaxTimeBetweenMeasurementsMicros(long p0) { huskProps.put("NtbMaxTimeBetweenMeasurementsMicros", Long.valueOf(p0)); }
-    public void setNtbMinTimeBetweenMeasurementsMicros(long p0) { huskProps.put("NtbMinTimeBetweenMeasurementsMicros", Long.valueOf(p0)); }
+    public void setNtbMaxTimeBetweenMeasurementsMicros(long p0) { appleDroidProps.put("NtbMaxTimeBetweenMeasurementsMicros", Long.valueOf(p0)); }
+    public void setNtbMinTimeBetweenMeasurementsMicros(long p0) { appleDroidProps.put("NtbMinTimeBetweenMeasurementsMicros", Long.valueOf(p0)); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     ResponderConfig() { this((android.net.wifi.rtt.ResponderConfig.Builder) null); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public Builder(android.net.wifi.rtt.ResponderConfig p0) {}
-        public android.net.wifi.rtt.ResponderConfig build() { android.net.wifi.rtt.ResponderConfig x = new android.net.wifi.rtt.ResponderConfig(); x.huskProps.putAll(huskProps); return x; }
-        public android.net.wifi.rtt.ResponderConfig.Builder set80211azNtbSupported(boolean p0) { huskProps.put("80211azNtbSupported", Boolean.valueOf(p0)); return this; }
-        public android.net.wifi.rtt.ResponderConfig.Builder set80211mcSupported(boolean p0) { huskProps.put("80211mcSupported", Boolean.valueOf(p0)); return this; }
-        public android.net.wifi.rtt.ResponderConfig.Builder setCenterFreq0Mhz(int p0) { huskProps.put("CenterFreq0Mhz", Integer.valueOf(p0)); return this; }
-        public android.net.wifi.rtt.ResponderConfig.Builder setCenterFreq1Mhz(int p0) { huskProps.put("CenterFreq1Mhz", Integer.valueOf(p0)); return this; }
-        public android.net.wifi.rtt.ResponderConfig.Builder setChannelWidth(int p0) { huskProps.put("ChannelWidth", Integer.valueOf(p0)); return this; }
-        public android.net.wifi.rtt.ResponderConfig.Builder setFrequencyMhz(int p0) { huskProps.put("FrequencyMhz", Integer.valueOf(p0)); return this; }
-        public android.net.wifi.rtt.ResponderConfig.Builder setMacAddress(android.net.MacAddress p0) { huskProps.put("MacAddress", p0); return this; }
-        public android.net.wifi.rtt.ResponderConfig.Builder setNtbMaxTimeBetweenMeasurementsMicros(long p0) { huskProps.put("NtbMaxTimeBetweenMeasurementsMicros", Long.valueOf(p0)); return this; }
-        public android.net.wifi.rtt.ResponderConfig.Builder setNtbMinTimeBetweenMeasurementsMicros(long p0) { huskProps.put("NtbMinTimeBetweenMeasurementsMicros", Long.valueOf(p0)); return this; }
-        public android.net.wifi.rtt.ResponderConfig.Builder setPeerHandle(android.net.wifi.aware.PeerHandle p0) { huskProps.put("PeerHandle", p0); return this; }
-        public android.net.wifi.rtt.ResponderConfig.Builder setPreamble(int p0) { huskProps.put("Preamble", Integer.valueOf(p0)); return this; }
-        public android.net.wifi.rtt.ResponderConfig.Builder setResponderType(int p0) { huskProps.put("ResponderType", Integer.valueOf(p0)); return this; }
-        public android.net.wifi.rtt.ResponderConfig.Builder setSecureRangingConfig(android.net.wifi.rtt.SecureRangingConfig p0) { huskProps.put("SecureRangingConfig", p0); return this; }
+        public android.net.wifi.rtt.ResponderConfig build() { android.net.wifi.rtt.ResponderConfig x = new android.net.wifi.rtt.ResponderConfig(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.net.wifi.rtt.ResponderConfig.Builder set80211azNtbSupported(boolean p0) { appleDroidProps.put("80211azNtbSupported", Boolean.valueOf(p0)); return this; }
+        public android.net.wifi.rtt.ResponderConfig.Builder set80211mcSupported(boolean p0) { appleDroidProps.put("80211mcSupported", Boolean.valueOf(p0)); return this; }
+        public android.net.wifi.rtt.ResponderConfig.Builder setCenterFreq0Mhz(int p0) { appleDroidProps.put("CenterFreq0Mhz", Integer.valueOf(p0)); return this; }
+        public android.net.wifi.rtt.ResponderConfig.Builder setCenterFreq1Mhz(int p0) { appleDroidProps.put("CenterFreq1Mhz", Integer.valueOf(p0)); return this; }
+        public android.net.wifi.rtt.ResponderConfig.Builder setChannelWidth(int p0) { appleDroidProps.put("ChannelWidth", Integer.valueOf(p0)); return this; }
+        public android.net.wifi.rtt.ResponderConfig.Builder setFrequencyMhz(int p0) { appleDroidProps.put("FrequencyMhz", Integer.valueOf(p0)); return this; }
+        public android.net.wifi.rtt.ResponderConfig.Builder setMacAddress(android.net.MacAddress p0) { appleDroidProps.put("MacAddress", p0); return this; }
+        public android.net.wifi.rtt.ResponderConfig.Builder setNtbMaxTimeBetweenMeasurementsMicros(long p0) { appleDroidProps.put("NtbMaxTimeBetweenMeasurementsMicros", Long.valueOf(p0)); return this; }
+        public android.net.wifi.rtt.ResponderConfig.Builder setNtbMinTimeBetweenMeasurementsMicros(long p0) { appleDroidProps.put("NtbMinTimeBetweenMeasurementsMicros", Long.valueOf(p0)); return this; }
+        public android.net.wifi.rtt.ResponderConfig.Builder setPeerHandle(android.net.wifi.aware.PeerHandle p0) { appleDroidProps.put("PeerHandle", p0); return this; }
+        public android.net.wifi.rtt.ResponderConfig.Builder setPreamble(int p0) { appleDroidProps.put("Preamble", Integer.valueOf(p0)); return this; }
+        public android.net.wifi.rtt.ResponderConfig.Builder setResponderType(int p0) { appleDroidProps.put("ResponderType", Integer.valueOf(p0)); return this; }
+        public android.net.wifi.rtt.ResponderConfig.Builder setSecureRangingConfig(android.net.wifi.rtt.SecureRangingConfig p0) { appleDroidProps.put("SecureRangingConfig", p0); return this; }
     }
 }

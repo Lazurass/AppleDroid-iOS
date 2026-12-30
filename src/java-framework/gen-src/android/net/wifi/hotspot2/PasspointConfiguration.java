@@ -3,8 +3,8 @@ package android.net.wifi.hotspot2;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PasspointConfiguration implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(PasspointConfiguration.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(PasspointConfiguration.class);
     public static final long MAX_HESSID_VALUE = 281474976710655L;
     public static final int MAX_NUMBER_OF_ENTRIES = 16;
     public static final int MAX_NUMBER_OF_OI = 36;
@@ -14,63 +14,63 @@ public final class PasspointConfiguration implements android.os.Parcelable {
     public PasspointConfiguration() {}
     public PasspointConfiguration(android.net.wifi.hotspot2.PasspointConfiguration p0) {}
     public int describeContents() { return 0; }
-    public java.lang.String[] getAaaServerTrustedNames() { return (java.lang.String[]) huskProps.get("AaaServerTrustedNames"); }
-    public int getCarrierId() { return (huskProps.get("CarrierId") instanceof Integer ? (Integer) huskProps.get("CarrierId") : 0); }
-    public android.net.wifi.hotspot2.pps.Credential getCredential() { return (android.net.wifi.hotspot2.pps.Credential) huskProps.get("Credential"); }
-    public int getCredentialPriority() { return (huskProps.get("CredentialPriority") instanceof Integer ? (Integer) huskProps.get("CredentialPriority") : 0); }
-    public java.lang.String getDecoratedIdentityPrefix() { return (java.lang.String) huskProps.get("DecoratedIdentityPrefix"); }
-    public android.net.wifi.hotspot2.pps.HomeSp getHomeSp() { return (android.net.wifi.hotspot2.pps.HomeSp) huskProps.get("HomeSp"); }
-    public int getMeteredOverride() { return (huskProps.get("MeteredOverride") instanceof Integer ? (Integer) huskProps.get("MeteredOverride") : 0); }
-    public android.net.wifi.hotspot2.pps.Policy getPolicy() { return (android.net.wifi.hotspot2.pps.Policy) huskProps.get("Policy"); }
-    public java.lang.String getServiceFriendlyName() { return (java.lang.String) huskProps.get("ServiceFriendlyName"); }
-    public java.util.Map getServiceFriendlyNames() { return (huskProps.get("ServiceFriendlyNames") != null ? (java.util.Map) huskProps.get("ServiceFriendlyNames") : new java.util.HashMap()); }
-    public long getSubscriptionCreationTimeInMillis() { return (huskProps.get("SubscriptionCreationTimeInMillis") instanceof Long ? (Long) huskProps.get("SubscriptionCreationTimeInMillis") : 0L); }
-    public long getSubscriptionExpirationTimeMillis() { return (huskProps.get("SubscriptionExpirationTimeMillis") instanceof Long ? (Long) huskProps.get("SubscriptionExpirationTimeMillis") : 0L); }
-    public android.os.ParcelUuid getSubscriptionGroup() { return (android.os.ParcelUuid) huskProps.get("SubscriptionGroup"); }
-    public int getSubscriptionId() { return (huskProps.get("SubscriptionId") instanceof Integer ? (Integer) huskProps.get("SubscriptionId") : 0); }
-    public java.lang.String getSubscriptionType() { return (java.lang.String) huskProps.get("SubscriptionType"); }
-    public android.net.wifi.hotspot2.pps.UpdateParameter getSubscriptionUpdate() { return (android.net.wifi.hotspot2.pps.UpdateParameter) huskProps.get("SubscriptionUpdate"); }
-    public java.util.Map getTrustRootCertList() { return (huskProps.get("TrustRootCertList") != null ? (java.util.Map) huskProps.get("TrustRootCertList") : new java.util.HashMap()); }
-    public java.lang.String getUniqueId() { return (java.lang.String) huskProps.get("UniqueId"); }
-    public int getUpdateIdentifier() { return (huskProps.get("UpdateIdentifier") instanceof Integer ? (Integer) huskProps.get("UpdateIdentifier") : 0); }
-    public long getUsageLimitDataLimit() { return (huskProps.get("UsageLimitDataLimit") instanceof Long ? (Long) huskProps.get("UsageLimitDataLimit") : 0L); }
-    public long getUsageLimitStartTimeInMillis() { return (huskProps.get("UsageLimitStartTimeInMillis") instanceof Long ? (Long) huskProps.get("UsageLimitStartTimeInMillis") : 0L); }
-    public long getUsageLimitTimeLimitInMinutes() { return (huskProps.get("UsageLimitTimeLimitInMinutes") instanceof Long ? (Long) huskProps.get("UsageLimitTimeLimitInMinutes") : 0L); }
-    public long getUsageLimitUsageTimePeriodInMinutes() { return (huskProps.get("UsageLimitUsageTimePeriodInMinutes") instanceof Long ? (Long) huskProps.get("UsageLimitUsageTimePeriodInMinutes") : 0L); }
-    public boolean isAutojoinEnabled() { return (huskProps.get("AutojoinEnabled") instanceof Boolean ? (Boolean) huskProps.get("AutojoinEnabled") : false); }
-    public boolean isCarrierMerged() { return (huskProps.get("CarrierMerged") instanceof Boolean ? (Boolean) huskProps.get("CarrierMerged") : false); }
-    public boolean isMacRandomizationEnabled() { return (huskProps.get("MacRandomizationEnabled") instanceof Boolean ? (Boolean) huskProps.get("MacRandomizationEnabled") : false); }
-    public boolean isNonPersistentMacRandomizationEnabled() { return (huskProps.get("NonPersistentMacRandomizationEnabled") instanceof Boolean ? (Boolean) huskProps.get("NonPersistentMacRandomizationEnabled") : false); }
-    public boolean isOemPaid() { return (huskProps.get("OemPaid") instanceof Boolean ? (Boolean) huskProps.get("OemPaid") : false); }
-    public boolean isOemPrivate() { return (huskProps.get("OemPrivate") instanceof Boolean ? (Boolean) huskProps.get("OemPrivate") : false); }
-    public boolean isOsuProvisioned() { return (huskProps.get("OsuProvisioned") instanceof Boolean ? (Boolean) huskProps.get("OsuProvisioned") : false); }
-    public void setAaaServerTrustedNames(java.lang.String[] p0) { huskProps.put("AaaServerTrustedNames", p0); }
-    public void setAutojoinEnabled(boolean p0) { huskProps.put("AutojoinEnabled", Boolean.valueOf(p0)); }
-    public void setCarrierId(int p0) { huskProps.put("CarrierId", Integer.valueOf(p0)); }
-    public void setCarrierMerged(boolean p0) { huskProps.put("CarrierMerged", Boolean.valueOf(p0)); }
-    public void setCredential(android.net.wifi.hotspot2.pps.Credential p0) { huskProps.put("Credential", p0); }
-    public void setCredentialPriority(int p0) { huskProps.put("CredentialPriority", Integer.valueOf(p0)); }
-    public void setDecoratedIdentityPrefix(java.lang.String p0) { huskProps.put("DecoratedIdentityPrefix", p0); }
-    public void setHomeSp(android.net.wifi.hotspot2.pps.HomeSp p0) { huskProps.put("HomeSp", p0); }
-    public void setMacRandomizationEnabled(boolean p0) { huskProps.put("MacRandomizationEnabled", Boolean.valueOf(p0)); }
-    public void setMeteredOverride(int p0) { huskProps.put("MeteredOverride", Integer.valueOf(p0)); }
-    public void setNonPersistentMacRandomizationEnabled(boolean p0) { huskProps.put("NonPersistentMacRandomizationEnabled", Boolean.valueOf(p0)); }
-    public void setOemPaid(boolean p0) { huskProps.put("OemPaid", Boolean.valueOf(p0)); }
-    public void setOemPrivate(boolean p0) { huskProps.put("OemPrivate", Boolean.valueOf(p0)); }
-    public void setPolicy(android.net.wifi.hotspot2.pps.Policy p0) { huskProps.put("Policy", p0); }
-    public void setServiceFriendlyNames(java.util.Map p0) { huskProps.put("ServiceFriendlyNames", p0); }
-    public void setSubscriptionCreationTimeInMillis(long p0) { huskProps.put("SubscriptionCreationTimeInMillis", Long.valueOf(p0)); }
-    public void setSubscriptionExpirationTimeInMillis(long p0) { huskProps.put("SubscriptionExpirationTimeInMillis", Long.valueOf(p0)); }
-    public void setSubscriptionGroup(android.os.ParcelUuid p0) { huskProps.put("SubscriptionGroup", p0); }
-    public void setSubscriptionId(int p0) { huskProps.put("SubscriptionId", Integer.valueOf(p0)); }
-    public void setSubscriptionType(java.lang.String p0) { huskProps.put("SubscriptionType", p0); }
-    public void setSubscriptionUpdate(android.net.wifi.hotspot2.pps.UpdateParameter p0) { huskProps.put("SubscriptionUpdate", p0); }
-    public void setTrustRootCertList(java.util.Map p0) { huskProps.put("TrustRootCertList", p0); }
-    public void setUpdateIdentifier(int p0) { huskProps.put("UpdateIdentifier", Integer.valueOf(p0)); }
-    public void setUsageLimitDataLimit(long p0) { huskProps.put("UsageLimitDataLimit", Long.valueOf(p0)); }
-    public void setUsageLimitStartTimeInMillis(long p0) { huskProps.put("UsageLimitStartTimeInMillis", Long.valueOf(p0)); }
-    public void setUsageLimitTimeLimitInMinutes(long p0) { huskProps.put("UsageLimitTimeLimitInMinutes", Long.valueOf(p0)); }
-    public void setUsageLimitUsageTimePeriodInMinutes(long p0) { huskProps.put("UsageLimitUsageTimePeriodInMinutes", Long.valueOf(p0)); }
+    public java.lang.String[] getAaaServerTrustedNames() { return (java.lang.String[]) appleDroidProps.get("AaaServerTrustedNames"); }
+    public int getCarrierId() { return (appleDroidProps.get("CarrierId") instanceof Integer ? (Integer) appleDroidProps.get("CarrierId") : 0); }
+    public android.net.wifi.hotspot2.pps.Credential getCredential() { return (android.net.wifi.hotspot2.pps.Credential) appleDroidProps.get("Credential"); }
+    public int getCredentialPriority() { return (appleDroidProps.get("CredentialPriority") instanceof Integer ? (Integer) appleDroidProps.get("CredentialPriority") : 0); }
+    public java.lang.String getDecoratedIdentityPrefix() { return (java.lang.String) appleDroidProps.get("DecoratedIdentityPrefix"); }
+    public android.net.wifi.hotspot2.pps.HomeSp getHomeSp() { return (android.net.wifi.hotspot2.pps.HomeSp) appleDroidProps.get("HomeSp"); }
+    public int getMeteredOverride() { return (appleDroidProps.get("MeteredOverride") instanceof Integer ? (Integer) appleDroidProps.get("MeteredOverride") : 0); }
+    public android.net.wifi.hotspot2.pps.Policy getPolicy() { return (android.net.wifi.hotspot2.pps.Policy) appleDroidProps.get("Policy"); }
+    public java.lang.String getServiceFriendlyName() { return (java.lang.String) appleDroidProps.get("ServiceFriendlyName"); }
+    public java.util.Map getServiceFriendlyNames() { return (appleDroidProps.get("ServiceFriendlyNames") != null ? (java.util.Map) appleDroidProps.get("ServiceFriendlyNames") : new java.util.HashMap()); }
+    public long getSubscriptionCreationTimeInMillis() { return (appleDroidProps.get("SubscriptionCreationTimeInMillis") instanceof Long ? (Long) appleDroidProps.get("SubscriptionCreationTimeInMillis") : 0L); }
+    public long getSubscriptionExpirationTimeMillis() { return (appleDroidProps.get("SubscriptionExpirationTimeMillis") instanceof Long ? (Long) appleDroidProps.get("SubscriptionExpirationTimeMillis") : 0L); }
+    public android.os.ParcelUuid getSubscriptionGroup() { return (android.os.ParcelUuid) appleDroidProps.get("SubscriptionGroup"); }
+    public int getSubscriptionId() { return (appleDroidProps.get("SubscriptionId") instanceof Integer ? (Integer) appleDroidProps.get("SubscriptionId") : 0); }
+    public java.lang.String getSubscriptionType() { return (java.lang.String) appleDroidProps.get("SubscriptionType"); }
+    public android.net.wifi.hotspot2.pps.UpdateParameter getSubscriptionUpdate() { return (android.net.wifi.hotspot2.pps.UpdateParameter) appleDroidProps.get("SubscriptionUpdate"); }
+    public java.util.Map getTrustRootCertList() { return (appleDroidProps.get("TrustRootCertList") != null ? (java.util.Map) appleDroidProps.get("TrustRootCertList") : new java.util.HashMap()); }
+    public java.lang.String getUniqueId() { return (java.lang.String) appleDroidProps.get("UniqueId"); }
+    public int getUpdateIdentifier() { return (appleDroidProps.get("UpdateIdentifier") instanceof Integer ? (Integer) appleDroidProps.get("UpdateIdentifier") : 0); }
+    public long getUsageLimitDataLimit() { return (appleDroidProps.get("UsageLimitDataLimit") instanceof Long ? (Long) appleDroidProps.get("UsageLimitDataLimit") : 0L); }
+    public long getUsageLimitStartTimeInMillis() { return (appleDroidProps.get("UsageLimitStartTimeInMillis") instanceof Long ? (Long) appleDroidProps.get("UsageLimitStartTimeInMillis") : 0L); }
+    public long getUsageLimitTimeLimitInMinutes() { return (appleDroidProps.get("UsageLimitTimeLimitInMinutes") instanceof Long ? (Long) appleDroidProps.get("UsageLimitTimeLimitInMinutes") : 0L); }
+    public long getUsageLimitUsageTimePeriodInMinutes() { return (appleDroidProps.get("UsageLimitUsageTimePeriodInMinutes") instanceof Long ? (Long) appleDroidProps.get("UsageLimitUsageTimePeriodInMinutes") : 0L); }
+    public boolean isAutojoinEnabled() { return (appleDroidProps.get("AutojoinEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("AutojoinEnabled") : false); }
+    public boolean isCarrierMerged() { return (appleDroidProps.get("CarrierMerged") instanceof Boolean ? (Boolean) appleDroidProps.get("CarrierMerged") : false); }
+    public boolean isMacRandomizationEnabled() { return (appleDroidProps.get("MacRandomizationEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("MacRandomizationEnabled") : false); }
+    public boolean isNonPersistentMacRandomizationEnabled() { return (appleDroidProps.get("NonPersistentMacRandomizationEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("NonPersistentMacRandomizationEnabled") : false); }
+    public boolean isOemPaid() { return (appleDroidProps.get("OemPaid") instanceof Boolean ? (Boolean) appleDroidProps.get("OemPaid") : false); }
+    public boolean isOemPrivate() { return (appleDroidProps.get("OemPrivate") instanceof Boolean ? (Boolean) appleDroidProps.get("OemPrivate") : false); }
+    public boolean isOsuProvisioned() { return (appleDroidProps.get("OsuProvisioned") instanceof Boolean ? (Boolean) appleDroidProps.get("OsuProvisioned") : false); }
+    public void setAaaServerTrustedNames(java.lang.String[] p0) { appleDroidProps.put("AaaServerTrustedNames", p0); }
+    public void setAutojoinEnabled(boolean p0) { appleDroidProps.put("AutojoinEnabled", Boolean.valueOf(p0)); }
+    public void setCarrierId(int p0) { appleDroidProps.put("CarrierId", Integer.valueOf(p0)); }
+    public void setCarrierMerged(boolean p0) { appleDroidProps.put("CarrierMerged", Boolean.valueOf(p0)); }
+    public void setCredential(android.net.wifi.hotspot2.pps.Credential p0) { appleDroidProps.put("Credential", p0); }
+    public void setCredentialPriority(int p0) { appleDroidProps.put("CredentialPriority", Integer.valueOf(p0)); }
+    public void setDecoratedIdentityPrefix(java.lang.String p0) { appleDroidProps.put("DecoratedIdentityPrefix", p0); }
+    public void setHomeSp(android.net.wifi.hotspot2.pps.HomeSp p0) { appleDroidProps.put("HomeSp", p0); }
+    public void setMacRandomizationEnabled(boolean p0) { appleDroidProps.put("MacRandomizationEnabled", Boolean.valueOf(p0)); }
+    public void setMeteredOverride(int p0) { appleDroidProps.put("MeteredOverride", Integer.valueOf(p0)); }
+    public void setNonPersistentMacRandomizationEnabled(boolean p0) { appleDroidProps.put("NonPersistentMacRandomizationEnabled", Boolean.valueOf(p0)); }
+    public void setOemPaid(boolean p0) { appleDroidProps.put("OemPaid", Boolean.valueOf(p0)); }
+    public void setOemPrivate(boolean p0) { appleDroidProps.put("OemPrivate", Boolean.valueOf(p0)); }
+    public void setPolicy(android.net.wifi.hotspot2.pps.Policy p0) { appleDroidProps.put("Policy", p0); }
+    public void setServiceFriendlyNames(java.util.Map p0) { appleDroidProps.put("ServiceFriendlyNames", p0); }
+    public void setSubscriptionCreationTimeInMillis(long p0) { appleDroidProps.put("SubscriptionCreationTimeInMillis", Long.valueOf(p0)); }
+    public void setSubscriptionExpirationTimeInMillis(long p0) { appleDroidProps.put("SubscriptionExpirationTimeInMillis", Long.valueOf(p0)); }
+    public void setSubscriptionGroup(android.os.ParcelUuid p0) { appleDroidProps.put("SubscriptionGroup", p0); }
+    public void setSubscriptionId(int p0) { appleDroidProps.put("SubscriptionId", Integer.valueOf(p0)); }
+    public void setSubscriptionType(java.lang.String p0) { appleDroidProps.put("SubscriptionType", p0); }
+    public void setSubscriptionUpdate(android.net.wifi.hotspot2.pps.UpdateParameter p0) { appleDroidProps.put("SubscriptionUpdate", p0); }
+    public void setTrustRootCertList(java.util.Map p0) { appleDroidProps.put("TrustRootCertList", p0); }
+    public void setUpdateIdentifier(int p0) { appleDroidProps.put("UpdateIdentifier", Integer.valueOf(p0)); }
+    public void setUsageLimitDataLimit(long p0) { appleDroidProps.put("UsageLimitDataLimit", Long.valueOf(p0)); }
+    public void setUsageLimitStartTimeInMillis(long p0) { appleDroidProps.put("UsageLimitStartTimeInMillis", Long.valueOf(p0)); }
+    public void setUsageLimitTimeLimitInMinutes(long p0) { appleDroidProps.put("UsageLimitTimeLimitInMinutes", Long.valueOf(p0)); }
+    public void setUsageLimitUsageTimePeriodInMinutes(long p0) { appleDroidProps.put("UsageLimitUsageTimePeriodInMinutes", Long.valueOf(p0)); }
     public boolean validate() { return false; }
     public boolean validateForR2() { return false; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}

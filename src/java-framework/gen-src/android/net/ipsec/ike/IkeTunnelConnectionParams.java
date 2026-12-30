@@ -3,9 +3,9 @@ package android.net.ipsec.ike;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class IkeTunnelConnectionParams {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public IkeTunnelConnectionParams(android.net.ipsec.ike.IkeSessionParams p0, android.net.ipsec.ike.TunnelModeChildSessionParams p1) {}
-    public android.net.ipsec.ike.IkeSessionParams getIkeSessionParams() { return (android.net.ipsec.ike.IkeSessionParams) huskProps.get("IkeSessionParams"); }
-    public android.net.ipsec.ike.TunnelModeChildSessionParams getTunnelModeChildSessionParams() { return (android.net.ipsec.ike.TunnelModeChildSessionParams) huskProps.get("TunnelModeChildSessionParams"); }
+    public android.net.ipsec.ike.IkeSessionParams getIkeSessionParams() { return (android.net.ipsec.ike.IkeSessionParams) appleDroidProps.get("IkeSessionParams"); }
+    public android.net.ipsec.ike.TunnelModeChildSessionParams getTunnelModeChildSessionParams() { return (android.net.ipsec.ike.TunnelModeChildSessionParams) appleDroidProps.get("TunnelModeChildSessionParams"); }
     IkeTunnelConnectionParams() { this((android.net.ipsec.ike.IkeSessionParams) null, (android.net.ipsec.ike.TunnelModeChildSessionParams) null); }
 }

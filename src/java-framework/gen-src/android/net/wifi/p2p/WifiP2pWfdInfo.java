@@ -3,8 +3,8 @@ package android.net.wifi.p2p;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class WifiP2pWfdInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(WifiP2pWfdInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(WifiP2pWfdInfo.class);
     public static final int DEVICE_INFO_AUDIO_ONLY_SUPPORT_AT_SOURCE = 2048;
     public static final int DEVICE_INFO_AUDIO_UNSUPPORTED_AT_PRIMARY_SINK = 1024;
     public static final int DEVICE_INFO_CONTENT_PROTECTION_SUPPORT = 256;
@@ -27,29 +27,29 @@ public final class WifiP2pWfdInfo implements android.os.Parcelable {
     public WifiP2pWfdInfo(int p0, int p1, int p2) {}
     public WifiP2pWfdInfo(android.net.wifi.p2p.WifiP2pWfdInfo p0) {}
     public int describeContents() { return 0; }
-    public int getControlPort() { return (huskProps.get("ControlPort") instanceof Integer ? (Integer) huskProps.get("ControlPort") : 0); }
-    public int getDeviceInfo() { return (huskProps.get("DeviceInfo") instanceof Integer ? (Integer) huskProps.get("DeviceInfo") : 0); }
-    public java.lang.String getDeviceInfoHex() { return (java.lang.String) huskProps.get("DeviceInfoHex"); }
-    public int getDeviceType() { return (huskProps.get("DeviceType") instanceof Integer ? (Integer) huskProps.get("DeviceType") : 0); }
-    public int getMaxThroughput() { return (huskProps.get("MaxThroughput") instanceof Integer ? (Integer) huskProps.get("MaxThroughput") : 0); }
-    public int getR2DeviceInfo() { return (huskProps.get("R2DeviceInfo") instanceof Integer ? (Integer) huskProps.get("R2DeviceInfo") : 0); }
-    public java.lang.String getR2DeviceInfoHex() { return (java.lang.String) huskProps.get("R2DeviceInfoHex"); }
-    public int getR2DeviceType() { return (huskProps.get("R2DeviceType") instanceof Integer ? (Integer) huskProps.get("R2DeviceType") : 0); }
-    public boolean isContentProtectionSupported() { return (huskProps.get("ContentProtectionSupported") instanceof Boolean ? (Boolean) huskProps.get("ContentProtectionSupported") : false); }
-    public boolean isCoupledSinkSupportedAtSink() { return (huskProps.get("CoupledSinkSupportedAtSink") instanceof Boolean ? (Boolean) huskProps.get("CoupledSinkSupportedAtSink") : false); }
-    public boolean isCoupledSinkSupportedAtSource() { return (huskProps.get("CoupledSinkSupportedAtSource") instanceof Boolean ? (Boolean) huskProps.get("CoupledSinkSupportedAtSource") : false); }
-    public boolean isEnabled() { return (huskProps.get("Enabled") instanceof Boolean ? (Boolean) huskProps.get("Enabled") : false); }
-    public boolean isR2Supported() { return (huskProps.get("R2Supported") instanceof Boolean ? (Boolean) huskProps.get("R2Supported") : false); }
-    public boolean isSessionAvailable() { return (huskProps.get("SessionAvailable") instanceof Boolean ? (Boolean) huskProps.get("SessionAvailable") : false); }
-    public void setContentProtectionSupported(boolean p0) { huskProps.put("ContentProtectionSupported", Boolean.valueOf(p0)); }
-    public void setControlPort(int p0) { huskProps.put("ControlPort", Integer.valueOf(p0)); }
-    public void setCoupledSinkSupportAtSink(boolean p0) { huskProps.put("CoupledSinkSupportAtSink", Boolean.valueOf(p0)); }
-    public void setCoupledSinkSupportAtSource(boolean p0) { huskProps.put("CoupledSinkSupportAtSource", Boolean.valueOf(p0)); }
+    public int getControlPort() { return (appleDroidProps.get("ControlPort") instanceof Integer ? (Integer) appleDroidProps.get("ControlPort") : 0); }
+    public int getDeviceInfo() { return (appleDroidProps.get("DeviceInfo") instanceof Integer ? (Integer) appleDroidProps.get("DeviceInfo") : 0); }
+    public java.lang.String getDeviceInfoHex() { return (java.lang.String) appleDroidProps.get("DeviceInfoHex"); }
+    public int getDeviceType() { return (appleDroidProps.get("DeviceType") instanceof Integer ? (Integer) appleDroidProps.get("DeviceType") : 0); }
+    public int getMaxThroughput() { return (appleDroidProps.get("MaxThroughput") instanceof Integer ? (Integer) appleDroidProps.get("MaxThroughput") : 0); }
+    public int getR2DeviceInfo() { return (appleDroidProps.get("R2DeviceInfo") instanceof Integer ? (Integer) appleDroidProps.get("R2DeviceInfo") : 0); }
+    public java.lang.String getR2DeviceInfoHex() { return (java.lang.String) appleDroidProps.get("R2DeviceInfoHex"); }
+    public int getR2DeviceType() { return (appleDroidProps.get("R2DeviceType") instanceof Integer ? (Integer) appleDroidProps.get("R2DeviceType") : 0); }
+    public boolean isContentProtectionSupported() { return (appleDroidProps.get("ContentProtectionSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("ContentProtectionSupported") : false); }
+    public boolean isCoupledSinkSupportedAtSink() { return (appleDroidProps.get("CoupledSinkSupportedAtSink") instanceof Boolean ? (Boolean) appleDroidProps.get("CoupledSinkSupportedAtSink") : false); }
+    public boolean isCoupledSinkSupportedAtSource() { return (appleDroidProps.get("CoupledSinkSupportedAtSource") instanceof Boolean ? (Boolean) appleDroidProps.get("CoupledSinkSupportedAtSource") : false); }
+    public boolean isEnabled() { return (appleDroidProps.get("Enabled") instanceof Boolean ? (Boolean) appleDroidProps.get("Enabled") : false); }
+    public boolean isR2Supported() { return (appleDroidProps.get("R2Supported") instanceof Boolean ? (Boolean) appleDroidProps.get("R2Supported") : false); }
+    public boolean isSessionAvailable() { return (appleDroidProps.get("SessionAvailable") instanceof Boolean ? (Boolean) appleDroidProps.get("SessionAvailable") : false); }
+    public void setContentProtectionSupported(boolean p0) { appleDroidProps.put("ContentProtectionSupported", Boolean.valueOf(p0)); }
+    public void setControlPort(int p0) { appleDroidProps.put("ControlPort", Integer.valueOf(p0)); }
+    public void setCoupledSinkSupportAtSink(boolean p0) { appleDroidProps.put("CoupledSinkSupportAtSink", Boolean.valueOf(p0)); }
+    public void setCoupledSinkSupportAtSource(boolean p0) { appleDroidProps.put("CoupledSinkSupportAtSource", Boolean.valueOf(p0)); }
     public boolean setDeviceType(int p0) { return false; }
-    public void setEnabled(boolean p0) { huskProps.put("Enabled", Boolean.valueOf(p0)); }
-    public void setMaxThroughput(int p0) { huskProps.put("MaxThroughput", Integer.valueOf(p0)); }
-    public void setR2DeviceInfo(int p0) { huskProps.put("R2DeviceInfo", Integer.valueOf(p0)); }
+    public void setEnabled(boolean p0) { appleDroidProps.put("Enabled", Boolean.valueOf(p0)); }
+    public void setMaxThroughput(int p0) { appleDroidProps.put("MaxThroughput", Integer.valueOf(p0)); }
+    public void setR2DeviceInfo(int p0) { appleDroidProps.put("R2DeviceInfo", Integer.valueOf(p0)); }
     public boolean setR2DeviceType(int p0) { return false; }
-    public void setSessionAvailable(boolean p0) { huskProps.put("SessionAvailable", Boolean.valueOf(p0)); }
+    public void setSessionAvailable(boolean p0) { appleDroidProps.put("SessionAvailable", Boolean.valueOf(p0)); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
 }

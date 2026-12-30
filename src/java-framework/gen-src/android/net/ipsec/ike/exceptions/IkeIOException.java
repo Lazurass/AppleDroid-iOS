@@ -3,10 +3,10 @@ package android.net.ipsec.ike.exceptions;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class IkeIOException extends android.net.ipsec.ike.exceptions.IkeNonProtocolException {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public IkeIOException(java.io.IOException p0) { super(); }
-    public java.io.IOException getCause() { return (java.io.IOException) huskProps.get("Cause"); }
-    public int getMetricsErrorCode() { return (huskProps.get("MetricsErrorCode") instanceof Integer ? (Integer) huskProps.get("MetricsErrorCode") : 0); }
+    public java.io.IOException getCause() { return (java.io.IOException) appleDroidProps.get("Cause"); }
+    public int getMetricsErrorCode() { return (appleDroidProps.get("MetricsErrorCode") instanceof Integer ? (Integer) appleDroidProps.get("MetricsErrorCode") : 0); }
     public java.lang.Throwable initCause(java.lang.Throwable p0) { return null; }
     IkeIOException() { this((java.io.IOException) null); }
 }

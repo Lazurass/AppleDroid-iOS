@@ -3,11 +3,11 @@ package android.se.omapi;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Reader {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public void closeSessions() {}
-    public java.lang.String getName() { return (java.lang.String) huskProps.get("Name"); }
-    public android.se.omapi.SEService getSEService() { return (android.se.omapi.SEService) huskProps.get("SEService"); }
-    public boolean isSecureElementPresent() { return (huskProps.get("SecureElementPresent") instanceof Boolean ? (Boolean) huskProps.get("SecureElementPresent") : false); }
+    public java.lang.String getName() { return (java.lang.String) appleDroidProps.get("Name"); }
+    public android.se.omapi.SEService getSEService() { return (android.se.omapi.SEService) appleDroidProps.get("SEService"); }
+    public boolean isSecureElementPresent() { return (appleDroidProps.get("SecureElementPresent") instanceof Boolean ? (Boolean) appleDroidProps.get("SecureElementPresent") : false); }
     public android.se.omapi.Session openSession() { return null; }
     public boolean reset() { return false; }
     protected Reader() {}

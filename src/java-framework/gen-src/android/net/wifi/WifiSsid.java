@@ -3,8 +3,8 @@ package android.net.wifi;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class WifiSsid implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(WifiSsid.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(WifiSsid.class);
     public static final java.lang.String NONE = "<unknown ssid>";
     public java.io.ByteArrayOutputStream octets;
     public static android.net.wifi.WifiSsid createFromAsciiEncoded(java.lang.String p0) { return new WifiSsid(); }
@@ -12,9 +12,9 @@ public final class WifiSsid implements android.os.Parcelable {
     public static android.net.wifi.WifiSsid fromString(java.lang.String p0) { return new WifiSsid(); }
     public static android.net.wifi.WifiSsid fromUtf8Text(java.lang.CharSequence p0) { return new WifiSsid(); }
     public int describeContents() { return 0; }
-    public byte[] getBytes() { return (byte[]) huskProps.get("Bytes"); }
-    public byte[] getOctets() { return (byte[]) huskProps.get("Octets"); }
-    public java.lang.CharSequence getUtf8Text() { return (java.lang.CharSequence) huskProps.get("Utf8Text"); }
+    public byte[] getBytes() { return (byte[]) appleDroidProps.get("Bytes"); }
+    public byte[] getOctets() { return (byte[]) appleDroidProps.get("Octets"); }
+    public java.lang.CharSequence getUtf8Text() { return (java.lang.CharSequence) appleDroidProps.get("Utf8Text"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected WifiSsid() {}
 }

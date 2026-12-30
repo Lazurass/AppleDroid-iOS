@@ -3,12 +3,12 @@ package android.service.quickaccesswallet;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class GetWalletCardsResponse implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(GetWalletCardsResponse.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(GetWalletCardsResponse.class);
     public GetWalletCardsResponse(java.util.List p0, int p1) {}
     public int describeContents() { return 0; }
-    public int getSelectedIndex() { return (huskProps.get("SelectedIndex") instanceof Integer ? (Integer) huskProps.get("SelectedIndex") : 0); }
-    public java.util.List getWalletCards() { return (huskProps.get("WalletCards") != null ? (java.util.List) huskProps.get("WalletCards") : new java.util.ArrayList()); }
+    public int getSelectedIndex() { return (appleDroidProps.get("SelectedIndex") instanceof Integer ? (Integer) appleDroidProps.get("SelectedIndex") : 0); }
+    public java.util.List getWalletCards() { return (appleDroidProps.get("WalletCards") != null ? (java.util.List) appleDroidProps.get("WalletCards") : new java.util.ArrayList()); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     GetWalletCardsResponse() { this((java.util.List) null, (int) 0); }
 }

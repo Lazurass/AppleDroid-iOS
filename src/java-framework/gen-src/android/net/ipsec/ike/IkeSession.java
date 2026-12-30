@@ -3,7 +3,7 @@ package android.net.ipsec.ike;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class IkeSession implements java.lang.AutoCloseable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String CONTEXT_ATTRIBUTION_TAG_IWLAN = "IWLAN";
     public static final java.lang.String CONTEXT_ATTRIBUTION_TAG_VCN = "VCN";
     public static final java.lang.String CONTEXT_ATTRIBUTION_TAG_VPN = "VPN_MANAGER";
@@ -15,8 +15,8 @@ public final class IkeSession implements java.lang.AutoCloseable {
     public void kill() {}
     public void openChildSession(android.net.ipsec.ike.ChildSessionParams p0, android.net.ipsec.ike.ChildSessionCallback p1) {}
     public void requestLivenessCheck() {}
-    public void setNetwork(android.net.Network p0) { huskProps.put("Network", p0); }
+    public void setNetwork(android.net.Network p0) { appleDroidProps.put("Network", p0); }
     public void setNetwork(android.net.Network p0, int p1, int p2, int p3) {}
-    public void setUnderpinnedNetwork(android.net.Network p0) { huskProps.put("UnderpinnedNetwork", p0); }
+    public void setUnderpinnedNetwork(android.net.Network p0) { appleDroidProps.put("UnderpinnedNetwork", p0); }
     IkeSession() { this((android.content.Context) null, (android.net.ipsec.ike.IkeSessionParams) null, (android.net.ipsec.ike.ChildSessionParams) null, (java.util.concurrent.Executor) null, (android.net.ipsec.ike.IkeSessionCallback) null, (android.net.ipsec.ike.ChildSessionCallback) null); }
 }

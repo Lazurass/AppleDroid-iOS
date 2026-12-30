@@ -3,16 +3,16 @@ package android.net.http;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class HttpResponseCache extends java.net.ResponseCache implements java.io.Closeable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static android.net.http.HttpResponseCache getInstalled() { return new HttpResponseCache(); }
     public static android.net.http.HttpResponseCache install(java.io.File p0, long p1) { return new HttpResponseCache(); }
     public void close() {}
     public void delete() {}
     public void flush() {}
     public java.net.CacheResponse get(java.net.URI p0, java.lang.String p1, java.util.Map p2) { return null; }
-    public int getHitCount() { return (huskProps.get("HitCount") instanceof Integer ? (Integer) huskProps.get("HitCount") : 0); }
-    public int getNetworkCount() { return (huskProps.get("NetworkCount") instanceof Integer ? (Integer) huskProps.get("NetworkCount") : 0); }
-    public int getRequestCount() { return (huskProps.get("RequestCount") instanceof Integer ? (Integer) huskProps.get("RequestCount") : 0); }
+    public int getHitCount() { return (appleDroidProps.get("HitCount") instanceof Integer ? (Integer) appleDroidProps.get("HitCount") : 0); }
+    public int getNetworkCount() { return (appleDroidProps.get("NetworkCount") instanceof Integer ? (Integer) appleDroidProps.get("NetworkCount") : 0); }
+    public int getRequestCount() { return (appleDroidProps.get("RequestCount") instanceof Integer ? (Integer) appleDroidProps.get("RequestCount") : 0); }
     public long maxSize() { return 0L; }
     public java.net.CacheRequest put(java.net.URI p0, java.net.URLConnection p1) { return null; }
     public long size() { return 0L; }

@@ -3,7 +3,7 @@ package android.nfc.tech;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class NfcBarcode extends android.nfc.tech.BasicTagTechnology {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String EXTRA_BARCODE_TYPE = "barcodetype";
     public static final int TYPE_KOVIO = 1;
     public static final int TYPE_UNKNOWN = -1;
@@ -11,10 +11,10 @@ public abstract class NfcBarcode extends android.nfc.tech.BasicTagTechnology {
     public static android.nfc.tech.NfcBarcode get(android.nfc.Tag p0) { return null; }
     public void close() {}
     public void connect() {}
-    public byte[] getBarcode() { return (byte[]) huskProps.get("Barcode"); }
-    public android.nfc.Tag getTag() { return (android.nfc.Tag) huskProps.get("Tag"); }
-    public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
-    public boolean isConnected() { return (huskProps.get("Connected") instanceof Boolean ? (Boolean) huskProps.get("Connected") : false); }
+    public byte[] getBarcode() { return (byte[]) appleDroidProps.get("Barcode"); }
+    public android.nfc.Tag getTag() { return (android.nfc.Tag) appleDroidProps.get("Tag"); }
+    public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
+    public boolean isConnected() { return (appleDroidProps.get("Connected") instanceof Boolean ? (Boolean) appleDroidProps.get("Connected") : false); }
     public void reconnect() {}
     NfcBarcode() { this((android.nfc.Tag) null); }
 }

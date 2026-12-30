@@ -3,13 +3,13 @@ package android.media.tv;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SectionRequest extends android.media.tv.BroadcastInfoRequest implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SectionRequest.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SectionRequest.class);
     public SectionRequest(int p0, int p1, int p2, int p3, int p4) { super(); }
     public int describeContents() { return 0; }
-    public int getTableId() { return (huskProps.get("TableId") instanceof Integer ? (Integer) huskProps.get("TableId") : 0); }
-    public int getTsPid() { return (huskProps.get("TsPid") instanceof Integer ? (Integer) huskProps.get("TsPid") : 0); }
-    public int getVersion() { return (huskProps.get("Version") instanceof Integer ? (Integer) huskProps.get("Version") : 0); }
+    public int getTableId() { return (appleDroidProps.get("TableId") instanceof Integer ? (Integer) appleDroidProps.get("TableId") : 0); }
+    public int getTsPid() { return (appleDroidProps.get("TsPid") instanceof Integer ? (Integer) appleDroidProps.get("TsPid") : 0); }
+    public int getVersion() { return (appleDroidProps.get("Version") instanceof Integer ? (Integer) appleDroidProps.get("Version") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     SectionRequest() { this((int) 0, (int) 0, (int) 0, (int) 0, (int) 0); }
 }

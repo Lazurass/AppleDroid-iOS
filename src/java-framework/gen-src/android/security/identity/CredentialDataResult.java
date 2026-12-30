@@ -3,11 +3,11 @@ package android.security.identity;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class CredentialDataResult {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     protected CredentialDataResult() {}
     public abstract byte[] getDeviceMac();
     public abstract byte[] getDeviceNameSpaces();
-    public byte[] getDeviceSignature() { return (byte[]) huskProps.get("DeviceSignature"); }
+    public byte[] getDeviceSignature() { return (byte[]) appleDroidProps.get("DeviceSignature"); }
     public abstract android.security.identity.CredentialDataResult.Entries getDeviceSignedEntries();
     public abstract android.security.identity.CredentialDataResult.Entries getIssuerSignedEntries();
     public abstract byte[] getStaticAuthenticationData();

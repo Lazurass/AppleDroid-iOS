@@ -3,8 +3,8 @@ package android.net.wifi.p2p.nsd;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class WifiP2pServiceInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(WifiP2pServiceInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(WifiP2pServiceInfo.class);
     public static final int SERVICE_TYPE_ALL = 0;
     public static final int SERVICE_TYPE_BONJOUR = 1;
     public static final int SERVICE_TYPE_UPNP = 2;
@@ -13,10 +13,10 @@ public class WifiP2pServiceInfo implements android.os.Parcelable {
     public WifiP2pServiceInfo(android.net.wifi.p2p.nsd.WifiP2pUsdBasedServiceConfig p0) {}
     protected WifiP2pServiceInfo(java.util.List p0) {}
     public int describeContents() { return 0; }
-    public java.util.List getSupplicantQueryList() { return (huskProps.get("SupplicantQueryList") != null ? (java.util.List) huskProps.get("SupplicantQueryList") : new java.util.ArrayList()); }
-    public int getUsdSessionId() { return (huskProps.get("UsdSessionId") instanceof Integer ? (Integer) huskProps.get("UsdSessionId") : 0); }
-    public android.net.wifi.p2p.nsd.WifiP2pUsdBasedServiceConfig getWifiP2pUsdBasedServiceConfig() { return (android.net.wifi.p2p.nsd.WifiP2pUsdBasedServiceConfig) huskProps.get("WifiP2pUsdBasedServiceConfig"); }
-    public void setUsdSessionId(int p0) { huskProps.put("UsdSessionId", Integer.valueOf(p0)); }
+    public java.util.List getSupplicantQueryList() { return (appleDroidProps.get("SupplicantQueryList") != null ? (java.util.List) appleDroidProps.get("SupplicantQueryList") : new java.util.ArrayList()); }
+    public int getUsdSessionId() { return (appleDroidProps.get("UsdSessionId") instanceof Integer ? (Integer) appleDroidProps.get("UsdSessionId") : 0); }
+    public android.net.wifi.p2p.nsd.WifiP2pUsdBasedServiceConfig getWifiP2pUsdBasedServiceConfig() { return (android.net.wifi.p2p.nsd.WifiP2pUsdBasedServiceConfig) appleDroidProps.get("WifiP2pUsdBasedServiceConfig"); }
+    public void setUsdSessionId(int p0) { appleDroidProps.put("UsdSessionId", Integer.valueOf(p0)); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     WifiP2pServiceInfo() { this((android.net.wifi.p2p.nsd.WifiP2pUsdBasedServiceConfig) null); }
 }

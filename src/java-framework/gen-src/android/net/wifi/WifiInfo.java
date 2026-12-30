@@ -3,8 +3,8 @@ package android.net.wifi;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class WifiInfo implements android.net.TransportInfo, android.os.Parcelable {
-    final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(WifiInfo.class);
+    final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(WifiInfo.class);
     public static final java.lang.String DEFAULT_MAC_ADDRESS = "02:00:00:00:00:00";
     public static final int DPM_SECURITY_TYPE_UNKNOWN = -1;
     public static final java.lang.String FREQUENCY_UNITS = "MHz";
@@ -45,119 +45,119 @@ public class WifiInfo implements android.net.TransportInfo, android.os.Parcelabl
     public int describeContents() { return 0; }
     public void enableApTidToLinkMappingNegotiationSupport(boolean p0) {}
     public android.net.wifi.MloLink getAffiliatedMloLink(int p0) { return null; }
-    public java.util.List getAffiliatedMloLinks() { return (huskProps.get("AffiliatedMloLinks") != null ? (java.util.List) huskProps.get("AffiliatedMloLinks") : new java.util.ArrayList()); }
-    public android.net.MacAddress getApMldMacAddress() { return (android.net.MacAddress) huskProps.get("ApMldMacAddress"); }
-    public int getApMloLinkId() { return (huskProps.get("ApMloLinkId") instanceof Integer ? (Integer) huskProps.get("ApMloLinkId") : 0); }
-    public long getApplicableRedactions() { return (huskProps.get("ApplicableRedactions") instanceof Long ? (Long) huskProps.get("ApplicableRedactions") : 0L); }
-    public java.util.List getAssociatedMloLinks() { return (huskProps.get("AssociatedMloLinks") != null ? (java.util.List) huskProps.get("AssociatedMloLinks") : new java.util.ArrayList()); }
-    public java.lang.String getBSSID() { return (java.lang.String) huskProps.get("BSSID"); }
-    public int getCurrentSecurityType() { return (huskProps.get("CurrentSecurityType") instanceof Integer ? (Integer) huskProps.get("CurrentSecurityType") : 0); }
-    public int getFrequency() { return (huskProps.get("Frequency") instanceof Integer ? (Integer) huskProps.get("Frequency") : 0); }
-    public boolean getHiddenSSID() { return (huskProps.get("HiddenSSID") instanceof Boolean ? (Boolean) huskProps.get("HiddenSSID") : false); }
-    public java.util.List getInformationElements() { return (huskProps.get("InformationElements") != null ? (java.util.List) huskProps.get("InformationElements") : new java.util.ArrayList()); }
-    public int getIpAddress() { return (huskProps.get("IpAddress") instanceof Integer ? (Integer) huskProps.get("IpAddress") : 0); }
-    public long getLastRssiUpdateMillis() { return (huskProps.get("LastRssiUpdateMillis") instanceof Long ? (Long) huskProps.get("LastRssiUpdateMillis") : 0L); }
-    public int getLinkSpeed() { return (huskProps.get("LinkSpeed") instanceof Integer ? (Integer) huskProps.get("LinkSpeed") : 0); }
-    public double getLostTxPacketsPerSecond() { return (huskProps.get("LostTxPacketsPerSecond") instanceof Double ? (Double) huskProps.get("LostTxPacketsPerSecond") : 0d); }
-    public java.lang.String getMacAddress() { return (java.lang.String) huskProps.get("MacAddress"); }
-    public int getMaxSupportedRxLinkSpeedMbps() { return (huskProps.get("MaxSupportedRxLinkSpeedMbps") instanceof Integer ? (Integer) huskProps.get("MaxSupportedRxLinkSpeedMbps") : 0); }
-    public int getMaxSupportedTxLinkSpeedMbps() { return (huskProps.get("MaxSupportedTxLinkSpeedMbps") instanceof Integer ? (Integer) huskProps.get("MaxSupportedTxLinkSpeedMbps") : 0); }
-    public boolean getMeteredHint() { return (huskProps.get("MeteredHint") instanceof Boolean ? (Boolean) huskProps.get("MeteredHint") : false); }
-    public int getNetworkId() { return (huskProps.get("NetworkId") instanceof Integer ? (Integer) huskProps.get("NetworkId") : 0); }
-    public java.lang.String getNetworkKey() { return (java.lang.String) huskProps.get("NetworkKey"); }
-    public java.lang.String getPasspointFqdn() { return (java.lang.String) huskProps.get("PasspointFqdn"); }
-    public java.lang.String getPasspointProviderFriendlyName() { return (java.lang.String) huskProps.get("PasspointProviderFriendlyName"); }
-    public java.lang.String getPasspointUniqueId() { return (java.lang.String) huskProps.get("PasspointUniqueId"); }
-    public java.lang.String getRequestingPackageName() { return (java.lang.String) huskProps.get("RequestingPackageName"); }
-    public double getRetriedTxPacketsPerSecond() { return (huskProps.get("RetriedTxPacketsPerSecond") instanceof Double ? (Double) huskProps.get("RetriedTxPacketsPerSecond") : 0d); }
-    public int getRssi() { return (huskProps.get("Rssi") instanceof Integer ? (Integer) huskProps.get("Rssi") : 0); }
-    public int getRxLinkSpeedMbps() { return (huskProps.get("RxLinkSpeedMbps") instanceof Integer ? (Integer) huskProps.get("RxLinkSpeedMbps") : 0); }
-    public java.lang.String getSSID() { return (java.lang.String) huskProps.get("SSID"); }
-    public int getScore() { return (huskProps.get("Score") instanceof Integer ? (Integer) huskProps.get("Score") : 0); }
-    public int getSubscriptionId() { return (huskProps.get("SubscriptionId") instanceof Integer ? (Integer) huskProps.get("SubscriptionId") : 0); }
-    public double getSuccessfulRxPacketsPerSecond() { return (huskProps.get("SuccessfulRxPacketsPerSecond") instanceof Double ? (Double) huskProps.get("SuccessfulRxPacketsPerSecond") : 0d); }
-    public double getSuccessfulTxPacketsPerSecond() { return (huskProps.get("SuccessfulTxPacketsPerSecond") instanceof Double ? (Double) huskProps.get("SuccessfulTxPacketsPerSecond") : 0d); }
-    public android.net.wifi.SupplicantState getSupplicantState() { return (android.net.wifi.SupplicantState) huskProps.get("SupplicantState"); }
-    public int getTxLinkSpeedMbps() { return (huskProps.get("TxLinkSpeedMbps") instanceof Integer ? (Integer) huskProps.get("TxLinkSpeedMbps") : 0); }
-    public java.util.List getVendorData() { return (huskProps.get("VendorData") != null ? (java.util.List) huskProps.get("VendorData") : new java.util.ArrayList()); }
-    public android.net.wifi.WifiSsid getWifiSsid() { return (android.net.wifi.WifiSsid) huskProps.get("WifiSsid"); }
-    public int getWifiStandard() { return (huskProps.get("WifiStandard") instanceof Integer ? (Integer) huskProps.get("WifiStandard") : 0); }
+    public java.util.List getAffiliatedMloLinks() { return (appleDroidProps.get("AffiliatedMloLinks") != null ? (java.util.List) appleDroidProps.get("AffiliatedMloLinks") : new java.util.ArrayList()); }
+    public android.net.MacAddress getApMldMacAddress() { return (android.net.MacAddress) appleDroidProps.get("ApMldMacAddress"); }
+    public int getApMloLinkId() { return (appleDroidProps.get("ApMloLinkId") instanceof Integer ? (Integer) appleDroidProps.get("ApMloLinkId") : 0); }
+    public long getApplicableRedactions() { return (appleDroidProps.get("ApplicableRedactions") instanceof Long ? (Long) appleDroidProps.get("ApplicableRedactions") : 0L); }
+    public java.util.List getAssociatedMloLinks() { return (appleDroidProps.get("AssociatedMloLinks") != null ? (java.util.List) appleDroidProps.get("AssociatedMloLinks") : new java.util.ArrayList()); }
+    public java.lang.String getBSSID() { return (java.lang.String) appleDroidProps.get("BSSID"); }
+    public int getCurrentSecurityType() { return (appleDroidProps.get("CurrentSecurityType") instanceof Integer ? (Integer) appleDroidProps.get("CurrentSecurityType") : 0); }
+    public int getFrequency() { return (appleDroidProps.get("Frequency") instanceof Integer ? (Integer) appleDroidProps.get("Frequency") : 0); }
+    public boolean getHiddenSSID() { return (appleDroidProps.get("HiddenSSID") instanceof Boolean ? (Boolean) appleDroidProps.get("HiddenSSID") : false); }
+    public java.util.List getInformationElements() { return (appleDroidProps.get("InformationElements") != null ? (java.util.List) appleDroidProps.get("InformationElements") : new java.util.ArrayList()); }
+    public int getIpAddress() { return (appleDroidProps.get("IpAddress") instanceof Integer ? (Integer) appleDroidProps.get("IpAddress") : 0); }
+    public long getLastRssiUpdateMillis() { return (appleDroidProps.get("LastRssiUpdateMillis") instanceof Long ? (Long) appleDroidProps.get("LastRssiUpdateMillis") : 0L); }
+    public int getLinkSpeed() { return (appleDroidProps.get("LinkSpeed") instanceof Integer ? (Integer) appleDroidProps.get("LinkSpeed") : 0); }
+    public double getLostTxPacketsPerSecond() { return (appleDroidProps.get("LostTxPacketsPerSecond") instanceof Double ? (Double) appleDroidProps.get("LostTxPacketsPerSecond") : 0d); }
+    public java.lang.String getMacAddress() { return (java.lang.String) appleDroidProps.get("MacAddress"); }
+    public int getMaxSupportedRxLinkSpeedMbps() { return (appleDroidProps.get("MaxSupportedRxLinkSpeedMbps") instanceof Integer ? (Integer) appleDroidProps.get("MaxSupportedRxLinkSpeedMbps") : 0); }
+    public int getMaxSupportedTxLinkSpeedMbps() { return (appleDroidProps.get("MaxSupportedTxLinkSpeedMbps") instanceof Integer ? (Integer) appleDroidProps.get("MaxSupportedTxLinkSpeedMbps") : 0); }
+    public boolean getMeteredHint() { return (appleDroidProps.get("MeteredHint") instanceof Boolean ? (Boolean) appleDroidProps.get("MeteredHint") : false); }
+    public int getNetworkId() { return (appleDroidProps.get("NetworkId") instanceof Integer ? (Integer) appleDroidProps.get("NetworkId") : 0); }
+    public java.lang.String getNetworkKey() { return (java.lang.String) appleDroidProps.get("NetworkKey"); }
+    public java.lang.String getPasspointFqdn() { return (java.lang.String) appleDroidProps.get("PasspointFqdn"); }
+    public java.lang.String getPasspointProviderFriendlyName() { return (java.lang.String) appleDroidProps.get("PasspointProviderFriendlyName"); }
+    public java.lang.String getPasspointUniqueId() { return (java.lang.String) appleDroidProps.get("PasspointUniqueId"); }
+    public java.lang.String getRequestingPackageName() { return (java.lang.String) appleDroidProps.get("RequestingPackageName"); }
+    public double getRetriedTxPacketsPerSecond() { return (appleDroidProps.get("RetriedTxPacketsPerSecond") instanceof Double ? (Double) appleDroidProps.get("RetriedTxPacketsPerSecond") : 0d); }
+    public int getRssi() { return (appleDroidProps.get("Rssi") instanceof Integer ? (Integer) appleDroidProps.get("Rssi") : 0); }
+    public int getRxLinkSpeedMbps() { return (appleDroidProps.get("RxLinkSpeedMbps") instanceof Integer ? (Integer) appleDroidProps.get("RxLinkSpeedMbps") : 0); }
+    public java.lang.String getSSID() { return (java.lang.String) appleDroidProps.get("SSID"); }
+    public int getScore() { return (appleDroidProps.get("Score") instanceof Integer ? (Integer) appleDroidProps.get("Score") : 0); }
+    public int getSubscriptionId() { return (appleDroidProps.get("SubscriptionId") instanceof Integer ? (Integer) appleDroidProps.get("SubscriptionId") : 0); }
+    public double getSuccessfulRxPacketsPerSecond() { return (appleDroidProps.get("SuccessfulRxPacketsPerSecond") instanceof Double ? (Double) appleDroidProps.get("SuccessfulRxPacketsPerSecond") : 0d); }
+    public double getSuccessfulTxPacketsPerSecond() { return (appleDroidProps.get("SuccessfulTxPacketsPerSecond") instanceof Double ? (Double) appleDroidProps.get("SuccessfulTxPacketsPerSecond") : 0d); }
+    public android.net.wifi.SupplicantState getSupplicantState() { return (android.net.wifi.SupplicantState) appleDroidProps.get("SupplicantState"); }
+    public int getTxLinkSpeedMbps() { return (appleDroidProps.get("TxLinkSpeedMbps") instanceof Integer ? (Integer) appleDroidProps.get("TxLinkSpeedMbps") : 0); }
+    public java.util.List getVendorData() { return (appleDroidProps.get("VendorData") != null ? (java.util.List) appleDroidProps.get("VendorData") : new java.util.ArrayList()); }
+    public android.net.wifi.WifiSsid getWifiSsid() { return (android.net.wifi.WifiSsid) appleDroidProps.get("WifiSsid"); }
+    public int getWifiStandard() { return (appleDroidProps.get("WifiStandard") instanceof Integer ? (Integer) appleDroidProps.get("WifiStandard") : 0); }
     public boolean hasRealMacAddress() { return false; }
-    public boolean is24GHz() { return (huskProps.get("24GHz") instanceof Boolean ? (Boolean) huskProps.get("24GHz") : false); }
-    public boolean is5GHz() { return (huskProps.get("5GHz") instanceof Boolean ? (Boolean) huskProps.get("5GHz") : false); }
-    public boolean is6GHz() { return (huskProps.get("6GHz") instanceof Boolean ? (Boolean) huskProps.get("6GHz") : false); }
-    public boolean isApTidToLinkMappingNegotiationSupported() { return (huskProps.get("ApTidToLinkMappingNegotiationSupported") instanceof Boolean ? (Boolean) huskProps.get("ApTidToLinkMappingNegotiationSupported") : false); }
-    public boolean isCarrierMerged() { return (huskProps.get("CarrierMerged") instanceof Boolean ? (Boolean) huskProps.get("CarrierMerged") : false); }
-    public boolean isEphemeral() { return (huskProps.get("Ephemeral") instanceof Boolean ? (Boolean) huskProps.get("Ephemeral") : false); }
-    public boolean isOemPaid() { return (huskProps.get("OemPaid") instanceof Boolean ? (Boolean) huskProps.get("OemPaid") : false); }
-    public boolean isOemPrivate() { return (huskProps.get("OemPrivate") instanceof Boolean ? (Boolean) huskProps.get("OemPrivate") : false); }
-    public boolean isOsuAp() { return (huskProps.get("OsuAp") instanceof Boolean ? (Boolean) huskProps.get("OsuAp") : false); }
-    public boolean isPasspointAp() { return (huskProps.get("PasspointAp") instanceof Boolean ? (Boolean) huskProps.get("PasspointAp") : false); }
-    public boolean isPrimary() { return (huskProps.get("Primary") instanceof Boolean ? (Boolean) huskProps.get("Primary") : false); }
-    public boolean isRestricted() { return (huskProps.get("Restricted") instanceof Boolean ? (Boolean) huskProps.get("Restricted") : false); }
-    public boolean isTrusted() { return (huskProps.get("Trusted") instanceof Boolean ? (Boolean) huskProps.get("Trusted") : false); }
-    public boolean isUsable() { return (huskProps.get("Usable") instanceof Boolean ? (Boolean) huskProps.get("Usable") : false); }
+    public boolean is24GHz() { return (appleDroidProps.get("24GHz") instanceof Boolean ? (Boolean) appleDroidProps.get("24GHz") : false); }
+    public boolean is5GHz() { return (appleDroidProps.get("5GHz") instanceof Boolean ? (Boolean) appleDroidProps.get("5GHz") : false); }
+    public boolean is6GHz() { return (appleDroidProps.get("6GHz") instanceof Boolean ? (Boolean) appleDroidProps.get("6GHz") : false); }
+    public boolean isApTidToLinkMappingNegotiationSupported() { return (appleDroidProps.get("ApTidToLinkMappingNegotiationSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("ApTidToLinkMappingNegotiationSupported") : false); }
+    public boolean isCarrierMerged() { return (appleDroidProps.get("CarrierMerged") instanceof Boolean ? (Boolean) appleDroidProps.get("CarrierMerged") : false); }
+    public boolean isEphemeral() { return (appleDroidProps.get("Ephemeral") instanceof Boolean ? (Boolean) appleDroidProps.get("Ephemeral") : false); }
+    public boolean isOemPaid() { return (appleDroidProps.get("OemPaid") instanceof Boolean ? (Boolean) appleDroidProps.get("OemPaid") : false); }
+    public boolean isOemPrivate() { return (appleDroidProps.get("OemPrivate") instanceof Boolean ? (Boolean) appleDroidProps.get("OemPrivate") : false); }
+    public boolean isOsuAp() { return (appleDroidProps.get("OsuAp") instanceof Boolean ? (Boolean) appleDroidProps.get("OsuAp") : false); }
+    public boolean isPasspointAp() { return (appleDroidProps.get("PasspointAp") instanceof Boolean ? (Boolean) appleDroidProps.get("PasspointAp") : false); }
+    public boolean isPrimary() { return (appleDroidProps.get("Primary") instanceof Boolean ? (Boolean) appleDroidProps.get("Primary") : false); }
+    public boolean isRestricted() { return (appleDroidProps.get("Restricted") instanceof Boolean ? (Boolean) appleDroidProps.get("Restricted") : false); }
+    public boolean isTrusted() { return (appleDroidProps.get("Trusted") instanceof Boolean ? (Boolean) appleDroidProps.get("Trusted") : false); }
+    public boolean isUsable() { return (appleDroidProps.get("Usable") instanceof Boolean ? (Boolean) appleDroidProps.get("Usable") : false); }
     public android.net.wifi.WifiInfo makeCopy(long p0) { return this; }
     public void reset() {}
     public void resetMultiLinkInfo() {}
-    public void setAffiliatedMloLinks(java.util.List p0) { huskProps.put("AffiliatedMloLinks", p0); }
-    public void setApMldMacAddress(android.net.MacAddress p0) { huskProps.put("ApMldMacAddress", p0); }
-    public void setApMloLinkId(int p0) { huskProps.put("ApMloLinkId", Integer.valueOf(p0)); }
-    public void setBSSID(java.lang.String p0) { huskProps.put("BSSID", p0); }
-    public void setCarrierMerged(boolean p0) { huskProps.put("CarrierMerged", Boolean.valueOf(p0)); }
-    public void setCurrentSecurityType(int p0) { huskProps.put("CurrentSecurityType", Integer.valueOf(p0)); }
-    public void setEphemeral(boolean p0) { huskProps.put("Ephemeral", Boolean.valueOf(p0)); }
-    public void setFQDN(java.lang.String p0) { huskProps.put("FQDN", p0); }
-    public void setFrequency(int p0) { huskProps.put("Frequency", Integer.valueOf(p0)); }
-    public void setHiddenSSID(boolean p0) { huskProps.put("HiddenSSID", Boolean.valueOf(p0)); }
-    public void setInetAddress(java.net.InetAddress p0) { huskProps.put("InetAddress", p0); }
-    public void setInformationElements(java.util.List p0) { huskProps.put("InformationElements", p0); }
-    public void setIsPrimary(boolean p0) { huskProps.put("IsPrimary", Boolean.valueOf(p0)); }
-    public void setLinkSpeed(int p0) { huskProps.put("LinkSpeed", Integer.valueOf(p0)); }
-    public void setLostTxPacketsPerSecond(double p0) { huskProps.put("LostTxPacketsPerSecond", Double.valueOf(p0)); }
-    public void setMacAddress(java.lang.String p0) { huskProps.put("MacAddress", p0); }
-    public void setMaxSupportedRxLinkSpeedMbps(int p0) { huskProps.put("MaxSupportedRxLinkSpeedMbps", Integer.valueOf(p0)); }
-    public void setMaxSupportedTxLinkSpeedMbps(int p0) { huskProps.put("MaxSupportedTxLinkSpeedMbps", Integer.valueOf(p0)); }
-    public void setMeteredHint(boolean p0) { huskProps.put("MeteredHint", Boolean.valueOf(p0)); }
-    public void setNetworkId(int p0) { huskProps.put("NetworkId", Integer.valueOf(p0)); }
-    public void setNetworkKey(java.lang.String p0) { huskProps.put("NetworkKey", p0); }
-    public void setOemPaid(boolean p0) { huskProps.put("OemPaid", Boolean.valueOf(p0)); }
-    public void setOemPrivate(boolean p0) { huskProps.put("OemPrivate", Boolean.valueOf(p0)); }
-    public void setOsuAp(boolean p0) { huskProps.put("OsuAp", Boolean.valueOf(p0)); }
-    public void setPasspointUniqueId(java.lang.String p0) { huskProps.put("PasspointUniqueId", p0); }
-    public void setProviderFriendlyName(java.lang.String p0) { huskProps.put("ProviderFriendlyName", p0); }
-    public void setRequestingPackageName(java.lang.String p0) { huskProps.put("RequestingPackageName", p0); }
-    public void setRestricted(boolean p0) { huskProps.put("Restricted", Boolean.valueOf(p0)); }
-    public void setRetriedTxPacketsRate(double p0) { huskProps.put("RetriedTxPacketsRate", Double.valueOf(p0)); }
-    public void setRssi(int p0) { huskProps.put("Rssi", Integer.valueOf(p0)); }
-    public void setRxLinkSpeedMbps(int p0) { huskProps.put("RxLinkSpeedMbps", Integer.valueOf(p0)); }
-    public void setSSID(android.net.wifi.WifiSsid p0) { huskProps.put("SSID", p0); }
-    public void setScore(int p0) { huskProps.put("Score", Integer.valueOf(p0)); }
-    public void setSubscriptionId(int p0) { huskProps.put("SubscriptionId", Integer.valueOf(p0)); }
-    public void setSuccessfulRxPacketsPerSecond(double p0) { huskProps.put("SuccessfulRxPacketsPerSecond", Double.valueOf(p0)); }
-    public void setSuccessfulTxPacketsPerSecond(double p0) { huskProps.put("SuccessfulTxPacketsPerSecond", Double.valueOf(p0)); }
-    public void setSupplicantState(android.net.wifi.SupplicantState p0) { huskProps.put("SupplicantState", p0); }
-    public void setTrusted(boolean p0) { huskProps.put("Trusted", Boolean.valueOf(p0)); }
-    public void setTxLinkSpeedMbps(int p0) { huskProps.put("TxLinkSpeedMbps", Integer.valueOf(p0)); }
-    public void setUsable(boolean p0) { huskProps.put("Usable", Boolean.valueOf(p0)); }
-    public void setVendorData(java.util.List p0) { huskProps.put("VendorData", p0); }
-    public void setWifiStandard(int p0) { huskProps.put("WifiStandard", Integer.valueOf(p0)); }
+    public void setAffiliatedMloLinks(java.util.List p0) { appleDroidProps.put("AffiliatedMloLinks", p0); }
+    public void setApMldMacAddress(android.net.MacAddress p0) { appleDroidProps.put("ApMldMacAddress", p0); }
+    public void setApMloLinkId(int p0) { appleDroidProps.put("ApMloLinkId", Integer.valueOf(p0)); }
+    public void setBSSID(java.lang.String p0) { appleDroidProps.put("BSSID", p0); }
+    public void setCarrierMerged(boolean p0) { appleDroidProps.put("CarrierMerged", Boolean.valueOf(p0)); }
+    public void setCurrentSecurityType(int p0) { appleDroidProps.put("CurrentSecurityType", Integer.valueOf(p0)); }
+    public void setEphemeral(boolean p0) { appleDroidProps.put("Ephemeral", Boolean.valueOf(p0)); }
+    public void setFQDN(java.lang.String p0) { appleDroidProps.put("FQDN", p0); }
+    public void setFrequency(int p0) { appleDroidProps.put("Frequency", Integer.valueOf(p0)); }
+    public void setHiddenSSID(boolean p0) { appleDroidProps.put("HiddenSSID", Boolean.valueOf(p0)); }
+    public void setInetAddress(java.net.InetAddress p0) { appleDroidProps.put("InetAddress", p0); }
+    public void setInformationElements(java.util.List p0) { appleDroidProps.put("InformationElements", p0); }
+    public void setIsPrimary(boolean p0) { appleDroidProps.put("IsPrimary", Boolean.valueOf(p0)); }
+    public void setLinkSpeed(int p0) { appleDroidProps.put("LinkSpeed", Integer.valueOf(p0)); }
+    public void setLostTxPacketsPerSecond(double p0) { appleDroidProps.put("LostTxPacketsPerSecond", Double.valueOf(p0)); }
+    public void setMacAddress(java.lang.String p0) { appleDroidProps.put("MacAddress", p0); }
+    public void setMaxSupportedRxLinkSpeedMbps(int p0) { appleDroidProps.put("MaxSupportedRxLinkSpeedMbps", Integer.valueOf(p0)); }
+    public void setMaxSupportedTxLinkSpeedMbps(int p0) { appleDroidProps.put("MaxSupportedTxLinkSpeedMbps", Integer.valueOf(p0)); }
+    public void setMeteredHint(boolean p0) { appleDroidProps.put("MeteredHint", Boolean.valueOf(p0)); }
+    public void setNetworkId(int p0) { appleDroidProps.put("NetworkId", Integer.valueOf(p0)); }
+    public void setNetworkKey(java.lang.String p0) { appleDroidProps.put("NetworkKey", p0); }
+    public void setOemPaid(boolean p0) { appleDroidProps.put("OemPaid", Boolean.valueOf(p0)); }
+    public void setOemPrivate(boolean p0) { appleDroidProps.put("OemPrivate", Boolean.valueOf(p0)); }
+    public void setOsuAp(boolean p0) { appleDroidProps.put("OsuAp", Boolean.valueOf(p0)); }
+    public void setPasspointUniqueId(java.lang.String p0) { appleDroidProps.put("PasspointUniqueId", p0); }
+    public void setProviderFriendlyName(java.lang.String p0) { appleDroidProps.put("ProviderFriendlyName", p0); }
+    public void setRequestingPackageName(java.lang.String p0) { appleDroidProps.put("RequestingPackageName", p0); }
+    public void setRestricted(boolean p0) { appleDroidProps.put("Restricted", Boolean.valueOf(p0)); }
+    public void setRetriedTxPacketsRate(double p0) { appleDroidProps.put("RetriedTxPacketsRate", Double.valueOf(p0)); }
+    public void setRssi(int p0) { appleDroidProps.put("Rssi", Integer.valueOf(p0)); }
+    public void setRxLinkSpeedMbps(int p0) { appleDroidProps.put("RxLinkSpeedMbps", Integer.valueOf(p0)); }
+    public void setSSID(android.net.wifi.WifiSsid p0) { appleDroidProps.put("SSID", p0); }
+    public void setScore(int p0) { appleDroidProps.put("Score", Integer.valueOf(p0)); }
+    public void setSubscriptionId(int p0) { appleDroidProps.put("SubscriptionId", Integer.valueOf(p0)); }
+    public void setSuccessfulRxPacketsPerSecond(double p0) { appleDroidProps.put("SuccessfulRxPacketsPerSecond", Double.valueOf(p0)); }
+    public void setSuccessfulTxPacketsPerSecond(double p0) { appleDroidProps.put("SuccessfulTxPacketsPerSecond", Double.valueOf(p0)); }
+    public void setSupplicantState(android.net.wifi.SupplicantState p0) { appleDroidProps.put("SupplicantState", p0); }
+    public void setTrusted(boolean p0) { appleDroidProps.put("Trusted", Boolean.valueOf(p0)); }
+    public void setTxLinkSpeedMbps(int p0) { appleDroidProps.put("TxLinkSpeedMbps", Integer.valueOf(p0)); }
+    public void setUsable(boolean p0) { appleDroidProps.put("Usable", Boolean.valueOf(p0)); }
+    public void setVendorData(java.util.List p0) { appleDroidProps.put("VendorData", p0); }
+    public void setWifiStandard(int p0) { appleDroidProps.put("WifiStandard", Integer.valueOf(p0)); }
     public boolean updateMloLinkStaAddress(int p0, android.net.MacAddress p1) { return false; }
     public boolean updateMloLinkState(int p0, int p1) { return false; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.net.wifi.WifiInfo build() { android.net.wifi.WifiInfo x = new android.net.wifi.WifiInfo(); x.huskProps.putAll(huskProps); return x; }
+        public android.net.wifi.WifiInfo build() { android.net.wifi.WifiInfo x = new android.net.wifi.WifiInfo(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.net.wifi.WifiInfo.Builder enableApTidToLinkMappingNegotiationSupport(boolean p0) { return this; }
-        public android.net.wifi.WifiInfo.Builder setAffiliatedMloLinks(java.util.List p0) { huskProps.put("AffiliatedMloLinks", p0); return this; }
-        public android.net.wifi.WifiInfo.Builder setApMldMacAddress(android.net.MacAddress p0) { huskProps.put("ApMldMacAddress", p0); return this; }
-        public android.net.wifi.WifiInfo.Builder setApMloLinkId(int p0) { huskProps.put("ApMloLinkId", Integer.valueOf(p0)); return this; }
-        public android.net.wifi.WifiInfo.Builder setBssid(java.lang.String p0) { huskProps.put("Bssid", p0); return this; }
-        public android.net.wifi.WifiInfo.Builder setCurrentSecurityType(int p0) { huskProps.put("CurrentSecurityType", Integer.valueOf(p0)); return this; }
-        public android.net.wifi.WifiInfo.Builder setNetworkId(int p0) { huskProps.put("NetworkId", Integer.valueOf(p0)); return this; }
-        public android.net.wifi.WifiInfo.Builder setRssi(int p0) { huskProps.put("Rssi", Integer.valueOf(p0)); return this; }
-        public android.net.wifi.WifiInfo.Builder setSsid(byte[] p0) { huskProps.put("Ssid", p0); return this; }
-        public android.net.wifi.WifiInfo.Builder setSubscriptionId(int p0) { huskProps.put("SubscriptionId", Integer.valueOf(p0)); return this; }
+        public android.net.wifi.WifiInfo.Builder setAffiliatedMloLinks(java.util.List p0) { appleDroidProps.put("AffiliatedMloLinks", p0); return this; }
+        public android.net.wifi.WifiInfo.Builder setApMldMacAddress(android.net.MacAddress p0) { appleDroidProps.put("ApMldMacAddress", p0); return this; }
+        public android.net.wifi.WifiInfo.Builder setApMloLinkId(int p0) { appleDroidProps.put("ApMloLinkId", Integer.valueOf(p0)); return this; }
+        public android.net.wifi.WifiInfo.Builder setBssid(java.lang.String p0) { appleDroidProps.put("Bssid", p0); return this; }
+        public android.net.wifi.WifiInfo.Builder setCurrentSecurityType(int p0) { appleDroidProps.put("CurrentSecurityType", Integer.valueOf(p0)); return this; }
+        public android.net.wifi.WifiInfo.Builder setNetworkId(int p0) { appleDroidProps.put("NetworkId", Integer.valueOf(p0)); return this; }
+        public android.net.wifi.WifiInfo.Builder setRssi(int p0) { appleDroidProps.put("Rssi", Integer.valueOf(p0)); return this; }
+        public android.net.wifi.WifiInfo.Builder setSsid(byte[] p0) { appleDroidProps.put("Ssid", p0); return this; }
+        public android.net.wifi.WifiInfo.Builder setSubscriptionId(int p0) { appleDroidProps.put("SubscriptionId", Integer.valueOf(p0)); return this; }
     }
 }

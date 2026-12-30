@@ -3,28 +3,28 @@ package android.widget;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class ActionMenuView extends android.widget.LinearLayout {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public ActionMenuView(android.content.Context p0) { super(p0); }
     public ActionMenuView(android.content.Context p0, android.util.AttributeSet p1) { super(p0, p1); }
     public void dismissPopupMenus() {}
     public boolean dispatchPopulateAccessibilityEventInternal(android.view.accessibility.AccessibilityEvent p0) { return false; }
     public android.widget.ActionMenuView.LayoutParams generateOverflowButtonLayoutParams() { return null; }
-    public android.view.Menu getMenu() { return (android.view.Menu) huskProps.get("Menu"); }
-    public android.graphics.drawable.Drawable getOverflowIcon() { return (android.graphics.drawable.Drawable) huskProps.get("OverflowIcon"); }
-    public int getPopupTheme() { return (huskProps.get("PopupTheme") instanceof Integer ? (Integer) huskProps.get("PopupTheme") : 0); }
-    public int getWindowAnimations() { return (huskProps.get("WindowAnimations") instanceof Integer ? (Integer) huskProps.get("WindowAnimations") : 0); }
+    public android.view.Menu getMenu() { return (android.view.Menu) appleDroidProps.get("Menu"); }
+    public android.graphics.drawable.Drawable getOverflowIcon() { return (android.graphics.drawable.Drawable) appleDroidProps.get("OverflowIcon"); }
+    public int getPopupTheme() { return (appleDroidProps.get("PopupTheme") instanceof Integer ? (Integer) appleDroidProps.get("PopupTheme") : 0); }
+    public int getWindowAnimations() { return (appleDroidProps.get("WindowAnimations") instanceof Integer ? (Integer) appleDroidProps.get("WindowAnimations") : 0); }
     public boolean hideOverflowMenu() { return false; }
-    public boolean isOverflowMenuShowPending() { return (huskProps.get("OverflowMenuShowPending") instanceof Boolean ? (Boolean) huskProps.get("OverflowMenuShowPending") : false); }
-    public boolean isOverflowMenuShowing() { return (huskProps.get("OverflowMenuShowing") instanceof Boolean ? (Boolean) huskProps.get("OverflowMenuShowing") : false); }
-    public boolean isOverflowReserved() { return (huskProps.get("OverflowReserved") instanceof Boolean ? (Boolean) huskProps.get("OverflowReserved") : false); }
+    public boolean isOverflowMenuShowPending() { return (appleDroidProps.get("OverflowMenuShowPending") instanceof Boolean ? (Boolean) appleDroidProps.get("OverflowMenuShowPending") : false); }
+    public boolean isOverflowMenuShowing() { return (appleDroidProps.get("OverflowMenuShowing") instanceof Boolean ? (Boolean) appleDroidProps.get("OverflowMenuShowing") : false); }
+    public boolean isOverflowReserved() { return (appleDroidProps.get("OverflowReserved") instanceof Boolean ? (Boolean) appleDroidProps.get("OverflowReserved") : false); }
     public void onConfigurationChanged(android.content.res.Configuration p0) {}
     public void onDetachedFromWindow() {}
-    public void setExpandedActionViewsExclusive(boolean p0) { huskProps.put("ExpandedActionViewsExclusive", Boolean.valueOf(p0)); }
-    public void setOnMenuItemClickListener(android.widget.ActionMenuView.OnMenuItemClickListener p0) { huskProps.put("OnMenuItemClickListener", p0); }
-    public void setOverflowIcon(android.graphics.drawable.Drawable p0) { huskProps.put("OverflowIcon", p0); }
-    public void setOverflowReserved(boolean p0) { huskProps.put("OverflowReserved", Boolean.valueOf(p0)); }
-    public void setPopupTheme(int p0) { huskProps.put("PopupTheme", Integer.valueOf(p0)); }
-    public void setPresenter(android.widget.ActionMenuPresenter p0) { huskProps.put("Presenter", p0); }
+    public void setExpandedActionViewsExclusive(boolean p0) { appleDroidProps.put("ExpandedActionViewsExclusive", Boolean.valueOf(p0)); }
+    public void setOnMenuItemClickListener(android.widget.ActionMenuView.OnMenuItemClickListener p0) { appleDroidProps.put("OnMenuItemClickListener", p0); }
+    public void setOverflowIcon(android.graphics.drawable.Drawable p0) { appleDroidProps.put("OverflowIcon", p0); }
+    public void setOverflowReserved(boolean p0) { appleDroidProps.put("OverflowReserved", Boolean.valueOf(p0)); }
+    public void setPopupTheme(int p0) { appleDroidProps.put("PopupTheme", Integer.valueOf(p0)); }
+    public void setPresenter(android.widget.ActionMenuPresenter p0) { appleDroidProps.put("Presenter", p0); }
     public boolean showOverflowMenu() { return false; }
     ActionMenuView() { this((android.content.Context) null); }
     public interface ActionMenuChildView {
@@ -32,7 +32,7 @@ public class ActionMenuView extends android.widget.LinearLayout {
         boolean needsDividerBefore();
     }
     public static class LayoutParams extends android.widget.LinearLayout.LayoutParams {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public int cellsUsed;
         public boolean expandable;
         public boolean expanded;

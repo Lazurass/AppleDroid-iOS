@@ -3,13 +3,13 @@ package android.os;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PerformanceHintManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static android.os.PerformanceHintManager create() { return new PerformanceHintManager(); }
     public android.os.PerformanceHintManager.Session createHintSession(int[] p0, long p1) { return null; }
-    public long getPreferredUpdateRateNanos() { return (huskProps.get("PreferredUpdateRateNanos") instanceof Long ? (Long) huskProps.get("PreferredUpdateRateNanos") : 0L); }
+    public long getPreferredUpdateRateNanos() { return (appleDroidProps.get("PreferredUpdateRateNanos") instanceof Long ? (Long) appleDroidProps.get("PreferredUpdateRateNanos") : 0L); }
     protected PerformanceHintManager() {}
     public static class Session implements java.io.Closeable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int CPU_LOAD_DOWN = 1;
         public static final int CPU_LOAD_RESET = 2;
         public static final int CPU_LOAD_RESUME = 3;
@@ -21,12 +21,12 @@ public final class PerformanceHintManager {
         public Session(long p0) {}
         public void close() {}
         protected void finalize() {}
-        public int[] getThreadIds() { return (int[]) huskProps.get("ThreadIds"); }
+        public int[] getThreadIds() { return (int[]) appleDroidProps.get("ThreadIds"); }
         public void reportActualWorkDuration(long p0) {}
         public void reportActualWorkDuration(android.os.WorkDuration p0) {}
         public void sendHint(int p0) {}
-        public void setPreferPowerEfficiency(boolean p0) { huskProps.put("PreferPowerEfficiency", Boolean.valueOf(p0)); }
-        public void setThreads(int[] p0) { huskProps.put("Threads", p0); }
+        public void setPreferPowerEfficiency(boolean p0) { appleDroidProps.put("PreferPowerEfficiency", Boolean.valueOf(p0)); }
+        public void setThreads(int[] p0) { appleDroidProps.put("Threads", p0); }
         public void updateTargetWorkDuration(long p0) {}
         Session() { this((long) 0L); }
     }

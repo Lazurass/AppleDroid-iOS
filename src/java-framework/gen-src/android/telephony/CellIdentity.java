@@ -3,8 +3,8 @@ package android.telephony;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class CellIdentity implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(CellIdentity.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(CellIdentity.class);
     public static final int INVALID_CHANNEL_NUMBER = 2147483647;
     public static final int MCC_LENGTH = 3;
     public static final int MNC_MAX_LENGTH = 3;
@@ -24,19 +24,19 @@ public abstract class CellIdentity implements android.os.Parcelable {
     public static boolean isValidPlmn(java.lang.String p0) { return false; }
     public abstract android.telephony.CellLocation asCellLocation();
     public int describeContents() { return 0; }
-    public int getChannelNumber() { return (huskProps.get("ChannelNumber") instanceof Integer ? (Integer) huskProps.get("ChannelNumber") : 0); }
-    public java.lang.String getGlobalCellId() { return (java.lang.String) huskProps.get("GlobalCellId"); }
-    public java.lang.String getMccString() { return (java.lang.String) huskProps.get("MccString"); }
-    public java.lang.String getMncString() { return (java.lang.String) huskProps.get("MncString"); }
-    public java.lang.CharSequence getOperatorAlphaLong() { return (java.lang.CharSequence) huskProps.get("OperatorAlphaLong"); }
-    public java.lang.CharSequence getOperatorAlphaShort() { return (java.lang.CharSequence) huskProps.get("OperatorAlphaShort"); }
-    public java.lang.String getPlmn() { return (java.lang.String) huskProps.get("Plmn"); }
-    public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
+    public int getChannelNumber() { return (appleDroidProps.get("ChannelNumber") instanceof Integer ? (Integer) appleDroidProps.get("ChannelNumber") : 0); }
+    public java.lang.String getGlobalCellId() { return (java.lang.String) appleDroidProps.get("GlobalCellId"); }
+    public java.lang.String getMccString() { return (java.lang.String) appleDroidProps.get("MccString"); }
+    public java.lang.String getMncString() { return (java.lang.String) appleDroidProps.get("MncString"); }
+    public java.lang.CharSequence getOperatorAlphaLong() { return (java.lang.CharSequence) appleDroidProps.get("OperatorAlphaLong"); }
+    public java.lang.CharSequence getOperatorAlphaShort() { return (java.lang.CharSequence) appleDroidProps.get("OperatorAlphaShort"); }
+    public java.lang.String getPlmn() { return (java.lang.String) appleDroidProps.get("Plmn"); }
+    public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
     public boolean isSameCell(android.telephony.CellIdentity p0) { return false; }
     protected void log(java.lang.String p0) {}
     public abstract android.telephony.CellIdentity sanitizeLocationInfo();
-    public void setOperatorAlphaLong(java.lang.String p0) { huskProps.put("OperatorAlphaLong", p0); }
-    public void setOperatorAlphaShort(java.lang.String p0) { huskProps.put("OperatorAlphaShort", p0); }
+    public void setOperatorAlphaLong(java.lang.String p0) { appleDroidProps.put("OperatorAlphaLong", p0); }
+    public void setOperatorAlphaShort(java.lang.String p0) { appleDroidProps.put("OperatorAlphaShort", p0); }
     protected abstract void updateGlobalCellId();
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     CellIdentity() { this((java.lang.String) null, (int) 0, (android.os.Parcel) null); }

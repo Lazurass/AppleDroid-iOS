@@ -3,11 +3,11 @@ package android.renderscript;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ScriptIntrinsic3DLUT extends android.renderscript.ScriptIntrinsic {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static android.renderscript.ScriptIntrinsic3DLUT create(android.renderscript.RenderScript p0, android.renderscript.Element p1) { return new ScriptIntrinsic3DLUT(); }
     public void forEach(android.renderscript.Allocation p0, android.renderscript.Allocation p1) {}
     public void forEach(android.renderscript.Allocation p0, android.renderscript.Allocation p1, android.renderscript.Script.LaunchOptions p2) {}
-    public android.renderscript.Script.KernelID getKernelID() { return (android.renderscript.Script.KernelID) huskProps.get("KernelID"); }
-    public void setLUT(android.renderscript.Allocation p0) { huskProps.put("LUT", p0); }
+    public android.renderscript.Script.KernelID getKernelID() { return (android.renderscript.Script.KernelID) appleDroidProps.get("KernelID"); }
+    public void setLUT(android.renderscript.Allocation p0) { appleDroidProps.put("LUT", p0); }
     protected ScriptIntrinsic3DLUT() { super(); }
 }

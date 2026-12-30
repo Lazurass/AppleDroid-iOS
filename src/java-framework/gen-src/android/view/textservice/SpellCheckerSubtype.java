@@ -3,8 +3,8 @@ package android.view.textservice;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SpellCheckerSubtype implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SpellCheckerSubtype.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SpellCheckerSubtype.class);
     public static final int SUBTYPE_ID_NONE = 0;
     public SpellCheckerSubtype(int p0, java.lang.String p1, java.lang.String p2) {}
     public SpellCheckerSubtype(int p0, java.lang.String p1, java.lang.String p2, java.lang.String p3, int p4) {}
@@ -12,12 +12,12 @@ public final class SpellCheckerSubtype implements android.os.Parcelable {
     public boolean containsExtraValueKey(java.lang.String p0) { return false; }
     public int describeContents() { return 0; }
     public java.lang.CharSequence getDisplayName(android.content.Context p0, java.lang.String p1, android.content.pm.ApplicationInfo p2) { return null; }
-    public java.lang.String getExtraValue() { return (java.lang.String) huskProps.get("ExtraValue"); }
+    public java.lang.String getExtraValue() { return (java.lang.String) appleDroidProps.get("ExtraValue"); }
     public java.lang.String getExtraValueOf(java.lang.String p0) { return null; }
-    public java.lang.String getLanguageTag() { return (java.lang.String) huskProps.get("LanguageTag"); }
-    public java.lang.String getLocale() { return (java.lang.String) huskProps.get("Locale"); }
-    public java.util.Locale getLocaleObject() { return (java.util.Locale) huskProps.get("LocaleObject"); }
-    public int getNameResId() { return (huskProps.get("NameResId") instanceof Integer ? (Integer) huskProps.get("NameResId") : 0); }
+    public java.lang.String getLanguageTag() { return (java.lang.String) appleDroidProps.get("LanguageTag"); }
+    public java.lang.String getLocale() { return (java.lang.String) appleDroidProps.get("Locale"); }
+    public java.util.Locale getLocaleObject() { return (java.util.Locale) appleDroidProps.get("LocaleObject"); }
+    public int getNameResId() { return (appleDroidProps.get("NameResId") instanceof Integer ? (Integer) appleDroidProps.get("NameResId") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     SpellCheckerSubtype() { this((int) 0, (java.lang.String) null, (java.lang.String) null); }
 }

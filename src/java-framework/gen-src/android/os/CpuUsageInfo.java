@@ -3,12 +3,12 @@ package android.os;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class CpuUsageInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(CpuUsageInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(CpuUsageInfo.class);
     public CpuUsageInfo(long p0, long p1) {}
     public int describeContents() { return 0; }
-    public long getActive() { return (huskProps.get("Active") instanceof Long ? (Long) huskProps.get("Active") : 0L); }
-    public long getTotal() { return (huskProps.get("Total") instanceof Long ? (Long) huskProps.get("Total") : 0L); }
+    public long getActive() { return (appleDroidProps.get("Active") instanceof Long ? (Long) appleDroidProps.get("Active") : 0L); }
+    public long getTotal() { return (appleDroidProps.get("Total") instanceof Long ? (Long) appleDroidProps.get("Total") : 0L); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     CpuUsageInfo() { this((long) 0L, (long) 0L); }
 }

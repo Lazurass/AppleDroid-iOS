@@ -3,8 +3,8 @@ package android.telephony;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class CellSignalStrengthWcdma extends android.telephony.CellSignalStrength implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(CellSignalStrengthWcdma.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(CellSignalStrengthWcdma.class);
     public static final java.lang.String LEVEL_CALCULATION_METHOD_RSCP = "rscp";
     public static final java.lang.String LEVEL_CALCULATION_METHOD_RSSI = "rssi";
     public CellSignalStrengthWcdma() { super(); }
@@ -13,14 +13,14 @@ public final class CellSignalStrengthWcdma extends android.telephony.CellSignalS
     public android.telephony.CellSignalStrengthWcdma copy() { return new android.telephony.CellSignalStrengthWcdma(); }
     protected void copyFrom(android.telephony.CellSignalStrengthWcdma p0) {}
     public int describeContents() { return 0; }
-    public int getAsuLevel() { return (huskProps.get("AsuLevel") instanceof Integer ? (Integer) huskProps.get("AsuLevel") : 0); }
-    public int getBitErrorRate() { return (huskProps.get("BitErrorRate") instanceof Integer ? (Integer) huskProps.get("BitErrorRate") : 0); }
-    public int getDbm() { return (huskProps.get("Dbm") instanceof Integer ? (Integer) huskProps.get("Dbm") : 0); }
-    public int getEcNo() { return (huskProps.get("EcNo") instanceof Integer ? (Integer) huskProps.get("EcNo") : 0); }
-    public int getLevel() { return (huskProps.get("Level") instanceof Integer ? (Integer) huskProps.get("Level") : 0); }
-    public int getRscp() { return (huskProps.get("Rscp") instanceof Integer ? (Integer) huskProps.get("Rscp") : 0); }
-    public int getRssi() { return (huskProps.get("Rssi") instanceof Integer ? (Integer) huskProps.get("Rssi") : 0); }
-    public boolean isValid() { return (huskProps.get("Valid") instanceof Boolean ? (Boolean) huskProps.get("Valid") : false); }
+    public int getAsuLevel() { return (appleDroidProps.get("AsuLevel") instanceof Integer ? (Integer) appleDroidProps.get("AsuLevel") : 0); }
+    public int getBitErrorRate() { return (appleDroidProps.get("BitErrorRate") instanceof Integer ? (Integer) appleDroidProps.get("BitErrorRate") : 0); }
+    public int getDbm() { return (appleDroidProps.get("Dbm") instanceof Integer ? (Integer) appleDroidProps.get("Dbm") : 0); }
+    public int getEcNo() { return (appleDroidProps.get("EcNo") instanceof Integer ? (Integer) appleDroidProps.get("EcNo") : 0); }
+    public int getLevel() { return (appleDroidProps.get("Level") instanceof Integer ? (Integer) appleDroidProps.get("Level") : 0); }
+    public int getRscp() { return (appleDroidProps.get("Rscp") instanceof Integer ? (Integer) appleDroidProps.get("Rscp") : 0); }
+    public int getRssi() { return (appleDroidProps.get("Rssi") instanceof Integer ? (Integer) appleDroidProps.get("Rssi") : 0); }
+    public boolean isValid() { return (appleDroidProps.get("Valid") instanceof Boolean ? (Boolean) appleDroidProps.get("Valid") : false); }
     public void setDefaultValues() {}
     public void updateLevel(android.os.PersistableBundle p0, android.telephony.ServiceState p1) {}
     public void writeToParcel(android.os.Parcel p0, int p1) {}

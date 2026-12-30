@@ -3,10 +3,10 @@ package android.security;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AttestedKeyPair {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public AttestedKeyPair(java.security.KeyPair p0, java.util.List p1) {}
     public AttestedKeyPair(java.security.KeyPair p0, java.security.cert.Certificate[] p1) {}
-    public java.util.List getAttestationRecord() { return (huskProps.get("AttestationRecord") != null ? (java.util.List) huskProps.get("AttestationRecord") : new java.util.ArrayList()); }
-    public java.security.KeyPair getKeyPair() { return (java.security.KeyPair) huskProps.get("KeyPair"); }
+    public java.util.List getAttestationRecord() { return (appleDroidProps.get("AttestationRecord") != null ? (java.util.List) appleDroidProps.get("AttestationRecord") : new java.util.ArrayList()); }
+    public java.security.KeyPair getKeyPair() { return (java.security.KeyPair) appleDroidProps.get("KeyPair"); }
     AttestedKeyPair() { this((java.security.KeyPair) null, (java.util.List) null); }
 }

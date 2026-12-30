@@ -3,8 +3,8 @@ package android.net.wifi.aware;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AwarePairingConfig implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AwarePairingConfig.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AwarePairingConfig.class);
     public static final int PAIRING_BOOTSTRAPPING_MAX = 512;
     public static final int PAIRING_BOOTSTRAPPING_NFC_READER = 256;
     public static final int PAIRING_BOOTSTRAPPING_NFC_TAG = 16;
@@ -19,21 +19,21 @@ public final class AwarePairingConfig implements android.os.Parcelable {
     public AwarePairingConfig(boolean p0, boolean p1, boolean p2, int p3, int p4) {}
     public boolean assertValid(android.net.wifi.aware.Characteristics p0) { return false; }
     public int describeContents() { return 0; }
-    public int getBootstrappingMethods() { return (huskProps.get("BootstrappingMethods") instanceof Integer ? (Integer) huskProps.get("BootstrappingMethods") : 0); }
-    public int getSupportedCipherSuites() { return (huskProps.get("SupportedCipherSuites") instanceof Integer ? (Integer) huskProps.get("SupportedCipherSuites") : 0); }
-    public boolean isPairingCacheEnabled() { return (huskProps.get("PairingCacheEnabled") instanceof Boolean ? (Boolean) huskProps.get("PairingCacheEnabled") : false); }
-    public boolean isPairingSetupEnabled() { return (huskProps.get("PairingSetupEnabled") instanceof Boolean ? (Boolean) huskProps.get("PairingSetupEnabled") : false); }
-    public boolean isPairingVerificationEnabled() { return (huskProps.get("PairingVerificationEnabled") instanceof Boolean ? (Boolean) huskProps.get("PairingVerificationEnabled") : false); }
+    public int getBootstrappingMethods() { return (appleDroidProps.get("BootstrappingMethods") instanceof Integer ? (Integer) appleDroidProps.get("BootstrappingMethods") : 0); }
+    public int getSupportedCipherSuites() { return (appleDroidProps.get("SupportedCipherSuites") instanceof Integer ? (Integer) appleDroidProps.get("SupportedCipherSuites") : 0); }
+    public boolean isPairingCacheEnabled() { return (appleDroidProps.get("PairingCacheEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("PairingCacheEnabled") : false); }
+    public boolean isPairingSetupEnabled() { return (appleDroidProps.get("PairingSetupEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("PairingSetupEnabled") : false); }
+    public boolean isPairingVerificationEnabled() { return (appleDroidProps.get("PairingVerificationEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("PairingVerificationEnabled") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     AwarePairingConfig() { this((android.os.Parcel) null); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.net.wifi.aware.AwarePairingConfig build() { android.net.wifi.aware.AwarePairingConfig x = new android.net.wifi.aware.AwarePairingConfig(); x.huskProps.putAll(huskProps); return x; }
-        public android.net.wifi.aware.AwarePairingConfig.Builder setBootstrappingMethods(int p0) { huskProps.put("BootstrappingMethods", Integer.valueOf(p0)); return this; }
-        public android.net.wifi.aware.AwarePairingConfig.Builder setPairingCacheEnabled(boolean p0) { huskProps.put("PairingCacheEnabled", Boolean.valueOf(p0)); return this; }
-        public android.net.wifi.aware.AwarePairingConfig.Builder setPairingSetupEnabled(boolean p0) { huskProps.put("PairingSetupEnabled", Boolean.valueOf(p0)); return this; }
-        public android.net.wifi.aware.AwarePairingConfig.Builder setPairingVerificationEnabled(boolean p0) { huskProps.put("PairingVerificationEnabled", Boolean.valueOf(p0)); return this; }
-        public android.net.wifi.aware.AwarePairingConfig.Builder setSupportedCipherSuites(int p0) { huskProps.put("SupportedCipherSuites", Integer.valueOf(p0)); return this; }
+        public android.net.wifi.aware.AwarePairingConfig build() { android.net.wifi.aware.AwarePairingConfig x = new android.net.wifi.aware.AwarePairingConfig(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.net.wifi.aware.AwarePairingConfig.Builder setBootstrappingMethods(int p0) { appleDroidProps.put("BootstrappingMethods", Integer.valueOf(p0)); return this; }
+        public android.net.wifi.aware.AwarePairingConfig.Builder setPairingCacheEnabled(boolean p0) { appleDroidProps.put("PairingCacheEnabled", Boolean.valueOf(p0)); return this; }
+        public android.net.wifi.aware.AwarePairingConfig.Builder setPairingSetupEnabled(boolean p0) { appleDroidProps.put("PairingSetupEnabled", Boolean.valueOf(p0)); return this; }
+        public android.net.wifi.aware.AwarePairingConfig.Builder setPairingVerificationEnabled(boolean p0) { appleDroidProps.put("PairingVerificationEnabled", Boolean.valueOf(p0)); return this; }
+        public android.net.wifi.aware.AwarePairingConfig.Builder setSupportedCipherSuites(int p0) { appleDroidProps.put("SupportedCipherSuites", Integer.valueOf(p0)); return this; }
     }
 }

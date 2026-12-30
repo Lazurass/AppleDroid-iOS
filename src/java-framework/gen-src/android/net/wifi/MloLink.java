@@ -3,8 +3,8 @@ package android.net.wifi;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class MloLink implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(MloLink.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(MloLink.class);
     public static final int INVALID_MLO_LINK_ID = -1;
     public static final int MAX_MLO_LINK_ID = 15;
     public static final int MIN_MLO_LINK_ID = 0;
@@ -22,31 +22,31 @@ public final class MloLink implements android.os.Parcelable {
     public static java.lang.String getStateString(int p0) { return null; }
     public static boolean isValidState(int p0) { return false; }
     public int describeContents() { return 0; }
-    public android.net.MacAddress getApMacAddress() { return (android.net.MacAddress) huskProps.get("ApMacAddress"); }
-    public int getBand() { return (huskProps.get("Band") instanceof Integer ? (Integer) huskProps.get("Band") : 0); }
-    public int getChannel() { return (huskProps.get("Channel") instanceof Integer ? (Integer) huskProps.get("Channel") : 0); }
-    public int getLinkId() { return (huskProps.get("LinkId") instanceof Integer ? (Integer) huskProps.get("LinkId") : 0); }
-    public double getLostTxPacketsPerSecond() { return (huskProps.get("LostTxPacketsPerSecond") instanceof Double ? (Double) huskProps.get("LostTxPacketsPerSecond") : 0d); }
-    public double getRetriedTxPacketsPerSecond() { return (huskProps.get("RetriedTxPacketsPerSecond") instanceof Double ? (Double) huskProps.get("RetriedTxPacketsPerSecond") : 0d); }
-    public int getRssi() { return (huskProps.get("Rssi") instanceof Integer ? (Integer) huskProps.get("Rssi") : 0); }
-    public int getRxLinkSpeedMbps() { return (huskProps.get("RxLinkSpeedMbps") instanceof Integer ? (Integer) huskProps.get("RxLinkSpeedMbps") : 0); }
-    public android.net.MacAddress getStaMacAddress() { return (android.net.MacAddress) huskProps.get("StaMacAddress"); }
-    public int getState() { return (huskProps.get("State") instanceof Integer ? (Integer) huskProps.get("State") : 0); }
-    public double getSuccessfulRxPacketsPerSecond() { return (huskProps.get("SuccessfulRxPacketsPerSecond") instanceof Double ? (Double) huskProps.get("SuccessfulRxPacketsPerSecond") : 0d); }
-    public double getSuccessfulTxPacketsPerSecond() { return (huskProps.get("SuccessfulTxPacketsPerSecond") instanceof Double ? (Double) huskProps.get("SuccessfulTxPacketsPerSecond") : 0d); }
-    public int getTxLinkSpeedMbps() { return (huskProps.get("TxLinkSpeedMbps") instanceof Integer ? (Integer) huskProps.get("TxLinkSpeedMbps") : 0); }
-    public void setApMacAddress(android.net.MacAddress p0) { huskProps.put("ApMacAddress", p0); }
-    public void setBand(int p0) { huskProps.put("Band", Integer.valueOf(p0)); }
-    public void setChannel(int p0) { huskProps.put("Channel", Integer.valueOf(p0)); }
-    public void setLinkId(int p0) { huskProps.put("LinkId", Integer.valueOf(p0)); }
-    public void setLostTxPacketsPerSecond(double p0) { huskProps.put("LostTxPacketsPerSecond", Double.valueOf(p0)); }
-    public void setRetriedTxPacketsRate(double p0) { huskProps.put("RetriedTxPacketsRate", Double.valueOf(p0)); }
-    public void setRssi(int p0) { huskProps.put("Rssi", Integer.valueOf(p0)); }
-    public void setRxLinkSpeedMbps(int p0) { huskProps.put("RxLinkSpeedMbps", Integer.valueOf(p0)); }
-    public void setStaMacAddress(android.net.MacAddress p0) { huskProps.put("StaMacAddress", p0); }
-    public void setState(int p0) { huskProps.put("State", Integer.valueOf(p0)); }
-    public void setSuccessfulRxPacketsPerSecond(double p0) { huskProps.put("SuccessfulRxPacketsPerSecond", Double.valueOf(p0)); }
-    public void setSuccessfulTxPacketsPerSecond(double p0) { huskProps.put("SuccessfulTxPacketsPerSecond", Double.valueOf(p0)); }
-    public void setTxLinkSpeedMbps(int p0) { huskProps.put("TxLinkSpeedMbps", Integer.valueOf(p0)); }
+    public android.net.MacAddress getApMacAddress() { return (android.net.MacAddress) appleDroidProps.get("ApMacAddress"); }
+    public int getBand() { return (appleDroidProps.get("Band") instanceof Integer ? (Integer) appleDroidProps.get("Band") : 0); }
+    public int getChannel() { return (appleDroidProps.get("Channel") instanceof Integer ? (Integer) appleDroidProps.get("Channel") : 0); }
+    public int getLinkId() { return (appleDroidProps.get("LinkId") instanceof Integer ? (Integer) appleDroidProps.get("LinkId") : 0); }
+    public double getLostTxPacketsPerSecond() { return (appleDroidProps.get("LostTxPacketsPerSecond") instanceof Double ? (Double) appleDroidProps.get("LostTxPacketsPerSecond") : 0d); }
+    public double getRetriedTxPacketsPerSecond() { return (appleDroidProps.get("RetriedTxPacketsPerSecond") instanceof Double ? (Double) appleDroidProps.get("RetriedTxPacketsPerSecond") : 0d); }
+    public int getRssi() { return (appleDroidProps.get("Rssi") instanceof Integer ? (Integer) appleDroidProps.get("Rssi") : 0); }
+    public int getRxLinkSpeedMbps() { return (appleDroidProps.get("RxLinkSpeedMbps") instanceof Integer ? (Integer) appleDroidProps.get("RxLinkSpeedMbps") : 0); }
+    public android.net.MacAddress getStaMacAddress() { return (android.net.MacAddress) appleDroidProps.get("StaMacAddress"); }
+    public int getState() { return (appleDroidProps.get("State") instanceof Integer ? (Integer) appleDroidProps.get("State") : 0); }
+    public double getSuccessfulRxPacketsPerSecond() { return (appleDroidProps.get("SuccessfulRxPacketsPerSecond") instanceof Double ? (Double) appleDroidProps.get("SuccessfulRxPacketsPerSecond") : 0d); }
+    public double getSuccessfulTxPacketsPerSecond() { return (appleDroidProps.get("SuccessfulTxPacketsPerSecond") instanceof Double ? (Double) appleDroidProps.get("SuccessfulTxPacketsPerSecond") : 0d); }
+    public int getTxLinkSpeedMbps() { return (appleDroidProps.get("TxLinkSpeedMbps") instanceof Integer ? (Integer) appleDroidProps.get("TxLinkSpeedMbps") : 0); }
+    public void setApMacAddress(android.net.MacAddress p0) { appleDroidProps.put("ApMacAddress", p0); }
+    public void setBand(int p0) { appleDroidProps.put("Band", Integer.valueOf(p0)); }
+    public void setChannel(int p0) { appleDroidProps.put("Channel", Integer.valueOf(p0)); }
+    public void setLinkId(int p0) { appleDroidProps.put("LinkId", Integer.valueOf(p0)); }
+    public void setLostTxPacketsPerSecond(double p0) { appleDroidProps.put("LostTxPacketsPerSecond", Double.valueOf(p0)); }
+    public void setRetriedTxPacketsRate(double p0) { appleDroidProps.put("RetriedTxPacketsRate", Double.valueOf(p0)); }
+    public void setRssi(int p0) { appleDroidProps.put("Rssi", Integer.valueOf(p0)); }
+    public void setRxLinkSpeedMbps(int p0) { appleDroidProps.put("RxLinkSpeedMbps", Integer.valueOf(p0)); }
+    public void setStaMacAddress(android.net.MacAddress p0) { appleDroidProps.put("StaMacAddress", p0); }
+    public void setState(int p0) { appleDroidProps.put("State", Integer.valueOf(p0)); }
+    public void setSuccessfulRxPacketsPerSecond(double p0) { appleDroidProps.put("SuccessfulRxPacketsPerSecond", Double.valueOf(p0)); }
+    public void setSuccessfulTxPacketsPerSecond(double p0) { appleDroidProps.put("SuccessfulTxPacketsPerSecond", Double.valueOf(p0)); }
+    public void setTxLinkSpeedMbps(int p0) { appleDroidProps.put("TxLinkSpeedMbps", Integer.valueOf(p0)); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
 }

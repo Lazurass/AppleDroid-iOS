@@ -3,18 +3,18 @@ package android.service.chooser;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ChooserResult implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int CHOOSER_RESULT_COPY = 1;
     public static final int CHOOSER_RESULT_EDIT = 2;
     public static final int CHOOSER_RESULT_SELECTED_COMPONENT = 0;
     public static final int CHOOSER_RESULT_UNKNOWN = -1;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ChooserResult.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ChooserResult.class);
     public static final long SEND_CHOOSER_RESULT = 263474465L;
     public ChooserResult(int p0, android.content.ComponentName p1, boolean p2) {}
     public int describeContents() { return 0; }
-    public android.content.ComponentName getSelectedComponent() { return (android.content.ComponentName) huskProps.get("SelectedComponent"); }
-    public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
-    public boolean isShortcut() { return (huskProps.get("Shortcut") instanceof Boolean ? (Boolean) huskProps.get("Shortcut") : false); }
+    public android.content.ComponentName getSelectedComponent() { return (android.content.ComponentName) appleDroidProps.get("SelectedComponent"); }
+    public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
+    public boolean isShortcut() { return (appleDroidProps.get("Shortcut") instanceof Boolean ? (Boolean) appleDroidProps.get("Shortcut") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     ChooserResult() { this((int) 0, (android.content.ComponentName) null, (boolean) false); }
 }

@@ -3,21 +3,21 @@ package android.service.carrier;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class CarrierIdentifier implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(CarrierIdentifier.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(CarrierIdentifier.class);
     public CarrierIdentifier(android.os.Parcel p0) {}
     public CarrierIdentifier(java.lang.String p0, java.lang.String p1, java.lang.String p2, java.lang.String p3, java.lang.String p4, java.lang.String p5) {}
     public CarrierIdentifier(java.lang.String p0, java.lang.String p1, java.lang.String p2, java.lang.String p3, java.lang.String p4, java.lang.String p5, int p6, int p7) {}
     public CarrierIdentifier(byte[] p0, java.lang.String p1, java.lang.String p2) {}
     public int describeContents() { return 0; }
-    public int getCarrierId() { return (huskProps.get("CarrierId") instanceof Integer ? (Integer) huskProps.get("CarrierId") : 0); }
-    public java.lang.String getGid1() { return (java.lang.String) huskProps.get("Gid1"); }
-    public java.lang.String getGid2() { return (java.lang.String) huskProps.get("Gid2"); }
-    public java.lang.String getImsi() { return (java.lang.String) huskProps.get("Imsi"); }
-    public java.lang.String getMcc() { return (java.lang.String) huskProps.get("Mcc"); }
-    public java.lang.String getMnc() { return (java.lang.String) huskProps.get("Mnc"); }
-    public int getSpecificCarrierId() { return (huskProps.get("SpecificCarrierId") instanceof Integer ? (Integer) huskProps.get("SpecificCarrierId") : 0); }
-    public java.lang.String getSpn() { return (java.lang.String) huskProps.get("Spn"); }
+    public int getCarrierId() { return (appleDroidProps.get("CarrierId") instanceof Integer ? (Integer) appleDroidProps.get("CarrierId") : 0); }
+    public java.lang.String getGid1() { return (java.lang.String) appleDroidProps.get("Gid1"); }
+    public java.lang.String getGid2() { return (java.lang.String) appleDroidProps.get("Gid2"); }
+    public java.lang.String getImsi() { return (java.lang.String) appleDroidProps.get("Imsi"); }
+    public java.lang.String getMcc() { return (java.lang.String) appleDroidProps.get("Mcc"); }
+    public java.lang.String getMnc() { return (java.lang.String) appleDroidProps.get("Mnc"); }
+    public int getSpecificCarrierId() { return (appleDroidProps.get("SpecificCarrierId") instanceof Integer ? (Integer) appleDroidProps.get("SpecificCarrierId") : 0); }
+    public java.lang.String getSpn() { return (java.lang.String) appleDroidProps.get("Spn"); }
     public void readFromParcel(android.os.Parcel p0) {}
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     CarrierIdentifier() { this((android.os.Parcel) null); }

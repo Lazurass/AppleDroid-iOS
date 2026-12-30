@@ -3,7 +3,7 @@ package android.net.ipsec.ike;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class SaProposal {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int DH_GROUP_1024_BIT_MODP = 2;
     public static final int DH_GROUP_1536_BIT_MODP = 5;
     public static final int DH_GROUP_2048_BIT_MODP = 14;
@@ -48,15 +48,15 @@ public abstract class SaProposal {
     protected static java.util.Set getKeySet(android.util.SparseArray p0) { return new java.util.HashSet(); }
     public static java.lang.String getPseudorandomFunctionString(int p0) { return null; }
     public static java.util.Set getSupportedDhGroups() { return new java.util.HashSet(); }
-    protected java.util.List getAllTransformsAsList() { return (huskProps.get("AllTransformsAsList") != null ? (java.util.List) huskProps.get("AllTransformsAsList") : new java.util.ArrayList()); }
-    public java.util.List getDhGroups() { return (huskProps.get("DhGroups") != null ? (java.util.List) huskProps.get("DhGroups") : new java.util.ArrayList()); }
-    public java.util.List getEncryptionAlgorithms() { return (huskProps.get("EncryptionAlgorithms") != null ? (java.util.List) huskProps.get("EncryptionAlgorithms") : new java.util.ArrayList()); }
-    public java.util.List getIntegrityAlgorithms() { return (huskProps.get("IntegrityAlgorithms") != null ? (java.util.List) huskProps.get("IntegrityAlgorithms") : new java.util.ArrayList()); }
-    public int getProtocolId() { return (huskProps.get("ProtocolId") instanceof Integer ? (Integer) huskProps.get("ProtocolId") : 0); }
+    protected java.util.List getAllTransformsAsList() { return (appleDroidProps.get("AllTransformsAsList") != null ? (java.util.List) appleDroidProps.get("AllTransformsAsList") : new java.util.ArrayList()); }
+    public java.util.List getDhGroups() { return (appleDroidProps.get("DhGroups") != null ? (java.util.List) appleDroidProps.get("DhGroups") : new java.util.ArrayList()); }
+    public java.util.List getEncryptionAlgorithms() { return (appleDroidProps.get("EncryptionAlgorithms") != null ? (java.util.List) appleDroidProps.get("EncryptionAlgorithms") : new java.util.ArrayList()); }
+    public java.util.List getIntegrityAlgorithms() { return (appleDroidProps.get("IntegrityAlgorithms") != null ? (java.util.List) appleDroidProps.get("IntegrityAlgorithms") : new java.util.ArrayList()); }
+    public int getProtocolId() { return (appleDroidProps.get("ProtocolId") instanceof Integer ? (Integer) appleDroidProps.get("ProtocolId") : 0); }
     public boolean isNegotiatedFrom(android.net.ipsec.ike.SaProposal p0) { return false; }
     public android.os.PersistableBundle toPersistableBundle() { return null; }
     public static abstract class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         protected static final java.lang.String ERROR_TAG = "Invalid SA Proposal: ";
         protected boolean mHasAead;
         protected java.util.LinkedHashSet mProposedDhGroups;

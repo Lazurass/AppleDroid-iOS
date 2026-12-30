@@ -3,7 +3,7 @@ package android.nfc;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class NfcAdapter {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String ACTION_ADAPTER_STATE_CHANGED = "android.nfc.action.ADAPTER_STATE_CHANGED";
     public static final java.lang.String ACTION_CHANGE_TAG_INTENT_PREFERENCE = "android.nfc.action.CHANGE_TAG_INTENT_PREFERENCE";
     public static final java.lang.String ACTION_HANDOVER_TRANSFER_DONE = "android.nfc.action.HANDOVER_TRANSFER_DONE";
@@ -92,36 +92,36 @@ public final class NfcAdapter {
     public boolean enableReaderOption(boolean p0) { return false; }
     public boolean enableSecureNfc(boolean p0) { return false; }
     public void enforceResumed(android.app.Activity p0) {}
-    public int getAdapterState() { return (huskProps.get("AdapterState") instanceof Integer ? (Integer) huskProps.get("AdapterState") : 0); }
-    public android.content.Context getContext() { return (android.content.Context) huskProps.get("Context"); }
-    public android.nfc.INfcAdapterExtras getNfcAdapterExtrasInterface() { return (android.nfc.INfcAdapterExtras) huskProps.get("NfcAdapterExtrasInterface"); }
-    public android.nfc.NfcAntennaInfo getNfcAntennaInfo() { return (android.nfc.NfcAntennaInfo) huskProps.get("NfcAntennaInfo"); }
-    public android.nfc.INfcDta getNfcDtaInterface() { return (android.nfc.INfcDta) huskProps.get("NfcDtaInterface"); }
-    public android.nfc.NfcOemExtension getNfcOemExtension() { return (android.nfc.NfcOemExtension) huskProps.get("NfcOemExtension"); }
-    public int getSdkVersion() { return (huskProps.get("SdkVersion") instanceof Integer ? (Integer) huskProps.get("SdkVersion") : 0); }
-    public java.util.List getSupportedOffHostSecureElements() { return (huskProps.get("SupportedOffHostSecureElements") != null ? (java.util.List) huskProps.get("SupportedOffHostSecureElements") : new java.util.ArrayList()); }
+    public int getAdapterState() { return (appleDroidProps.get("AdapterState") instanceof Integer ? (Integer) appleDroidProps.get("AdapterState") : 0); }
+    public android.content.Context getContext() { return (android.content.Context) appleDroidProps.get("Context"); }
+    public android.nfc.INfcAdapterExtras getNfcAdapterExtrasInterface() { return (android.nfc.INfcAdapterExtras) appleDroidProps.get("NfcAdapterExtrasInterface"); }
+    public android.nfc.NfcAntennaInfo getNfcAntennaInfo() { return (android.nfc.NfcAntennaInfo) appleDroidProps.get("NfcAntennaInfo"); }
+    public android.nfc.INfcDta getNfcDtaInterface() { return (android.nfc.INfcDta) appleDroidProps.get("NfcDtaInterface"); }
+    public android.nfc.NfcOemExtension getNfcOemExtension() { return (android.nfc.NfcOemExtension) appleDroidProps.get("NfcOemExtension"); }
+    public int getSdkVersion() { return (appleDroidProps.get("SdkVersion") instanceof Integer ? (Integer) appleDroidProps.get("SdkVersion") : 0); }
+    public java.util.List getSupportedOffHostSecureElements() { return (appleDroidProps.get("SupportedOffHostSecureElements") != null ? (java.util.List) appleDroidProps.get("SupportedOffHostSecureElements") : new java.util.ArrayList()); }
     public java.util.Map getTagIntentAppPreferenceForUser(int p0) { return new java.util.HashMap(); }
-    public android.nfc.WlcListenerDeviceInfo getWlcListenerDeviceInfo() { return (android.nfc.WlcListenerDeviceInfo) huskProps.get("WlcListenerDeviceInfo"); }
+    public android.nfc.WlcListenerDeviceInfo getWlcListenerDeviceInfo() { return (android.nfc.WlcListenerDeviceInfo) appleDroidProps.get("WlcListenerDeviceInfo"); }
     public boolean ignore(android.nfc.Tag p0, int p1, android.nfc.NfcAdapter.OnTagRemovedListener p2, android.os.Handler p3) { return false; }
     public void indicateDataMigration(boolean p0) {}
     public boolean invokeBeam(android.app.Activity p0) { return false; }
-    public boolean isControllerAlwaysOn() { return (huskProps.get("ControllerAlwaysOn") instanceof Boolean ? (Boolean) huskProps.get("ControllerAlwaysOn") : false); }
-    public boolean isControllerAlwaysOnSupported() { return (huskProps.get("ControllerAlwaysOnSupported") instanceof Boolean ? (Boolean) huskProps.get("ControllerAlwaysOnSupported") : false); }
-    public boolean isEnabled() { return (huskProps.get("Enabled") instanceof Boolean ? (Boolean) huskProps.get("Enabled") : false); }
-    public boolean isExitFramesSupported() { return (huskProps.get("ExitFramesSupported") instanceof Boolean ? (Boolean) huskProps.get("ExitFramesSupported") : false); }
-    public boolean isNdefPushEnabled() { return (huskProps.get("NdefPushEnabled") instanceof Boolean ? (Boolean) huskProps.get("NdefPushEnabled") : false); }
-    public boolean isObserveModeEnabled() { return (huskProps.get("ObserveModeEnabled") instanceof Boolean ? (Boolean) huskProps.get("ObserveModeEnabled") : false); }
-    public boolean isObserveModeSupported() { return (huskProps.get("ObserveModeSupported") instanceof Boolean ? (Boolean) huskProps.get("ObserveModeSupported") : false); }
-    public boolean isPowerSavingModeEnabled() { return (huskProps.get("PowerSavingModeEnabled") instanceof Boolean ? (Boolean) huskProps.get("PowerSavingModeEnabled") : false); }
-    public boolean isPowerSavingModeSupported() { return (huskProps.get("PowerSavingModeSupported") instanceof Boolean ? (Boolean) huskProps.get("PowerSavingModeSupported") : false); }
-    public boolean isReaderModeAnnotationSupported() { return (huskProps.get("ReaderModeAnnotationSupported") instanceof Boolean ? (Boolean) huskProps.get("ReaderModeAnnotationSupported") : false); }
-    public boolean isReaderOptionEnabled() { return (huskProps.get("ReaderOptionEnabled") instanceof Boolean ? (Boolean) huskProps.get("ReaderOptionEnabled") : false); }
-    public boolean isReaderOptionSupported() { return (huskProps.get("ReaderOptionSupported") instanceof Boolean ? (Boolean) huskProps.get("ReaderOptionSupported") : false); }
-    public boolean isSecureNfcEnabled() { return (huskProps.get("SecureNfcEnabled") instanceof Boolean ? (Boolean) huskProps.get("SecureNfcEnabled") : false); }
-    public boolean isSecureNfcSupported() { return (huskProps.get("SecureNfcSupported") instanceof Boolean ? (Boolean) huskProps.get("SecureNfcSupported") : false); }
-    public boolean isTagIntentAllowed() { return (huskProps.get("TagIntentAllowed") instanceof Boolean ? (Boolean) huskProps.get("TagIntentAllowed") : false); }
-    public boolean isTagIntentAppPreferenceSupported() { return (huskProps.get("TagIntentAppPreferenceSupported") instanceof Boolean ? (Boolean) huskProps.get("TagIntentAppPreferenceSupported") : false); }
-    public boolean isWlcEnabled() { return (huskProps.get("WlcEnabled") instanceof Boolean ? (Boolean) huskProps.get("WlcEnabled") : false); }
+    public boolean isControllerAlwaysOn() { return (appleDroidProps.get("ControllerAlwaysOn") instanceof Boolean ? (Boolean) appleDroidProps.get("ControllerAlwaysOn") : false); }
+    public boolean isControllerAlwaysOnSupported() { return (appleDroidProps.get("ControllerAlwaysOnSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("ControllerAlwaysOnSupported") : false); }
+    public boolean isEnabled() { return (appleDroidProps.get("Enabled") instanceof Boolean ? (Boolean) appleDroidProps.get("Enabled") : false); }
+    public boolean isExitFramesSupported() { return (appleDroidProps.get("ExitFramesSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("ExitFramesSupported") : false); }
+    public boolean isNdefPushEnabled() { return (appleDroidProps.get("NdefPushEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("NdefPushEnabled") : false); }
+    public boolean isObserveModeEnabled() { return (appleDroidProps.get("ObserveModeEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("ObserveModeEnabled") : false); }
+    public boolean isObserveModeSupported() { return (appleDroidProps.get("ObserveModeSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("ObserveModeSupported") : false); }
+    public boolean isPowerSavingModeEnabled() { return (appleDroidProps.get("PowerSavingModeEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("PowerSavingModeEnabled") : false); }
+    public boolean isPowerSavingModeSupported() { return (appleDroidProps.get("PowerSavingModeSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("PowerSavingModeSupported") : false); }
+    public boolean isReaderModeAnnotationSupported() { return (appleDroidProps.get("ReaderModeAnnotationSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("ReaderModeAnnotationSupported") : false); }
+    public boolean isReaderOptionEnabled() { return (appleDroidProps.get("ReaderOptionEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("ReaderOptionEnabled") : false); }
+    public boolean isReaderOptionSupported() { return (appleDroidProps.get("ReaderOptionSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("ReaderOptionSupported") : false); }
+    public boolean isSecureNfcEnabled() { return (appleDroidProps.get("SecureNfcEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("SecureNfcEnabled") : false); }
+    public boolean isSecureNfcSupported() { return (appleDroidProps.get("SecureNfcSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("SecureNfcSupported") : false); }
+    public boolean isTagIntentAllowed() { return (appleDroidProps.get("TagIntentAllowed") instanceof Boolean ? (Boolean) appleDroidProps.get("TagIntentAllowed") : false); }
+    public boolean isTagIntentAppPreferenceSupported() { return (appleDroidProps.get("TagIntentAppPreferenceSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("TagIntentAppPreferenceSupported") : false); }
+    public boolean isWlcEnabled() { return (appleDroidProps.get("WlcEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("WlcEnabled") : false); }
     public void notifyHceDeactivated() {}
     public void notifyPollingLoop(android.nfc.cardemulation.PollingFrame p0) {}
     public void notifyTestHceData(int p0, byte[] p1) {}
@@ -142,8 +142,8 @@ public final class NfcAdapter {
     public void setNdefPushMessageCallback(android.nfc.NfcAdapter.CreateNdefMessageCallback p0, android.app.Activity p1, android.app.Activity[] p2) {}
     public boolean setObserveModeEnabled(boolean p0) { return false; }
     public void setOnNdefPushCompleteCallback(android.nfc.NfcAdapter.OnNdefPushCompleteCallback p0, android.app.Activity p1, android.app.Activity[] p2) {}
-    public void setPowerSavingMode(boolean p0) { huskProps.put("PowerSavingMode", Boolean.valueOf(p0)); }
-    public void setReaderModePollingEnabled(boolean p0) { huskProps.put("ReaderModePollingEnabled", Boolean.valueOf(p0)); }
+    public void setPowerSavingMode(boolean p0) { appleDroidProps.put("PowerSavingMode", Boolean.valueOf(p0)); }
+    public void setReaderModePollingEnabled(boolean p0) { appleDroidProps.put("ReaderModePollingEnabled", Boolean.valueOf(p0)); }
     public int setTagIntentAppPreferenceForUser(int p0, java.lang.String p1, boolean p2) { return 0; }
     public boolean setWlcEnabled(boolean p0) { return false; }
     public void unregisterControllerAlwaysOnListener(android.nfc.NfcAdapter.ControllerAlwaysOnListener p0) {}

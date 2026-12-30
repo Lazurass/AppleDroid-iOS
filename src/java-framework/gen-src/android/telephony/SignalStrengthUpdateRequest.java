@@ -3,21 +3,21 @@ package android.telephony;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SignalStrengthUpdateRequest implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SignalStrengthUpdateRequest.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SignalStrengthUpdateRequest.class);
     public int describeContents() { return 0; }
-    public android.os.IBinder getLiveToken() { return (android.os.IBinder) huskProps.get("LiveToken"); }
-    public java.util.Collection getSignalThresholdInfos() { return (huskProps.get("SignalThresholdInfos") != null ? (java.util.Collection) huskProps.get("SignalThresholdInfos") : new java.util.ArrayList()); }
-    public boolean isReportingRequestedWhileIdle() { return (huskProps.get("ReportingRequestedWhileIdle") instanceof Boolean ? (Boolean) huskProps.get("ReportingRequestedWhileIdle") : false); }
-    public boolean isSystemThresholdReportingRequestedWhileIdle() { return (huskProps.get("SystemThresholdReportingRequestedWhileIdle") instanceof Boolean ? (Boolean) huskProps.get("SystemThresholdReportingRequestedWhileIdle") : false); }
+    public android.os.IBinder getLiveToken() { return (android.os.IBinder) appleDroidProps.get("LiveToken"); }
+    public java.util.Collection getSignalThresholdInfos() { return (appleDroidProps.get("SignalThresholdInfos") != null ? (java.util.Collection) appleDroidProps.get("SignalThresholdInfos") : new java.util.ArrayList()); }
+    public boolean isReportingRequestedWhileIdle() { return (appleDroidProps.get("ReportingRequestedWhileIdle") instanceof Boolean ? (Boolean) appleDroidProps.get("ReportingRequestedWhileIdle") : false); }
+    public boolean isSystemThresholdReportingRequestedWhileIdle() { return (appleDroidProps.get("SystemThresholdReportingRequestedWhileIdle") instanceof Boolean ? (Boolean) appleDroidProps.get("SystemThresholdReportingRequestedWhileIdle") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected SignalStrengthUpdateRequest() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.telephony.SignalStrengthUpdateRequest build() { android.telephony.SignalStrengthUpdateRequest x = new android.telephony.SignalStrengthUpdateRequest(); x.huskProps.putAll(huskProps); return x; }
-        public android.telephony.SignalStrengthUpdateRequest.Builder setReportingRequestedWhileIdle(boolean p0) { huskProps.put("ReportingRequestedWhileIdle", Boolean.valueOf(p0)); return this; }
-        public android.telephony.SignalStrengthUpdateRequest.Builder setSignalThresholdInfos(java.util.Collection p0) { huskProps.put("SignalThresholdInfos", p0); return this; }
-        public android.telephony.SignalStrengthUpdateRequest.Builder setSystemThresholdReportingRequestedWhileIdle(boolean p0) { huskProps.put("SystemThresholdReportingRequestedWhileIdle", Boolean.valueOf(p0)); return this; }
+        public android.telephony.SignalStrengthUpdateRequest build() { android.telephony.SignalStrengthUpdateRequest x = new android.telephony.SignalStrengthUpdateRequest(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.telephony.SignalStrengthUpdateRequest.Builder setReportingRequestedWhileIdle(boolean p0) { appleDroidProps.put("ReportingRequestedWhileIdle", Boolean.valueOf(p0)); return this; }
+        public android.telephony.SignalStrengthUpdateRequest.Builder setSignalThresholdInfos(java.util.Collection p0) { appleDroidProps.put("SignalThresholdInfos", p0); return this; }
+        public android.telephony.SignalStrengthUpdateRequest.Builder setSystemThresholdReportingRequestedWhileIdle(boolean p0) { appleDroidProps.put("SystemThresholdReportingRequestedWhileIdle", Boolean.valueOf(p0)); return this; }
     }
 }

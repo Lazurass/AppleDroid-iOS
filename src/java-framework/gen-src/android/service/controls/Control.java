@@ -3,63 +3,63 @@ package android.service.controls;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Control implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(Control.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(Control.class);
     public static final int STATUS_DISABLED = 4;
     public static final int STATUS_ERROR = 3;
     public static final int STATUS_NOT_FOUND = 2;
     public static final int STATUS_OK = 1;
     public static final int STATUS_UNKNOWN = 0;
     public int describeContents() { return 0; }
-    public android.app.PendingIntent getAppIntent() { return (android.app.PendingIntent) huskProps.get("AppIntent"); }
-    public java.lang.String getControlId() { return (java.lang.String) huskProps.get("ControlId"); }
-    public android.service.controls.templates.ControlTemplate getControlTemplate() { return (android.service.controls.templates.ControlTemplate) huskProps.get("ControlTemplate"); }
-    public android.content.res.ColorStateList getCustomColor() { return (android.content.res.ColorStateList) huskProps.get("CustomColor"); }
-    public android.graphics.drawable.Icon getCustomIcon() { return (android.graphics.drawable.Icon) huskProps.get("CustomIcon"); }
-    public int getDeviceType() { return (huskProps.get("DeviceType") instanceof Integer ? (Integer) huskProps.get("DeviceType") : 0); }
-    public int getStatus() { return (huskProps.get("Status") instanceof Integer ? (Integer) huskProps.get("Status") : 0); }
-    public java.lang.CharSequence getStatusText() { return (java.lang.CharSequence) huskProps.get("StatusText"); }
-    public java.lang.CharSequence getStructure() { return (java.lang.CharSequence) huskProps.get("Structure"); }
-    public java.lang.CharSequence getSubtitle() { return (java.lang.CharSequence) huskProps.get("Subtitle"); }
-    public java.lang.CharSequence getTitle() { return (java.lang.CharSequence) huskProps.get("Title"); }
-    public java.lang.CharSequence getZone() { return (java.lang.CharSequence) huskProps.get("Zone"); }
-    public boolean isAuthRequired() { return (huskProps.get("AuthRequired") instanceof Boolean ? (Boolean) huskProps.get("AuthRequired") : false); }
+    public android.app.PendingIntent getAppIntent() { return (android.app.PendingIntent) appleDroidProps.get("AppIntent"); }
+    public java.lang.String getControlId() { return (java.lang.String) appleDroidProps.get("ControlId"); }
+    public android.service.controls.templates.ControlTemplate getControlTemplate() { return (android.service.controls.templates.ControlTemplate) appleDroidProps.get("ControlTemplate"); }
+    public android.content.res.ColorStateList getCustomColor() { return (android.content.res.ColorStateList) appleDroidProps.get("CustomColor"); }
+    public android.graphics.drawable.Icon getCustomIcon() { return (android.graphics.drawable.Icon) appleDroidProps.get("CustomIcon"); }
+    public int getDeviceType() { return (appleDroidProps.get("DeviceType") instanceof Integer ? (Integer) appleDroidProps.get("DeviceType") : 0); }
+    public int getStatus() { return (appleDroidProps.get("Status") instanceof Integer ? (Integer) appleDroidProps.get("Status") : 0); }
+    public java.lang.CharSequence getStatusText() { return (java.lang.CharSequence) appleDroidProps.get("StatusText"); }
+    public java.lang.CharSequence getStructure() { return (java.lang.CharSequence) appleDroidProps.get("Structure"); }
+    public java.lang.CharSequence getSubtitle() { return (java.lang.CharSequence) appleDroidProps.get("Subtitle"); }
+    public java.lang.CharSequence getTitle() { return (java.lang.CharSequence) appleDroidProps.get("Title"); }
+    public java.lang.CharSequence getZone() { return (java.lang.CharSequence) appleDroidProps.get("Zone"); }
+    public boolean isAuthRequired() { return (appleDroidProps.get("AuthRequired") instanceof Boolean ? (Boolean) appleDroidProps.get("AuthRequired") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected Control() {}
     public static final class StatefulBuilder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public StatefulBuilder(android.service.controls.Control p0) {}
         public StatefulBuilder(java.lang.String p0, android.app.PendingIntent p1) {}
-        public android.service.controls.Control build() { android.service.controls.Control x = new android.service.controls.Control(); x.huskProps.putAll(huskProps); return x; }
-        public android.service.controls.Control.StatefulBuilder setAppIntent(android.app.PendingIntent p0) { huskProps.put("AppIntent", p0); return this; }
-        public android.service.controls.Control.StatefulBuilder setAuthRequired(boolean p0) { huskProps.put("AuthRequired", Boolean.valueOf(p0)); return this; }
-        public android.service.controls.Control.StatefulBuilder setControlId(java.lang.String p0) { huskProps.put("ControlId", p0); return this; }
-        public android.service.controls.Control.StatefulBuilder setControlTemplate(android.service.controls.templates.ControlTemplate p0) { huskProps.put("ControlTemplate", p0); return this; }
-        public android.service.controls.Control.StatefulBuilder setCustomColor(android.content.res.ColorStateList p0) { huskProps.put("CustomColor", p0); return this; }
-        public android.service.controls.Control.StatefulBuilder setCustomIcon(android.graphics.drawable.Icon p0) { huskProps.put("CustomIcon", p0); return this; }
-        public android.service.controls.Control.StatefulBuilder setDeviceType(int p0) { huskProps.put("DeviceType", Integer.valueOf(p0)); return this; }
-        public android.service.controls.Control.StatefulBuilder setStatus(int p0) { huskProps.put("Status", Integer.valueOf(p0)); return this; }
-        public android.service.controls.Control.StatefulBuilder setStatusText(java.lang.CharSequence p0) { huskProps.put("StatusText", p0); return this; }
-        public android.service.controls.Control.StatefulBuilder setStructure(java.lang.CharSequence p0) { huskProps.put("Structure", p0); return this; }
-        public android.service.controls.Control.StatefulBuilder setSubtitle(java.lang.CharSequence p0) { huskProps.put("Subtitle", p0); return this; }
-        public android.service.controls.Control.StatefulBuilder setTitle(java.lang.CharSequence p0) { huskProps.put("Title", p0); return this; }
-        public android.service.controls.Control.StatefulBuilder setZone(java.lang.CharSequence p0) { huskProps.put("Zone", p0); return this; }
+        public android.service.controls.Control build() { android.service.controls.Control x = new android.service.controls.Control(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.service.controls.Control.StatefulBuilder setAppIntent(android.app.PendingIntent p0) { appleDroidProps.put("AppIntent", p0); return this; }
+        public android.service.controls.Control.StatefulBuilder setAuthRequired(boolean p0) { appleDroidProps.put("AuthRequired", Boolean.valueOf(p0)); return this; }
+        public android.service.controls.Control.StatefulBuilder setControlId(java.lang.String p0) { appleDroidProps.put("ControlId", p0); return this; }
+        public android.service.controls.Control.StatefulBuilder setControlTemplate(android.service.controls.templates.ControlTemplate p0) { appleDroidProps.put("ControlTemplate", p0); return this; }
+        public android.service.controls.Control.StatefulBuilder setCustomColor(android.content.res.ColorStateList p0) { appleDroidProps.put("CustomColor", p0); return this; }
+        public android.service.controls.Control.StatefulBuilder setCustomIcon(android.graphics.drawable.Icon p0) { appleDroidProps.put("CustomIcon", p0); return this; }
+        public android.service.controls.Control.StatefulBuilder setDeviceType(int p0) { appleDroidProps.put("DeviceType", Integer.valueOf(p0)); return this; }
+        public android.service.controls.Control.StatefulBuilder setStatus(int p0) { appleDroidProps.put("Status", Integer.valueOf(p0)); return this; }
+        public android.service.controls.Control.StatefulBuilder setStatusText(java.lang.CharSequence p0) { appleDroidProps.put("StatusText", p0); return this; }
+        public android.service.controls.Control.StatefulBuilder setStructure(java.lang.CharSequence p0) { appleDroidProps.put("Structure", p0); return this; }
+        public android.service.controls.Control.StatefulBuilder setSubtitle(java.lang.CharSequence p0) { appleDroidProps.put("Subtitle", p0); return this; }
+        public android.service.controls.Control.StatefulBuilder setTitle(java.lang.CharSequence p0) { appleDroidProps.put("Title", p0); return this; }
+        public android.service.controls.Control.StatefulBuilder setZone(java.lang.CharSequence p0) { appleDroidProps.put("Zone", p0); return this; }
         StatefulBuilder() { this((android.service.controls.Control) null); }
     }
     public static final class StatelessBuilder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public StatelessBuilder(android.service.controls.Control p0) {}
         public StatelessBuilder(java.lang.String p0, android.app.PendingIntent p1) {}
-        public android.service.controls.Control build() { android.service.controls.Control x = new android.service.controls.Control(); x.huskProps.putAll(huskProps); return x; }
-        public android.service.controls.Control.StatelessBuilder setAppIntent(android.app.PendingIntent p0) { huskProps.put("AppIntent", p0); return this; }
-        public android.service.controls.Control.StatelessBuilder setControlId(java.lang.String p0) { huskProps.put("ControlId", p0); return this; }
-        public android.service.controls.Control.StatelessBuilder setCustomColor(android.content.res.ColorStateList p0) { huskProps.put("CustomColor", p0); return this; }
-        public android.service.controls.Control.StatelessBuilder setCustomIcon(android.graphics.drawable.Icon p0) { huskProps.put("CustomIcon", p0); return this; }
-        public android.service.controls.Control.StatelessBuilder setDeviceType(int p0) { huskProps.put("DeviceType", Integer.valueOf(p0)); return this; }
-        public android.service.controls.Control.StatelessBuilder setStructure(java.lang.CharSequence p0) { huskProps.put("Structure", p0); return this; }
-        public android.service.controls.Control.StatelessBuilder setSubtitle(java.lang.CharSequence p0) { huskProps.put("Subtitle", p0); return this; }
-        public android.service.controls.Control.StatelessBuilder setTitle(java.lang.CharSequence p0) { huskProps.put("Title", p0); return this; }
-        public android.service.controls.Control.StatelessBuilder setZone(java.lang.CharSequence p0) { huskProps.put("Zone", p0); return this; }
+        public android.service.controls.Control build() { android.service.controls.Control x = new android.service.controls.Control(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.service.controls.Control.StatelessBuilder setAppIntent(android.app.PendingIntent p0) { appleDroidProps.put("AppIntent", p0); return this; }
+        public android.service.controls.Control.StatelessBuilder setControlId(java.lang.String p0) { appleDroidProps.put("ControlId", p0); return this; }
+        public android.service.controls.Control.StatelessBuilder setCustomColor(android.content.res.ColorStateList p0) { appleDroidProps.put("CustomColor", p0); return this; }
+        public android.service.controls.Control.StatelessBuilder setCustomIcon(android.graphics.drawable.Icon p0) { appleDroidProps.put("CustomIcon", p0); return this; }
+        public android.service.controls.Control.StatelessBuilder setDeviceType(int p0) { appleDroidProps.put("DeviceType", Integer.valueOf(p0)); return this; }
+        public android.service.controls.Control.StatelessBuilder setStructure(java.lang.CharSequence p0) { appleDroidProps.put("Structure", p0); return this; }
+        public android.service.controls.Control.StatelessBuilder setSubtitle(java.lang.CharSequence p0) { appleDroidProps.put("Subtitle", p0); return this; }
+        public android.service.controls.Control.StatelessBuilder setTitle(java.lang.CharSequence p0) { appleDroidProps.put("Title", p0); return this; }
+        public android.service.controls.Control.StatelessBuilder setZone(java.lang.CharSequence p0) { appleDroidProps.put("Zone", p0); return this; }
         StatelessBuilder() { this((android.service.controls.Control) null); }
     }
 }

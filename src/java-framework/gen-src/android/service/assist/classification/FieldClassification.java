@@ -3,14 +3,14 @@ package android.service.assist.classification;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class FieldClassification implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(FieldClassification.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(FieldClassification.class);
     public FieldClassification(android.view.autofill.AutofillId p0, java.util.Set p1) {}
     public FieldClassification(android.view.autofill.AutofillId p0, java.util.Set p1, java.util.Set p2) {}
     public int describeContents() { return 0; }
-    public android.view.autofill.AutofillId getAutofillId() { return (android.view.autofill.AutofillId) huskProps.get("AutofillId"); }
-    public java.util.Set getGroupHints() { return (huskProps.get("GroupHints") != null ? (java.util.Set) huskProps.get("GroupHints") : new java.util.HashSet()); }
-    public java.util.Set getHints() { return (huskProps.get("Hints") != null ? (java.util.Set) huskProps.get("Hints") : new java.util.HashSet()); }
+    public android.view.autofill.AutofillId getAutofillId() { return (android.view.autofill.AutofillId) appleDroidProps.get("AutofillId"); }
+    public java.util.Set getGroupHints() { return (appleDroidProps.get("GroupHints") != null ? (java.util.Set) appleDroidProps.get("GroupHints") : new java.util.HashSet()); }
+    public java.util.Set getHints() { return (appleDroidProps.get("Hints") != null ? (java.util.Set) appleDroidProps.get("Hints") : new java.util.HashSet()); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     FieldClassification() { this((android.view.autofill.AutofillId) null, (java.util.Set) null); }
 }

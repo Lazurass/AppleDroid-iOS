@@ -3,8 +3,8 @@ package android.service.autofill;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Dataset implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(Dataset.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(Dataset.class);
     public static final int PICK_REASON_NO_PCC = 1;
     public static final int PICK_REASON_PCC_DETECTION_ONLY = 4;
     public static final int PICK_REASON_PCC_DETECTION_PREFERRED_WITH_PROVIDER = 5;
@@ -14,40 +14,40 @@ public final class Dataset implements android.os.Parcelable {
     public Dataset(android.service.autofill.Dataset p0, java.util.ArrayList p1) {}
     public Dataset(java.util.ArrayList p0, java.util.ArrayList p1, java.util.ArrayList p2, java.util.ArrayList p3, java.util.ArrayList p4, java.util.ArrayList p5, java.util.ArrayList p6, java.util.ArrayList p7, android.content.ClipData p8, android.widget.RemoteViews p9, android.widget.RemoteViews p10, android.service.autofill.InlinePresentation p11, android.service.autofill.InlinePresentation p12, java.lang.String p13, android.content.IntentSender p14) {}
     public int describeContents() { return 0; }
-    public android.content.IntentSender getAuthentication() { return (android.content.IntentSender) huskProps.get("Authentication"); }
-    public java.util.ArrayList getAutofillDatatypes() { return (huskProps.get("AutofillDatatypes") != null ? (java.util.ArrayList) huskProps.get("AutofillDatatypes") : new java.util.ArrayList()); }
-    public android.content.Intent getCredentialFillInIntent() { return (android.content.Intent) huskProps.get("CredentialFillInIntent"); }
-    public int getEligibleReason() { return (huskProps.get("EligibleReason") instanceof Integer ? (Integer) huskProps.get("EligibleReason") : 0); }
-    public android.content.ClipData getFieldContent() { return (android.content.ClipData) huskProps.get("FieldContent"); }
+    public android.content.IntentSender getAuthentication() { return (android.content.IntentSender) appleDroidProps.get("Authentication"); }
+    public java.util.ArrayList getAutofillDatatypes() { return (appleDroidProps.get("AutofillDatatypes") != null ? (java.util.ArrayList) appleDroidProps.get("AutofillDatatypes") : new java.util.ArrayList()); }
+    public android.content.Intent getCredentialFillInIntent() { return (android.content.Intent) appleDroidProps.get("CredentialFillInIntent"); }
+    public int getEligibleReason() { return (appleDroidProps.get("EligibleReason") instanceof Integer ? (Integer) appleDroidProps.get("EligibleReason") : 0); }
+    public android.content.ClipData getFieldContent() { return (android.content.ClipData) appleDroidProps.get("FieldContent"); }
     public android.widget.RemoteViews getFieldDialogPresentation(int p0) { return null; }
-    public java.util.ArrayList getFieldIds() { return (huskProps.get("FieldIds") != null ? (java.util.ArrayList) huskProps.get("FieldIds") : new java.util.ArrayList()); }
+    public java.util.ArrayList getFieldIds() { return (appleDroidProps.get("FieldIds") != null ? (java.util.ArrayList) appleDroidProps.get("FieldIds") : new java.util.ArrayList()); }
     public android.service.autofill.InlinePresentation getFieldInlinePresentation(int p0) { return null; }
     public android.service.autofill.InlinePresentation getFieldInlineTooltipPresentation(int p0) { return null; }
     public android.widget.RemoteViews getFieldPresentation(int p0) { return null; }
-    public java.util.ArrayList getFieldValues() { return (huskProps.get("FieldValues") != null ? (java.util.ArrayList) huskProps.get("FieldValues") : new java.util.ArrayList()); }
+    public java.util.ArrayList getFieldValues() { return (appleDroidProps.get("FieldValues") != null ? (java.util.ArrayList) appleDroidProps.get("FieldValues") : new java.util.ArrayList()); }
     public android.service.autofill.Dataset.DatasetFieldFilter getFilter(int p0) { return null; }
-    public java.lang.String getId() { return (java.lang.String) huskProps.get("Id"); }
-    public boolean isEmpty() { return (huskProps.get("Empty") instanceof Boolean ? (Boolean) huskProps.get("Empty") : false); }
-    public void setCredentialFillInIntent(android.content.Intent p0) { huskProps.put("CredentialFillInIntent", p0); }
-    public void setEligibleReasonReason(int p0) { huskProps.put("EligibleReasonReason", Integer.valueOf(p0)); }
+    public java.lang.String getId() { return (java.lang.String) appleDroidProps.get("Id"); }
+    public boolean isEmpty() { return (appleDroidProps.get("Empty") instanceof Boolean ? (Boolean) appleDroidProps.get("Empty") : false); }
+    public void setCredentialFillInIntent(android.content.Intent p0) { appleDroidProps.put("CredentialFillInIntent", p0); }
+    public void setEligibleReasonReason(int p0) { appleDroidProps.put("EligibleReasonReason", Integer.valueOf(p0)); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     Dataset() { this((android.service.autofill.Dataset) null, (java.util.ArrayList) null); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public Builder(android.service.autofill.InlinePresentation p0) {}
         public Builder(android.service.autofill.Presentations p0) {}
         public Builder(android.widget.RemoteViews p0) {}
-        public android.service.autofill.Dataset build() { android.service.autofill.Dataset x = new android.service.autofill.Dataset(); x.huskProps.putAll(huskProps); return x; }
-        public android.service.autofill.Dataset.Builder setAuthentication(android.content.IntentSender p0) { huskProps.put("Authentication", p0); return this; }
+        public android.service.autofill.Dataset build() { android.service.autofill.Dataset x = new android.service.autofill.Dataset(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.service.autofill.Dataset.Builder setAuthentication(android.content.IntentSender p0) { appleDroidProps.put("Authentication", p0); return this; }
         public android.service.autofill.Dataset.Builder setContent(android.view.autofill.AutofillId p0, android.content.ClipData p1) { return this; }
-        public android.service.autofill.Dataset.Builder setCredentialFillInIntent(android.content.Intent p0) { huskProps.put("CredentialFillInIntent", p0); return this; }
+        public android.service.autofill.Dataset.Builder setCredentialFillInIntent(android.content.Intent p0) { appleDroidProps.put("CredentialFillInIntent", p0); return this; }
         public android.service.autofill.Dataset.Builder setField(android.view.autofill.AutofillId p0, android.service.autofill.Field p1) { return this; }
         public android.service.autofill.Dataset.Builder setField(java.lang.String p0, android.service.autofill.Field p1) { return this; }
-        public android.service.autofill.Dataset.Builder setFieldForAllHints(android.service.autofill.Field p0) { huskProps.put("FieldForAllHints", p0); return this; }
+        public android.service.autofill.Dataset.Builder setFieldForAllHints(android.service.autofill.Field p0) { appleDroidProps.put("FieldForAllHints", p0); return this; }
         public android.service.autofill.Dataset.Builder setFieldInlinePresentation(android.view.autofill.AutofillId p0, android.view.autofill.AutofillValue p1, java.util.regex.Pattern p2, android.service.autofill.InlinePresentation p3) { return this; }
-        public android.service.autofill.Dataset.Builder setId(java.lang.String p0) { huskProps.put("Id", p0); return this; }
-        public android.service.autofill.Dataset.Builder setInlinePresentation(android.service.autofill.InlinePresentation p0) { huskProps.put("InlinePresentation", p0); return this; }
+        public android.service.autofill.Dataset.Builder setId(java.lang.String p0) { appleDroidProps.put("Id", p0); return this; }
+        public android.service.autofill.Dataset.Builder setInlinePresentation(android.service.autofill.InlinePresentation p0) { appleDroidProps.put("InlinePresentation", p0); return this; }
         public android.service.autofill.Dataset.Builder setInlinePresentation(android.service.autofill.InlinePresentation p0, android.service.autofill.InlinePresentation p1) { return this; }
         public android.service.autofill.Dataset.Builder setValue(android.view.autofill.AutofillId p0, android.view.autofill.AutofillValue p1) { return this; }
         public android.service.autofill.Dataset.Builder setValue(android.view.autofill.AutofillId p0, android.view.autofill.AutofillValue p1, android.widget.RemoteViews p2) { return this; }
@@ -59,11 +59,11 @@ public final class Dataset implements android.os.Parcelable {
         public android.service.autofill.Dataset.Builder setValue(android.view.autofill.AutofillId p0, android.view.autofill.AutofillValue p1, java.util.regex.Pattern p2, android.widget.RemoteViews p3, android.service.autofill.InlinePresentation p4, android.service.autofill.InlinePresentation p5) { return this; }
     }
     public static final class DatasetFieldFilter implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(DatasetFieldFilter.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(DatasetFieldFilter.class);
         public java.util.regex.Pattern pattern;
         public int describeContents() { return 0; }
-        public java.util.regex.Pattern getPattern() { return (java.util.regex.Pattern) huskProps.get("Pattern"); }
+        public java.util.regex.Pattern getPattern() { return (java.util.regex.Pattern) appleDroidProps.get("Pattern"); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         protected DatasetFieldFilter() {}
     }

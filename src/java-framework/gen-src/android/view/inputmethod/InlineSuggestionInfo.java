@@ -3,8 +3,8 @@ package android.view.inputmethod;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class InlineSuggestionInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(InlineSuggestionInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(InlineSuggestionInfo.class);
     public static final java.lang.String SOURCE_AUTOFILL = "android:autofill";
     public static final java.lang.String SOURCE_PLATFORM = "android:platform";
     public static final java.lang.String TYPE_ACTION = "android:autofill:action";
@@ -13,12 +13,12 @@ public final class InlineSuggestionInfo implements android.os.Parcelable {
     public static android.view.inputmethod.InlineSuggestionInfo newInlineSuggestionInfo(android.widget.inline.InlinePresentationSpec p0, java.lang.String p1, java.lang.String[] p2, java.lang.String p3, boolean p4) { return new InlineSuggestionInfo(); }
     public static android.view.inputmethod.InlineSuggestionInfo newInlineSuggestionInfo(android.widget.inline.InlinePresentationSpec p0, java.lang.String p1, java.lang.String[] p2, java.lang.String p3, boolean p4, android.view.inputmethod.InlineSuggestion p5) { return new InlineSuggestionInfo(); }
     public int describeContents() { return 0; }
-    public java.lang.String[] getAutofillHints() { return (java.lang.String[]) huskProps.get("AutofillHints"); }
-    public android.widget.inline.InlinePresentationSpec getInlinePresentationSpec() { return (android.widget.inline.InlinePresentationSpec) huskProps.get("InlinePresentationSpec"); }
-    public java.lang.String getSource() { return (java.lang.String) huskProps.get("Source"); }
-    public android.view.inputmethod.InlineSuggestion getTooltip() { return (android.view.inputmethod.InlineSuggestion) huskProps.get("Tooltip"); }
-    public java.lang.String getType() { return (java.lang.String) huskProps.get("Type"); }
-    public boolean isPinned() { return (huskProps.get("Pinned") instanceof Boolean ? (Boolean) huskProps.get("Pinned") : false); }
+    public java.lang.String[] getAutofillHints() { return (java.lang.String[]) appleDroidProps.get("AutofillHints"); }
+    public android.widget.inline.InlinePresentationSpec getInlinePresentationSpec() { return (android.widget.inline.InlinePresentationSpec) appleDroidProps.get("InlinePresentationSpec"); }
+    public java.lang.String getSource() { return (java.lang.String) appleDroidProps.get("Source"); }
+    public android.view.inputmethod.InlineSuggestion getTooltip() { return (android.view.inputmethod.InlineSuggestion) appleDroidProps.get("Tooltip"); }
+    public java.lang.String getType() { return (java.lang.String) appleDroidProps.get("Type"); }
+    public boolean isPinned() { return (appleDroidProps.get("Pinned") instanceof Boolean ? (Boolean) appleDroidProps.get("Pinned") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     InlineSuggestionInfo() { this((android.widget.inline.InlinePresentationSpec) null, (java.lang.String) null, (java.lang.String[]) null, (java.lang.String) null, (boolean) false, (android.view.inputmethod.InlineSuggestion) null); }
 }

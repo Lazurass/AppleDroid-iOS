@@ -3,8 +3,8 @@ package android.net.wifi.p2p;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class WifiP2pGroup implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(WifiP2pGroup.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(WifiP2pGroup.class);
     public static final int NETWORK_ID_PERSISTENT = -2;
     public static final int NETWORK_ID_TEMPORARY = -1;
     public static final int SECURITY_TYPE_UNKNOWN = -1;
@@ -21,34 +21,34 @@ public class WifiP2pGroup implements android.os.Parcelable {
     public void addClient(java.lang.String p0) {}
     public boolean contains(android.net.wifi.p2p.WifiP2pDevice p0) { return false; }
     public int describeContents() { return 0; }
-    public java.util.Collection getClientList() { return (huskProps.get("ClientList") != null ? (java.util.Collection) huskProps.get("ClientList") : new java.util.ArrayList()); }
-    public int getFrequency() { return (huskProps.get("Frequency") instanceof Integer ? (Integer) huskProps.get("Frequency") : 0); }
-    public android.net.MacAddress getGroupOwnerBssid() { return (android.net.MacAddress) huskProps.get("GroupOwnerBssid"); }
-    public java.lang.String getInterface() { return (java.lang.String) huskProps.get("Interface"); }
-    public int getNetworkId() { return (huskProps.get("NetworkId") instanceof Integer ? (Integer) huskProps.get("NetworkId") : 0); }
-    public java.lang.String getNetworkName() { return (java.lang.String) huskProps.get("NetworkName"); }
-    public android.net.wifi.p2p.WifiP2pDevice getOwner() { return (android.net.wifi.p2p.WifiP2pDevice) huskProps.get("Owner"); }
-    public java.lang.String getPassphrase() { return (java.lang.String) huskProps.get("Passphrase"); }
-    public int getSecurityType() { return (huskProps.get("SecurityType") instanceof Integer ? (Integer) huskProps.get("SecurityType") : 0); }
-    public java.util.List getVendorData() { return (huskProps.get("VendorData") != null ? (java.util.List) huskProps.get("VendorData") : new java.util.ArrayList()); }
-    public boolean isClientListEmpty() { return (huskProps.get("ClientListEmpty") instanceof Boolean ? (Boolean) huskProps.get("ClientListEmpty") : false); }
-    public boolean isGroupOwner() { return (huskProps.get("GroupOwner") instanceof Boolean ? (Boolean) huskProps.get("GroupOwner") : false); }
+    public java.util.Collection getClientList() { return (appleDroidProps.get("ClientList") != null ? (java.util.Collection) appleDroidProps.get("ClientList") : new java.util.ArrayList()); }
+    public int getFrequency() { return (appleDroidProps.get("Frequency") instanceof Integer ? (Integer) appleDroidProps.get("Frequency") : 0); }
+    public android.net.MacAddress getGroupOwnerBssid() { return (android.net.MacAddress) appleDroidProps.get("GroupOwnerBssid"); }
+    public java.lang.String getInterface() { return (java.lang.String) appleDroidProps.get("Interface"); }
+    public int getNetworkId() { return (appleDroidProps.get("NetworkId") instanceof Integer ? (Integer) appleDroidProps.get("NetworkId") : 0); }
+    public java.lang.String getNetworkName() { return (java.lang.String) appleDroidProps.get("NetworkName"); }
+    public android.net.wifi.p2p.WifiP2pDevice getOwner() { return (android.net.wifi.p2p.WifiP2pDevice) appleDroidProps.get("Owner"); }
+    public java.lang.String getPassphrase() { return (java.lang.String) appleDroidProps.get("Passphrase"); }
+    public int getSecurityType() { return (appleDroidProps.get("SecurityType") instanceof Integer ? (Integer) appleDroidProps.get("SecurityType") : 0); }
+    public java.util.List getVendorData() { return (appleDroidProps.get("VendorData") != null ? (java.util.List) appleDroidProps.get("VendorData") : new java.util.ArrayList()); }
+    public boolean isClientListEmpty() { return (appleDroidProps.get("ClientListEmpty") instanceof Boolean ? (Boolean) appleDroidProps.get("ClientListEmpty") : false); }
+    public boolean isGroupOwner() { return (appleDroidProps.get("GroupOwner") instanceof Boolean ? (Boolean) appleDroidProps.get("GroupOwner") : false); }
     public boolean removeClient(android.net.wifi.p2p.WifiP2pDevice p0) { return false; }
     public boolean removeClient(java.lang.String p0) { return false; }
     public void setClientInterfaceMacAddress(java.lang.String p0, android.net.MacAddress p1) {}
     public void setClientIpAddress(android.net.MacAddress p0, java.net.InetAddress p1) {}
-    public void setFrequency(int p0) { huskProps.put("Frequency", Integer.valueOf(p0)); }
-    public void setInterface(java.lang.String p0) { huskProps.put("Interface", p0); }
-    public void setIsGroupOwner(boolean p0) { huskProps.put("IsGroupOwner", Boolean.valueOf(p0)); }
-    public void setNetworkId(int p0) { huskProps.put("NetworkId", Integer.valueOf(p0)); }
-    public void setNetworkName(java.lang.String p0) { huskProps.put("NetworkName", p0); }
-    public void setOwner(android.net.wifi.p2p.WifiP2pDevice p0) { huskProps.put("Owner", p0); }
-    public void setPassphrase(java.lang.String p0) { huskProps.put("Passphrase", p0); }
-    public void setSecurityType(int p0) { huskProps.put("SecurityType", Integer.valueOf(p0)); }
-    public void setVendorData(java.util.List p0) { huskProps.put("VendorData", p0); }
+    public void setFrequency(int p0) { appleDroidProps.put("Frequency", Integer.valueOf(p0)); }
+    public void setInterface(java.lang.String p0) { appleDroidProps.put("Interface", p0); }
+    public void setIsGroupOwner(boolean p0) { appleDroidProps.put("IsGroupOwner", Boolean.valueOf(p0)); }
+    public void setNetworkId(int p0) { appleDroidProps.put("NetworkId", Integer.valueOf(p0)); }
+    public void setNetworkName(java.lang.String p0) { appleDroidProps.put("NetworkName", p0); }
+    public void setOwner(android.net.wifi.p2p.WifiP2pDevice p0) { appleDroidProps.put("Owner", p0); }
+    public void setPassphrase(java.lang.String p0) { appleDroidProps.put("Passphrase", p0); }
+    public void setSecurityType(int p0) { appleDroidProps.put("SecurityType", Integer.valueOf(p0)); }
+    public void setVendorData(java.util.List p0) { appleDroidProps.put("VendorData", p0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     public static class P2pGroupClientEapolIpAddressData {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public java.net.Inet4Address mIpAddressClient;
         public java.net.Inet4Address mIpAddressGo;
         public java.net.Inet4Address mIpAddressMask;

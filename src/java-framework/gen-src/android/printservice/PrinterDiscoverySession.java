@@ -3,13 +3,13 @@ package android.printservice;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class PrinterDiscoverySession {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public PrinterDiscoverySession() {}
     public void addPrinters(java.util.List p0) {}
-    public java.util.List getPrinters() { return (huskProps.get("Printers") != null ? (java.util.List) huskProps.get("Printers") : new java.util.ArrayList()); }
-    public java.util.List getTrackedPrinters() { return (huskProps.get("TrackedPrinters") != null ? (java.util.List) huskProps.get("TrackedPrinters") : new java.util.ArrayList()); }
-    public boolean isDestroyed() { return (huskProps.get("Destroyed") instanceof Boolean ? (Boolean) huskProps.get("Destroyed") : false); }
-    public boolean isPrinterDiscoveryStarted() { return (huskProps.get("PrinterDiscoveryStarted") instanceof Boolean ? (Boolean) huskProps.get("PrinterDiscoveryStarted") : false); }
+    public java.util.List getPrinters() { return (appleDroidProps.get("Printers") != null ? (java.util.List) appleDroidProps.get("Printers") : new java.util.ArrayList()); }
+    public java.util.List getTrackedPrinters() { return (appleDroidProps.get("TrackedPrinters") != null ? (java.util.List) appleDroidProps.get("TrackedPrinters") : new java.util.ArrayList()); }
+    public boolean isDestroyed() { return (appleDroidProps.get("Destroyed") instanceof Boolean ? (Boolean) appleDroidProps.get("Destroyed") : false); }
+    public boolean isPrinterDiscoveryStarted() { return (appleDroidProps.get("PrinterDiscoveryStarted") instanceof Boolean ? (Boolean) appleDroidProps.get("PrinterDiscoveryStarted") : false); }
     public abstract void onDestroy();
     public void onRequestCustomPrinterIcon(android.print.PrinterId p0, android.os.CancellationSignal p1, android.printservice.CustomPrinterIconCallback p2) {}
     public abstract void onStartPrinterDiscovery(java.util.List p0);

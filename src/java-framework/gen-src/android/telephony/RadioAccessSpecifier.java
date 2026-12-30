@@ -3,13 +3,13 @@ package android.telephony;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class RadioAccessSpecifier implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(RadioAccessSpecifier.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(RadioAccessSpecifier.class);
     public RadioAccessSpecifier(int p0, int[] p1, int[] p2) {}
     public int describeContents() { return 0; }
-    public int[] getBands() { return (int[]) huskProps.get("Bands"); }
-    public int[] getChannels() { return (int[]) huskProps.get("Channels"); }
-    public int getRadioAccessNetwork() { return (huskProps.get("RadioAccessNetwork") instanceof Integer ? (Integer) huskProps.get("RadioAccessNetwork") : 0); }
+    public int[] getBands() { return (int[]) appleDroidProps.get("Bands"); }
+    public int[] getChannels() { return (int[]) appleDroidProps.get("Channels"); }
+    public int getRadioAccessNetwork() { return (appleDroidProps.get("RadioAccessNetwork") instanceof Integer ? (Integer) appleDroidProps.get("RadioAccessNetwork") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     RadioAccessSpecifier() { this((int) 0, (int[]) null, (int[]) null); }
 }

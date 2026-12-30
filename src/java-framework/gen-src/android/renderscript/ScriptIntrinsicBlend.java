@@ -3,7 +3,7 @@ package android.renderscript;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class ScriptIntrinsicBlend extends android.renderscript.ScriptIntrinsic {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static android.renderscript.ScriptIntrinsicBlend create(android.renderscript.RenderScript p0, android.renderscript.Element p1) { return new ScriptIntrinsicBlend(); }
     public void forEachAdd(android.renderscript.Allocation p0, android.renderscript.Allocation p1) {}
     public void forEachAdd(android.renderscript.Allocation p0, android.renderscript.Allocation p1, android.renderscript.Script.LaunchOptions p2) {}
@@ -35,20 +35,20 @@ public class ScriptIntrinsicBlend extends android.renderscript.ScriptIntrinsic {
     public void forEachSubtract(android.renderscript.Allocation p0, android.renderscript.Allocation p1, android.renderscript.Script.LaunchOptions p2) {}
     public void forEachXor(android.renderscript.Allocation p0, android.renderscript.Allocation p1) {}
     public void forEachXor(android.renderscript.Allocation p0, android.renderscript.Allocation p1, android.renderscript.Script.LaunchOptions p2) {}
-    public android.renderscript.Script.KernelID getKernelIDAdd() { return (android.renderscript.Script.KernelID) huskProps.get("KernelIDAdd"); }
-    public android.renderscript.Script.KernelID getKernelIDClear() { return (android.renderscript.Script.KernelID) huskProps.get("KernelIDClear"); }
-    public android.renderscript.Script.KernelID getKernelIDDst() { return (android.renderscript.Script.KernelID) huskProps.get("KernelIDDst"); }
-    public android.renderscript.Script.KernelID getKernelIDDstAtop() { return (android.renderscript.Script.KernelID) huskProps.get("KernelIDDstAtop"); }
-    public android.renderscript.Script.KernelID getKernelIDDstIn() { return (android.renderscript.Script.KernelID) huskProps.get("KernelIDDstIn"); }
-    public android.renderscript.Script.KernelID getKernelIDDstOut() { return (android.renderscript.Script.KernelID) huskProps.get("KernelIDDstOut"); }
-    public android.renderscript.Script.KernelID getKernelIDDstOver() { return (android.renderscript.Script.KernelID) huskProps.get("KernelIDDstOver"); }
-    public android.renderscript.Script.KernelID getKernelIDMultiply() { return (android.renderscript.Script.KernelID) huskProps.get("KernelIDMultiply"); }
-    public android.renderscript.Script.KernelID getKernelIDSrc() { return (android.renderscript.Script.KernelID) huskProps.get("KernelIDSrc"); }
-    public android.renderscript.Script.KernelID getKernelIDSrcAtop() { return (android.renderscript.Script.KernelID) huskProps.get("KernelIDSrcAtop"); }
-    public android.renderscript.Script.KernelID getKernelIDSrcIn() { return (android.renderscript.Script.KernelID) huskProps.get("KernelIDSrcIn"); }
-    public android.renderscript.Script.KernelID getKernelIDSrcOut() { return (android.renderscript.Script.KernelID) huskProps.get("KernelIDSrcOut"); }
-    public android.renderscript.Script.KernelID getKernelIDSrcOver() { return (android.renderscript.Script.KernelID) huskProps.get("KernelIDSrcOver"); }
-    public android.renderscript.Script.KernelID getKernelIDSubtract() { return (android.renderscript.Script.KernelID) huskProps.get("KernelIDSubtract"); }
-    public android.renderscript.Script.KernelID getKernelIDXor() { return (android.renderscript.Script.KernelID) huskProps.get("KernelIDXor"); }
+    public android.renderscript.Script.KernelID getKernelIDAdd() { return (android.renderscript.Script.KernelID) appleDroidProps.get("KernelIDAdd"); }
+    public android.renderscript.Script.KernelID getKernelIDClear() { return (android.renderscript.Script.KernelID) appleDroidProps.get("KernelIDClear"); }
+    public android.renderscript.Script.KernelID getKernelIDDst() { return (android.renderscript.Script.KernelID) appleDroidProps.get("KernelIDDst"); }
+    public android.renderscript.Script.KernelID getKernelIDDstAtop() { return (android.renderscript.Script.KernelID) appleDroidProps.get("KernelIDDstAtop"); }
+    public android.renderscript.Script.KernelID getKernelIDDstIn() { return (android.renderscript.Script.KernelID) appleDroidProps.get("KernelIDDstIn"); }
+    public android.renderscript.Script.KernelID getKernelIDDstOut() { return (android.renderscript.Script.KernelID) appleDroidProps.get("KernelIDDstOut"); }
+    public android.renderscript.Script.KernelID getKernelIDDstOver() { return (android.renderscript.Script.KernelID) appleDroidProps.get("KernelIDDstOver"); }
+    public android.renderscript.Script.KernelID getKernelIDMultiply() { return (android.renderscript.Script.KernelID) appleDroidProps.get("KernelIDMultiply"); }
+    public android.renderscript.Script.KernelID getKernelIDSrc() { return (android.renderscript.Script.KernelID) appleDroidProps.get("KernelIDSrc"); }
+    public android.renderscript.Script.KernelID getKernelIDSrcAtop() { return (android.renderscript.Script.KernelID) appleDroidProps.get("KernelIDSrcAtop"); }
+    public android.renderscript.Script.KernelID getKernelIDSrcIn() { return (android.renderscript.Script.KernelID) appleDroidProps.get("KernelIDSrcIn"); }
+    public android.renderscript.Script.KernelID getKernelIDSrcOut() { return (android.renderscript.Script.KernelID) appleDroidProps.get("KernelIDSrcOut"); }
+    public android.renderscript.Script.KernelID getKernelIDSrcOver() { return (android.renderscript.Script.KernelID) appleDroidProps.get("KernelIDSrcOver"); }
+    public android.renderscript.Script.KernelID getKernelIDSubtract() { return (android.renderscript.Script.KernelID) appleDroidProps.get("KernelIDSubtract"); }
+    public android.renderscript.Script.KernelID getKernelIDXor() { return (android.renderscript.Script.KernelID) appleDroidProps.get("KernelIDXor"); }
     protected ScriptIntrinsicBlend() { super(); }
 }

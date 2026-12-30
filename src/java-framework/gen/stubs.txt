@@ -1,5 +1,5 @@
-# Platform classes Husk's framework takes from framework.jar as signature stubs (tools/compat/genstubs.py -> gen-src/).
-# A class written by hand in src/ is left out automatically. Nested classes of Husk's own classes come out as NESTED-*.txt.
+# Platform classes AppleDroid's framework takes from framework.jar as signature stubs (tools/compat/genstubs.py -> gen-src/).
+# A class written by hand in src/ is left out automatically. Nested classes of AppleDroid's own classes come out as NESTED-*.txt.
 android.view.FocusFinder
 android.service.wallpaper.WallpaperService
 android.app.WallpaperColors

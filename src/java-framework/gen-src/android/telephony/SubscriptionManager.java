@@ -3,7 +3,7 @@ package android.telephony;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class SubscriptionManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String ACCESS_RULES = "access_rules";
     public static final java.lang.String ACCESS_RULES_FROM_CARRIER_CONFIGS = "access_rules_from_carrier_configs";
     public static final java.lang.String ACTION_DEFAULT_SMS_SUBSCRIPTION_CHANGED = "android.telephony.action.DEFAULT_SMS_SUBSCRIPTION_CHANGED";
@@ -198,31 +198,31 @@ public class SubscriptionManager {
     public boolean canManageSubscriptionAsUser(android.telephony.SubscriptionInfo p0, java.lang.String p1, android.os.UserHandle p2) { return false; }
     public android.telephony.SubscriptionManager createForAllUserProfiles() { return this; }
     public android.os.ParcelUuid createSubscriptionGroup(java.util.List p0) { return null; }
-    public java.util.List getAccessibleSubscriptionInfoList() { return (huskProps.get("AccessibleSubscriptionInfoList") != null ? (java.util.List) huskProps.get("AccessibleSubscriptionInfoList") : new java.util.ArrayList()); }
-    public int[] getActiveSubscriptionIdList() { return (int[]) huskProps.get("ActiveSubscriptionIdList"); }
+    public java.util.List getAccessibleSubscriptionInfoList() { return (appleDroidProps.get("AccessibleSubscriptionInfoList") != null ? (java.util.List) appleDroidProps.get("AccessibleSubscriptionInfoList") : new java.util.ArrayList()); }
+    public int[] getActiveSubscriptionIdList() { return (int[]) appleDroidProps.get("ActiveSubscriptionIdList"); }
     public int[] getActiveSubscriptionIdList(boolean p0) { return null; }
     public android.telephony.SubscriptionInfo getActiveSubscriptionInfo(int p0) { return null; }
-    public int getActiveSubscriptionInfoCount() { return (huskProps.get("ActiveSubscriptionInfoCount") instanceof Integer ? (Integer) huskProps.get("ActiveSubscriptionInfoCount") : 0); }
-    public int getActiveSubscriptionInfoCountMax() { return (huskProps.get("ActiveSubscriptionInfoCountMax") instanceof Integer ? (Integer) huskProps.get("ActiveSubscriptionInfoCountMax") : 0); }
+    public int getActiveSubscriptionInfoCount() { return (appleDroidProps.get("ActiveSubscriptionInfoCount") instanceof Integer ? (Integer) appleDroidProps.get("ActiveSubscriptionInfoCount") : 0); }
+    public int getActiveSubscriptionInfoCountMax() { return (appleDroidProps.get("ActiveSubscriptionInfoCountMax") instanceof Integer ? (Integer) appleDroidProps.get("ActiveSubscriptionInfoCountMax") : 0); }
     public android.telephony.SubscriptionInfo getActiveSubscriptionInfoForIcc(java.lang.String p0) { return null; }
     public android.telephony.SubscriptionInfo getActiveSubscriptionInfoForSimSlotIndex(int p0) { return null; }
-    public java.util.List getActiveSubscriptionInfoList() { return (huskProps.get("ActiveSubscriptionInfoList") != null ? (java.util.List) huskProps.get("ActiveSubscriptionInfoList") : new java.util.ArrayList()); }
+    public java.util.List getActiveSubscriptionInfoList() { return (appleDroidProps.get("ActiveSubscriptionInfoList") != null ? (java.util.List) appleDroidProps.get("ActiveSubscriptionInfoList") : new java.util.ArrayList()); }
     public java.util.List getActiveSubscriptionInfoList(boolean p0) { return new java.util.ArrayList(); }
-    public byte[] getAllSimSpecificSettingsForBackup() { return (byte[]) huskProps.get("AllSimSpecificSettingsForBackup"); }
-    public java.util.List getAllSubscriptionInfoList() { return (huskProps.get("AllSubscriptionInfoList") != null ? (java.util.List) huskProps.get("AllSubscriptionInfoList") : new java.util.ArrayList()); }
-    public java.util.List getAvailableSubscriptionInfoList() { return (huskProps.get("AvailableSubscriptionInfoList") != null ? (java.util.List) huskProps.get("AvailableSubscriptionInfoList") : new java.util.ArrayList()); }
-    public int[] getCompleteActiveSubscriptionIdList() { return (int[]) huskProps.get("CompleteActiveSubscriptionIdList"); }
-    public java.util.List getCompleteActiveSubscriptionInfoList() { return (huskProps.get("CompleteActiveSubscriptionInfoList") != null ? (java.util.List) huskProps.get("CompleteActiveSubscriptionInfoList") : new java.util.ArrayList()); }
-    public android.telephony.SubscriptionInfo getDefaultDataSubscriptionInfo() { return (android.telephony.SubscriptionInfo) huskProps.get("DefaultDataSubscriptionInfo"); }
-    public android.telephony.SubscriptionInfo getDefaultVoiceSubscriptionInfo() { return (android.telephony.SubscriptionInfo) huskProps.get("DefaultVoiceSubscriptionInfo"); }
+    public byte[] getAllSimSpecificSettingsForBackup() { return (byte[]) appleDroidProps.get("AllSimSpecificSettingsForBackup"); }
+    public java.util.List getAllSubscriptionInfoList() { return (appleDroidProps.get("AllSubscriptionInfoList") != null ? (java.util.List) appleDroidProps.get("AllSubscriptionInfoList") : new java.util.ArrayList()); }
+    public java.util.List getAvailableSubscriptionInfoList() { return (appleDroidProps.get("AvailableSubscriptionInfoList") != null ? (java.util.List) appleDroidProps.get("AvailableSubscriptionInfoList") : new java.util.ArrayList()); }
+    public int[] getCompleteActiveSubscriptionIdList() { return (int[]) appleDroidProps.get("CompleteActiveSubscriptionIdList"); }
+    public java.util.List getCompleteActiveSubscriptionInfoList() { return (appleDroidProps.get("CompleteActiveSubscriptionInfoList") != null ? (java.util.List) appleDroidProps.get("CompleteActiveSubscriptionInfoList") : new java.util.ArrayList()); }
+    public android.telephony.SubscriptionInfo getDefaultDataSubscriptionInfo() { return (android.telephony.SubscriptionInfo) appleDroidProps.get("DefaultDataSubscriptionInfo"); }
+    public android.telephony.SubscriptionInfo getDefaultVoiceSubscriptionInfo() { return (android.telephony.SubscriptionInfo) appleDroidProps.get("DefaultVoiceSubscriptionInfo"); }
     public java.util.List getDeviceToDeviceStatusSharingContacts(int p0) { return new java.util.ArrayList(); }
     public int getDeviceToDeviceStatusSharingPreference(int p0) { return 0; }
     public int getEnabledSubscriptionId(int p0) { return 0; }
-    public java.util.List getOpportunisticSubscriptions() { return (huskProps.get("OpportunisticSubscriptions") != null ? (java.util.List) huskProps.get("OpportunisticSubscriptions") : new java.util.ArrayList()); }
+    public java.util.List getOpportunisticSubscriptions() { return (appleDroidProps.get("OpportunisticSubscriptions") != null ? (java.util.List) appleDroidProps.get("OpportunisticSubscriptions") : new java.util.ArrayList()); }
     public java.lang.String getPhoneNumber(int p0) { return null; }
     public java.lang.String getPhoneNumber(int p0, int p1) { return null; }
-    public int getPreferredDataSubscriptionId() { return (huskProps.get("PreferredDataSubscriptionId") instanceof Integer ? (Integer) huskProps.get("PreferredDataSubscriptionId") : 0); }
-    public java.util.List getSelectableSubscriptionInfoList() { return (huskProps.get("SelectableSubscriptionInfoList") != null ? (java.util.List) huskProps.get("SelectableSubscriptionInfoList") : new java.util.ArrayList()); }
+    public int getPreferredDataSubscriptionId() { return (appleDroidProps.get("PreferredDataSubscriptionId") instanceof Integer ? (Integer) appleDroidProps.get("PreferredDataSubscriptionId") : 0); }
+    public java.util.List getSelectableSubscriptionInfoList() { return (appleDroidProps.get("SelectableSubscriptionInfoList") != null ? (java.util.List) appleDroidProps.get("SelectableSubscriptionInfoList") : new java.util.ArrayList()); }
     public int[] getSubscriptionIds(int p0) { return null; }
     public java.util.List getSubscriptionInfoListAssociatedWithUser(android.os.UserHandle p0) { return new java.util.ArrayList(); }
     public java.util.List getSubscriptionPlans(int p0) { return new java.util.ArrayList(); }
@@ -244,10 +244,10 @@ public class SubscriptionManager {
     public void restoreAllSimSpecificSettingsFromBackup(byte[] p0) {}
     public void setCarrierPhoneNumber(int p0, java.lang.String p1) {}
     public int setDataRoaming(int p0, int p1) { return 0; }
-    public void setDefaultDataSubId(int p0) { huskProps.put("DefaultDataSubId", Integer.valueOf(p0)); }
-    public void setDefaultSmsSubId(int p0) { huskProps.put("DefaultSmsSubId", Integer.valueOf(p0)); }
-    public void setDefaultVoiceSubId(int p0) { huskProps.put("DefaultVoiceSubId", Integer.valueOf(p0)); }
-    public void setDefaultVoiceSubscriptionId(int p0) { huskProps.put("DefaultVoiceSubscriptionId", Integer.valueOf(p0)); }
+    public void setDefaultDataSubId(int p0) { appleDroidProps.put("DefaultDataSubId", Integer.valueOf(p0)); }
+    public void setDefaultSmsSubId(int p0) { appleDroidProps.put("DefaultSmsSubId", Integer.valueOf(p0)); }
+    public void setDefaultVoiceSubId(int p0) { appleDroidProps.put("DefaultVoiceSubId", Integer.valueOf(p0)); }
+    public void setDefaultVoiceSubscriptionId(int p0) { appleDroidProps.put("DefaultVoiceSubscriptionId", Integer.valueOf(p0)); }
     public void setDeviceToDeviceStatusSharingContacts(int p0, java.util.List p1) {}
     public void setDeviceToDeviceStatusSharingPreference(int p0, int p1) {}
     public int setDisplayName(java.lang.String p0, int p1, int p2) { return 0; }
@@ -269,15 +269,15 @@ public class SubscriptionManager {
     public void switchToSubscription(int p0, android.app.PendingIntent p1) {}
     SubscriptionManager() { this((android.content.Context) null); }
     public static class OnOpportunisticSubscriptionsChangedListener {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public OnOpportunisticSubscriptionsChangedListener() {}
         public void onOpportunisticSubscriptionsChanged() {}
     }
     public static class OnSubscriptionsChangedListener {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public OnSubscriptionsChangedListener() {}
         public OnSubscriptionsChangedListener(android.os.Looper p0) {}
-        public android.os.Looper getCreatorLooper() { return (android.os.Looper) huskProps.get("CreatorLooper"); }
+        public android.os.Looper getCreatorLooper() { return (android.os.Looper) appleDroidProps.get("CreatorLooper"); }
         public void onAddListenerFailed() {}
         public void onSubscriptionsChanged() {}
     }

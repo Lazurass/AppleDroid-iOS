@@ -3,10 +3,10 @@ package android.net;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class NetworkSpecifier {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public NetworkSpecifier() {}
     public boolean canBeSatisfiedBy(android.net.NetworkSpecifier p0) { return false; }
-    public long getApplicableRedactions() { return (huskProps.get("ApplicableRedactions") instanceof Long ? (Long) huskProps.get("ApplicableRedactions") : 0L); }
+    public long getApplicableRedactions() { return (appleDroidProps.get("ApplicableRedactions") instanceof Long ? (Long) appleDroidProps.get("ApplicableRedactions") : 0L); }
     public android.net.NetworkSpecifier redact() { return this; }
     public android.net.NetworkSpecifier redact(long p0) { return this; }
 }

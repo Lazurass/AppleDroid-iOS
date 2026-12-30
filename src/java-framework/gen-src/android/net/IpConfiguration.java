@@ -3,8 +3,8 @@ package android.net;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class IpConfiguration implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(IpConfiguration.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(IpConfiguration.class);
     public android.net.ProxyInfo httpProxy;
     public android.net.IpConfiguration.IpAssignment ipAssignment;
     public android.net.IpConfiguration.ProxySettings proxySettings;
@@ -13,21 +13,21 @@ public final class IpConfiguration implements android.os.Parcelable {
     public IpConfiguration(android.net.IpConfiguration.IpAssignment p0, android.net.IpConfiguration.ProxySettings p1, android.net.StaticIpConfiguration p2, android.net.ProxyInfo p3) {}
     public IpConfiguration(android.net.IpConfiguration p0) {}
     public int describeContents() { return 0; }
-    public android.net.ProxyInfo getHttpProxy() { return (android.net.ProxyInfo) huskProps.get("HttpProxy"); }
-    public android.net.IpConfiguration.IpAssignment getIpAssignment() { return (android.net.IpConfiguration.IpAssignment) huskProps.get("IpAssignment"); }
-    public android.net.IpConfiguration.ProxySettings getProxySettings() { return (android.net.IpConfiguration.ProxySettings) huskProps.get("ProxySettings"); }
-    public android.net.StaticIpConfiguration getStaticIpConfiguration() { return (android.net.StaticIpConfiguration) huskProps.get("StaticIpConfiguration"); }
-    public void setHttpProxy(android.net.ProxyInfo p0) { huskProps.put("HttpProxy", p0); }
-    public void setIpAssignment(android.net.IpConfiguration.IpAssignment p0) { huskProps.put("IpAssignment", p0); }
-    public void setProxySettings(android.net.IpConfiguration.ProxySettings p0) { huskProps.put("ProxySettings", p0); }
-    public void setStaticIpConfiguration(android.net.StaticIpConfiguration p0) { huskProps.put("StaticIpConfiguration", p0); }
+    public android.net.ProxyInfo getHttpProxy() { return (android.net.ProxyInfo) appleDroidProps.get("HttpProxy"); }
+    public android.net.IpConfiguration.IpAssignment getIpAssignment() { return (android.net.IpConfiguration.IpAssignment) appleDroidProps.get("IpAssignment"); }
+    public android.net.IpConfiguration.ProxySettings getProxySettings() { return (android.net.IpConfiguration.ProxySettings) appleDroidProps.get("ProxySettings"); }
+    public android.net.StaticIpConfiguration getStaticIpConfiguration() { return (android.net.StaticIpConfiguration) appleDroidProps.get("StaticIpConfiguration"); }
+    public void setHttpProxy(android.net.ProxyInfo p0) { appleDroidProps.put("HttpProxy", p0); }
+    public void setIpAssignment(android.net.IpConfiguration.IpAssignment p0) { appleDroidProps.put("IpAssignment", p0); }
+    public void setProxySettings(android.net.IpConfiguration.ProxySettings p0) { appleDroidProps.put("ProxySettings", p0); }
+    public void setStaticIpConfiguration(android.net.StaticIpConfiguration p0) { appleDroidProps.put("StaticIpConfiguration", p0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.net.IpConfiguration build() { android.net.IpConfiguration x = new android.net.IpConfiguration(); x.huskProps.putAll(huskProps); return x; }
-        public android.net.IpConfiguration.Builder setHttpProxy(android.net.ProxyInfo p0) { huskProps.put("HttpProxy", p0); return this; }
-        public android.net.IpConfiguration.Builder setStaticIpConfiguration(android.net.StaticIpConfiguration p0) { huskProps.put("StaticIpConfiguration", p0); return this; }
+        public android.net.IpConfiguration build() { android.net.IpConfiguration x = new android.net.IpConfiguration(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.net.IpConfiguration.Builder setHttpProxy(android.net.ProxyInfo p0) { appleDroidProps.put("HttpProxy", p0); return this; }
+        public android.net.IpConfiguration.Builder setStaticIpConfiguration(android.net.StaticIpConfiguration p0) { appleDroidProps.put("StaticIpConfiguration", p0); return this; }
     }
     public enum IpAssignment {
         DHCP, STATIC, UNASSIGNED;

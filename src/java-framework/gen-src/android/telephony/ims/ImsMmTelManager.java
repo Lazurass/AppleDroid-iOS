@@ -3,7 +3,7 @@ package android.telephony.ims;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class ImsMmTelManager implements android.telephony.ims.RegistrationManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int WIFI_MODE_CELLULAR_PREFERRED = 1;
     public static final int WIFI_MODE_UNKNOWN = -1;
     public static final int WIFI_MODE_WIFI_ONLY = 0;
@@ -15,31 +15,31 @@ public class ImsMmTelManager implements android.telephony.ims.RegistrationManage
     public void getFeatureState(java.util.concurrent.Executor p0, java.util.function.Consumer p1) {}
     public void getRegistrationState(java.util.concurrent.Executor p0, java.util.function.Consumer p1) {}
     public void getRegistrationTransportType(java.util.concurrent.Executor p0, java.util.function.Consumer p1) {}
-    public int getVoWiFiModeSetting() { return (huskProps.get("VoWiFiModeSetting") instanceof Integer ? (Integer) huskProps.get("VoWiFiModeSetting") : 0); }
-    public int getVoWiFiRoamingModeSetting() { return (huskProps.get("VoWiFiRoamingModeSetting") instanceof Integer ? (Integer) huskProps.get("VoWiFiRoamingModeSetting") : 0); }
-    public boolean isAdvancedCallingSettingEnabled() { return (huskProps.get("AdvancedCallingSettingEnabled") instanceof Boolean ? (Boolean) huskProps.get("AdvancedCallingSettingEnabled") : false); }
+    public int getVoWiFiModeSetting() { return (appleDroidProps.get("VoWiFiModeSetting") instanceof Integer ? (Integer) appleDroidProps.get("VoWiFiModeSetting") : 0); }
+    public int getVoWiFiRoamingModeSetting() { return (appleDroidProps.get("VoWiFiRoamingModeSetting") instanceof Integer ? (Integer) appleDroidProps.get("VoWiFiRoamingModeSetting") : 0); }
+    public boolean isAdvancedCallingSettingEnabled() { return (appleDroidProps.get("AdvancedCallingSettingEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("AdvancedCallingSettingEnabled") : false); }
     public boolean isAvailable(int p0, int p1) { return false; }
     public boolean isCapable(int p0, int p1) { return false; }
-    public boolean isCrossSimCallingEnabled() { return (huskProps.get("CrossSimCallingEnabled") instanceof Boolean ? (Boolean) huskProps.get("CrossSimCallingEnabled") : false); }
+    public boolean isCrossSimCallingEnabled() { return (appleDroidProps.get("CrossSimCallingEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("CrossSimCallingEnabled") : false); }
     public void isSupported(int p0, int p1, java.util.concurrent.Executor p2, java.util.function.Consumer p3) {}
-    public boolean isTtyOverVolteEnabled() { return (huskProps.get("TtyOverVolteEnabled") instanceof Boolean ? (Boolean) huskProps.get("TtyOverVolteEnabled") : false); }
-    public boolean isVoWiFiRoamingSettingEnabled() { return (huskProps.get("VoWiFiRoamingSettingEnabled") instanceof Boolean ? (Boolean) huskProps.get("VoWiFiRoamingSettingEnabled") : false); }
-    public boolean isVoWiFiSettingEnabled() { return (huskProps.get("VoWiFiSettingEnabled") instanceof Boolean ? (Boolean) huskProps.get("VoWiFiSettingEnabled") : false); }
-    public boolean isVtSettingEnabled() { return (huskProps.get("VtSettingEnabled") instanceof Boolean ? (Boolean) huskProps.get("VtSettingEnabled") : false); }
+    public boolean isTtyOverVolteEnabled() { return (appleDroidProps.get("TtyOverVolteEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("TtyOverVolteEnabled") : false); }
+    public boolean isVoWiFiRoamingSettingEnabled() { return (appleDroidProps.get("VoWiFiRoamingSettingEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("VoWiFiRoamingSettingEnabled") : false); }
+    public boolean isVoWiFiSettingEnabled() { return (appleDroidProps.get("VoWiFiSettingEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("VoWiFiSettingEnabled") : false); }
+    public boolean isVtSettingEnabled() { return (appleDroidProps.get("VtSettingEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("VtSettingEnabled") : false); }
     public void registerImsEmergencyRegistrationCallback(java.util.concurrent.Executor p0, android.telephony.ims.RegistrationManager.RegistrationCallback p1) {}
     public void registerImsRegistrationCallback(java.util.concurrent.Executor p0, android.telephony.ims.ImsMmTelManager.RegistrationCallback p1) {}
     public void registerImsRegistrationCallback(java.util.concurrent.Executor p0, android.telephony.ims.RegistrationManager.RegistrationCallback p1) {}
     public void registerImsStateCallback(java.util.concurrent.Executor p0, android.telephony.ims.ImsStateCallback p1) {}
     public void registerMmTelCapabilityCallback(java.util.concurrent.Executor p0, android.telephony.ims.ImsMmTelManager.CapabilityCallback p1) {}
-    public void setAdvancedCallingSettingEnabled(boolean p0) { huskProps.put("AdvancedCallingSettingEnabled", Boolean.valueOf(p0)); }
-    public void setCrossSimCallingEnabled(boolean p0) { huskProps.put("CrossSimCallingEnabled", Boolean.valueOf(p0)); }
-    public void setRttCapabilitySetting(boolean p0) { huskProps.put("RttCapabilitySetting", Boolean.valueOf(p0)); }
-    public void setVoWiFiModeSetting(int p0) { huskProps.put("VoWiFiModeSetting", Integer.valueOf(p0)); }
+    public void setAdvancedCallingSettingEnabled(boolean p0) { appleDroidProps.put("AdvancedCallingSettingEnabled", Boolean.valueOf(p0)); }
+    public void setCrossSimCallingEnabled(boolean p0) { appleDroidProps.put("CrossSimCallingEnabled", Boolean.valueOf(p0)); }
+    public void setRttCapabilitySetting(boolean p0) { appleDroidProps.put("RttCapabilitySetting", Boolean.valueOf(p0)); }
+    public void setVoWiFiModeSetting(int p0) { appleDroidProps.put("VoWiFiModeSetting", Integer.valueOf(p0)); }
     public void setVoWiFiNonPersistent(boolean p0, int p1) {}
-    public void setVoWiFiRoamingModeSetting(int p0) { huskProps.put("VoWiFiRoamingModeSetting", Integer.valueOf(p0)); }
-    public void setVoWiFiRoamingSettingEnabled(boolean p0) { huskProps.put("VoWiFiRoamingSettingEnabled", Boolean.valueOf(p0)); }
-    public void setVoWiFiSettingEnabled(boolean p0) { huskProps.put("VoWiFiSettingEnabled", Boolean.valueOf(p0)); }
-    public void setVtSettingEnabled(boolean p0) { huskProps.put("VtSettingEnabled", Boolean.valueOf(p0)); }
+    public void setVoWiFiRoamingModeSetting(int p0) { appleDroidProps.put("VoWiFiRoamingModeSetting", Integer.valueOf(p0)); }
+    public void setVoWiFiRoamingSettingEnabled(boolean p0) { appleDroidProps.put("VoWiFiRoamingSettingEnabled", Boolean.valueOf(p0)); }
+    public void setVoWiFiSettingEnabled(boolean p0) { appleDroidProps.put("VoWiFiSettingEnabled", Boolean.valueOf(p0)); }
+    public void setVtSettingEnabled(boolean p0) { appleDroidProps.put("VtSettingEnabled", Boolean.valueOf(p0)); }
     public void unregisterImsEmergencyRegistrationCallback(android.telephony.ims.RegistrationManager.RegistrationCallback p0) {}
     public void unregisterImsRegistrationCallback(android.telephony.ims.ImsMmTelManager.RegistrationCallback p0) {}
     public void unregisterImsRegistrationCallback(android.telephony.ims.RegistrationManager.RegistrationCallback p0) {}
@@ -47,14 +47,14 @@ public class ImsMmTelManager implements android.telephony.ims.RegistrationManage
     public void unregisterMmTelCapabilityCallback(android.telephony.ims.ImsMmTelManager.CapabilityCallback p0) {}
     ImsMmTelManager() { this((int) 0, (android.telephony.BinderCacheManager) null); }
     public static class CapabilityCallback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public CapabilityCallback() {}
-        public android.telephony.ims.aidl.IImsCapabilityCallback getBinder() { return (android.telephony.ims.aidl.IImsCapabilityCallback) huskProps.get("Binder"); }
+        public android.telephony.ims.aidl.IImsCapabilityCallback getBinder() { return (android.telephony.ims.aidl.IImsCapabilityCallback) appleDroidProps.get("Binder"); }
         public void onCapabilitiesStatusChanged(android.telephony.ims.feature.MmTelFeature.MmTelCapabilities p0) {}
-        public void setExecutor(java.util.concurrent.Executor p0) { huskProps.put("Executor", p0); }
+        public void setExecutor(java.util.concurrent.Executor p0) { appleDroidProps.put("Executor", p0); }
     }
     public static class RegistrationCallback extends android.telephony.ims.RegistrationManager.RegistrationCallback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public RegistrationCallback() { super(); }
         public void onRegistered(int p0) {}
         public void onRegistering(int p0) {}

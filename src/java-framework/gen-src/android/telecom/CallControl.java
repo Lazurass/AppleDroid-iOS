@@ -3,10 +3,10 @@ package android.telecom;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class CallControl {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public void answer(int p0, java.util.concurrent.Executor p1, android.os.OutcomeReceiver p2) {}
     public void disconnect(android.telecom.DisconnectCause p0, java.util.concurrent.Executor p1, android.os.OutcomeReceiver p2) {}
-    public android.os.ParcelUuid getCallId() { return (android.os.ParcelUuid) huskProps.get("CallId"); }
+    public android.os.ParcelUuid getCallId() { return (android.os.ParcelUuid) appleDroidProps.get("CallId"); }
     public void requestCallEndpointChange(android.telecom.CallEndpoint p0, java.util.concurrent.Executor p1, android.os.OutcomeReceiver p2) {}
     public void requestMuteState(boolean p0, java.util.concurrent.Executor p1, android.os.OutcomeReceiver p2) {}
     public void requestVideoState(int p0, java.util.concurrent.Executor p1, android.os.OutcomeReceiver p2) {}

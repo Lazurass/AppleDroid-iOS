@@ -3,12 +3,12 @@ package android.nfc;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AvailableNfcAntenna implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AvailableNfcAntenna.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AvailableNfcAntenna.class);
     public AvailableNfcAntenna(int p0, int p1) {}
     public int describeContents() { return 0; }
-    public int getLocationX() { return (huskProps.get("LocationX") instanceof Integer ? (Integer) huskProps.get("LocationX") : 0); }
-    public int getLocationY() { return (huskProps.get("LocationY") instanceof Integer ? (Integer) huskProps.get("LocationY") : 0); }
+    public int getLocationX() { return (appleDroidProps.get("LocationX") instanceof Integer ? (Integer) appleDroidProps.get("LocationX") : 0); }
+    public int getLocationY() { return (appleDroidProps.get("LocationY") instanceof Integer ? (Integer) appleDroidProps.get("LocationY") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     AvailableNfcAntenna() { this((int) 0, (int) 0); }
 }

@@ -3,17 +3,17 @@ package android.view;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class VerifiedInputEvent implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(VerifiedInputEvent.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(VerifiedInputEvent.class);
     protected static final int VERIFIED_KEY = 1;
     protected static final int VERIFIED_MOTION = 2;
     protected VerifiedInputEvent(int p0, int p1, long p2, int p3, int p4) {}
     protected VerifiedInputEvent(android.os.Parcel p0, int p1) {}
     public int describeContents() { return 0; }
-    public int getDeviceId() { return (huskProps.get("DeviceId") instanceof Integer ? (Integer) huskProps.get("DeviceId") : 0); }
-    public int getDisplayId() { return (huskProps.get("DisplayId") instanceof Integer ? (Integer) huskProps.get("DisplayId") : 0); }
-    public long getEventTimeNanos() { return (huskProps.get("EventTimeNanos") instanceof Long ? (Long) huskProps.get("EventTimeNanos") : 0L); }
-    public int getSource() { return (huskProps.get("Source") instanceof Integer ? (Integer) huskProps.get("Source") : 0); }
+    public int getDeviceId() { return (appleDroidProps.get("DeviceId") instanceof Integer ? (Integer) appleDroidProps.get("DeviceId") : 0); }
+    public int getDisplayId() { return (appleDroidProps.get("DisplayId") instanceof Integer ? (Integer) appleDroidProps.get("DisplayId") : 0); }
+    public long getEventTimeNanos() { return (appleDroidProps.get("EventTimeNanos") instanceof Long ? (Long) appleDroidProps.get("EventTimeNanos") : 0L); }
+    public int getSource() { return (appleDroidProps.get("Source") instanceof Integer ? (Integer) appleDroidProps.get("Source") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     VerifiedInputEvent() { this((android.os.Parcel) null, (int) 0); }
 }

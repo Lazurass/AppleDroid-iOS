@@ -3,7 +3,7 @@ package android.telecom;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PhoneAccount implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int CAPABILITY_ADHOC_CONFERENCE_CALLING = 16384;
     public static final int CAPABILITY_CALL_COMPOSER = 32768;
     public static final int CAPABILITY_CALL_PROVIDER = 2;
@@ -24,7 +24,7 @@ public final class PhoneAccount implements android.os.Parcelable {
     public static final int CAPABILITY_VIDEO_CALLING = 8;
     public static final int CAPABILITY_VIDEO_CALLING_RELIES_ON_PRESENCE = 256;
     public static final int CAPABILITY_VOICE_CALLING_AVAILABLE = 131072;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(PhoneAccount.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(PhoneAccount.class);
     public static final java.lang.String EXTRA_ADD_SELF_MANAGED_CALLS_TO_INCALLSERVICE = "android.telecom.extra.ADD_SELF_MANAGED_CALLS_TO_INCALLSERVICE";
     public static final java.lang.String EXTRA_ALWAYS_USE_VOIP_AUDIO_MODE = "android.telecom.extra.ALWAYS_USE_VOIP_AUDIO_MODE";
     public static final java.lang.String EXTRA_CALL_SUBJECT_CHARACTER_ENCODING = "android.telecom.extra.CALL_SUBJECT_CHARACTER_ENCODING";
@@ -45,49 +45,49 @@ public final class PhoneAccount implements android.os.Parcelable {
     public static android.telecom.PhoneAccount.Builder builder(android.telecom.PhoneAccountHandle p0, java.lang.CharSequence p1) { return new android.telecom.PhoneAccount.Builder(p0, p1); }
     public java.lang.String capabilitiesToString() { return null; }
     public int describeContents() { return 0; }
-    public android.telecom.PhoneAccountHandle getAccountHandle() { return (android.telecom.PhoneAccountHandle) huskProps.get("AccountHandle"); }
-    public android.net.Uri getAddress() { return (android.net.Uri) huskProps.get("Address"); }
-    public int getCapabilities() { return (huskProps.get("Capabilities") instanceof Integer ? (Integer) huskProps.get("Capabilities") : 0); }
-    public android.os.Bundle getExtras() { return (android.os.Bundle) huskProps.get("Extras"); }
-    public java.lang.String getGroupId() { return (java.lang.String) huskProps.get("GroupId"); }
-    public int getHighlightColor() { return (huskProps.get("HighlightColor") instanceof Integer ? (Integer) huskProps.get("HighlightColor") : 0); }
-    public android.graphics.drawable.Icon getIcon() { return (android.graphics.drawable.Icon) huskProps.get("Icon"); }
-    public java.lang.CharSequence getLabel() { return (java.lang.CharSequence) huskProps.get("Label"); }
-    public java.lang.CharSequence getShortDescription() { return (java.lang.CharSequence) huskProps.get("ShortDescription"); }
-    public java.util.Set getSimultaneousCallingRestriction() { return (huskProps.get("SimultaneousCallingRestriction") != null ? (java.util.Set) huskProps.get("SimultaneousCallingRestriction") : new java.util.HashSet()); }
-    public android.net.Uri getSubscriptionAddress() { return (android.net.Uri) huskProps.get("SubscriptionAddress"); }
-    public int getSupportedAudioRoutes() { return (huskProps.get("SupportedAudioRoutes") instanceof Integer ? (Integer) huskProps.get("SupportedAudioRoutes") : 0); }
-    public java.util.List getSupportedUriSchemes() { return (huskProps.get("SupportedUriSchemes") != null ? (java.util.List) huskProps.get("SupportedUriSchemes") : new java.util.ArrayList()); }
+    public android.telecom.PhoneAccountHandle getAccountHandle() { return (android.telecom.PhoneAccountHandle) appleDroidProps.get("AccountHandle"); }
+    public android.net.Uri getAddress() { return (android.net.Uri) appleDroidProps.get("Address"); }
+    public int getCapabilities() { return (appleDroidProps.get("Capabilities") instanceof Integer ? (Integer) appleDroidProps.get("Capabilities") : 0); }
+    public android.os.Bundle getExtras() { return (android.os.Bundle) appleDroidProps.get("Extras"); }
+    public java.lang.String getGroupId() { return (java.lang.String) appleDroidProps.get("GroupId"); }
+    public int getHighlightColor() { return (appleDroidProps.get("HighlightColor") instanceof Integer ? (Integer) appleDroidProps.get("HighlightColor") : 0); }
+    public android.graphics.drawable.Icon getIcon() { return (android.graphics.drawable.Icon) appleDroidProps.get("Icon"); }
+    public java.lang.CharSequence getLabel() { return (java.lang.CharSequence) appleDroidProps.get("Label"); }
+    public java.lang.CharSequence getShortDescription() { return (java.lang.CharSequence) appleDroidProps.get("ShortDescription"); }
+    public java.util.Set getSimultaneousCallingRestriction() { return (appleDroidProps.get("SimultaneousCallingRestriction") != null ? (java.util.Set) appleDroidProps.get("SimultaneousCallingRestriction") : new java.util.HashSet()); }
+    public android.net.Uri getSubscriptionAddress() { return (android.net.Uri) appleDroidProps.get("SubscriptionAddress"); }
+    public int getSupportedAudioRoutes() { return (appleDroidProps.get("SupportedAudioRoutes") instanceof Integer ? (Integer) appleDroidProps.get("SupportedAudioRoutes") : 0); }
+    public java.util.List getSupportedUriSchemes() { return (appleDroidProps.get("SupportedUriSchemes") != null ? (java.util.List) appleDroidProps.get("SupportedUriSchemes") : new java.util.ArrayList()); }
     public boolean hasAudioRoutes(int p0) { return false; }
     public boolean hasCapabilities(int p0) { return false; }
     public boolean hasSimultaneousCallingRestriction() { return false; }
-    public boolean isEnabled() { return (huskProps.get("Enabled") instanceof Boolean ? (Boolean) huskProps.get("Enabled") : false); }
-    public boolean isSelfManaged() { return (huskProps.get("SelfManaged") instanceof Boolean ? (Boolean) huskProps.get("SelfManaged") : false); }
-    public void setIsEnabled(boolean p0) { huskProps.put("IsEnabled", Boolean.valueOf(p0)); }
+    public boolean isEnabled() { return (appleDroidProps.get("Enabled") instanceof Boolean ? (Boolean) appleDroidProps.get("Enabled") : false); }
+    public boolean isSelfManaged() { return (appleDroidProps.get("SelfManaged") instanceof Boolean ? (Boolean) appleDroidProps.get("SelfManaged") : false); }
+    public void setIsEnabled(boolean p0) { appleDroidProps.put("IsEnabled", Boolean.valueOf(p0)); }
     public boolean supportsUriScheme(java.lang.String p0) { return false; }
     public android.telecom.PhoneAccount.Builder toBuilder() { return null; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected PhoneAccount() {}
     public static class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.telecom.PhoneAccount p0) {}
         public Builder(android.telecom.PhoneAccountHandle p0, java.lang.CharSequence p1) {}
         public android.telecom.PhoneAccount.Builder addSupportedUriScheme(java.lang.String p0) { return this; }
-        public android.telecom.PhoneAccount build() { android.telecom.PhoneAccount x = new android.telecom.PhoneAccount(); x.huskProps.putAll(huskProps); return x; }
+        public android.telecom.PhoneAccount build() { android.telecom.PhoneAccount x = new android.telecom.PhoneAccount(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.telecom.PhoneAccount.Builder clearSimultaneousCallingRestriction() { return this; }
-        public android.telecom.PhoneAccount.Builder setAddress(android.net.Uri p0) { huskProps.put("Address", p0); return this; }
-        public android.telecom.PhoneAccount.Builder setCapabilities(int p0) { huskProps.put("Capabilities", Integer.valueOf(p0)); return this; }
-        public android.telecom.PhoneAccount.Builder setExtras(android.os.Bundle p0) { huskProps.put("Extras", p0); return this; }
-        public android.telecom.PhoneAccount.Builder setGroupId(java.lang.String p0) { huskProps.put("GroupId", p0); return this; }
-        public android.telecom.PhoneAccount.Builder setHighlightColor(int p0) { huskProps.put("HighlightColor", Integer.valueOf(p0)); return this; }
-        public android.telecom.PhoneAccount.Builder setIcon(android.graphics.drawable.Icon p0) { huskProps.put("Icon", p0); return this; }
-        public android.telecom.PhoneAccount.Builder setIsEnabled(boolean p0) { huskProps.put("IsEnabled", Boolean.valueOf(p0)); return this; }
-        public android.telecom.PhoneAccount.Builder setLabel(java.lang.CharSequence p0) { huskProps.put("Label", p0); return this; }
-        public android.telecom.PhoneAccount.Builder setShortDescription(java.lang.CharSequence p0) { huskProps.put("ShortDescription", p0); return this; }
-        public android.telecom.PhoneAccount.Builder setSimultaneousCallingRestriction(java.util.Set p0) { huskProps.put("SimultaneousCallingRestriction", p0); return this; }
-        public android.telecom.PhoneAccount.Builder setSubscriptionAddress(android.net.Uri p0) { huskProps.put("SubscriptionAddress", p0); return this; }
-        public android.telecom.PhoneAccount.Builder setSupportedAudioRoutes(int p0) { huskProps.put("SupportedAudioRoutes", Integer.valueOf(p0)); return this; }
-        public android.telecom.PhoneAccount.Builder setSupportedUriSchemes(java.util.List p0) { huskProps.put("SupportedUriSchemes", p0); return this; }
+        public android.telecom.PhoneAccount.Builder setAddress(android.net.Uri p0) { appleDroidProps.put("Address", p0); return this; }
+        public android.telecom.PhoneAccount.Builder setCapabilities(int p0) { appleDroidProps.put("Capabilities", Integer.valueOf(p0)); return this; }
+        public android.telecom.PhoneAccount.Builder setExtras(android.os.Bundle p0) { appleDroidProps.put("Extras", p0); return this; }
+        public android.telecom.PhoneAccount.Builder setGroupId(java.lang.String p0) { appleDroidProps.put("GroupId", p0); return this; }
+        public android.telecom.PhoneAccount.Builder setHighlightColor(int p0) { appleDroidProps.put("HighlightColor", Integer.valueOf(p0)); return this; }
+        public android.telecom.PhoneAccount.Builder setIcon(android.graphics.drawable.Icon p0) { appleDroidProps.put("Icon", p0); return this; }
+        public android.telecom.PhoneAccount.Builder setIsEnabled(boolean p0) { appleDroidProps.put("IsEnabled", Boolean.valueOf(p0)); return this; }
+        public android.telecom.PhoneAccount.Builder setLabel(java.lang.CharSequence p0) { appleDroidProps.put("Label", p0); return this; }
+        public android.telecom.PhoneAccount.Builder setShortDescription(java.lang.CharSequence p0) { appleDroidProps.put("ShortDescription", p0); return this; }
+        public android.telecom.PhoneAccount.Builder setSimultaneousCallingRestriction(java.util.Set p0) { appleDroidProps.put("SimultaneousCallingRestriction", p0); return this; }
+        public android.telecom.PhoneAccount.Builder setSubscriptionAddress(android.net.Uri p0) { appleDroidProps.put("SubscriptionAddress", p0); return this; }
+        public android.telecom.PhoneAccount.Builder setSupportedAudioRoutes(int p0) { appleDroidProps.put("SupportedAudioRoutes", Integer.valueOf(p0)); return this; }
+        public android.telecom.PhoneAccount.Builder setSupportedUriSchemes(java.util.List p0) { appleDroidProps.put("SupportedUriSchemes", p0); return this; }
         Builder() { this((android.telecom.PhoneAccount) null); }
     }
 }

@@ -3,18 +3,18 @@ package android.speech.tts;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SynthesisRequest {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public SynthesisRequest(java.lang.CharSequence p0, android.os.Bundle p1) {}
     public SynthesisRequest(java.lang.String p0, android.os.Bundle p1) {}
-    public int getCallerUid() { return (huskProps.get("CallerUid") instanceof Integer ? (Integer) huskProps.get("CallerUid") : 0); }
-    public java.lang.CharSequence getCharSequenceText() { return (java.lang.CharSequence) huskProps.get("CharSequenceText"); }
-    public java.lang.String getCountry() { return (java.lang.String) huskProps.get("Country"); }
-    public java.lang.String getLanguage() { return (java.lang.String) huskProps.get("Language"); }
-    public android.os.Bundle getParams() { return (android.os.Bundle) huskProps.get("Params"); }
-    public int getPitch() { return (huskProps.get("Pitch") instanceof Integer ? (Integer) huskProps.get("Pitch") : 0); }
-    public int getSpeechRate() { return (huskProps.get("SpeechRate") instanceof Integer ? (Integer) huskProps.get("SpeechRate") : 0); }
-    public java.lang.String getText() { return (java.lang.String) huskProps.get("Text"); }
-    public java.lang.String getVariant() { return (java.lang.String) huskProps.get("Variant"); }
-    public java.lang.String getVoiceName() { return (java.lang.String) huskProps.get("VoiceName"); }
+    public int getCallerUid() { return (appleDroidProps.get("CallerUid") instanceof Integer ? (Integer) appleDroidProps.get("CallerUid") : 0); }
+    public java.lang.CharSequence getCharSequenceText() { return (java.lang.CharSequence) appleDroidProps.get("CharSequenceText"); }
+    public java.lang.String getCountry() { return (java.lang.String) appleDroidProps.get("Country"); }
+    public java.lang.String getLanguage() { return (java.lang.String) appleDroidProps.get("Language"); }
+    public android.os.Bundle getParams() { return (android.os.Bundle) appleDroidProps.get("Params"); }
+    public int getPitch() { return (appleDroidProps.get("Pitch") instanceof Integer ? (Integer) appleDroidProps.get("Pitch") : 0); }
+    public int getSpeechRate() { return (appleDroidProps.get("SpeechRate") instanceof Integer ? (Integer) appleDroidProps.get("SpeechRate") : 0); }
+    public java.lang.String getText() { return (java.lang.String) appleDroidProps.get("Text"); }
+    public java.lang.String getVariant() { return (java.lang.String) appleDroidProps.get("Variant"); }
+    public java.lang.String getVoiceName() { return (java.lang.String) appleDroidProps.get("VoiceName"); }
     SynthesisRequest() { this((java.lang.CharSequence) null, (android.os.Bundle) null); }
 }

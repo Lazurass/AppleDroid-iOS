@@ -3,15 +3,15 @@ package android.view.displayhash;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class DisplayHash implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(DisplayHash.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(DisplayHash.class);
     public DisplayHash(long p0, android.graphics.Rect p1, java.lang.String p2, byte[] p3, byte[] p4) {}
     public int describeContents() { return 0; }
-    public android.graphics.Rect getBoundsInWindow() { return (android.graphics.Rect) huskProps.get("BoundsInWindow"); }
-    public java.lang.String getHashAlgorithm() { return (java.lang.String) huskProps.get("HashAlgorithm"); }
-    public byte[] getHmac() { return (byte[]) huskProps.get("Hmac"); }
-    public byte[] getImageHash() { return (byte[]) huskProps.get("ImageHash"); }
-    public long getTimeMillis() { return (huskProps.get("TimeMillis") instanceof Long ? (Long) huskProps.get("TimeMillis") : 0L); }
+    public android.graphics.Rect getBoundsInWindow() { return (android.graphics.Rect) appleDroidProps.get("BoundsInWindow"); }
+    public java.lang.String getHashAlgorithm() { return (java.lang.String) appleDroidProps.get("HashAlgorithm"); }
+    public byte[] getHmac() { return (byte[]) appleDroidProps.get("Hmac"); }
+    public byte[] getImageHash() { return (byte[]) appleDroidProps.get("ImageHash"); }
+    public long getTimeMillis() { return (appleDroidProps.get("TimeMillis") instanceof Long ? (Long) appleDroidProps.get("TimeMillis") : 0L); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     DisplayHash() { this((long) 0L, (android.graphics.Rect) null, (java.lang.String) null, (byte[]) null, (byte[]) null); }
 }

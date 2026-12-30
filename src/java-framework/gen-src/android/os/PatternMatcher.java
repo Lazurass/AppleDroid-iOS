@@ -3,8 +3,8 @@ package android.os;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class PatternMatcher implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(PatternMatcher.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(PatternMatcher.class);
     public static final int PATTERN_ADVANCED_GLOB = 3;
     public static final int PATTERN_LITERAL = 0;
     public static final int PATTERN_PREFIX = 1;
@@ -15,8 +15,8 @@ public class PatternMatcher implements android.os.Parcelable {
     public boolean check() { return false; }
     public int describeContents() { return 0; }
     public void dumpDebug(android.util.proto.ProtoOutputStream p0, long p1) {}
-    public java.lang.String getPath() { return (java.lang.String) huskProps.get("Path"); }
-    public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
+    public java.lang.String getPath() { return (java.lang.String) appleDroidProps.get("Path"); }
+    public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
     public boolean match(java.lang.String p0) { return false; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     PatternMatcher() { this((android.os.Parcel) null); }

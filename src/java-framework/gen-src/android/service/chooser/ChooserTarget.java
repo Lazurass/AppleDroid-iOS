@@ -3,15 +3,15 @@ package android.service.chooser;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ChooserTarget implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ChooserTarget.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ChooserTarget.class);
     public ChooserTarget(java.lang.CharSequence p0, android.graphics.drawable.Icon p1, float p2, android.content.ComponentName p3, android.os.Bundle p4) {}
     public int describeContents() { return 0; }
-    public android.content.ComponentName getComponentName() { return (android.content.ComponentName) huskProps.get("ComponentName"); }
-    public android.graphics.drawable.Icon getIcon() { return (android.graphics.drawable.Icon) huskProps.get("Icon"); }
-    public android.os.Bundle getIntentExtras() { return (android.os.Bundle) huskProps.get("IntentExtras"); }
-    public float getScore() { return (huskProps.get("Score") instanceof Float ? (Float) huskProps.get("Score") : 0f); }
-    public java.lang.CharSequence getTitle() { return (java.lang.CharSequence) huskProps.get("Title"); }
+    public android.content.ComponentName getComponentName() { return (android.content.ComponentName) appleDroidProps.get("ComponentName"); }
+    public android.graphics.drawable.Icon getIcon() { return (android.graphics.drawable.Icon) appleDroidProps.get("Icon"); }
+    public android.os.Bundle getIntentExtras() { return (android.os.Bundle) appleDroidProps.get("IntentExtras"); }
+    public float getScore() { return (appleDroidProps.get("Score") instanceof Float ? (Float) appleDroidProps.get("Score") : 0f); }
+    public java.lang.CharSequence getTitle() { return (java.lang.CharSequence) appleDroidProps.get("Title"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     ChooserTarget() { this((java.lang.CharSequence) null, (android.graphics.drawable.Icon) null, (float) 0f, (android.content.ComponentName) null, (android.os.Bundle) null); }
 }

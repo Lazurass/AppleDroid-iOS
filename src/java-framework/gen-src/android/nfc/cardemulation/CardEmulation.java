@@ -3,7 +3,7 @@ package android.nfc.cardemulation;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class CardEmulation {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String ACTION_CHANGE_DEFAULT = "android.nfc.cardemulation.action.ACTION_CHANGE_DEFAULT";
     public static final java.lang.String CATEGORY_OTHER = "other";
     public static final java.lang.String CATEGORY_PAYMENT = "payment";
@@ -42,13 +42,13 @@ public final class CardEmulation {
     public static java.lang.String validatePollingLoopFilter(java.lang.String p0) { return null; }
     public static java.lang.String validatePollingLoopPatternFilter(java.lang.String p0) { return null; }
     public boolean categoryAllowsForegroundPreference(java.lang.String p0) { return false; }
-    public java.util.List getAidsForPreferredPaymentService() { return (huskProps.get("AidsForPreferredPaymentService") != null ? (java.util.List) huskProps.get("AidsForPreferredPaymentService") : new java.util.ArrayList()); }
+    public java.util.List getAidsForPreferredPaymentService() { return (appleDroidProps.get("AidsForPreferredPaymentService") != null ? (java.util.List) appleDroidProps.get("AidsForPreferredPaymentService") : new java.util.ArrayList()); }
     public java.util.List getAidsForService(android.content.ComponentName p0, java.lang.String p1) { return new java.util.ArrayList(); }
-    public int getDefaultNfcSubscriptionId() { return (huskProps.get("DefaultNfcSubscriptionId") instanceof Integer ? (Integer) huskProps.get("DefaultNfcSubscriptionId") : 0); }
-    public java.lang.CharSequence getDescriptionForPreferredPaymentService() { return (java.lang.CharSequence) huskProps.get("DescriptionForPreferredPaymentService"); }
+    public int getDefaultNfcSubscriptionId() { return (appleDroidProps.get("DefaultNfcSubscriptionId") instanceof Integer ? (Integer) appleDroidProps.get("DefaultNfcSubscriptionId") : 0); }
+    public java.lang.CharSequence getDescriptionForPreferredPaymentService() { return (java.lang.CharSequence) appleDroidProps.get("DescriptionForPreferredPaymentService"); }
     public java.util.List getPollingLoopFiltersForService(android.content.ComponentName p0) { return new java.util.ArrayList(); }
     public java.util.List getPollingLoopPatternFiltersForService(android.content.ComponentName p0) { return new java.util.ArrayList(); }
-    public java.lang.String getRouteDestinationForPreferredPaymentService() { return (java.lang.String) huskProps.get("RouteDestinationForPreferredPaymentService"); }
+    public java.lang.String getRouteDestinationForPreferredPaymentService() { return (java.lang.String) appleDroidProps.get("RouteDestinationForPreferredPaymentService"); }
     public int getSelectionModeForCategory(java.lang.String p0) { return 0; }
     public java.util.List getServices(java.lang.String p0) { return new java.util.ArrayList(); }
     public java.util.List getServices(java.lang.String p0, int p1) { return new java.util.ArrayList(); }
@@ -56,7 +56,7 @@ public final class CardEmulation {
     public boolean isDefaultServiceForCategory(android.content.ComponentName p0, java.lang.String p1) { return false; }
     public boolean isDeviceScreenOnRequiredForService(android.content.ComponentName p0) { return false; }
     public boolean isDeviceUnlockRequiredForService(android.content.ComponentName p0) { return false; }
-    public boolean isEuiccSupported() { return (huskProps.get("EuiccSupported") instanceof Boolean ? (Boolean) huskProps.get("EuiccSupported") : false); }
+    public boolean isEuiccSupported() { return (appleDroidProps.get("EuiccSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("EuiccSupported") : false); }
     public void overrideRoutingTable(android.app.Activity p0, int p1, int p2) {}
     public void recoverRoutingTable(android.app.Activity p0) {}
     public boolean registerAidsForService(android.content.ComponentName p0, java.lang.String p1, java.util.List p2) { return false; }

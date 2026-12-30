@@ -3,7 +3,7 @@ package android.telephony;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class SmsMessage {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int ENCODING_16BIT = 3;
     public static final int ENCODING_7BIT = 1;
     public static final int ENCODING_8BIT = 2;
@@ -34,42 +34,42 @@ public class SmsMessage {
     public static int getTPLayerLengthForPDU(java.lang.String p0) { return 0; }
     public static boolean hasEmsSupport() { return false; }
     public static boolean shouldAppendPageNumberAsPrefix() { return false; }
-    public java.lang.String getDisplayMessageBody() { return (java.lang.String) huskProps.get("DisplayMessageBody"); }
-    public java.lang.String getDisplayOriginatingAddress() { return (java.lang.String) huskProps.get("DisplayOriginatingAddress"); }
-    public java.lang.String getEmailBody() { return (java.lang.String) huskProps.get("EmailBody"); }
-    public java.lang.String getEmailFrom() { return (java.lang.String) huskProps.get("EmailFrom"); }
-    public int getIndexOnIcc() { return (huskProps.get("IndexOnIcc") instanceof Integer ? (Integer) huskProps.get("IndexOnIcc") : 0); }
-    public int getIndexOnSim() { return (huskProps.get("IndexOnSim") instanceof Integer ? (Integer) huskProps.get("IndexOnSim") : 0); }
-    public java.lang.String getMessageBody() { return (java.lang.String) huskProps.get("MessageBody"); }
-    public android.telephony.SmsMessage.MessageClass getMessageClass() { return (android.telephony.SmsMessage.MessageClass) huskProps.get("MessageClass"); }
-    public java.lang.String getOriginatingAddress() { return (java.lang.String) huskProps.get("OriginatingAddress"); }
-    public byte[] getPdu() { return (byte[]) huskProps.get("Pdu"); }
-    public int getProtocolIdentifier() { return (huskProps.get("ProtocolIdentifier") instanceof Integer ? (Integer) huskProps.get("ProtocolIdentifier") : 0); }
-    public java.lang.String getPseudoSubject() { return (java.lang.String) huskProps.get("PseudoSubject"); }
-    public int getReceivedEncodingType() { return (huskProps.get("ReceivedEncodingType") instanceof Integer ? (Integer) huskProps.get("ReceivedEncodingType") : 0); }
-    public java.lang.String getRecipientAddress() { return (java.lang.String) huskProps.get("RecipientAddress"); }
-    public java.lang.String getServiceCenterAddress() { return (java.lang.String) huskProps.get("ServiceCenterAddress"); }
-    public int getStatus() { return (huskProps.get("Status") instanceof Integer ? (Integer) huskProps.get("Status") : 0); }
-    public int getStatusOnIcc() { return (huskProps.get("StatusOnIcc") instanceof Integer ? (Integer) huskProps.get("StatusOnIcc") : 0); }
-    public int getStatusOnSim() { return (huskProps.get("StatusOnSim") instanceof Integer ? (Integer) huskProps.get("StatusOnSim") : 0); }
-    public int getSubId() { return (huskProps.get("SubId") instanceof Integer ? (Integer) huskProps.get("SubId") : 0); }
-    public long getTimestampMillis() { return (huskProps.get("TimestampMillis") instanceof Long ? (Long) huskProps.get("TimestampMillis") : 0L); }
-    public byte[] getUserData() { return (byte[]) huskProps.get("UserData"); }
-    public boolean is3gpp() { return (huskProps.get("3gpp") instanceof Boolean ? (Boolean) huskProps.get("3gpp") : false); }
-    public boolean isCphsMwiMessage() { return (huskProps.get("CphsMwiMessage") instanceof Boolean ? (Boolean) huskProps.get("CphsMwiMessage") : false); }
-    public boolean isEmail() { return (huskProps.get("Email") instanceof Boolean ? (Boolean) huskProps.get("Email") : false); }
-    public boolean isMWIClearMessage() { return (huskProps.get("MWIClearMessage") instanceof Boolean ? (Boolean) huskProps.get("MWIClearMessage") : false); }
-    public boolean isMWISetMessage() { return (huskProps.get("MWISetMessage") instanceof Boolean ? (Boolean) huskProps.get("MWISetMessage") : false); }
-    public boolean isMwiDontStore() { return (huskProps.get("MwiDontStore") instanceof Boolean ? (Boolean) huskProps.get("MwiDontStore") : false); }
-    public boolean isReplace() { return (huskProps.get("Replace") instanceof Boolean ? (Boolean) huskProps.get("Replace") : false); }
-    public boolean isReplyPathPresent() { return (huskProps.get("ReplyPathPresent") instanceof Boolean ? (Boolean) huskProps.get("ReplyPathPresent") : false); }
-    public boolean isStatusReportMessage() { return (huskProps.get("StatusReportMessage") instanceof Boolean ? (Boolean) huskProps.get("StatusReportMessage") : false); }
-    public void setSubId(int p0) { huskProps.put("SubId", Integer.valueOf(p0)); }
+    public java.lang.String getDisplayMessageBody() { return (java.lang.String) appleDroidProps.get("DisplayMessageBody"); }
+    public java.lang.String getDisplayOriginatingAddress() { return (java.lang.String) appleDroidProps.get("DisplayOriginatingAddress"); }
+    public java.lang.String getEmailBody() { return (java.lang.String) appleDroidProps.get("EmailBody"); }
+    public java.lang.String getEmailFrom() { return (java.lang.String) appleDroidProps.get("EmailFrom"); }
+    public int getIndexOnIcc() { return (appleDroidProps.get("IndexOnIcc") instanceof Integer ? (Integer) appleDroidProps.get("IndexOnIcc") : 0); }
+    public int getIndexOnSim() { return (appleDroidProps.get("IndexOnSim") instanceof Integer ? (Integer) appleDroidProps.get("IndexOnSim") : 0); }
+    public java.lang.String getMessageBody() { return (java.lang.String) appleDroidProps.get("MessageBody"); }
+    public android.telephony.SmsMessage.MessageClass getMessageClass() { return (android.telephony.SmsMessage.MessageClass) appleDroidProps.get("MessageClass"); }
+    public java.lang.String getOriginatingAddress() { return (java.lang.String) appleDroidProps.get("OriginatingAddress"); }
+    public byte[] getPdu() { return (byte[]) appleDroidProps.get("Pdu"); }
+    public int getProtocolIdentifier() { return (appleDroidProps.get("ProtocolIdentifier") instanceof Integer ? (Integer) appleDroidProps.get("ProtocolIdentifier") : 0); }
+    public java.lang.String getPseudoSubject() { return (java.lang.String) appleDroidProps.get("PseudoSubject"); }
+    public int getReceivedEncodingType() { return (appleDroidProps.get("ReceivedEncodingType") instanceof Integer ? (Integer) appleDroidProps.get("ReceivedEncodingType") : 0); }
+    public java.lang.String getRecipientAddress() { return (java.lang.String) appleDroidProps.get("RecipientAddress"); }
+    public java.lang.String getServiceCenterAddress() { return (java.lang.String) appleDroidProps.get("ServiceCenterAddress"); }
+    public int getStatus() { return (appleDroidProps.get("Status") instanceof Integer ? (Integer) appleDroidProps.get("Status") : 0); }
+    public int getStatusOnIcc() { return (appleDroidProps.get("StatusOnIcc") instanceof Integer ? (Integer) appleDroidProps.get("StatusOnIcc") : 0); }
+    public int getStatusOnSim() { return (appleDroidProps.get("StatusOnSim") instanceof Integer ? (Integer) appleDroidProps.get("StatusOnSim") : 0); }
+    public int getSubId() { return (appleDroidProps.get("SubId") instanceof Integer ? (Integer) appleDroidProps.get("SubId") : 0); }
+    public long getTimestampMillis() { return (appleDroidProps.get("TimestampMillis") instanceof Long ? (Long) appleDroidProps.get("TimestampMillis") : 0L); }
+    public byte[] getUserData() { return (byte[]) appleDroidProps.get("UserData"); }
+    public boolean is3gpp() { return (appleDroidProps.get("3gpp") instanceof Boolean ? (Boolean) appleDroidProps.get("3gpp") : false); }
+    public boolean isCphsMwiMessage() { return (appleDroidProps.get("CphsMwiMessage") instanceof Boolean ? (Boolean) appleDroidProps.get("CphsMwiMessage") : false); }
+    public boolean isEmail() { return (appleDroidProps.get("Email") instanceof Boolean ? (Boolean) appleDroidProps.get("Email") : false); }
+    public boolean isMWIClearMessage() { return (appleDroidProps.get("MWIClearMessage") instanceof Boolean ? (Boolean) appleDroidProps.get("MWIClearMessage") : false); }
+    public boolean isMWISetMessage() { return (appleDroidProps.get("MWISetMessage") instanceof Boolean ? (Boolean) appleDroidProps.get("MWISetMessage") : false); }
+    public boolean isMwiDontStore() { return (appleDroidProps.get("MwiDontStore") instanceof Boolean ? (Boolean) appleDroidProps.get("MwiDontStore") : false); }
+    public boolean isReplace() { return (appleDroidProps.get("Replace") instanceof Boolean ? (Boolean) appleDroidProps.get("Replace") : false); }
+    public boolean isReplyPathPresent() { return (appleDroidProps.get("ReplyPathPresent") instanceof Boolean ? (Boolean) appleDroidProps.get("ReplyPathPresent") : false); }
+    public boolean isStatusReportMessage() { return (appleDroidProps.get("StatusReportMessage") instanceof Boolean ? (Boolean) appleDroidProps.get("StatusReportMessage") : false); }
+    public void setSubId(int p0) { appleDroidProps.put("SubId", Integer.valueOf(p0)); }
     public enum MessageClass {
         CLASS_0, CLASS_1, CLASS_2, CLASS_3, UNKNOWN;
     }
     public static class SubmitPdu {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public byte[] encodedMessage;
         public byte[] encodedScAddress;
     }

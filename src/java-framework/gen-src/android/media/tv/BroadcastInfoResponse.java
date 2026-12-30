@@ -3,16 +3,16 @@ package android.media.tv;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class BroadcastInfoResponse implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(BroadcastInfoResponse.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(BroadcastInfoResponse.class);
     public static final int RESPONSE_RESULT_CANCEL = 3;
     public static final int RESPONSE_RESULT_ERROR = 1;
     public static final int RESPONSE_RESULT_OK = 2;
     public int describeContents() { return 0; }
-    public int getRequestId() { return (huskProps.get("RequestId") instanceof Integer ? (Integer) huskProps.get("RequestId") : 0); }
-    public int getResponseResult() { return (huskProps.get("ResponseResult") instanceof Integer ? (Integer) huskProps.get("ResponseResult") : 0); }
-    public int getSequence() { return (huskProps.get("Sequence") instanceof Integer ? (Integer) huskProps.get("Sequence") : 0); }
-    public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
+    public int getRequestId() { return (appleDroidProps.get("RequestId") instanceof Integer ? (Integer) appleDroidProps.get("RequestId") : 0); }
+    public int getResponseResult() { return (appleDroidProps.get("ResponseResult") instanceof Integer ? (Integer) appleDroidProps.get("ResponseResult") : 0); }
+    public int getSequence() { return (appleDroidProps.get("Sequence") instanceof Integer ? (Integer) appleDroidProps.get("Sequence") : 0); }
+    public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected BroadcastInfoResponse() {}
 }

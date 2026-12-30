@@ -3,12 +3,12 @@ package android.service.credentials;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class GetCredentialRequest implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(GetCredentialRequest.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(GetCredentialRequest.class);
     public GetCredentialRequest(android.service.credentials.CallingAppInfo p0, java.util.List p1) {}
     public int describeContents() { return 0; }
-    public android.service.credentials.CallingAppInfo getCallingAppInfo() { return (android.service.credentials.CallingAppInfo) huskProps.get("CallingAppInfo"); }
-    public java.util.List getCredentialOptions() { return (huskProps.get("CredentialOptions") != null ? (java.util.List) huskProps.get("CredentialOptions") : new java.util.ArrayList()); }
+    public android.service.credentials.CallingAppInfo getCallingAppInfo() { return (android.service.credentials.CallingAppInfo) appleDroidProps.get("CallingAppInfo"); }
+    public java.util.List getCredentialOptions() { return (appleDroidProps.get("CredentialOptions") != null ? (java.util.List) appleDroidProps.get("CredentialOptions") : new java.util.ArrayList()); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     GetCredentialRequest() { this((android.service.credentials.CallingAppInfo) null, (java.util.List) null); }
 }

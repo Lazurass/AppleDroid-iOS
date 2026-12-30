@@ -3,16 +3,16 @@ package android.media.tv;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class BroadcastInfoRequest implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(BroadcastInfoRequest.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(BroadcastInfoRequest.class);
     public static final int REQUEST_OPTION_AUTO_UPDATE = 1;
     public static final int REQUEST_OPTION_ONESHOT = 3;
     public static final int REQUEST_OPTION_ONEWAY = 2;
     public static int REQUEST_OPTION_REPEAT;
     public int describeContents() { return 0; }
-    public int getOption() { return (huskProps.get("Option") instanceof Integer ? (Integer) huskProps.get("Option") : 0); }
-    public int getRequestId() { return (huskProps.get("RequestId") instanceof Integer ? (Integer) huskProps.get("RequestId") : 0); }
-    public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
+    public int getOption() { return (appleDroidProps.get("Option") instanceof Integer ? (Integer) appleDroidProps.get("Option") : 0); }
+    public int getRequestId() { return (appleDroidProps.get("RequestId") instanceof Integer ? (Integer) appleDroidProps.get("RequestId") : 0); }
+    public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected BroadcastInfoRequest() {}
 }

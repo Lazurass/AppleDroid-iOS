@@ -3,7 +3,7 @@ package android.util;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class PrintWriterPrinter implements android.util.Printer {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public PrintWriterPrinter(java.io.PrintWriter p0) {}
     public void println(java.lang.String p0) {}
     PrintWriterPrinter() { this((java.io.PrintWriter) null); }

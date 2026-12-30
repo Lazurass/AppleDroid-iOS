@@ -3,17 +3,17 @@ package android.os;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SharedMemory implements android.os.Parcelable, java.io.Closeable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SharedMemory.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SharedMemory.class);
     public static android.os.SharedMemory create(java.lang.String p0, int p1) { return new SharedMemory(); }
     public static android.os.SharedMemory fromFileDescriptor(android.os.ParcelFileDescriptor p0) { return new SharedMemory(); }
     public static void unmap(java.nio.ByteBuffer p0) {}
     public void close() {}
     public int describeContents() { return 0; }
-    public int getFd() { return (huskProps.get("Fd") instanceof Integer ? (Integer) huskProps.get("Fd") : 0); }
-    public android.os.ParcelFileDescriptor getFdDup() { return (android.os.ParcelFileDescriptor) huskProps.get("FdDup"); }
-    public java.io.FileDescriptor getFileDescriptor() { return (java.io.FileDescriptor) huskProps.get("FileDescriptor"); }
-    public int getSize() { return (huskProps.get("Size") instanceof Integer ? (Integer) huskProps.get("Size") : 0); }
+    public int getFd() { return (appleDroidProps.get("Fd") instanceof Integer ? (Integer) appleDroidProps.get("Fd") : 0); }
+    public android.os.ParcelFileDescriptor getFdDup() { return (android.os.ParcelFileDescriptor) appleDroidProps.get("FdDup"); }
+    public java.io.FileDescriptor getFileDescriptor() { return (java.io.FileDescriptor) appleDroidProps.get("FileDescriptor"); }
+    public int getSize() { return (appleDroidProps.get("Size") instanceof Integer ? (Integer) appleDroidProps.get("Size") : 0); }
     public java.nio.ByteBuffer map(int p0, int p1, int p2) { return null; }
     public java.nio.ByteBuffer mapReadOnly() { return null; }
     public java.nio.ByteBuffer mapReadWrite() { return null; }

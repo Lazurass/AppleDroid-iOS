@@ -3,8 +3,8 @@ package android.telephony;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class IccOpenLogicalChannelResponse implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(IccOpenLogicalChannelResponse.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(IccOpenLogicalChannelResponse.class);
     public static final int INVALID_CHANNEL = -1;
     public static final int STATUS_MISSING_RESOURCE = 2;
     public static final int STATUS_NO_ERROR = 1;
@@ -12,9 +12,9 @@ public class IccOpenLogicalChannelResponse implements android.os.Parcelable {
     public static final int STATUS_UNKNOWN_ERROR = 4;
     public IccOpenLogicalChannelResponse(int p0, int p1, byte[] p2) {}
     public int describeContents() { return 0; }
-    public int getChannel() { return (huskProps.get("Channel") instanceof Integer ? (Integer) huskProps.get("Channel") : 0); }
-    public byte[] getSelectResponse() { return (byte[]) huskProps.get("SelectResponse"); }
-    public int getStatus() { return (huskProps.get("Status") instanceof Integer ? (Integer) huskProps.get("Status") : 0); }
+    public int getChannel() { return (appleDroidProps.get("Channel") instanceof Integer ? (Integer) appleDroidProps.get("Channel") : 0); }
+    public byte[] getSelectResponse() { return (byte[]) appleDroidProps.get("SelectResponse"); }
+    public int getStatus() { return (appleDroidProps.get("Status") instanceof Integer ? (Integer) appleDroidProps.get("Status") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     IccOpenLogicalChannelResponse() { this((int) 0, (int) 0, (byte[]) null); }
 }

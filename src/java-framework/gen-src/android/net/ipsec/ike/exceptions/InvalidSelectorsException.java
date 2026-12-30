@@ -3,11 +3,11 @@ package android.net.ipsec.ike.exceptions;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class InvalidSelectorsException extends android.net.ipsec.ike.exceptions.IkeProtocolException {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public InvalidSelectorsException(int p0, byte[] p1) { super(p0, p1); }
-    public byte[] getIpSecPacketInfo() { return (byte[]) huskProps.get("IpSecPacketInfo"); }
-    public int getIpSecSpi() { return (huskProps.get("IpSecSpi") instanceof Integer ? (Integer) huskProps.get("IpSecSpi") : 0); }
-    public int getMetricsErrorCode() { return (huskProps.get("MetricsErrorCode") instanceof Integer ? (Integer) huskProps.get("MetricsErrorCode") : 0); }
+    public byte[] getIpSecPacketInfo() { return (byte[]) appleDroidProps.get("IpSecPacketInfo"); }
+    public int getIpSecSpi() { return (appleDroidProps.get("IpSecSpi") instanceof Integer ? (Integer) appleDroidProps.get("IpSecSpi") : 0); }
+    public int getMetricsErrorCode() { return (appleDroidProps.get("MetricsErrorCode") instanceof Integer ? (Integer) appleDroidProps.get("MetricsErrorCode") : 0); }
     public boolean isValidDataLength(int p0) { return false; }
     InvalidSelectorsException() { this((int) 0, (byte[]) null); }
 }

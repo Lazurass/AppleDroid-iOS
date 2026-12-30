@@ -3,14 +3,14 @@ package android.net.eap;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class EapAkaInfo extends android.net.eap.EapInfo {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public EapAkaInfo(byte[] p0) { super((int) 0); }
-    public byte[] getReauthId() { return (byte[]) huskProps.get("ReauthId"); }
+    public byte[] getReauthId() { return (byte[]) appleDroidProps.get("ReauthId"); }
     EapAkaInfo() { this((byte[]) null); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.net.eap.EapAkaInfo build() { android.net.eap.EapAkaInfo x = new android.net.eap.EapAkaInfo(); x.huskProps.putAll(huskProps); return x; }
-        public android.net.eap.EapAkaInfo.Builder setReauthId(byte[] p0) { huskProps.put("ReauthId", p0); return this; }
+        public android.net.eap.EapAkaInfo build() { android.net.eap.EapAkaInfo x = new android.net.eap.EapAkaInfo(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.net.eap.EapAkaInfo.Builder setReauthId(byte[] p0) { appleDroidProps.put("ReauthId", p0); return this; }
     }
 }

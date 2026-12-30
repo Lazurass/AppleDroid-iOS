@@ -3,10 +3,10 @@ package android.net;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class Credentials {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public Credentials(int p0, int p1, int p2) {}
-    public int getGid() { return (huskProps.get("Gid") instanceof Integer ? (Integer) huskProps.get("Gid") : 0); }
-    public int getPid() { return (huskProps.get("Pid") instanceof Integer ? (Integer) huskProps.get("Pid") : 0); }
-    public int getUid() { return (huskProps.get("Uid") instanceof Integer ? (Integer) huskProps.get("Uid") : 0); }
+    public int getGid() { return (appleDroidProps.get("Gid") instanceof Integer ? (Integer) appleDroidProps.get("Gid") : 0); }
+    public int getPid() { return (appleDroidProps.get("Pid") instanceof Integer ? (Integer) appleDroidProps.get("Pid") : 0); }
+    public int getUid() { return (appleDroidProps.get("Uid") instanceof Integer ? (Integer) appleDroidProps.get("Uid") : 0); }
     Credentials() { this((int) 0, (int) 0, (int) 0); }
 }

@@ -3,8 +3,8 @@ package android.service.autofill;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class FillRequest implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(FillRequest.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(FillRequest.class);
     public static final int FLAG_COMPATIBILITY_MODE_REQUEST = 2;
     public static final int FLAG_IME_SHOWING = 128;
     public static final int FLAG_MANUAL_REQUEST = 1;
@@ -19,13 +19,13 @@ public final class FillRequest implements android.os.Parcelable {
     public FillRequest(int p0, java.util.List p1, java.util.List p2, android.os.Bundle p3, int p4, android.view.inputmethod.InlineSuggestionsRequest p5, android.content.IntentSender p6) {}
     public static java.lang.String requestFlagsToString(int p0) { return null; }
     public int describeContents() { return 0; }
-    public android.os.Bundle getClientState() { return (android.os.Bundle) huskProps.get("ClientState"); }
-    public android.content.IntentSender getDelayedFillIntentSender() { return (android.content.IntentSender) huskProps.get("DelayedFillIntentSender"); }
-    public java.util.List getFillContexts() { return (huskProps.get("FillContexts") != null ? (java.util.List) huskProps.get("FillContexts") : new java.util.ArrayList()); }
-    public int getFlags() { return (huskProps.get("Flags") instanceof Integer ? (Integer) huskProps.get("Flags") : 0); }
-    public java.util.List getHints() { return (huskProps.get("Hints") != null ? (java.util.List) huskProps.get("Hints") : new java.util.ArrayList()); }
-    public int getId() { return (huskProps.get("Id") instanceof Integer ? (Integer) huskProps.get("Id") : 0); }
-    public android.view.inputmethod.InlineSuggestionsRequest getInlineSuggestionsRequest() { return (android.view.inputmethod.InlineSuggestionsRequest) huskProps.get("InlineSuggestionsRequest"); }
+    public android.os.Bundle getClientState() { return (android.os.Bundle) appleDroidProps.get("ClientState"); }
+    public android.content.IntentSender getDelayedFillIntentSender() { return (android.content.IntentSender) appleDroidProps.get("DelayedFillIntentSender"); }
+    public java.util.List getFillContexts() { return (appleDroidProps.get("FillContexts") != null ? (java.util.List) appleDroidProps.get("FillContexts") : new java.util.ArrayList()); }
+    public int getFlags() { return (appleDroidProps.get("Flags") instanceof Integer ? (Integer) appleDroidProps.get("Flags") : 0); }
+    public java.util.List getHints() { return (appleDroidProps.get("Hints") != null ? (java.util.List) appleDroidProps.get("Hints") : new java.util.ArrayList()); }
+    public int getId() { return (appleDroidProps.get("Id") instanceof Integer ? (Integer) appleDroidProps.get("Id") : 0); }
+    public android.view.inputmethod.InlineSuggestionsRequest getInlineSuggestionsRequest() { return (android.view.inputmethod.InlineSuggestionsRequest) appleDroidProps.get("InlineSuggestionsRequest"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     FillRequest() { this((int) 0, (java.util.List) null, (java.util.List) null, (android.os.Bundle) null, (int) 0, (android.view.inputmethod.InlineSuggestionsRequest) null, (android.content.IntentSender) null); }
 }

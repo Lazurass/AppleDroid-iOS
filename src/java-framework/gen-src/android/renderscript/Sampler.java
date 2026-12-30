@@ -3,7 +3,7 @@ package android.renderscript;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class Sampler extends android.renderscript.BaseObj {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static android.renderscript.Sampler CLAMP_LINEAR(android.renderscript.RenderScript p0) { return new Sampler(); }
     public static android.renderscript.Sampler CLAMP_LINEAR_MIP_LINEAR(android.renderscript.RenderScript p0) { return new Sampler(); }
     public static android.renderscript.Sampler CLAMP_NEAREST(android.renderscript.RenderScript p0) { return new Sampler(); }
@@ -13,21 +13,21 @@ public class Sampler extends android.renderscript.BaseObj {
     public static android.renderscript.Sampler WRAP_LINEAR(android.renderscript.RenderScript p0) { return new Sampler(); }
     public static android.renderscript.Sampler WRAP_LINEAR_MIP_LINEAR(android.renderscript.RenderScript p0) { return new Sampler(); }
     public static android.renderscript.Sampler WRAP_NEAREST(android.renderscript.RenderScript p0) { return new Sampler(); }
-    public float getAnisotropy() { return (huskProps.get("Anisotropy") instanceof Float ? (Float) huskProps.get("Anisotropy") : 0f); }
-    public android.renderscript.Sampler.Value getMagnification() { return (android.renderscript.Sampler.Value) huskProps.get("Magnification"); }
-    public android.renderscript.Sampler.Value getMinification() { return (android.renderscript.Sampler.Value) huskProps.get("Minification"); }
-    public android.renderscript.Sampler.Value getWrapS() { return (android.renderscript.Sampler.Value) huskProps.get("WrapS"); }
-    public android.renderscript.Sampler.Value getWrapT() { return (android.renderscript.Sampler.Value) huskProps.get("WrapT"); }
+    public float getAnisotropy() { return (appleDroidProps.get("Anisotropy") instanceof Float ? (Float) appleDroidProps.get("Anisotropy") : 0f); }
+    public android.renderscript.Sampler.Value getMagnification() { return (android.renderscript.Sampler.Value) appleDroidProps.get("Magnification"); }
+    public android.renderscript.Sampler.Value getMinification() { return (android.renderscript.Sampler.Value) appleDroidProps.get("Minification"); }
+    public android.renderscript.Sampler.Value getWrapS() { return (android.renderscript.Sampler.Value) appleDroidProps.get("WrapS"); }
+    public android.renderscript.Sampler.Value getWrapT() { return (android.renderscript.Sampler.Value) appleDroidProps.get("WrapT"); }
     protected Sampler() { super(); }
     public static class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.renderscript.RenderScript p0) {}
         public android.renderscript.Sampler create() { return new android.renderscript.Sampler(); }
-        public void setAnisotropy(float p0) { huskProps.put("Anisotropy", Float.valueOf(p0)); }
-        public void setMagnification(android.renderscript.Sampler.Value p0) { huskProps.put("Magnification", p0); }
-        public void setMinification(android.renderscript.Sampler.Value p0) { huskProps.put("Minification", p0); }
-        public void setWrapS(android.renderscript.Sampler.Value p0) { huskProps.put("WrapS", p0); }
-        public void setWrapT(android.renderscript.Sampler.Value p0) { huskProps.put("WrapT", p0); }
+        public void setAnisotropy(float p0) { appleDroidProps.put("Anisotropy", Float.valueOf(p0)); }
+        public void setMagnification(android.renderscript.Sampler.Value p0) { appleDroidProps.put("Magnification", p0); }
+        public void setMinification(android.renderscript.Sampler.Value p0) { appleDroidProps.put("Minification", p0); }
+        public void setWrapS(android.renderscript.Sampler.Value p0) { appleDroidProps.put("WrapS", p0); }
+        public void setWrapT(android.renderscript.Sampler.Value p0) { appleDroidProps.put("WrapT", p0); }
         Builder() { this((android.renderscript.RenderScript) null); }
     }
     public enum Value {

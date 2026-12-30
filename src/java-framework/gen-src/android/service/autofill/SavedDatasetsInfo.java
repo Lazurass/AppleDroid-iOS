@@ -3,11 +3,11 @@ package android.service.autofill;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SavedDatasetsInfo {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String TYPE_OTHER = "other";
     public static final java.lang.String TYPE_PASSWORDS = "passwords";
     public SavedDatasetsInfo(java.lang.String p0, int p1) {}
-    public int getCount() { return (huskProps.get("Count") instanceof Integer ? (Integer) huskProps.get("Count") : 0); }
-    public java.lang.String getType() { return (java.lang.String) huskProps.get("Type"); }
+    public int getCount() { return (appleDroidProps.get("Count") instanceof Integer ? (Integer) appleDroidProps.get("Count") : 0); }
+    public java.lang.String getType() { return (java.lang.String) appleDroidProps.get("Type"); }
     SavedDatasetsInfo() { this((java.lang.String) null, (int) 0); }
 }

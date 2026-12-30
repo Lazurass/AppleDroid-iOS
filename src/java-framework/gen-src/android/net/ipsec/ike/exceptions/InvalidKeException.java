@@ -3,11 +3,11 @@ package android.net.ipsec.ike.exceptions;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class InvalidKeException extends android.net.ipsec.ike.exceptions.IkeProtocolException {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public InvalidKeException(int p0) { super(p0); }
     public InvalidKeException(byte[] p0) { super((int) 0); }
-    public int getDhGroup() { return (huskProps.get("DhGroup") instanceof Integer ? (Integer) huskProps.get("DhGroup") : 0); }
-    public int getMetricsErrorCode() { return (huskProps.get("MetricsErrorCode") instanceof Integer ? (Integer) huskProps.get("MetricsErrorCode") : 0); }
+    public int getDhGroup() { return (appleDroidProps.get("DhGroup") instanceof Integer ? (Integer) appleDroidProps.get("DhGroup") : 0); }
+    public int getMetricsErrorCode() { return (appleDroidProps.get("MetricsErrorCode") instanceof Integer ? (Integer) appleDroidProps.get("MetricsErrorCode") : 0); }
     public boolean isValidDataLength(int p0) { return false; }
     InvalidKeException() { this((int) 0); }
 }

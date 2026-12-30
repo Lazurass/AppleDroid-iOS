@@ -3,9 +3,9 @@ package android.sax;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class RootElement extends android.sax.Element {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public RootElement(java.lang.String p0) { super(); }
     public RootElement(java.lang.String p0, java.lang.String p1) { super(); }
-    public org.xml.sax.ContentHandler getContentHandler() { return (org.xml.sax.ContentHandler) huskProps.get("ContentHandler"); }
+    public org.xml.sax.ContentHandler getContentHandler() { return (org.xml.sax.ContentHandler) appleDroidProps.get("ContentHandler"); }
     RootElement() { this((java.lang.String) null); }
 }

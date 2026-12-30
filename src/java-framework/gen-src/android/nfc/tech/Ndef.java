@@ -3,7 +3,7 @@ package android.nfc.tech;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class Ndef extends android.nfc.tech.BasicTagTechnology {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String EXTRA_NDEF_CARDSTATE = "ndefcardstate";
     public static final java.lang.String EXTRA_NDEF_MAXLENGTH = "ndefmaxlength";
     public static final java.lang.String EXTRA_NDEF_MSG = "ndefmsg";
@@ -30,13 +30,13 @@ public abstract class Ndef extends android.nfc.tech.BasicTagTechnology {
     public boolean canMakeReadOnly() { return false; }
     public void close() {}
     public void connect() {}
-    public android.nfc.NdefMessage getCachedNdefMessage() { return (android.nfc.NdefMessage) huskProps.get("CachedNdefMessage"); }
-    public int getMaxSize() { return (huskProps.get("MaxSize") instanceof Integer ? (Integer) huskProps.get("MaxSize") : 0); }
-    public android.nfc.NdefMessage getNdefMessage() { return (android.nfc.NdefMessage) huskProps.get("NdefMessage"); }
-    public android.nfc.Tag getTag() { return (android.nfc.Tag) huskProps.get("Tag"); }
-    public java.lang.String getType() { return (java.lang.String) huskProps.get("Type"); }
-    public boolean isConnected() { return (huskProps.get("Connected") instanceof Boolean ? (Boolean) huskProps.get("Connected") : false); }
-    public boolean isWritable() { return (huskProps.get("Writable") instanceof Boolean ? (Boolean) huskProps.get("Writable") : false); }
+    public android.nfc.NdefMessage getCachedNdefMessage() { return (android.nfc.NdefMessage) appleDroidProps.get("CachedNdefMessage"); }
+    public int getMaxSize() { return (appleDroidProps.get("MaxSize") instanceof Integer ? (Integer) appleDroidProps.get("MaxSize") : 0); }
+    public android.nfc.NdefMessage getNdefMessage() { return (android.nfc.NdefMessage) appleDroidProps.get("NdefMessage"); }
+    public android.nfc.Tag getTag() { return (android.nfc.Tag) appleDroidProps.get("Tag"); }
+    public java.lang.String getType() { return (java.lang.String) appleDroidProps.get("Type"); }
+    public boolean isConnected() { return (appleDroidProps.get("Connected") instanceof Boolean ? (Boolean) appleDroidProps.get("Connected") : false); }
+    public boolean isWritable() { return (appleDroidProps.get("Writable") instanceof Boolean ? (Boolean) appleDroidProps.get("Writable") : false); }
     public boolean makeReadOnly() { return false; }
     public void reconnect() {}
     public void writeNdefMessage(android.nfc.NdefMessage p0) {}

@@ -3,12 +3,12 @@ package android.telephony;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class CellInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int CONNECTION_NONE = 0;
     public static final int CONNECTION_PRIMARY_SERVING = 1;
     public static final int CONNECTION_SECONDARY_SERVING = 2;
     public static final int CONNECTION_UNKNOWN = 2147483647;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(CellInfo.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(CellInfo.class);
     public static final int TIMESTAMP_TYPE_ANTENNA = 1;
     public static final int TIMESTAMP_TYPE_JAVA_RIL = 4;
     public static final int TIMESTAMP_TYPE_MODEM = 2;
@@ -28,16 +28,16 @@ public abstract class CellInfo implements android.os.Parcelable {
     protected CellInfo(android.os.Parcel p0) {}
     protected CellInfo(android.telephony.CellInfo p0) {}
     public int describeContents() { return 0; }
-    public int getCellConnectionStatus() { return (huskProps.get("CellConnectionStatus") instanceof Integer ? (Integer) huskProps.get("CellConnectionStatus") : 0); }
+    public int getCellConnectionStatus() { return (appleDroidProps.get("CellConnectionStatus") instanceof Integer ? (Integer) appleDroidProps.get("CellConnectionStatus") : 0); }
     public abstract android.telephony.CellIdentity getCellIdentity();
     public abstract android.telephony.CellSignalStrength getCellSignalStrength();
-    public long getTimeStamp() { return (huskProps.get("TimeStamp") instanceof Long ? (Long) huskProps.get("TimeStamp") : 0L); }
-    public long getTimestampMillis() { return (huskProps.get("TimestampMillis") instanceof Long ? (Long) huskProps.get("TimestampMillis") : 0L); }
-    public boolean isRegistered() { return (huskProps.get("Registered") instanceof Boolean ? (Boolean) huskProps.get("Registered") : false); }
+    public long getTimeStamp() { return (appleDroidProps.get("TimeStamp") instanceof Long ? (Long) appleDroidProps.get("TimeStamp") : 0L); }
+    public long getTimestampMillis() { return (appleDroidProps.get("TimestampMillis") instanceof Long ? (Long) appleDroidProps.get("TimestampMillis") : 0L); }
+    public boolean isRegistered() { return (appleDroidProps.get("Registered") instanceof Boolean ? (Boolean) appleDroidProps.get("Registered") : false); }
     public android.telephony.CellInfo sanitizeLocationInfo() { return this; }
-    public void setCellConnectionStatus(int p0) { huskProps.put("CellConnectionStatus", Integer.valueOf(p0)); }
-    public void setRegistered(boolean p0) { huskProps.put("Registered", Boolean.valueOf(p0)); }
-    public void setTimeStamp(long p0) { huskProps.put("TimeStamp", Long.valueOf(p0)); }
+    public void setCellConnectionStatus(int p0) { appleDroidProps.put("CellConnectionStatus", Integer.valueOf(p0)); }
+    public void setRegistered(boolean p0) { appleDroidProps.put("Registered", Boolean.valueOf(p0)); }
+    public void setTimeStamp(long p0) { appleDroidProps.put("TimeStamp", Long.valueOf(p0)); }
     public abstract void writeToParcel(android.os.Parcel p0, int p1);
     protected void writeToParcel(android.os.Parcel p0, int p1, int p2) {}
 }

@@ -3,7 +3,7 @@ package android.service.notification;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ZenPolicy implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int CHANNEL_POLICY_NONE = 2;
     public static final int CHANNEL_POLICY_PRIORITY = 1;
     public static final int CHANNEL_POLICY_UNSET = 0;
@@ -11,7 +11,7 @@ public final class ZenPolicy implements android.os.Parcelable {
     public static final int CONVERSATION_SENDERS_IMPORTANT = 2;
     public static final int CONVERSATION_SENDERS_NONE = 3;
     public static final int CONVERSATION_SENDERS_UNSET = 0;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ZenPolicy.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ZenPolicy.class);
     public static final int FIELD_ALLOW_CHANNELS = 8;
     public static final int FIELD_CALLS = 2;
     public static final int FIELD_CONVERSATIONS = 4;
@@ -68,27 +68,27 @@ public final class ZenPolicy implements android.os.Parcelable {
     public android.service.notification.ZenPolicy copy() { return new android.service.notification.ZenPolicy(); }
     public int describeContents() { return 0; }
     public void dumpDebug(android.util.proto.ProtoOutputStream p0, long p1) {}
-    public int getAllowedChannels() { return (huskProps.get("AllowedChannels") instanceof Integer ? (Integer) huskProps.get("AllowedChannels") : 0); }
-    public int getPriorityCallSenders() { return (huskProps.get("PriorityCallSenders") instanceof Integer ? (Integer) huskProps.get("PriorityCallSenders") : 0); }
-    public int getPriorityCategoryAlarms() { return (huskProps.get("PriorityCategoryAlarms") instanceof Integer ? (Integer) huskProps.get("PriorityCategoryAlarms") : 0); }
-    public int getPriorityCategoryCalls() { return (huskProps.get("PriorityCategoryCalls") instanceof Integer ? (Integer) huskProps.get("PriorityCategoryCalls") : 0); }
-    public int getPriorityCategoryConversations() { return (huskProps.get("PriorityCategoryConversations") instanceof Integer ? (Integer) huskProps.get("PriorityCategoryConversations") : 0); }
-    public int getPriorityCategoryEvents() { return (huskProps.get("PriorityCategoryEvents") instanceof Integer ? (Integer) huskProps.get("PriorityCategoryEvents") : 0); }
-    public int getPriorityCategoryMedia() { return (huskProps.get("PriorityCategoryMedia") instanceof Integer ? (Integer) huskProps.get("PriorityCategoryMedia") : 0); }
-    public int getPriorityCategoryMessages() { return (huskProps.get("PriorityCategoryMessages") instanceof Integer ? (Integer) huskProps.get("PriorityCategoryMessages") : 0); }
-    public int getPriorityCategoryReminders() { return (huskProps.get("PriorityCategoryReminders") instanceof Integer ? (Integer) huskProps.get("PriorityCategoryReminders") : 0); }
-    public int getPriorityCategoryRepeatCallers() { return (huskProps.get("PriorityCategoryRepeatCallers") instanceof Integer ? (Integer) huskProps.get("PriorityCategoryRepeatCallers") : 0); }
-    public int getPriorityCategorySystem() { return (huskProps.get("PriorityCategorySystem") instanceof Integer ? (Integer) huskProps.get("PriorityCategorySystem") : 0); }
-    public int getPriorityChannelsAllowed() { return (huskProps.get("PriorityChannelsAllowed") instanceof Integer ? (Integer) huskProps.get("PriorityChannelsAllowed") : 0); }
-    public int getPriorityConversationSenders() { return (huskProps.get("PriorityConversationSenders") instanceof Integer ? (Integer) huskProps.get("PriorityConversationSenders") : 0); }
-    public int getPriorityMessageSenders() { return (huskProps.get("PriorityMessageSenders") instanceof Integer ? (Integer) huskProps.get("PriorityMessageSenders") : 0); }
-    public int getVisualEffectAmbient() { return (huskProps.get("VisualEffectAmbient") instanceof Integer ? (Integer) huskProps.get("VisualEffectAmbient") : 0); }
-    public int getVisualEffectBadge() { return (huskProps.get("VisualEffectBadge") instanceof Integer ? (Integer) huskProps.get("VisualEffectBadge") : 0); }
-    public int getVisualEffectFullScreenIntent() { return (huskProps.get("VisualEffectFullScreenIntent") instanceof Integer ? (Integer) huskProps.get("VisualEffectFullScreenIntent") : 0); }
-    public int getVisualEffectLights() { return (huskProps.get("VisualEffectLights") instanceof Integer ? (Integer) huskProps.get("VisualEffectLights") : 0); }
-    public int getVisualEffectNotificationList() { return (huskProps.get("VisualEffectNotificationList") instanceof Integer ? (Integer) huskProps.get("VisualEffectNotificationList") : 0); }
-    public int getVisualEffectPeek() { return (huskProps.get("VisualEffectPeek") instanceof Integer ? (Integer) huskProps.get("VisualEffectPeek") : 0); }
-    public int getVisualEffectStatusBar() { return (huskProps.get("VisualEffectStatusBar") instanceof Integer ? (Integer) huskProps.get("VisualEffectStatusBar") : 0); }
+    public int getAllowedChannels() { return (appleDroidProps.get("AllowedChannels") instanceof Integer ? (Integer) appleDroidProps.get("AllowedChannels") : 0); }
+    public int getPriorityCallSenders() { return (appleDroidProps.get("PriorityCallSenders") instanceof Integer ? (Integer) appleDroidProps.get("PriorityCallSenders") : 0); }
+    public int getPriorityCategoryAlarms() { return (appleDroidProps.get("PriorityCategoryAlarms") instanceof Integer ? (Integer) appleDroidProps.get("PriorityCategoryAlarms") : 0); }
+    public int getPriorityCategoryCalls() { return (appleDroidProps.get("PriorityCategoryCalls") instanceof Integer ? (Integer) appleDroidProps.get("PriorityCategoryCalls") : 0); }
+    public int getPriorityCategoryConversations() { return (appleDroidProps.get("PriorityCategoryConversations") instanceof Integer ? (Integer) appleDroidProps.get("PriorityCategoryConversations") : 0); }
+    public int getPriorityCategoryEvents() { return (appleDroidProps.get("PriorityCategoryEvents") instanceof Integer ? (Integer) appleDroidProps.get("PriorityCategoryEvents") : 0); }
+    public int getPriorityCategoryMedia() { return (appleDroidProps.get("PriorityCategoryMedia") instanceof Integer ? (Integer) appleDroidProps.get("PriorityCategoryMedia") : 0); }
+    public int getPriorityCategoryMessages() { return (appleDroidProps.get("PriorityCategoryMessages") instanceof Integer ? (Integer) appleDroidProps.get("PriorityCategoryMessages") : 0); }
+    public int getPriorityCategoryReminders() { return (appleDroidProps.get("PriorityCategoryReminders") instanceof Integer ? (Integer) appleDroidProps.get("PriorityCategoryReminders") : 0); }
+    public int getPriorityCategoryRepeatCallers() { return (appleDroidProps.get("PriorityCategoryRepeatCallers") instanceof Integer ? (Integer) appleDroidProps.get("PriorityCategoryRepeatCallers") : 0); }
+    public int getPriorityCategorySystem() { return (appleDroidProps.get("PriorityCategorySystem") instanceof Integer ? (Integer) appleDroidProps.get("PriorityCategorySystem") : 0); }
+    public int getPriorityChannelsAllowed() { return (appleDroidProps.get("PriorityChannelsAllowed") instanceof Integer ? (Integer) appleDroidProps.get("PriorityChannelsAllowed") : 0); }
+    public int getPriorityConversationSenders() { return (appleDroidProps.get("PriorityConversationSenders") instanceof Integer ? (Integer) appleDroidProps.get("PriorityConversationSenders") : 0); }
+    public int getPriorityMessageSenders() { return (appleDroidProps.get("PriorityMessageSenders") instanceof Integer ? (Integer) appleDroidProps.get("PriorityMessageSenders") : 0); }
+    public int getVisualEffectAmbient() { return (appleDroidProps.get("VisualEffectAmbient") instanceof Integer ? (Integer) appleDroidProps.get("VisualEffectAmbient") : 0); }
+    public int getVisualEffectBadge() { return (appleDroidProps.get("VisualEffectBadge") instanceof Integer ? (Integer) appleDroidProps.get("VisualEffectBadge") : 0); }
+    public int getVisualEffectFullScreenIntent() { return (appleDroidProps.get("VisualEffectFullScreenIntent") instanceof Integer ? (Integer) appleDroidProps.get("VisualEffectFullScreenIntent") : 0); }
+    public int getVisualEffectLights() { return (appleDroidProps.get("VisualEffectLights") instanceof Integer ? (Integer) appleDroidProps.get("VisualEffectLights") : 0); }
+    public int getVisualEffectNotificationList() { return (appleDroidProps.get("VisualEffectNotificationList") instanceof Integer ? (Integer) appleDroidProps.get("VisualEffectNotificationList") : 0); }
+    public int getVisualEffectPeek() { return (appleDroidProps.get("VisualEffectPeek") instanceof Integer ? (Integer) appleDroidProps.get("VisualEffectPeek") : 0); }
+    public int getVisualEffectStatusBar() { return (appleDroidProps.get("VisualEffectStatusBar") instanceof Integer ? (Integer) appleDroidProps.get("VisualEffectStatusBar") : 0); }
     public boolean isCategoryAllowed(int p0, boolean p1) { return false; }
     public boolean isVisualEffectAllowed(int p0, boolean p1) { return false; }
     public android.service.notification.ZenPolicy overwrittenWith(android.service.notification.ZenPolicy p0) { return this; }
@@ -97,7 +97,7 @@ public final class ZenPolicy implements android.os.Parcelable {
     public byte[] toProto() { return null; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public Builder(android.service.notification.ZenPolicy p0) {}
         public android.service.notification.ZenPolicy.Builder allowAlarms(boolean p0) { return this; }
@@ -113,7 +113,7 @@ public final class ZenPolicy implements android.os.Parcelable {
         public android.service.notification.ZenPolicy.Builder allowReminders(boolean p0) { return this; }
         public android.service.notification.ZenPolicy.Builder allowRepeatCallers(boolean p0) { return this; }
         public android.service.notification.ZenPolicy.Builder allowSystem(boolean p0) { return this; }
-        public android.service.notification.ZenPolicy build() { android.service.notification.ZenPolicy x = new android.service.notification.ZenPolicy(); x.huskProps.putAll(huskProps); return x; }
+        public android.service.notification.ZenPolicy build() { android.service.notification.ZenPolicy x = new android.service.notification.ZenPolicy(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.service.notification.ZenPolicy.Builder disallowAllSounds() { return this; }
         public android.service.notification.ZenPolicy.Builder hideAllVisualEffects() { return this; }
         public android.service.notification.ZenPolicy.Builder showAllVisualEffects() { return this; }

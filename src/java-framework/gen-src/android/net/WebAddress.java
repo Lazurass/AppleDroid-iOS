@@ -3,17 +3,17 @@ package android.net;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class WebAddress {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public WebAddress(java.lang.String p0) {}
-    public java.lang.String getAuthInfo() { return (java.lang.String) huskProps.get("AuthInfo"); }
-    public java.lang.String getHost() { return (java.lang.String) huskProps.get("Host"); }
-    public java.lang.String getPath() { return (java.lang.String) huskProps.get("Path"); }
-    public int getPort() { return (huskProps.get("Port") instanceof Integer ? (Integer) huskProps.get("Port") : 0); }
-    public java.lang.String getScheme() { return (java.lang.String) huskProps.get("Scheme"); }
-    public void setAuthInfo(java.lang.String p0) { huskProps.put("AuthInfo", p0); }
-    public void setHost(java.lang.String p0) { huskProps.put("Host", p0); }
-    public void setPath(java.lang.String p0) { huskProps.put("Path", p0); }
-    public void setPort(int p0) { huskProps.put("Port", Integer.valueOf(p0)); }
-    public void setScheme(java.lang.String p0) { huskProps.put("Scheme", p0); }
+    public java.lang.String getAuthInfo() { return (java.lang.String) appleDroidProps.get("AuthInfo"); }
+    public java.lang.String getHost() { return (java.lang.String) appleDroidProps.get("Host"); }
+    public java.lang.String getPath() { return (java.lang.String) appleDroidProps.get("Path"); }
+    public int getPort() { return (appleDroidProps.get("Port") instanceof Integer ? (Integer) appleDroidProps.get("Port") : 0); }
+    public java.lang.String getScheme() { return (java.lang.String) appleDroidProps.get("Scheme"); }
+    public void setAuthInfo(java.lang.String p0) { appleDroidProps.put("AuthInfo", p0); }
+    public void setHost(java.lang.String p0) { appleDroidProps.put("Host", p0); }
+    public void setPath(java.lang.String p0) { appleDroidProps.put("Path", p0); }
+    public void setPort(int p0) { appleDroidProps.put("Port", Integer.valueOf(p0)); }
+    public void setScheme(java.lang.String p0) { appleDroidProps.put("Scheme", p0); }
     WebAddress() { this((java.lang.String) null); }
 }

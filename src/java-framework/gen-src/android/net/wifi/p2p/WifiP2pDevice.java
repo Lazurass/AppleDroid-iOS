@@ -3,10 +3,10 @@ package android.net.wifi.p2p;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class WifiP2pDevice implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int AVAILABLE = 3;
     public static final int CONNECTED = 0;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(WifiP2pDevice.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(WifiP2pDevice.class);
     public static final int FAILED = 2;
     public static final int INVITED = 1;
     public static final int UNAVAILABLE = 4;
@@ -24,27 +24,27 @@ public class WifiP2pDevice implements android.os.Parcelable {
     public WifiP2pDevice(android.net.wifi.p2p.WifiP2pDevice p0) {}
     public WifiP2pDevice(java.lang.String p0) {}
     public int describeContents() { return 0; }
-    public android.net.MacAddress getInterfaceMacAddress() { return (android.net.MacAddress) huskProps.get("InterfaceMacAddress"); }
-    public java.net.InetAddress getIpAddress() { return (java.net.InetAddress) huskProps.get("IpAddress"); }
-    public int getPairingBootStrappingMethods() { return (huskProps.get("PairingBootStrappingMethods") instanceof Integer ? (Integer) huskProps.get("PairingBootStrappingMethods") : 0); }
-    public java.util.List getVendorData() { return (huskProps.get("VendorData") != null ? (java.util.List) huskProps.get("VendorData") : new java.util.ArrayList()); }
-    public java.util.List getVendorElements() { return (huskProps.get("VendorElements") != null ? (java.util.List) huskProps.get("VendorElements") : new java.util.ArrayList()); }
-    public android.net.wifi.p2p.WifiP2pWfdInfo getWfdInfo() { return (android.net.wifi.p2p.WifiP2pWfdInfo) huskProps.get("WfdInfo"); }
-    public boolean isDeviceLimit() { return (huskProps.get("DeviceLimit") instanceof Boolean ? (Boolean) huskProps.get("DeviceLimit") : false); }
-    public boolean isGroupLimit() { return (huskProps.get("GroupLimit") instanceof Boolean ? (Boolean) huskProps.get("GroupLimit") : false); }
-    public boolean isGroupOwner() { return (huskProps.get("GroupOwner") instanceof Boolean ? (Boolean) huskProps.get("GroupOwner") : false); }
-    public boolean isInvitationCapable() { return (huskProps.get("InvitationCapable") instanceof Boolean ? (Boolean) huskProps.get("InvitationCapable") : false); }
-    public boolean isOpportunisticBootstrappingMethodSupported() { return (huskProps.get("OpportunisticBootstrappingMethodSupported") instanceof Boolean ? (Boolean) huskProps.get("OpportunisticBootstrappingMethodSupported") : false); }
-    public boolean isPassphraseDisplayBootstrappingMethodSupported() { return (huskProps.get("PassphraseDisplayBootstrappingMethodSupported") instanceof Boolean ? (Boolean) huskProps.get("PassphraseDisplayBootstrappingMethodSupported") : false); }
-    public boolean isPassphraseKeypadBootstrappingMethodSupported() { return (huskProps.get("PassphraseKeypadBootstrappingMethodSupported") instanceof Boolean ? (Boolean) huskProps.get("PassphraseKeypadBootstrappingMethodSupported") : false); }
-    public boolean isPinCodeDisplayBootstrappingMethodSupported() { return (huskProps.get("PinCodeDisplayBootstrappingMethodSupported") instanceof Boolean ? (Boolean) huskProps.get("PinCodeDisplayBootstrappingMethodSupported") : false); }
-    public boolean isPinCodeKeypadBootstrappingMethodSupported() { return (huskProps.get("PinCodeKeypadBootstrappingMethodSupported") instanceof Boolean ? (Boolean) huskProps.get("PinCodeKeypadBootstrappingMethodSupported") : false); }
-    public boolean isServiceDiscoveryCapable() { return (huskProps.get("ServiceDiscoveryCapable") instanceof Boolean ? (Boolean) huskProps.get("ServiceDiscoveryCapable") : false); }
-    public void setInterfaceMacAddress(android.net.MacAddress p0) { huskProps.put("InterfaceMacAddress", p0); }
-    public void setIpAddress(java.net.InetAddress p0) { huskProps.put("IpAddress", p0); }
-    public void setPairingBootStrappingMethods(int p0) { huskProps.put("PairingBootStrappingMethods", Integer.valueOf(p0)); }
-    public void setVendorData(java.util.List p0) { huskProps.put("VendorData", p0); }
-    public void setVendorElements(java.util.List p0) { huskProps.put("VendorElements", p0); }
+    public android.net.MacAddress getInterfaceMacAddress() { return (android.net.MacAddress) appleDroidProps.get("InterfaceMacAddress"); }
+    public java.net.InetAddress getIpAddress() { return (java.net.InetAddress) appleDroidProps.get("IpAddress"); }
+    public int getPairingBootStrappingMethods() { return (appleDroidProps.get("PairingBootStrappingMethods") instanceof Integer ? (Integer) appleDroidProps.get("PairingBootStrappingMethods") : 0); }
+    public java.util.List getVendorData() { return (appleDroidProps.get("VendorData") != null ? (java.util.List) appleDroidProps.get("VendorData") : new java.util.ArrayList()); }
+    public java.util.List getVendorElements() { return (appleDroidProps.get("VendorElements") != null ? (java.util.List) appleDroidProps.get("VendorElements") : new java.util.ArrayList()); }
+    public android.net.wifi.p2p.WifiP2pWfdInfo getWfdInfo() { return (android.net.wifi.p2p.WifiP2pWfdInfo) appleDroidProps.get("WfdInfo"); }
+    public boolean isDeviceLimit() { return (appleDroidProps.get("DeviceLimit") instanceof Boolean ? (Boolean) appleDroidProps.get("DeviceLimit") : false); }
+    public boolean isGroupLimit() { return (appleDroidProps.get("GroupLimit") instanceof Boolean ? (Boolean) appleDroidProps.get("GroupLimit") : false); }
+    public boolean isGroupOwner() { return (appleDroidProps.get("GroupOwner") instanceof Boolean ? (Boolean) appleDroidProps.get("GroupOwner") : false); }
+    public boolean isInvitationCapable() { return (appleDroidProps.get("InvitationCapable") instanceof Boolean ? (Boolean) appleDroidProps.get("InvitationCapable") : false); }
+    public boolean isOpportunisticBootstrappingMethodSupported() { return (appleDroidProps.get("OpportunisticBootstrappingMethodSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("OpportunisticBootstrappingMethodSupported") : false); }
+    public boolean isPassphraseDisplayBootstrappingMethodSupported() { return (appleDroidProps.get("PassphraseDisplayBootstrappingMethodSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("PassphraseDisplayBootstrappingMethodSupported") : false); }
+    public boolean isPassphraseKeypadBootstrappingMethodSupported() { return (appleDroidProps.get("PassphraseKeypadBootstrappingMethodSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("PassphraseKeypadBootstrappingMethodSupported") : false); }
+    public boolean isPinCodeDisplayBootstrappingMethodSupported() { return (appleDroidProps.get("PinCodeDisplayBootstrappingMethodSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("PinCodeDisplayBootstrappingMethodSupported") : false); }
+    public boolean isPinCodeKeypadBootstrappingMethodSupported() { return (appleDroidProps.get("PinCodeKeypadBootstrappingMethodSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("PinCodeKeypadBootstrappingMethodSupported") : false); }
+    public boolean isServiceDiscoveryCapable() { return (appleDroidProps.get("ServiceDiscoveryCapable") instanceof Boolean ? (Boolean) appleDroidProps.get("ServiceDiscoveryCapable") : false); }
+    public void setInterfaceMacAddress(android.net.MacAddress p0) { appleDroidProps.put("InterfaceMacAddress", p0); }
+    public void setIpAddress(java.net.InetAddress p0) { appleDroidProps.put("IpAddress", p0); }
+    public void setPairingBootStrappingMethods(int p0) { appleDroidProps.put("PairingBootStrappingMethods", Integer.valueOf(p0)); }
+    public void setVendorData(java.util.List p0) { appleDroidProps.put("VendorData", p0); }
+    public void setVendorElements(java.util.List p0) { appleDroidProps.put("VendorElements", p0); }
     public void update(android.net.wifi.p2p.WifiP2pDevice p0) {}
     public void updateSupplicantDetails(android.net.wifi.p2p.WifiP2pDevice p0) {}
     public boolean wpsDisplaySupported() { return false; }

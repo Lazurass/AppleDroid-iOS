@@ -3,7 +3,7 @@ package android.webkit;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class WebStorage {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public WebStorage() {}
     public static android.webkit.WebStorage getInstance() { return new WebStorage(); }
     public void deleteAllData() {}
@@ -13,11 +13,11 @@ public class WebStorage {
     public void getUsageForOrigin(java.lang.String p0, android.webkit.ValueCallback p1) {}
     public void setQuotaForOrigin(java.lang.String p0, long p1) {}
     public static class Origin {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         protected Origin(java.lang.String p0, long p1, long p2) {}
-        public java.lang.String getOrigin() { return (java.lang.String) huskProps.get("Origin"); }
-        public long getQuota() { return (huskProps.get("Quota") instanceof Long ? (Long) huskProps.get("Quota") : 0L); }
-        public long getUsage() { return (huskProps.get("Usage") instanceof Long ? (Long) huskProps.get("Usage") : 0L); }
+        public java.lang.String getOrigin() { return (java.lang.String) appleDroidProps.get("Origin"); }
+        public long getQuota() { return (appleDroidProps.get("Quota") instanceof Long ? (Long) appleDroidProps.get("Quota") : 0L); }
+        public long getUsage() { return (appleDroidProps.get("Usage") instanceof Long ? (Long) appleDroidProps.get("Usage") : 0L); }
         Origin() { this((java.lang.String) null, (long) 0L, (long) 0L); }
     }
     public interface QuotaUpdater {

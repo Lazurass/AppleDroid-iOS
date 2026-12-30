@@ -3,16 +3,16 @@ package android.view.translation;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class Translator {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String EXTRA_SERVICE_BINDER = "binder";
     public static final java.lang.String EXTRA_SESSION_ID = "sessionId";
     public Translator(android.content.Context p0, android.view.translation.TranslationContext p1, int p2, android.view.translation.TranslationManager p3, android.os.Handler p4, android.view.translation.ITranslationManager p5) {}
     public Translator(android.content.Context p0, android.view.translation.TranslationContext p1, int p2, android.view.translation.TranslationManager p3, android.os.Handler p4, android.view.translation.ITranslationManager p5, java.util.function.Consumer p6) {}
     public void destroy() {}
     public void dump(java.lang.String p0, java.io.PrintWriter p1) {}
-    public android.view.translation.TranslationContext getTranslationContext() { return (android.view.translation.TranslationContext) huskProps.get("TranslationContext"); }
-    public int getTranslatorId() { return (huskProps.get("TranslatorId") instanceof Integer ? (Integer) huskProps.get("TranslatorId") : 0); }
-    public boolean isDestroyed() { return (huskProps.get("Destroyed") instanceof Boolean ? (Boolean) huskProps.get("Destroyed") : false); }
+    public android.view.translation.TranslationContext getTranslationContext() { return (android.view.translation.TranslationContext) appleDroidProps.get("TranslationContext"); }
+    public int getTranslatorId() { return (appleDroidProps.get("TranslatorId") instanceof Integer ? (Integer) appleDroidProps.get("TranslatorId") : 0); }
+    public boolean isDestroyed() { return (appleDroidProps.get("Destroyed") instanceof Boolean ? (Boolean) appleDroidProps.get("Destroyed") : false); }
     public void requestUiTranslate(android.view.translation.TranslationRequest p0, java.util.concurrent.Executor p1, java.util.function.Consumer p2) {}
     public void translate(android.view.translation.TranslationRequest p0, android.os.CancellationSignal p1, java.util.concurrent.Executor p2, java.util.function.Consumer p3) {}
     public void translate(android.view.translation.TranslationRequest p0, java.util.concurrent.Executor p1, java.util.function.Consumer p2) {}

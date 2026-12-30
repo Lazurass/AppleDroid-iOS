@@ -3,14 +3,14 @@ package android.os;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class TestLooperManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public TestLooperManager(android.os.Looper p0) {}
     public void execute(android.os.Message p0) {}
-    public android.os.MessageQueue getMessageQueue() { return (android.os.MessageQueue) huskProps.get("MessageQueue"); }
-    public android.os.MessageQueue getQueue() { return (android.os.MessageQueue) huskProps.get("Queue"); }
+    public android.os.MessageQueue getMessageQueue() { return (android.os.MessageQueue) appleDroidProps.get("MessageQueue"); }
+    public android.os.MessageQueue getQueue() { return (android.os.MessageQueue) appleDroidProps.get("Queue"); }
     public boolean hasMessages(android.os.Handler p0, java.lang.Object p1, int p2) { return false; }
     public boolean hasMessages(android.os.Handler p0, java.lang.Object p1, java.lang.Runnable p2) { return false; }
-    public boolean isBlockedOnSyncBarrier() { return (huskProps.get("BlockedOnSyncBarrier") instanceof Boolean ? (Boolean) huskProps.get("BlockedOnSyncBarrier") : false); }
+    public boolean isBlockedOnSyncBarrier() { return (appleDroidProps.get("BlockedOnSyncBarrier") instanceof Boolean ? (Boolean) appleDroidProps.get("BlockedOnSyncBarrier") : false); }
     public android.os.Message next() { return null; }
     public java.lang.Long peekWhen() { return null; }
     public android.os.Message poll() { return null; }

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """
 android_r.py <framework-res resources.arsc> <src dir>: android.R (the public resources, ids as the platform has them, which apps compile
-in) and husk.IR (every framework resource, for Husk's own widgets, as com.android.internal.R is for the platform's).
+in) and appledroid.IR (every framework resource, for AppleDroid's own widgets, as com.android.internal.R is for the platform's).
 """
 import keyword, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -43,4 +43,4 @@ def gen(arsc_path, src, cls, pkg_name, public_only):
 if __name__ == '__main__':
     a, src = sys.argv[1], sys.argv[2]
     print('android.R', gen(a, src, 'android.R', 'android', True))
-    print('husk.IR', gen(a, src, 'husk.IR', 'android', False))
+    print('appledroid.IR', gen(a, src, 'appledroid.IR', 'android', False))

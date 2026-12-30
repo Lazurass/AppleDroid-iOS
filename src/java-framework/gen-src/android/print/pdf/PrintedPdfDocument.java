@@ -3,11 +3,11 @@ package android.print.pdf;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class PrintedPdfDocument extends android.graphics.pdf.PdfDocument {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public PrintedPdfDocument(android.content.Context p0, android.print.PrintAttributes p1) { super(); }
-    public android.graphics.Rect getPageContentRect() { return (android.graphics.Rect) huskProps.get("PageContentRect"); }
-    public int getPageHeight() { return (huskProps.get("PageHeight") instanceof Integer ? (Integer) huskProps.get("PageHeight") : 0); }
-    public int getPageWidth() { return (huskProps.get("PageWidth") instanceof Integer ? (Integer) huskProps.get("PageWidth") : 0); }
+    public android.graphics.Rect getPageContentRect() { return (android.graphics.Rect) appleDroidProps.get("PageContentRect"); }
+    public int getPageHeight() { return (appleDroidProps.get("PageHeight") instanceof Integer ? (Integer) appleDroidProps.get("PageHeight") : 0); }
+    public int getPageWidth() { return (appleDroidProps.get("PageWidth") instanceof Integer ? (Integer) appleDroidProps.get("PageWidth") : 0); }
     public android.graphics.pdf.PdfDocument.Page startPage(int p0) { return null; }
     PrintedPdfDocument() { this((android.content.Context) null, (android.print.PrintAttributes) null); }
 }
