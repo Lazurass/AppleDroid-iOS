@@ -3,13 +3,13 @@ package android.adservices.customaudience;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class JoinCustomAudienceRequest {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public android.adservices.customaudience.CustomAudience getCustomAudience() { return (android.adservices.customaudience.CustomAudience) huskProps.get("CustomAudience"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public android.adservices.customaudience.CustomAudience getCustomAudience() { return (android.adservices.customaudience.CustomAudience) appleDroidProps.get("CustomAudience"); }
     protected JoinCustomAudienceRequest() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.adservices.customaudience.JoinCustomAudienceRequest build() { android.adservices.customaudience.JoinCustomAudienceRequest x = new android.adservices.customaudience.JoinCustomAudienceRequest(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.customaudience.JoinCustomAudienceRequest.Builder setCustomAudience(android.adservices.customaudience.CustomAudience p0) { huskProps.put("CustomAudience", p0); return this; }
+        public android.adservices.customaudience.JoinCustomAudienceRequest build() { android.adservices.customaudience.JoinCustomAudienceRequest x = new android.adservices.customaudience.JoinCustomAudienceRequest(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.customaudience.JoinCustomAudienceRequest.Builder setCustomAudience(android.adservices.customaudience.CustomAudience p0) { appleDroidProps.put("CustomAudience", p0); return this; }
     }
 }

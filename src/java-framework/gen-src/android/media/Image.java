@@ -3,30 +3,30 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class Image implements java.lang.AutoCloseable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     protected boolean mIsImageValid;
     protected Image() {}
     public abstract void close();
-    public android.graphics.Rect getCropRect() { return (android.graphics.Rect) huskProps.get("CropRect"); }
-    public int getDataSpace() { return (huskProps.get("DataSpace") instanceof Integer ? (Integer) huskProps.get("DataSpace") : 0); }
-    public android.hardware.SyncFence getFence() { return (android.hardware.SyncFence) huskProps.get("Fence"); }
+    public android.graphics.Rect getCropRect() { return (android.graphics.Rect) appleDroidProps.get("CropRect"); }
+    public int getDataSpace() { return (appleDroidProps.get("DataSpace") instanceof Integer ? (Integer) appleDroidProps.get("DataSpace") : 0); }
+    public android.hardware.SyncFence getFence() { return (android.hardware.SyncFence) appleDroidProps.get("Fence"); }
     public abstract int getFormat();
-    public android.hardware.HardwareBuffer getHardwareBuffer() { return (android.hardware.HardwareBuffer) huskProps.get("HardwareBuffer"); }
+    public android.hardware.HardwareBuffer getHardwareBuffer() { return (android.hardware.HardwareBuffer) appleDroidProps.get("HardwareBuffer"); }
     public abstract int getHeight();
-    public int getPlaneCount() { return (huskProps.get("PlaneCount") instanceof Integer ? (Integer) huskProps.get("PlaneCount") : 0); }
+    public int getPlaneCount() { return (appleDroidProps.get("PlaneCount") instanceof Integer ? (Integer) appleDroidProps.get("PlaneCount") : 0); }
     public abstract android.media.Image.Plane[] getPlanes();
     public abstract int getScalingMode();
     public abstract long getTimestamp();
     public abstract int getTransform();
     public abstract int getWidth();
-    public boolean isAttachable() { return (huskProps.get("Attachable") instanceof Boolean ? (Boolean) huskProps.get("Attachable") : false); }
-    public void setCropRect(android.graphics.Rect p0) { huskProps.put("CropRect", p0); }
-    public void setDataSpace(int p0) { huskProps.put("DataSpace", Integer.valueOf(p0)); }
-    public void setFence(android.hardware.SyncFence p0) { huskProps.put("Fence", p0); }
-    public void setTimestamp(long p0) { huskProps.put("Timestamp", Long.valueOf(p0)); }
+    public boolean isAttachable() { return (appleDroidProps.get("Attachable") instanceof Boolean ? (Boolean) appleDroidProps.get("Attachable") : false); }
+    public void setCropRect(android.graphics.Rect p0) { appleDroidProps.put("CropRect", p0); }
+    public void setDataSpace(int p0) { appleDroidProps.put("DataSpace", Integer.valueOf(p0)); }
+    public void setFence(android.hardware.SyncFence p0) { appleDroidProps.put("Fence", p0); }
+    public void setTimestamp(long p0) { appleDroidProps.put("Timestamp", Long.valueOf(p0)); }
     protected void throwISEIfImageIsInvalid() {}
     public static abstract class Plane {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         protected Plane() {}
         public abstract java.nio.ByteBuffer getBuffer();
         public abstract int getPixelStride();

@@ -3,21 +3,21 @@ package android.adservices.customaudience;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ScheduleCustomAudienceUpdateRequest {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.time.Duration getMinDelay() { return (java.time.Duration) huskProps.get("MinDelay"); }
-    public java.util.List getPartialCustomAudienceList() { return (huskProps.get("PartialCustomAudienceList") != null ? (java.util.List) huskProps.get("PartialCustomAudienceList") : new java.util.ArrayList()); }
-    public android.net.Uri getUpdateUri() { return (android.net.Uri) huskProps.get("UpdateUri"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.time.Duration getMinDelay() { return (java.time.Duration) appleDroidProps.get("MinDelay"); }
+    public java.util.List getPartialCustomAudienceList() { return (appleDroidProps.get("PartialCustomAudienceList") != null ? (java.util.List) appleDroidProps.get("PartialCustomAudienceList") : new java.util.ArrayList()); }
+    public android.net.Uri getUpdateUri() { return (android.net.Uri) appleDroidProps.get("UpdateUri"); }
     public boolean shouldReplacePendingUpdates() { return false; }
     protected ScheduleCustomAudienceUpdateRequest() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.net.Uri p0, java.time.Duration p1) {}
         public Builder(android.net.Uri p0, java.time.Duration p1, java.util.List p2) {}
-        public android.adservices.customaudience.ScheduleCustomAudienceUpdateRequest build() { android.adservices.customaudience.ScheduleCustomAudienceUpdateRequest x = new android.adservices.customaudience.ScheduleCustomAudienceUpdateRequest(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.customaudience.ScheduleCustomAudienceUpdateRequest.Builder setMinDelay(java.time.Duration p0) { huskProps.put("MinDelay", p0); return this; }
-        public android.adservices.customaudience.ScheduleCustomAudienceUpdateRequest.Builder setPartialCustomAudienceList(java.util.List p0) { huskProps.put("PartialCustomAudienceList", p0); return this; }
-        public android.adservices.customaudience.ScheduleCustomAudienceUpdateRequest.Builder setShouldReplacePendingUpdates(boolean p0) { huskProps.put("ShouldReplacePendingUpdates", Boolean.valueOf(p0)); return this; }
-        public android.adservices.customaudience.ScheduleCustomAudienceUpdateRequest.Builder setUpdateUri(android.net.Uri p0) { huskProps.put("UpdateUri", p0); return this; }
+        public android.adservices.customaudience.ScheduleCustomAudienceUpdateRequest build() { android.adservices.customaudience.ScheduleCustomAudienceUpdateRequest x = new android.adservices.customaudience.ScheduleCustomAudienceUpdateRequest(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.customaudience.ScheduleCustomAudienceUpdateRequest.Builder setMinDelay(java.time.Duration p0) { appleDroidProps.put("MinDelay", p0); return this; }
+        public android.adservices.customaudience.ScheduleCustomAudienceUpdateRequest.Builder setPartialCustomAudienceList(java.util.List p0) { appleDroidProps.put("PartialCustomAudienceList", p0); return this; }
+        public android.adservices.customaudience.ScheduleCustomAudienceUpdateRequest.Builder setShouldReplacePendingUpdates(boolean p0) { appleDroidProps.put("ShouldReplacePendingUpdates", Boolean.valueOf(p0)); return this; }
+        public android.adservices.customaudience.ScheduleCustomAudienceUpdateRequest.Builder setUpdateUri(android.net.Uri p0) { appleDroidProps.put("UpdateUri", p0); return this; }
         Builder() { this((android.net.Uri) null, (java.time.Duration) null); }
     }
 }

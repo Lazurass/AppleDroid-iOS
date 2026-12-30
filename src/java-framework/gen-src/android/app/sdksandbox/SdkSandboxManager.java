@@ -3,7 +3,7 @@ package android.app.sdksandbox;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SdkSandboxManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String ACTION_START_SANDBOXED_ACTIVITY = "android.app.sdksandbox.action.START_SANDBOXED_ACTIVITY";
     public static final java.lang.String EXTRA_DISPLAY_ID = "android.app.sdksandbox.extra.DISPLAY_ID";
     public static final java.lang.String EXTRA_HEIGHT_IN_PIXELS = "android.app.sdksandbox.extra.HEIGHT_IN_PIXELS";
@@ -28,11 +28,11 @@ public final class SdkSandboxManager {
     public static int getSdkSandboxState() { return 0; }
     public void addSdkSandboxProcessDeathCallback(java.util.concurrent.Executor p0, android.app.sdksandbox.SdkSandboxManager.SdkSandboxProcessDeathCallback p1) {}
     public void addSyncedSharedPreferencesKeys(java.util.Set p0) {}
-    public android.os.IBinder getAdServicesManager() { return (android.os.IBinder) huskProps.get("AdServicesManager"); }
-    public java.util.List getAppOwnedSdkSandboxInterfaces() { return (huskProps.get("AppOwnedSdkSandboxInterfaces") != null ? (java.util.List) huskProps.get("AppOwnedSdkSandboxInterfaces") : new java.util.ArrayList()); }
-    public java.util.List getSandboxedSdks() { return (huskProps.get("SandboxedSdks") != null ? (java.util.List) huskProps.get("SandboxedSdks") : new java.util.ArrayList()); }
-    public java.util.Set getSyncedSharedPreferencesKeys() { return (huskProps.get("SyncedSharedPreferencesKeys") != null ? (java.util.Set) huskProps.get("SyncedSharedPreferencesKeys") : new java.util.HashSet()); }
-    public boolean isSdkSandboxServiceRunning() { return (huskProps.get("SdkSandboxServiceRunning") instanceof Boolean ? (Boolean) huskProps.get("SdkSandboxServiceRunning") : false); }
+    public android.os.IBinder getAdServicesManager() { return (android.os.IBinder) appleDroidProps.get("AdServicesManager"); }
+    public java.util.List getAppOwnedSdkSandboxInterfaces() { return (appleDroidProps.get("AppOwnedSdkSandboxInterfaces") != null ? (java.util.List) appleDroidProps.get("AppOwnedSdkSandboxInterfaces") : new java.util.ArrayList()); }
+    public java.util.List getSandboxedSdks() { return (appleDroidProps.get("SandboxedSdks") != null ? (java.util.List) appleDroidProps.get("SandboxedSdks") : new java.util.ArrayList()); }
+    public java.util.Set getSyncedSharedPreferencesKeys() { return (appleDroidProps.get("SyncedSharedPreferencesKeys") != null ? (java.util.Set) appleDroidProps.get("SyncedSharedPreferencesKeys") : new java.util.HashSet()); }
+    public boolean isSdkSandboxServiceRunning() { return (appleDroidProps.get("SdkSandboxServiceRunning") instanceof Boolean ? (Boolean) appleDroidProps.get("SdkSandboxServiceRunning") : false); }
     public void loadSdk(java.lang.String p0, android.os.Bundle p1, java.util.concurrent.Executor p2, android.os.OutcomeReceiver p3) {}
     public void registerAppOwnedSdkSandboxInterface(android.app.sdksandbox.AppOwnedSdkSandboxInterface p0) {}
     public void removeSdkSandboxProcessDeathCallback(android.app.sdksandbox.SdkSandboxManager.SdkSandboxProcessDeathCallback p0) {}

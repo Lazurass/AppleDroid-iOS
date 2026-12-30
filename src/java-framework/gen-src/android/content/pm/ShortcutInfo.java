@@ -3,7 +3,7 @@ package android.content.pm;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ShortcutInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int CLONE_REMOVE_FOR_APP_PREDICTION = 9;
     public static final int CLONE_REMOVE_FOR_CREATOR = 9;
     public static final int CLONE_REMOVE_FOR_LAUNCHER = 27;
@@ -11,7 +11,7 @@ public final class ShortcutInfo implements android.os.Parcelable {
     public static final int CLONE_REMOVE_NON_KEY_INFO = 4;
     public static final int CLONE_REMOVE_PERSON = 16;
     public static final int CLONE_REMOVE_RES_NAMES = 8;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ShortcutInfo.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ShortcutInfo.class);
     public static final int DISABLED_REASON_APP_CHANGED = 2;
     public static final int DISABLED_REASON_BACKUP_NOT_SUPPORTED = 101;
     public static final int DISABLED_REASON_BY_APP = 1;
@@ -70,48 +70,48 @@ public final class ShortcutInfo implements android.os.Parcelable {
     public int describeContents() { return 0; }
     public void enforceMandatoryFields(boolean p0) {}
     public void ensureUpdatableWith(android.content.pm.ShortcutInfo p0, boolean p1) {}
-    public android.content.ComponentName getActivity() { return (android.content.ComponentName) huskProps.get("Activity"); }
-    public java.lang.String getBitmapPath() { return (java.lang.String) huskProps.get("BitmapPath"); }
-    public java.util.List getCapabilities() { return (huskProps.get("Capabilities") != null ? (java.util.List) huskProps.get("Capabilities") : new java.util.ArrayList()); }
-    public java.util.Map getCapabilityBindingsInternal() { return (huskProps.get("CapabilityBindingsInternal") != null ? (java.util.Map) huskProps.get("CapabilityBindingsInternal") : new java.util.HashMap()); }
+    public android.content.ComponentName getActivity() { return (android.content.ComponentName) appleDroidProps.get("Activity"); }
+    public java.lang.String getBitmapPath() { return (java.lang.String) appleDroidProps.get("BitmapPath"); }
+    public java.util.List getCapabilities() { return (appleDroidProps.get("Capabilities") != null ? (java.util.List) appleDroidProps.get("Capabilities") : new java.util.ArrayList()); }
+    public java.util.Map getCapabilityBindingsInternal() { return (appleDroidProps.get("CapabilityBindingsInternal") != null ? (java.util.Map) appleDroidProps.get("CapabilityBindingsInternal") : new java.util.HashMap()); }
     public java.util.List getCapabilityParams(android.content.pm.Capability p0) { return new java.util.ArrayList(); }
-    public java.util.Set getCategories() { return (huskProps.get("Categories") != null ? (java.util.Set) huskProps.get("Categories") : new java.util.HashSet()); }
-    public java.lang.CharSequence getDisabledMessage() { return (java.lang.CharSequence) huskProps.get("DisabledMessage"); }
-    public java.lang.String getDisabledMessageResName() { return (java.lang.String) huskProps.get("DisabledMessageResName"); }
-    public int getDisabledMessageResourceId() { return (huskProps.get("DisabledMessageResourceId") instanceof Integer ? (Integer) huskProps.get("DisabledMessageResourceId") : 0); }
-    public int getDisabledReason() { return (huskProps.get("DisabledReason") instanceof Integer ? (Integer) huskProps.get("DisabledReason") : 0); }
-    public int getExcludedFromSurfaces() { return (huskProps.get("ExcludedFromSurfaces") instanceof Integer ? (Integer) huskProps.get("ExcludedFromSurfaces") : 0); }
-    public android.os.PersistableBundle getExtras() { return (android.os.PersistableBundle) huskProps.get("Extras"); }
-    public int getFlags() { return (huskProps.get("Flags") instanceof Integer ? (Integer) huskProps.get("Flags") : 0); }
-    public android.graphics.drawable.Icon getIcon() { return (android.graphics.drawable.Icon) huskProps.get("Icon"); }
-    public java.lang.String getIconResName() { return (java.lang.String) huskProps.get("IconResName"); }
-    public int getIconResourceId() { return (huskProps.get("IconResourceId") instanceof Integer ? (Integer) huskProps.get("IconResourceId") : 0); }
-    public java.lang.String getIconUri() { return (java.lang.String) huskProps.get("IconUri"); }
-    public java.lang.String getId() { return (java.lang.String) huskProps.get("Id"); }
-    public int getImplicitRank() { return (huskProps.get("ImplicitRank") instanceof Integer ? (Integer) huskProps.get("ImplicitRank") : 0); }
-    public android.content.Intent getIntent() { return (android.content.Intent) huskProps.get("Intent"); }
-    public android.os.PersistableBundle[] getIntentPersistableExtrases() { return (android.os.PersistableBundle[]) huskProps.get("IntentPersistableExtrases"); }
-    public android.content.Intent[] getIntents() { return (android.content.Intent[]) huskProps.get("Intents"); }
-    public android.content.Intent[] getIntentsNoExtras() { return (android.content.Intent[]) huskProps.get("IntentsNoExtras"); }
-    public java.lang.CharSequence getLabel() { return (java.lang.CharSequence) huskProps.get("Label"); }
-    public long getLastChangedTimestamp() { return (huskProps.get("LastChangedTimestamp") instanceof Long ? (Long) huskProps.get("LastChangedTimestamp") : 0L); }
-    public android.content.LocusId getLocusId() { return (android.content.LocusId) huskProps.get("LocusId"); }
-    public java.lang.CharSequence getLongLabel() { return (java.lang.CharSequence) huskProps.get("LongLabel"); }
-    public int getLongLabelResourceId() { return (huskProps.get("LongLabelResourceId") instanceof Integer ? (Integer) huskProps.get("LongLabelResourceId") : 0); }
-    public java.lang.String getPackage() { return (java.lang.String) huskProps.get("Package"); }
-    public android.app.Person[] getPersons() { return (android.app.Person[]) huskProps.get("Persons"); }
-    public int getRank() { return (huskProps.get("Rank") instanceof Integer ? (Integer) huskProps.get("Rank") : 0); }
-    public java.lang.CharSequence getShortLabel() { return (java.lang.CharSequence) huskProps.get("ShortLabel"); }
-    public int getShortLabelResourceId() { return (huskProps.get("ShortLabelResourceId") instanceof Integer ? (Integer) huskProps.get("ShortLabelResourceId") : 0); }
-    public java.lang.String getStartingThemeResName() { return (java.lang.String) huskProps.get("StartingThemeResName"); }
-    public java.lang.CharSequence getText() { return (java.lang.CharSequence) huskProps.get("Text"); }
-    public int getTextResId() { return (huskProps.get("TextResId") instanceof Integer ? (Integer) huskProps.get("TextResId") : 0); }
-    public java.lang.String getTextResName() { return (java.lang.String) huskProps.get("TextResName"); }
-    public java.lang.CharSequence getTitle() { return (java.lang.CharSequence) huskProps.get("Title"); }
-    public int getTitleResId() { return (huskProps.get("TitleResId") instanceof Integer ? (Integer) huskProps.get("TitleResId") : 0); }
-    public java.lang.String getTitleResName() { return (java.lang.String) huskProps.get("TitleResName"); }
-    public android.os.UserHandle getUserHandle() { return (android.os.UserHandle) huskProps.get("UserHandle"); }
-    public int getUserId() { return (huskProps.get("UserId") instanceof Integer ? (Integer) huskProps.get("UserId") : 0); }
+    public java.util.Set getCategories() { return (appleDroidProps.get("Categories") != null ? (java.util.Set) appleDroidProps.get("Categories") : new java.util.HashSet()); }
+    public java.lang.CharSequence getDisabledMessage() { return (java.lang.CharSequence) appleDroidProps.get("DisabledMessage"); }
+    public java.lang.String getDisabledMessageResName() { return (java.lang.String) appleDroidProps.get("DisabledMessageResName"); }
+    public int getDisabledMessageResourceId() { return (appleDroidProps.get("DisabledMessageResourceId") instanceof Integer ? (Integer) appleDroidProps.get("DisabledMessageResourceId") : 0); }
+    public int getDisabledReason() { return (appleDroidProps.get("DisabledReason") instanceof Integer ? (Integer) appleDroidProps.get("DisabledReason") : 0); }
+    public int getExcludedFromSurfaces() { return (appleDroidProps.get("ExcludedFromSurfaces") instanceof Integer ? (Integer) appleDroidProps.get("ExcludedFromSurfaces") : 0); }
+    public android.os.PersistableBundle getExtras() { return (android.os.PersistableBundle) appleDroidProps.get("Extras"); }
+    public int getFlags() { return (appleDroidProps.get("Flags") instanceof Integer ? (Integer) appleDroidProps.get("Flags") : 0); }
+    public android.graphics.drawable.Icon getIcon() { return (android.graphics.drawable.Icon) appleDroidProps.get("Icon"); }
+    public java.lang.String getIconResName() { return (java.lang.String) appleDroidProps.get("IconResName"); }
+    public int getIconResourceId() { return (appleDroidProps.get("IconResourceId") instanceof Integer ? (Integer) appleDroidProps.get("IconResourceId") : 0); }
+    public java.lang.String getIconUri() { return (java.lang.String) appleDroidProps.get("IconUri"); }
+    public java.lang.String getId() { return (java.lang.String) appleDroidProps.get("Id"); }
+    public int getImplicitRank() { return (appleDroidProps.get("ImplicitRank") instanceof Integer ? (Integer) appleDroidProps.get("ImplicitRank") : 0); }
+    public android.content.Intent getIntent() { return (android.content.Intent) appleDroidProps.get("Intent"); }
+    public android.os.PersistableBundle[] getIntentPersistableExtrases() { return (android.os.PersistableBundle[]) appleDroidProps.get("IntentPersistableExtrases"); }
+    public android.content.Intent[] getIntents() { return (android.content.Intent[]) appleDroidProps.get("Intents"); }
+    public android.content.Intent[] getIntentsNoExtras() { return (android.content.Intent[]) appleDroidProps.get("IntentsNoExtras"); }
+    public java.lang.CharSequence getLabel() { return (java.lang.CharSequence) appleDroidProps.get("Label"); }
+    public long getLastChangedTimestamp() { return (appleDroidProps.get("LastChangedTimestamp") instanceof Long ? (Long) appleDroidProps.get("LastChangedTimestamp") : 0L); }
+    public android.content.LocusId getLocusId() { return (android.content.LocusId) appleDroidProps.get("LocusId"); }
+    public java.lang.CharSequence getLongLabel() { return (java.lang.CharSequence) appleDroidProps.get("LongLabel"); }
+    public int getLongLabelResourceId() { return (appleDroidProps.get("LongLabelResourceId") instanceof Integer ? (Integer) appleDroidProps.get("LongLabelResourceId") : 0); }
+    public java.lang.String getPackage() { return (java.lang.String) appleDroidProps.get("Package"); }
+    public android.app.Person[] getPersons() { return (android.app.Person[]) appleDroidProps.get("Persons"); }
+    public int getRank() { return (appleDroidProps.get("Rank") instanceof Integer ? (Integer) appleDroidProps.get("Rank") : 0); }
+    public java.lang.CharSequence getShortLabel() { return (java.lang.CharSequence) appleDroidProps.get("ShortLabel"); }
+    public int getShortLabelResourceId() { return (appleDroidProps.get("ShortLabelResourceId") instanceof Integer ? (Integer) appleDroidProps.get("ShortLabelResourceId") : 0); }
+    public java.lang.String getStartingThemeResName() { return (java.lang.String) appleDroidProps.get("StartingThemeResName"); }
+    public java.lang.CharSequence getText() { return (java.lang.CharSequence) appleDroidProps.get("Text"); }
+    public int getTextResId() { return (appleDroidProps.get("TextResId") instanceof Integer ? (Integer) appleDroidProps.get("TextResId") : 0); }
+    public java.lang.String getTextResName() { return (java.lang.String) appleDroidProps.get("TextResName"); }
+    public java.lang.CharSequence getTitle() { return (java.lang.CharSequence) appleDroidProps.get("Title"); }
+    public int getTitleResId() { return (appleDroidProps.get("TitleResId") instanceof Integer ? (Integer) appleDroidProps.get("TitleResId") : 0); }
+    public java.lang.String getTitleResName() { return (java.lang.String) appleDroidProps.get("TitleResName"); }
+    public android.os.UserHandle getUserHandle() { return (android.os.UserHandle) appleDroidProps.get("UserHandle"); }
+    public int getUserId() { return (appleDroidProps.get("UserId") instanceof Integer ? (Integer) appleDroidProps.get("UserId") : 0); }
     public boolean hasAdaptiveBitmap() { return false; }
     public boolean hasAnyResources() { return false; }
     public boolean hasFlags(int p0) { return false; }
@@ -122,51 +122,51 @@ public final class ShortcutInfo implements android.os.Parcelable {
     public boolean hasRank() { return false; }
     public boolean hasStringResources() { return false; }
     public boolean hasStringResourcesResolved() { return false; }
-    public boolean isAlive() { return (huskProps.get("Alive") instanceof Boolean ? (Boolean) huskProps.get("Alive") : false); }
-    public boolean isCached() { return (huskProps.get("Cached") instanceof Boolean ? (Boolean) huskProps.get("Cached") : false); }
-    public boolean isDeclaredInManifest() { return (huskProps.get("DeclaredInManifest") instanceof Boolean ? (Boolean) huskProps.get("DeclaredInManifest") : false); }
-    public boolean isDynamic() { return (huskProps.get("Dynamic") instanceof Boolean ? (Boolean) huskProps.get("Dynamic") : false); }
-    public boolean isDynamicVisible() { return (huskProps.get("DynamicVisible") instanceof Boolean ? (Boolean) huskProps.get("DynamicVisible") : false); }
-    public boolean isEnabled() { return (huskProps.get("Enabled") instanceof Boolean ? (Boolean) huskProps.get("Enabled") : false); }
+    public boolean isAlive() { return (appleDroidProps.get("Alive") instanceof Boolean ? (Boolean) appleDroidProps.get("Alive") : false); }
+    public boolean isCached() { return (appleDroidProps.get("Cached") instanceof Boolean ? (Boolean) appleDroidProps.get("Cached") : false); }
+    public boolean isDeclaredInManifest() { return (appleDroidProps.get("DeclaredInManifest") instanceof Boolean ? (Boolean) appleDroidProps.get("DeclaredInManifest") : false); }
+    public boolean isDynamic() { return (appleDroidProps.get("Dynamic") instanceof Boolean ? (Boolean) appleDroidProps.get("Dynamic") : false); }
+    public boolean isDynamicVisible() { return (appleDroidProps.get("DynamicVisible") instanceof Boolean ? (Boolean) appleDroidProps.get("DynamicVisible") : false); }
+    public boolean isEnabled() { return (appleDroidProps.get("Enabled") instanceof Boolean ? (Boolean) appleDroidProps.get("Enabled") : false); }
     public boolean isExcludedFromSurfaces(int p0) { return false; }
-    public boolean isFloating() { return (huskProps.get("Floating") instanceof Boolean ? (Boolean) huskProps.get("Floating") : false); }
-    public boolean isIconPendingSave() { return (huskProps.get("IconPendingSave") instanceof Boolean ? (Boolean) huskProps.get("IconPendingSave") : false); }
-    public boolean isImmutable() { return (huskProps.get("Immutable") instanceof Boolean ? (Boolean) huskProps.get("Immutable") : false); }
-    public boolean isLongLived() { return (huskProps.get("LongLived") instanceof Boolean ? (Boolean) huskProps.get("LongLived") : false); }
-    public boolean isManifestShortcut() { return (huskProps.get("ManifestShortcut") instanceof Boolean ? (Boolean) huskProps.get("ManifestShortcut") : false); }
-    public boolean isManifestVisible() { return (huskProps.get("ManifestVisible") instanceof Boolean ? (Boolean) huskProps.get("ManifestVisible") : false); }
-    public boolean isNonManifestVisible() { return (huskProps.get("NonManifestVisible") instanceof Boolean ? (Boolean) huskProps.get("NonManifestVisible") : false); }
-    public boolean isOriginallyFromManifest() { return (huskProps.get("OriginallyFromManifest") instanceof Boolean ? (Boolean) huskProps.get("OriginallyFromManifest") : false); }
-    public boolean isPinned() { return (huskProps.get("Pinned") instanceof Boolean ? (Boolean) huskProps.get("Pinned") : false); }
-    public boolean isPinnedVisible() { return (huskProps.get("PinnedVisible") instanceof Boolean ? (Boolean) huskProps.get("PinnedVisible") : false); }
-    public boolean isRankChanged() { return (huskProps.get("RankChanged") instanceof Boolean ? (Boolean) huskProps.get("RankChanged") : false); }
-    public boolean isReturnedByServer() { return (huskProps.get("ReturnedByServer") instanceof Boolean ? (Boolean) huskProps.get("ReturnedByServer") : false); }
-    public boolean isVisibleToPublisher() { return (huskProps.get("VisibleToPublisher") instanceof Boolean ? (Boolean) huskProps.get("VisibleToPublisher") : false); }
+    public boolean isFloating() { return (appleDroidProps.get("Floating") instanceof Boolean ? (Boolean) appleDroidProps.get("Floating") : false); }
+    public boolean isIconPendingSave() { return (appleDroidProps.get("IconPendingSave") instanceof Boolean ? (Boolean) appleDroidProps.get("IconPendingSave") : false); }
+    public boolean isImmutable() { return (appleDroidProps.get("Immutable") instanceof Boolean ? (Boolean) appleDroidProps.get("Immutable") : false); }
+    public boolean isLongLived() { return (appleDroidProps.get("LongLived") instanceof Boolean ? (Boolean) appleDroidProps.get("LongLived") : false); }
+    public boolean isManifestShortcut() { return (appleDroidProps.get("ManifestShortcut") instanceof Boolean ? (Boolean) appleDroidProps.get("ManifestShortcut") : false); }
+    public boolean isManifestVisible() { return (appleDroidProps.get("ManifestVisible") instanceof Boolean ? (Boolean) appleDroidProps.get("ManifestVisible") : false); }
+    public boolean isNonManifestVisible() { return (appleDroidProps.get("NonManifestVisible") instanceof Boolean ? (Boolean) appleDroidProps.get("NonManifestVisible") : false); }
+    public boolean isOriginallyFromManifest() { return (appleDroidProps.get("OriginallyFromManifest") instanceof Boolean ? (Boolean) appleDroidProps.get("OriginallyFromManifest") : false); }
+    public boolean isPinned() { return (appleDroidProps.get("Pinned") instanceof Boolean ? (Boolean) appleDroidProps.get("Pinned") : false); }
+    public boolean isPinnedVisible() { return (appleDroidProps.get("PinnedVisible") instanceof Boolean ? (Boolean) appleDroidProps.get("PinnedVisible") : false); }
+    public boolean isRankChanged() { return (appleDroidProps.get("RankChanged") instanceof Boolean ? (Boolean) appleDroidProps.get("RankChanged") : false); }
+    public boolean isReturnedByServer() { return (appleDroidProps.get("ReturnedByServer") instanceof Boolean ? (Boolean) appleDroidProps.get("ReturnedByServer") : false); }
+    public boolean isVisibleToPublisher() { return (appleDroidProps.get("VisibleToPublisher") instanceof Boolean ? (Boolean) appleDroidProps.get("VisibleToPublisher") : false); }
     public void lookupAndFillInResourceIds(android.content.res.Resources p0) {}
     public void lookupAndFillInResourceNames(android.content.res.Resources p0) {}
     public void replaceFlags(int p0) {}
     public void resolveResourceStrings(android.content.res.Resources p0) {}
-    public void setActivity(android.content.ComponentName p0) { huskProps.put("Activity", p0); }
-    public void setBitmapPath(java.lang.String p0) { huskProps.put("BitmapPath", p0); }
-    public void setCached(int p0) { huskProps.put("Cached", Integer.valueOf(p0)); }
-    public void setCategories(java.util.Set p0) { huskProps.put("Categories", p0); }
-    public void setDisabledMessage(java.lang.String p0) { huskProps.put("DisabledMessage", p0); }
-    public void setDisabledMessageResId(int p0) { huskProps.put("DisabledMessageResId", Integer.valueOf(p0)); }
-    public void setDisabledMessageResName(java.lang.String p0) { huskProps.put("DisabledMessageResName", p0); }
-    public void setDisabledReason(int p0) { huskProps.put("DisabledReason", Integer.valueOf(p0)); }
+    public void setActivity(android.content.ComponentName p0) { appleDroidProps.put("Activity", p0); }
+    public void setBitmapPath(java.lang.String p0) { appleDroidProps.put("BitmapPath", p0); }
+    public void setCached(int p0) { appleDroidProps.put("Cached", Integer.valueOf(p0)); }
+    public void setCategories(java.util.Set p0) { appleDroidProps.put("Categories", p0); }
+    public void setDisabledMessage(java.lang.String p0) { appleDroidProps.put("DisabledMessage", p0); }
+    public void setDisabledMessageResId(int p0) { appleDroidProps.put("DisabledMessageResId", Integer.valueOf(p0)); }
+    public void setDisabledMessageResName(java.lang.String p0) { appleDroidProps.put("DisabledMessageResName", p0); }
+    public void setDisabledReason(int p0) { appleDroidProps.put("DisabledReason", Integer.valueOf(p0)); }
     public void setIconPendingSave() {}
-    public void setIconResName(java.lang.String p0) { huskProps.put("IconResName", p0); }
-    public void setIconResourceId(int p0) { huskProps.put("IconResourceId", Integer.valueOf(p0)); }
-    public void setIconUri(java.lang.String p0) { huskProps.put("IconUri", p0); }
-    public void setImplicitRank(int p0) { huskProps.put("ImplicitRank", Integer.valueOf(p0)); }
-    public void setIntents(android.content.Intent[] p0) { huskProps.put("Intents", p0); }
+    public void setIconResName(java.lang.String p0) { appleDroidProps.put("IconResName", p0); }
+    public void setIconResourceId(int p0) { appleDroidProps.put("IconResourceId", Integer.valueOf(p0)); }
+    public void setIconUri(java.lang.String p0) { appleDroidProps.put("IconUri", p0); }
+    public void setImplicitRank(int p0) { appleDroidProps.put("ImplicitRank", Integer.valueOf(p0)); }
+    public void setIntents(android.content.Intent[] p0) { appleDroidProps.put("Intents", p0); }
     public void setLongLived() {}
-    public void setRank(int p0) { huskProps.put("Rank", Integer.valueOf(p0)); }
+    public void setRank(int p0) { appleDroidProps.put("Rank", Integer.valueOf(p0)); }
     public void setRankChanged() {}
     public void setReturnedByServer() {}
-    public void setTextResName(java.lang.String p0) { huskProps.put("TextResName", p0); }
-    public void setTimestamp(long p0) { huskProps.put("Timestamp", Long.valueOf(p0)); }
-    public void setTitleResName(java.lang.String p0) { huskProps.put("TitleResName", p0); }
+    public void setTextResName(java.lang.String p0) { appleDroidProps.put("TextResName", p0); }
+    public void setTimestamp(long p0) { appleDroidProps.put("Timestamp", Long.valueOf(p0)); }
+    public void setTitleResName(java.lang.String p0) { appleDroidProps.put("TitleResName", p0); }
     public java.lang.String toDumpString(java.lang.String p0) { return null; }
     public java.lang.String toInsecureString() { return null; }
     public java.lang.String toSimpleString() { return null; }
@@ -175,35 +175,35 @@ public final class ShortcutInfo implements android.os.Parcelable {
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     ShortcutInfo() { this((int) 0, (java.lang.String) null, (java.lang.String) null, (android.content.ComponentName) null, (android.graphics.drawable.Icon) null, (java.lang.CharSequence) null, (int) 0, (java.lang.String) null, (java.lang.CharSequence) null, (int) 0, (java.lang.String) null, (java.lang.CharSequence) null, (int) 0, (java.lang.String) null, (java.util.Set) null, (android.content.Intent[]) null, (int) 0, (android.os.PersistableBundle) null, (long) 0L, (int) 0, (int) 0, (java.lang.String) null, (java.lang.String) null, (java.lang.String) null, (int) 0, (android.app.Person[]) null, (android.content.LocusId) null, (java.lang.String) null, (java.util.Map) null); }
     public static class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.content.Context p0) {}
         public Builder(android.content.Context p0, java.lang.String p1) {}
         public android.content.pm.ShortcutInfo.Builder addCapabilityBinding(android.content.pm.Capability p0, android.content.pm.CapabilityParams p1) { return this; }
-        public android.content.pm.ShortcutInfo build() { android.content.pm.ShortcutInfo x = new android.content.pm.ShortcutInfo(); x.huskProps.putAll(huskProps); return x; }
-        public android.content.pm.ShortcutInfo.Builder setActivity(android.content.ComponentName p0) { huskProps.put("Activity", p0); return this; }
-        public android.content.pm.ShortcutInfo.Builder setCategories(java.util.Set p0) { huskProps.put("Categories", p0); return this; }
-        public android.content.pm.ShortcutInfo.Builder setDisabledMessage(java.lang.CharSequence p0) { huskProps.put("DisabledMessage", p0); return this; }
-        public android.content.pm.ShortcutInfo.Builder setDisabledMessageResId(int p0) { huskProps.put("DisabledMessageResId", Integer.valueOf(p0)); return this; }
-        public android.content.pm.ShortcutInfo.Builder setExcludedFromSurfaces(int p0) { huskProps.put("ExcludedFromSurfaces", Integer.valueOf(p0)); return this; }
-        public android.content.pm.ShortcutInfo.Builder setExtras(android.os.PersistableBundle p0) { huskProps.put("Extras", p0); return this; }
-        public android.content.pm.ShortcutInfo.Builder setIcon(android.graphics.drawable.Icon p0) { huskProps.put("Icon", p0); return this; }
-        public android.content.pm.ShortcutInfo.Builder setId(java.lang.String p0) { huskProps.put("Id", p0); return this; }
-        public android.content.pm.ShortcutInfo.Builder setIntent(android.content.Intent p0) { huskProps.put("Intent", p0); return this; }
-        public android.content.pm.ShortcutInfo.Builder setIntents(android.content.Intent[] p0) { huskProps.put("Intents", p0); return this; }
-        public android.content.pm.ShortcutInfo.Builder setLocusId(android.content.LocusId p0) { huskProps.put("LocusId", p0); return this; }
-        public android.content.pm.ShortcutInfo.Builder setLongLabel(java.lang.CharSequence p0) { huskProps.put("LongLabel", p0); return this; }
-        public android.content.pm.ShortcutInfo.Builder setLongLabelResId(int p0) { huskProps.put("LongLabelResId", Integer.valueOf(p0)); return this; }
-        public android.content.pm.ShortcutInfo.Builder setLongLived(boolean p0) { huskProps.put("LongLived", Boolean.valueOf(p0)); return this; }
-        public android.content.pm.ShortcutInfo.Builder setPerson(android.app.Person p0) { huskProps.put("Person", p0); return this; }
-        public android.content.pm.ShortcutInfo.Builder setPersons(android.app.Person[] p0) { huskProps.put("Persons", p0); return this; }
-        public android.content.pm.ShortcutInfo.Builder setRank(int p0) { huskProps.put("Rank", Integer.valueOf(p0)); return this; }
-        public android.content.pm.ShortcutInfo.Builder setShortLabel(java.lang.CharSequence p0) { huskProps.put("ShortLabel", p0); return this; }
-        public android.content.pm.ShortcutInfo.Builder setShortLabelResId(int p0) { huskProps.put("ShortLabelResId", Integer.valueOf(p0)); return this; }
-        public android.content.pm.ShortcutInfo.Builder setStartingTheme(int p0) { huskProps.put("StartingTheme", Integer.valueOf(p0)); return this; }
-        public android.content.pm.ShortcutInfo.Builder setText(java.lang.CharSequence p0) { huskProps.put("Text", p0); return this; }
-        public android.content.pm.ShortcutInfo.Builder setTextResId(int p0) { huskProps.put("TextResId", Integer.valueOf(p0)); return this; }
-        public android.content.pm.ShortcutInfo.Builder setTitle(java.lang.CharSequence p0) { huskProps.put("Title", p0); return this; }
-        public android.content.pm.ShortcutInfo.Builder setTitleResId(int p0) { huskProps.put("TitleResId", Integer.valueOf(p0)); return this; }
+        public android.content.pm.ShortcutInfo build() { android.content.pm.ShortcutInfo x = new android.content.pm.ShortcutInfo(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.content.pm.ShortcutInfo.Builder setActivity(android.content.ComponentName p0) { appleDroidProps.put("Activity", p0); return this; }
+        public android.content.pm.ShortcutInfo.Builder setCategories(java.util.Set p0) { appleDroidProps.put("Categories", p0); return this; }
+        public android.content.pm.ShortcutInfo.Builder setDisabledMessage(java.lang.CharSequence p0) { appleDroidProps.put("DisabledMessage", p0); return this; }
+        public android.content.pm.ShortcutInfo.Builder setDisabledMessageResId(int p0) { appleDroidProps.put("DisabledMessageResId", Integer.valueOf(p0)); return this; }
+        public android.content.pm.ShortcutInfo.Builder setExcludedFromSurfaces(int p0) { appleDroidProps.put("ExcludedFromSurfaces", Integer.valueOf(p0)); return this; }
+        public android.content.pm.ShortcutInfo.Builder setExtras(android.os.PersistableBundle p0) { appleDroidProps.put("Extras", p0); return this; }
+        public android.content.pm.ShortcutInfo.Builder setIcon(android.graphics.drawable.Icon p0) { appleDroidProps.put("Icon", p0); return this; }
+        public android.content.pm.ShortcutInfo.Builder setId(java.lang.String p0) { appleDroidProps.put("Id", p0); return this; }
+        public android.content.pm.ShortcutInfo.Builder setIntent(android.content.Intent p0) { appleDroidProps.put("Intent", p0); return this; }
+        public android.content.pm.ShortcutInfo.Builder setIntents(android.content.Intent[] p0) { appleDroidProps.put("Intents", p0); return this; }
+        public android.content.pm.ShortcutInfo.Builder setLocusId(android.content.LocusId p0) { appleDroidProps.put("LocusId", p0); return this; }
+        public android.content.pm.ShortcutInfo.Builder setLongLabel(java.lang.CharSequence p0) { appleDroidProps.put("LongLabel", p0); return this; }
+        public android.content.pm.ShortcutInfo.Builder setLongLabelResId(int p0) { appleDroidProps.put("LongLabelResId", Integer.valueOf(p0)); return this; }
+        public android.content.pm.ShortcutInfo.Builder setLongLived(boolean p0) { appleDroidProps.put("LongLived", Boolean.valueOf(p0)); return this; }
+        public android.content.pm.ShortcutInfo.Builder setPerson(android.app.Person p0) { appleDroidProps.put("Person", p0); return this; }
+        public android.content.pm.ShortcutInfo.Builder setPersons(android.app.Person[] p0) { appleDroidProps.put("Persons", p0); return this; }
+        public android.content.pm.ShortcutInfo.Builder setRank(int p0) { appleDroidProps.put("Rank", Integer.valueOf(p0)); return this; }
+        public android.content.pm.ShortcutInfo.Builder setShortLabel(java.lang.CharSequence p0) { appleDroidProps.put("ShortLabel", p0); return this; }
+        public android.content.pm.ShortcutInfo.Builder setShortLabelResId(int p0) { appleDroidProps.put("ShortLabelResId", Integer.valueOf(p0)); return this; }
+        public android.content.pm.ShortcutInfo.Builder setStartingTheme(int p0) { appleDroidProps.put("StartingTheme", Integer.valueOf(p0)); return this; }
+        public android.content.pm.ShortcutInfo.Builder setText(java.lang.CharSequence p0) { appleDroidProps.put("Text", p0); return this; }
+        public android.content.pm.ShortcutInfo.Builder setTextResId(int p0) { appleDroidProps.put("TextResId", Integer.valueOf(p0)); return this; }
+        public android.content.pm.ShortcutInfo.Builder setTitle(java.lang.CharSequence p0) { appleDroidProps.put("Title", p0); return this; }
+        public android.content.pm.ShortcutInfo.Builder setTitleResId(int p0) { appleDroidProps.put("TitleResId", Integer.valueOf(p0)); return this; }
         Builder() { this((android.content.Context) null); }
     }
 }

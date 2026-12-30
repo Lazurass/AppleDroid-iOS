@@ -3,7 +3,7 @@ package android.app.admin;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class SecurityLog {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int LEVEL_ERROR = 3;
     public static final int LEVEL_INFO = 1;
     public static final int LEVEL_WARNING = 2;
@@ -64,20 +64,20 @@ public class SecurityLog {
     public static void setLoggingEnabledProperty(boolean p0) {}
     public static int writeEvent(int p0, java.lang.Object[] p1) { return 0; }
     public static final class SecurityEvent implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SecurityEvent.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SecurityEvent.class);
         public SecurityEvent(long p0, byte[] p1) {}
         public int describeContents() { return 0; }
         public boolean eventEquals(android.app.admin.SecurityLog.SecurityEvent p0) { return false; }
-        public java.lang.Object getData() { return (java.lang.Object) huskProps.get("Data"); }
-        public long getId() { return (huskProps.get("Id") instanceof Long ? (Long) huskProps.get("Id") : 0L); }
+        public java.lang.Object getData() { return (java.lang.Object) appleDroidProps.get("Data"); }
+        public long getId() { return (appleDroidProps.get("Id") instanceof Long ? (Long) appleDroidProps.get("Id") : 0L); }
         public int getIntegerData(int p0) { return 0; }
-        public int getLogLevel() { return (huskProps.get("LogLevel") instanceof Integer ? (Integer) huskProps.get("LogLevel") : 0); }
+        public int getLogLevel() { return (appleDroidProps.get("LogLevel") instanceof Integer ? (Integer) appleDroidProps.get("LogLevel") : 0); }
         public java.lang.String getStringData(int p0) { return null; }
-        public int getTag() { return (huskProps.get("Tag") instanceof Integer ? (Integer) huskProps.get("Tag") : 0); }
-        public long getTimeNanos() { return (huskProps.get("TimeNanos") instanceof Long ? (Long) huskProps.get("TimeNanos") : 0L); }
+        public int getTag() { return (appleDroidProps.get("Tag") instanceof Integer ? (Integer) appleDroidProps.get("Tag") : 0); }
+        public long getTimeNanos() { return (appleDroidProps.get("TimeNanos") instanceof Long ? (Long) appleDroidProps.get("TimeNanos") : 0L); }
         public android.app.admin.SecurityLog.SecurityEvent redact(int p0) { return this; }
-        public void setId(long p0) { huskProps.put("Id", Long.valueOf(p0)); }
+        public void setId(long p0) { appleDroidProps.put("Id", Long.valueOf(p0)); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         SecurityEvent() { this((long) 0L, (byte[]) null); }
     }

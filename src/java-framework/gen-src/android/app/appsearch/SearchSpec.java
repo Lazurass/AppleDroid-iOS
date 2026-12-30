@@ -3,8 +3,8 @@ package android.app.appsearch;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class SearchSpec extends android.app.appsearch.safeparcel.AbstractSafeParcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SearchSpec.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SearchSpec.class);
     public static final int DEFAULT_NUM_PER_PAGE = 10;
     public static final int EMBEDDING_SEARCH_METRIC_TYPE_COSINE = 1;
     public static final int EMBEDDING_SEARCH_METRIC_TYPE_DEFAULT = 0;
@@ -29,43 +29,43 @@ public abstract class SearchSpec extends android.app.appsearch.safeparcel.Abstra
     public static final java.lang.String SCHEMA_TYPE_WILDCARD = "*";
     public static final int TERM_MATCH_EXACT_ONLY = 1;
     public static final int TERM_MATCH_PREFIX = 2;
-    public java.lang.String getAdvancedRankingExpression() { return (java.lang.String) huskProps.get("AdvancedRankingExpression"); }
-    public int getDefaultEmbeddingSearchMetricType() { return (huskProps.get("DefaultEmbeddingSearchMetricType") instanceof Integer ? (Integer) huskProps.get("DefaultEmbeddingSearchMetricType") : 0); }
-    public java.util.List getEmbeddingParameters() { return (huskProps.get("EmbeddingParameters") != null ? (java.util.List) huskProps.get("EmbeddingParameters") : new java.util.ArrayList()); }
-    public java.util.List getEnabledFeatures() { return (huskProps.get("EnabledFeatures") != null ? (java.util.List) huskProps.get("EnabledFeatures") : new java.util.ArrayList()); }
-    public java.util.List getFilterDocumentIds() { return (huskProps.get("FilterDocumentIds") != null ? (java.util.List) huskProps.get("FilterDocumentIds") : new java.util.ArrayList()); }
-    public java.util.List getFilterNamespaces() { return (huskProps.get("FilterNamespaces") != null ? (java.util.List) huskProps.get("FilterNamespaces") : new java.util.ArrayList()); }
-    public java.util.List getFilterPackageNames() { return (huskProps.get("FilterPackageNames") != null ? (java.util.List) huskProps.get("FilterPackageNames") : new java.util.ArrayList()); }
-    public java.util.Map getFilterProperties() { return (huskProps.get("FilterProperties") != null ? (java.util.Map) huskProps.get("FilterProperties") : new java.util.HashMap()); }
-    public java.util.List getFilterSchemas() { return (huskProps.get("FilterSchemas") != null ? (java.util.List) huskProps.get("FilterSchemas") : new java.util.ArrayList()); }
-    public java.util.List getInformationalRankingExpressions() { return (huskProps.get("InformationalRankingExpressions") != null ? (java.util.List) huskProps.get("InformationalRankingExpressions") : new java.util.ArrayList()); }
-    public android.app.appsearch.JoinSpec getJoinSpec() { return (android.app.appsearch.JoinSpec) huskProps.get("JoinSpec"); }
-    public int getMaxSnippetSize() { return (huskProps.get("MaxSnippetSize") instanceof Integer ? (Integer) huskProps.get("MaxSnippetSize") : 0); }
-    public int getOrder() { return (huskProps.get("Order") instanceof Integer ? (Integer) huskProps.get("Order") : 0); }
-    public java.util.Map getProjectionPaths() { return (huskProps.get("ProjectionPaths") != null ? (java.util.Map) huskProps.get("ProjectionPaths") : new java.util.HashMap()); }
-    public java.util.Map getProjections() { return (huskProps.get("Projections") != null ? (java.util.Map) huskProps.get("Projections") : new java.util.HashMap()); }
-    public java.util.Map getPropertyWeightPaths() { return (huskProps.get("PropertyWeightPaths") != null ? (java.util.Map) huskProps.get("PropertyWeightPaths") : new java.util.HashMap()); }
-    public java.util.Map getPropertyWeights() { return (huskProps.get("PropertyWeights") != null ? (java.util.Map) huskProps.get("PropertyWeights") : new java.util.HashMap()); }
-    public int getRankingStrategy() { return (huskProps.get("RankingStrategy") instanceof Integer ? (Integer) huskProps.get("RankingStrategy") : 0); }
-    public int getResultCountPerPage() { return (huskProps.get("ResultCountPerPage") instanceof Integer ? (Integer) huskProps.get("ResultCountPerPage") : 0); }
-    public int getResultGroupingLimit() { return (huskProps.get("ResultGroupingLimit") instanceof Integer ? (Integer) huskProps.get("ResultGroupingLimit") : 0); }
-    public int getResultGroupingTypeFlags() { return (huskProps.get("ResultGroupingTypeFlags") instanceof Integer ? (Integer) huskProps.get("ResultGroupingTypeFlags") : 0); }
-    public java.lang.String getSearchSourceLogTag() { return (java.lang.String) huskProps.get("SearchSourceLogTag"); }
-    public java.util.List getSearchStringParameters() { return (huskProps.get("SearchStringParameters") != null ? (java.util.List) huskProps.get("SearchStringParameters") : new java.util.ArrayList()); }
-    public int getSnippetCount() { return (huskProps.get("SnippetCount") instanceof Integer ? (Integer) huskProps.get("SnippetCount") : 0); }
-    public int getSnippetCountPerProperty() { return (huskProps.get("SnippetCountPerProperty") instanceof Integer ? (Integer) huskProps.get("SnippetCountPerProperty") : 0); }
-    public int getTermMatch() { return (huskProps.get("TermMatch") instanceof Integer ? (Integer) huskProps.get("TermMatch") : 0); }
-    public boolean isListFilterHasPropertyFunctionEnabled() { return (huskProps.get("ListFilterHasPropertyFunctionEnabled") instanceof Boolean ? (Boolean) huskProps.get("ListFilterHasPropertyFunctionEnabled") : false); }
-    public boolean isListFilterMatchScoreExpressionFunctionEnabled() { return (huskProps.get("ListFilterMatchScoreExpressionFunctionEnabled") instanceof Boolean ? (Boolean) huskProps.get("ListFilterMatchScoreExpressionFunctionEnabled") : false); }
-    public boolean isListFilterQueryLanguageEnabled() { return (huskProps.get("ListFilterQueryLanguageEnabled") instanceof Boolean ? (Boolean) huskProps.get("ListFilterQueryLanguageEnabled") : false); }
-    public boolean isNumericSearchEnabled() { return (huskProps.get("NumericSearchEnabled") instanceof Boolean ? (Boolean) huskProps.get("NumericSearchEnabled") : false); }
-    public boolean isScorablePropertyRankingEnabled() { return (huskProps.get("ScorablePropertyRankingEnabled") instanceof Boolean ? (Boolean) huskProps.get("ScorablePropertyRankingEnabled") : false); }
-    public boolean isVerbatimSearchEnabled() { return (huskProps.get("VerbatimSearchEnabled") instanceof Boolean ? (Boolean) huskProps.get("VerbatimSearchEnabled") : false); }
+    public java.lang.String getAdvancedRankingExpression() { return (java.lang.String) appleDroidProps.get("AdvancedRankingExpression"); }
+    public int getDefaultEmbeddingSearchMetricType() { return (appleDroidProps.get("DefaultEmbeddingSearchMetricType") instanceof Integer ? (Integer) appleDroidProps.get("DefaultEmbeddingSearchMetricType") : 0); }
+    public java.util.List getEmbeddingParameters() { return (appleDroidProps.get("EmbeddingParameters") != null ? (java.util.List) appleDroidProps.get("EmbeddingParameters") : new java.util.ArrayList()); }
+    public java.util.List getEnabledFeatures() { return (appleDroidProps.get("EnabledFeatures") != null ? (java.util.List) appleDroidProps.get("EnabledFeatures") : new java.util.ArrayList()); }
+    public java.util.List getFilterDocumentIds() { return (appleDroidProps.get("FilterDocumentIds") != null ? (java.util.List) appleDroidProps.get("FilterDocumentIds") : new java.util.ArrayList()); }
+    public java.util.List getFilterNamespaces() { return (appleDroidProps.get("FilterNamespaces") != null ? (java.util.List) appleDroidProps.get("FilterNamespaces") : new java.util.ArrayList()); }
+    public java.util.List getFilterPackageNames() { return (appleDroidProps.get("FilterPackageNames") != null ? (java.util.List) appleDroidProps.get("FilterPackageNames") : new java.util.ArrayList()); }
+    public java.util.Map getFilterProperties() { return (appleDroidProps.get("FilterProperties") != null ? (java.util.Map) appleDroidProps.get("FilterProperties") : new java.util.HashMap()); }
+    public java.util.List getFilterSchemas() { return (appleDroidProps.get("FilterSchemas") != null ? (java.util.List) appleDroidProps.get("FilterSchemas") : new java.util.ArrayList()); }
+    public java.util.List getInformationalRankingExpressions() { return (appleDroidProps.get("InformationalRankingExpressions") != null ? (java.util.List) appleDroidProps.get("InformationalRankingExpressions") : new java.util.ArrayList()); }
+    public android.app.appsearch.JoinSpec getJoinSpec() { return (android.app.appsearch.JoinSpec) appleDroidProps.get("JoinSpec"); }
+    public int getMaxSnippetSize() { return (appleDroidProps.get("MaxSnippetSize") instanceof Integer ? (Integer) appleDroidProps.get("MaxSnippetSize") : 0); }
+    public int getOrder() { return (appleDroidProps.get("Order") instanceof Integer ? (Integer) appleDroidProps.get("Order") : 0); }
+    public java.util.Map getProjectionPaths() { return (appleDroidProps.get("ProjectionPaths") != null ? (java.util.Map) appleDroidProps.get("ProjectionPaths") : new java.util.HashMap()); }
+    public java.util.Map getProjections() { return (appleDroidProps.get("Projections") != null ? (java.util.Map) appleDroidProps.get("Projections") : new java.util.HashMap()); }
+    public java.util.Map getPropertyWeightPaths() { return (appleDroidProps.get("PropertyWeightPaths") != null ? (java.util.Map) appleDroidProps.get("PropertyWeightPaths") : new java.util.HashMap()); }
+    public java.util.Map getPropertyWeights() { return (appleDroidProps.get("PropertyWeights") != null ? (java.util.Map) appleDroidProps.get("PropertyWeights") : new java.util.HashMap()); }
+    public int getRankingStrategy() { return (appleDroidProps.get("RankingStrategy") instanceof Integer ? (Integer) appleDroidProps.get("RankingStrategy") : 0); }
+    public int getResultCountPerPage() { return (appleDroidProps.get("ResultCountPerPage") instanceof Integer ? (Integer) appleDroidProps.get("ResultCountPerPage") : 0); }
+    public int getResultGroupingLimit() { return (appleDroidProps.get("ResultGroupingLimit") instanceof Integer ? (Integer) appleDroidProps.get("ResultGroupingLimit") : 0); }
+    public int getResultGroupingTypeFlags() { return (appleDroidProps.get("ResultGroupingTypeFlags") instanceof Integer ? (Integer) appleDroidProps.get("ResultGroupingTypeFlags") : 0); }
+    public java.lang.String getSearchSourceLogTag() { return (java.lang.String) appleDroidProps.get("SearchSourceLogTag"); }
+    public java.util.List getSearchStringParameters() { return (appleDroidProps.get("SearchStringParameters") != null ? (java.util.List) appleDroidProps.get("SearchStringParameters") : new java.util.ArrayList()); }
+    public int getSnippetCount() { return (appleDroidProps.get("SnippetCount") instanceof Integer ? (Integer) appleDroidProps.get("SnippetCount") : 0); }
+    public int getSnippetCountPerProperty() { return (appleDroidProps.get("SnippetCountPerProperty") instanceof Integer ? (Integer) appleDroidProps.get("SnippetCountPerProperty") : 0); }
+    public int getTermMatch() { return (appleDroidProps.get("TermMatch") instanceof Integer ? (Integer) appleDroidProps.get("TermMatch") : 0); }
+    public boolean isListFilterHasPropertyFunctionEnabled() { return (appleDroidProps.get("ListFilterHasPropertyFunctionEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("ListFilterHasPropertyFunctionEnabled") : false); }
+    public boolean isListFilterMatchScoreExpressionFunctionEnabled() { return (appleDroidProps.get("ListFilterMatchScoreExpressionFunctionEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("ListFilterMatchScoreExpressionFunctionEnabled") : false); }
+    public boolean isListFilterQueryLanguageEnabled() { return (appleDroidProps.get("ListFilterQueryLanguageEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("ListFilterQueryLanguageEnabled") : false); }
+    public boolean isNumericSearchEnabled() { return (appleDroidProps.get("NumericSearchEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("NumericSearchEnabled") : false); }
+    public boolean isScorablePropertyRankingEnabled() { return (appleDroidProps.get("ScorablePropertyRankingEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("ScorablePropertyRankingEnabled") : false); }
+    public boolean isVerbatimSearchEnabled() { return (appleDroidProps.get("VerbatimSearchEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("VerbatimSearchEnabled") : false); }
     public boolean shouldRetrieveEmbeddingMatchInfos() { return false; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected SearchSpec() { super(); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public Builder(android.app.appsearch.SearchSpec p0) {}
         public android.app.appsearch.SearchSpec.Builder addEmbeddingParameters(java.util.Collection p0) { return this; }
@@ -100,26 +100,26 @@ public abstract class SearchSpec extends android.app.appsearch.safeparcel.Abstra
         public android.app.appsearch.SearchSpec.Builder clearResultGrouping() { return this; }
         public android.app.appsearch.SearchSpec.Builder clearSearchSourceLogTag() { return this; }
         public android.app.appsearch.SearchSpec.Builder clearSearchStringParameters() { return this; }
-        public android.app.appsearch.SearchSpec.Builder setDefaultEmbeddingSearchMetricType(int p0) { huskProps.put("DefaultEmbeddingSearchMetricType", Integer.valueOf(p0)); return this; }
-        public android.app.appsearch.SearchSpec.Builder setJoinSpec(android.app.appsearch.JoinSpec p0) { huskProps.put("JoinSpec", p0); return this; }
-        public android.app.appsearch.SearchSpec.Builder setListFilterHasPropertyFunctionEnabled(boolean p0) { huskProps.put("ListFilterHasPropertyFunctionEnabled", Boolean.valueOf(p0)); return this; }
-        public android.app.appsearch.SearchSpec.Builder setListFilterMatchScoreExpressionFunctionEnabled(boolean p0) { huskProps.put("ListFilterMatchScoreExpressionFunctionEnabled", Boolean.valueOf(p0)); return this; }
-        public android.app.appsearch.SearchSpec.Builder setListFilterQueryLanguageEnabled(boolean p0) { huskProps.put("ListFilterQueryLanguageEnabled", Boolean.valueOf(p0)); return this; }
-        public android.app.appsearch.SearchSpec.Builder setMaxSnippetSize(int p0) { huskProps.put("MaxSnippetSize", Integer.valueOf(p0)); return this; }
-        public android.app.appsearch.SearchSpec.Builder setNumericSearchEnabled(boolean p0) { huskProps.put("NumericSearchEnabled", Boolean.valueOf(p0)); return this; }
-        public android.app.appsearch.SearchSpec.Builder setOrder(int p0) { huskProps.put("Order", Integer.valueOf(p0)); return this; }
+        public android.app.appsearch.SearchSpec.Builder setDefaultEmbeddingSearchMetricType(int p0) { appleDroidProps.put("DefaultEmbeddingSearchMetricType", Integer.valueOf(p0)); return this; }
+        public android.app.appsearch.SearchSpec.Builder setJoinSpec(android.app.appsearch.JoinSpec p0) { appleDroidProps.put("JoinSpec", p0); return this; }
+        public android.app.appsearch.SearchSpec.Builder setListFilterHasPropertyFunctionEnabled(boolean p0) { appleDroidProps.put("ListFilterHasPropertyFunctionEnabled", Boolean.valueOf(p0)); return this; }
+        public android.app.appsearch.SearchSpec.Builder setListFilterMatchScoreExpressionFunctionEnabled(boolean p0) { appleDroidProps.put("ListFilterMatchScoreExpressionFunctionEnabled", Boolean.valueOf(p0)); return this; }
+        public android.app.appsearch.SearchSpec.Builder setListFilterQueryLanguageEnabled(boolean p0) { appleDroidProps.put("ListFilterQueryLanguageEnabled", Boolean.valueOf(p0)); return this; }
+        public android.app.appsearch.SearchSpec.Builder setMaxSnippetSize(int p0) { appleDroidProps.put("MaxSnippetSize", Integer.valueOf(p0)); return this; }
+        public android.app.appsearch.SearchSpec.Builder setNumericSearchEnabled(boolean p0) { appleDroidProps.put("NumericSearchEnabled", Boolean.valueOf(p0)); return this; }
+        public android.app.appsearch.SearchSpec.Builder setOrder(int p0) { appleDroidProps.put("Order", Integer.valueOf(p0)); return this; }
         public android.app.appsearch.SearchSpec.Builder setPropertyWeightPaths(java.lang.String p0, java.util.Map p1) { return this; }
         public android.app.appsearch.SearchSpec.Builder setPropertyWeights(java.lang.String p0, java.util.Map p1) { return this; }
-        public android.app.appsearch.SearchSpec.Builder setRankingStrategy(int p0) { huskProps.put("RankingStrategy", Integer.valueOf(p0)); return this; }
-        public android.app.appsearch.SearchSpec.Builder setRankingStrategy(java.lang.String p0) { huskProps.put("RankingStrategy", p0); return this; }
-        public android.app.appsearch.SearchSpec.Builder setResultCountPerPage(int p0) { huskProps.put("ResultCountPerPage", Integer.valueOf(p0)); return this; }
+        public android.app.appsearch.SearchSpec.Builder setRankingStrategy(int p0) { appleDroidProps.put("RankingStrategy", Integer.valueOf(p0)); return this; }
+        public android.app.appsearch.SearchSpec.Builder setRankingStrategy(java.lang.String p0) { appleDroidProps.put("RankingStrategy", p0); return this; }
+        public android.app.appsearch.SearchSpec.Builder setResultCountPerPage(int p0) { appleDroidProps.put("ResultCountPerPage", Integer.valueOf(p0)); return this; }
         public android.app.appsearch.SearchSpec.Builder setResultGrouping(int p0, int p1) { return this; }
-        public android.app.appsearch.SearchSpec.Builder setRetrieveEmbeddingMatchInfos(boolean p0) { huskProps.put("RetrieveEmbeddingMatchInfos", Boolean.valueOf(p0)); return this; }
-        public android.app.appsearch.SearchSpec.Builder setScorablePropertyRankingEnabled(boolean p0) { huskProps.put("ScorablePropertyRankingEnabled", Boolean.valueOf(p0)); return this; }
-        public android.app.appsearch.SearchSpec.Builder setSearchSourceLogTag(java.lang.String p0) { huskProps.put("SearchSourceLogTag", p0); return this; }
-        public android.app.appsearch.SearchSpec.Builder setSnippetCount(int p0) { huskProps.put("SnippetCount", Integer.valueOf(p0)); return this; }
-        public android.app.appsearch.SearchSpec.Builder setSnippetCountPerProperty(int p0) { huskProps.put("SnippetCountPerProperty", Integer.valueOf(p0)); return this; }
-        public android.app.appsearch.SearchSpec.Builder setTermMatch(int p0) { huskProps.put("TermMatch", Integer.valueOf(p0)); return this; }
-        public android.app.appsearch.SearchSpec.Builder setVerbatimSearchEnabled(boolean p0) { huskProps.put("VerbatimSearchEnabled", Boolean.valueOf(p0)); return this; }
+        public android.app.appsearch.SearchSpec.Builder setRetrieveEmbeddingMatchInfos(boolean p0) { appleDroidProps.put("RetrieveEmbeddingMatchInfos", Boolean.valueOf(p0)); return this; }
+        public android.app.appsearch.SearchSpec.Builder setScorablePropertyRankingEnabled(boolean p0) { appleDroidProps.put("ScorablePropertyRankingEnabled", Boolean.valueOf(p0)); return this; }
+        public android.app.appsearch.SearchSpec.Builder setSearchSourceLogTag(java.lang.String p0) { appleDroidProps.put("SearchSourceLogTag", p0); return this; }
+        public android.app.appsearch.SearchSpec.Builder setSnippetCount(int p0) { appleDroidProps.put("SnippetCount", Integer.valueOf(p0)); return this; }
+        public android.app.appsearch.SearchSpec.Builder setSnippetCountPerProperty(int p0) { appleDroidProps.put("SnippetCountPerProperty", Integer.valueOf(p0)); return this; }
+        public android.app.appsearch.SearchSpec.Builder setTermMatch(int p0) { appleDroidProps.put("TermMatch", Integer.valueOf(p0)); return this; }
+        public android.app.appsearch.SearchSpec.Builder setVerbatimSearchEnabled(boolean p0) { appleDroidProps.put("VerbatimSearchEnabled", Boolean.valueOf(p0)); return this; }
     }
 }

@@ -3,7 +3,7 @@ package android.hardware;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class Camera {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String ACTION_NEW_PICTURE = "android.hardware.action.NEW_PICTURE";
     public static final java.lang.String ACTION_NEW_VIDEO = "android.hardware.action.NEW_VIDEO";
     public static final int CAMERA_ERROR_DISABLED = 3;
@@ -32,26 +32,26 @@ public class Camera {
     public boolean disableShutterSound() { return false; }
     public boolean enableShutterSound(boolean p0) { return false; }
     protected void finalize() {}
-    public int getAudioRestriction() { return (huskProps.get("AudioRestriction") instanceof Integer ? (Integer) huskProps.get("AudioRestriction") : 0); }
-    public android.hardware.Camera.Parameters getParameters() { return (android.hardware.Camera.Parameters) huskProps.get("Parameters"); }
+    public int getAudioRestriction() { return (appleDroidProps.get("AudioRestriction") instanceof Integer ? (Integer) appleDroidProps.get("AudioRestriction") : 0); }
+    public android.hardware.Camera.Parameters getParameters() { return (android.hardware.Camera.Parameters) appleDroidProps.get("Parameters"); }
     public void lock() {}
     public boolean previewEnabled() { return false; }
     public void reconnect() {}
     public void release() {}
-    public void setAudioRestriction(int p0) { huskProps.put("AudioRestriction", Integer.valueOf(p0)); }
-    public void setAutoFocusMoveCallback(android.hardware.Camera.AutoFocusMoveCallback p0) { huskProps.put("AutoFocusMoveCallback", p0); }
-    public void setDetailedErrorCallback(android.hardware.Camera.ErrorCallback p0) { huskProps.put("DetailedErrorCallback", p0); }
-    public void setDisplayOrientation(int p0) { huskProps.put("DisplayOrientation", Integer.valueOf(p0)); }
-    public void setErrorCallback(android.hardware.Camera.ErrorCallback p0) { huskProps.put("ErrorCallback", p0); }
-    public void setFaceDetectionListener(android.hardware.Camera.FaceDetectionListener p0) { huskProps.put("FaceDetectionListener", p0); }
-    public void setOneShotPreviewCallback(android.hardware.Camera.PreviewCallback p0) { huskProps.put("OneShotPreviewCallback", p0); }
-    public void setParameters(android.hardware.Camera.Parameters p0) { huskProps.put("Parameters", p0); }
-    public void setPreviewCallback(android.hardware.Camera.PreviewCallback p0) { huskProps.put("PreviewCallback", p0); }
-    public void setPreviewCallbackWithBuffer(android.hardware.Camera.PreviewCallback p0) { huskProps.put("PreviewCallbackWithBuffer", p0); }
-    public void setPreviewDisplay(android.view.SurfaceHolder p0) { huskProps.put("PreviewDisplay", p0); }
-    public void setPreviewSurface(android.view.Surface p0) { huskProps.put("PreviewSurface", p0); }
-    public void setPreviewTexture(android.graphics.SurfaceTexture p0) { huskProps.put("PreviewTexture", p0); }
-    public void setZoomChangeListener(android.hardware.Camera.OnZoomChangeListener p0) { huskProps.put("ZoomChangeListener", p0); }
+    public void setAudioRestriction(int p0) { appleDroidProps.put("AudioRestriction", Integer.valueOf(p0)); }
+    public void setAutoFocusMoveCallback(android.hardware.Camera.AutoFocusMoveCallback p0) { appleDroidProps.put("AutoFocusMoveCallback", p0); }
+    public void setDetailedErrorCallback(android.hardware.Camera.ErrorCallback p0) { appleDroidProps.put("DetailedErrorCallback", p0); }
+    public void setDisplayOrientation(int p0) { appleDroidProps.put("DisplayOrientation", Integer.valueOf(p0)); }
+    public void setErrorCallback(android.hardware.Camera.ErrorCallback p0) { appleDroidProps.put("ErrorCallback", p0); }
+    public void setFaceDetectionListener(android.hardware.Camera.FaceDetectionListener p0) { appleDroidProps.put("FaceDetectionListener", p0); }
+    public void setOneShotPreviewCallback(android.hardware.Camera.PreviewCallback p0) { appleDroidProps.put("OneShotPreviewCallback", p0); }
+    public void setParameters(android.hardware.Camera.Parameters p0) { appleDroidProps.put("Parameters", p0); }
+    public void setPreviewCallback(android.hardware.Camera.PreviewCallback p0) { appleDroidProps.put("PreviewCallback", p0); }
+    public void setPreviewCallbackWithBuffer(android.hardware.Camera.PreviewCallback p0) { appleDroidProps.put("PreviewCallbackWithBuffer", p0); }
+    public void setPreviewDisplay(android.view.SurfaceHolder p0) { appleDroidProps.put("PreviewDisplay", p0); }
+    public void setPreviewSurface(android.view.Surface p0) { appleDroidProps.put("PreviewSurface", p0); }
+    public void setPreviewTexture(android.graphics.SurfaceTexture p0) { appleDroidProps.put("PreviewTexture", p0); }
+    public void setZoomChangeListener(android.hardware.Camera.OnZoomChangeListener p0) { appleDroidProps.put("ZoomChangeListener", p0); }
     public void startFaceDetection() {}
     public void startPreview() {}
     public void startSmoothZoom(int p0) {}
@@ -63,7 +63,7 @@ public class Camera {
     public void unlock() {}
     protected Camera() {}
     public static class Area {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public android.graphics.Rect rect;
         public int weight;
         public Area(android.graphics.Rect p0, int p1) {}
@@ -76,7 +76,7 @@ public class Camera {
         void onAutoFocusMoving(boolean p0, android.hardware.Camera p1);
     }
     public static class CameraInfo {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int CAMERA_FACING_BACK = 0;
         public static final int CAMERA_FACING_FRONT = 1;
         public boolean canDisableShutterSound;
@@ -88,7 +88,7 @@ public class Camera {
         void onError(int p0, android.hardware.Camera p1);
     }
     public static class Face {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public int id;
         public android.graphics.Point leftEye;
         public android.graphics.Point mouth;
@@ -104,7 +104,7 @@ public class Camera {
         void onZoomChange(int p0, boolean p1, android.hardware.Camera p2);
     }
     public static class Parameters {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final java.lang.String ANTIBANDING_50HZ = "50hz";
         public static final java.lang.String ANTIBANDING_60HZ = "60hz";
         public static final java.lang.String ANTIBANDING_AUTO = "auto";
@@ -164,96 +164,96 @@ public class Camera {
         public void dump() {}
         public java.lang.String flatten() { return null; }
         public java.lang.String get(java.lang.String p0) { return null; }
-        public java.lang.String getAntibanding() { return (java.lang.String) huskProps.get("Antibanding"); }
-        public boolean getAutoExposureLock() { return (huskProps.get("AutoExposureLock") instanceof Boolean ? (Boolean) huskProps.get("AutoExposureLock") : false); }
-        public boolean getAutoWhiteBalanceLock() { return (huskProps.get("AutoWhiteBalanceLock") instanceof Boolean ? (Boolean) huskProps.get("AutoWhiteBalanceLock") : false); }
-        public java.lang.String getColorEffect() { return (java.lang.String) huskProps.get("ColorEffect"); }
-        public int getExposureCompensation() { return (huskProps.get("ExposureCompensation") instanceof Integer ? (Integer) huskProps.get("ExposureCompensation") : 0); }
-        public float getExposureCompensationStep() { return (huskProps.get("ExposureCompensationStep") instanceof Float ? (Float) huskProps.get("ExposureCompensationStep") : 0f); }
-        public java.lang.String getFlashMode() { return (java.lang.String) huskProps.get("FlashMode"); }
-        public float getFocalLength() { return (huskProps.get("FocalLength") instanceof Float ? (Float) huskProps.get("FocalLength") : 0f); }
-        public java.util.List getFocusAreas() { return (huskProps.get("FocusAreas") != null ? (java.util.List) huskProps.get("FocusAreas") : new java.util.ArrayList()); }
+        public java.lang.String getAntibanding() { return (java.lang.String) appleDroidProps.get("Antibanding"); }
+        public boolean getAutoExposureLock() { return (appleDroidProps.get("AutoExposureLock") instanceof Boolean ? (Boolean) appleDroidProps.get("AutoExposureLock") : false); }
+        public boolean getAutoWhiteBalanceLock() { return (appleDroidProps.get("AutoWhiteBalanceLock") instanceof Boolean ? (Boolean) appleDroidProps.get("AutoWhiteBalanceLock") : false); }
+        public java.lang.String getColorEffect() { return (java.lang.String) appleDroidProps.get("ColorEffect"); }
+        public int getExposureCompensation() { return (appleDroidProps.get("ExposureCompensation") instanceof Integer ? (Integer) appleDroidProps.get("ExposureCompensation") : 0); }
+        public float getExposureCompensationStep() { return (appleDroidProps.get("ExposureCompensationStep") instanceof Float ? (Float) appleDroidProps.get("ExposureCompensationStep") : 0f); }
+        public java.lang.String getFlashMode() { return (java.lang.String) appleDroidProps.get("FlashMode"); }
+        public float getFocalLength() { return (appleDroidProps.get("FocalLength") instanceof Float ? (Float) appleDroidProps.get("FocalLength") : 0f); }
+        public java.util.List getFocusAreas() { return (appleDroidProps.get("FocusAreas") != null ? (java.util.List) appleDroidProps.get("FocusAreas") : new java.util.ArrayList()); }
         public void getFocusDistances(float[] p0) {}
-        public java.lang.String getFocusMode() { return (java.lang.String) huskProps.get("FocusMode"); }
-        public float getHorizontalViewAngle() { return (huskProps.get("HorizontalViewAngle") instanceof Float ? (Float) huskProps.get("HorizontalViewAngle") : 0f); }
+        public java.lang.String getFocusMode() { return (java.lang.String) appleDroidProps.get("FocusMode"); }
+        public float getHorizontalViewAngle() { return (appleDroidProps.get("HorizontalViewAngle") instanceof Float ? (Float) appleDroidProps.get("HorizontalViewAngle") : 0f); }
         public int getInt(java.lang.String p0) { return 0; }
-        public int getJpegQuality() { return (huskProps.get("JpegQuality") instanceof Integer ? (Integer) huskProps.get("JpegQuality") : 0); }
-        public int getJpegThumbnailQuality() { return (huskProps.get("JpegThumbnailQuality") instanceof Integer ? (Integer) huskProps.get("JpegThumbnailQuality") : 0); }
-        public android.hardware.Camera.Size getJpegThumbnailSize() { return (android.hardware.Camera.Size) huskProps.get("JpegThumbnailSize"); }
-        public int getMaxExposureCompensation() { return (huskProps.get("MaxExposureCompensation") instanceof Integer ? (Integer) huskProps.get("MaxExposureCompensation") : 0); }
-        public int getMaxNumDetectedFaces() { return (huskProps.get("MaxNumDetectedFaces") instanceof Integer ? (Integer) huskProps.get("MaxNumDetectedFaces") : 0); }
-        public int getMaxNumFocusAreas() { return (huskProps.get("MaxNumFocusAreas") instanceof Integer ? (Integer) huskProps.get("MaxNumFocusAreas") : 0); }
-        public int getMaxNumMeteringAreas() { return (huskProps.get("MaxNumMeteringAreas") instanceof Integer ? (Integer) huskProps.get("MaxNumMeteringAreas") : 0); }
-        public int getMaxZoom() { return (huskProps.get("MaxZoom") instanceof Integer ? (Integer) huskProps.get("MaxZoom") : 0); }
-        public java.util.List getMeteringAreas() { return (huskProps.get("MeteringAreas") != null ? (java.util.List) huskProps.get("MeteringAreas") : new java.util.ArrayList()); }
-        public int getMinExposureCompensation() { return (huskProps.get("MinExposureCompensation") instanceof Integer ? (Integer) huskProps.get("MinExposureCompensation") : 0); }
-        public int getPictureFormat() { return (huskProps.get("PictureFormat") instanceof Integer ? (Integer) huskProps.get("PictureFormat") : 0); }
-        public android.hardware.Camera.Size getPictureSize() { return (android.hardware.Camera.Size) huskProps.get("PictureSize"); }
-        public android.hardware.Camera.Size getPreferredPreviewSizeForVideo() { return (android.hardware.Camera.Size) huskProps.get("PreferredPreviewSizeForVideo"); }
-        public int getPreviewFormat() { return (huskProps.get("PreviewFormat") instanceof Integer ? (Integer) huskProps.get("PreviewFormat") : 0); }
+        public int getJpegQuality() { return (appleDroidProps.get("JpegQuality") instanceof Integer ? (Integer) appleDroidProps.get("JpegQuality") : 0); }
+        public int getJpegThumbnailQuality() { return (appleDroidProps.get("JpegThumbnailQuality") instanceof Integer ? (Integer) appleDroidProps.get("JpegThumbnailQuality") : 0); }
+        public android.hardware.Camera.Size getJpegThumbnailSize() { return (android.hardware.Camera.Size) appleDroidProps.get("JpegThumbnailSize"); }
+        public int getMaxExposureCompensation() { return (appleDroidProps.get("MaxExposureCompensation") instanceof Integer ? (Integer) appleDroidProps.get("MaxExposureCompensation") : 0); }
+        public int getMaxNumDetectedFaces() { return (appleDroidProps.get("MaxNumDetectedFaces") instanceof Integer ? (Integer) appleDroidProps.get("MaxNumDetectedFaces") : 0); }
+        public int getMaxNumFocusAreas() { return (appleDroidProps.get("MaxNumFocusAreas") instanceof Integer ? (Integer) appleDroidProps.get("MaxNumFocusAreas") : 0); }
+        public int getMaxNumMeteringAreas() { return (appleDroidProps.get("MaxNumMeteringAreas") instanceof Integer ? (Integer) appleDroidProps.get("MaxNumMeteringAreas") : 0); }
+        public int getMaxZoom() { return (appleDroidProps.get("MaxZoom") instanceof Integer ? (Integer) appleDroidProps.get("MaxZoom") : 0); }
+        public java.util.List getMeteringAreas() { return (appleDroidProps.get("MeteringAreas") != null ? (java.util.List) appleDroidProps.get("MeteringAreas") : new java.util.ArrayList()); }
+        public int getMinExposureCompensation() { return (appleDroidProps.get("MinExposureCompensation") instanceof Integer ? (Integer) appleDroidProps.get("MinExposureCompensation") : 0); }
+        public int getPictureFormat() { return (appleDroidProps.get("PictureFormat") instanceof Integer ? (Integer) appleDroidProps.get("PictureFormat") : 0); }
+        public android.hardware.Camera.Size getPictureSize() { return (android.hardware.Camera.Size) appleDroidProps.get("PictureSize"); }
+        public android.hardware.Camera.Size getPreferredPreviewSizeForVideo() { return (android.hardware.Camera.Size) appleDroidProps.get("PreferredPreviewSizeForVideo"); }
+        public int getPreviewFormat() { return (appleDroidProps.get("PreviewFormat") instanceof Integer ? (Integer) appleDroidProps.get("PreviewFormat") : 0); }
         public void getPreviewFpsRange(int[] p0) {}
-        public int getPreviewFrameRate() { return (huskProps.get("PreviewFrameRate") instanceof Integer ? (Integer) huskProps.get("PreviewFrameRate") : 0); }
-        public android.hardware.Camera.Size getPreviewSize() { return (android.hardware.Camera.Size) huskProps.get("PreviewSize"); }
-        public java.lang.String getSceneMode() { return (java.lang.String) huskProps.get("SceneMode"); }
-        public java.util.List getSupportedAntibanding() { return (huskProps.get("SupportedAntibanding") != null ? (java.util.List) huskProps.get("SupportedAntibanding") : new java.util.ArrayList()); }
-        public java.util.List getSupportedColorEffects() { return (huskProps.get("SupportedColorEffects") != null ? (java.util.List) huskProps.get("SupportedColorEffects") : new java.util.ArrayList()); }
-        public java.util.List getSupportedFlashModes() { return (huskProps.get("SupportedFlashModes") != null ? (java.util.List) huskProps.get("SupportedFlashModes") : new java.util.ArrayList()); }
-        public java.util.List getSupportedFocusModes() { return (huskProps.get("SupportedFocusModes") != null ? (java.util.List) huskProps.get("SupportedFocusModes") : new java.util.ArrayList()); }
-        public java.util.List getSupportedJpegThumbnailSizes() { return (huskProps.get("SupportedJpegThumbnailSizes") != null ? (java.util.List) huskProps.get("SupportedJpegThumbnailSizes") : new java.util.ArrayList()); }
-        public java.util.List getSupportedPictureFormats() { return (huskProps.get("SupportedPictureFormats") != null ? (java.util.List) huskProps.get("SupportedPictureFormats") : new java.util.ArrayList()); }
-        public java.util.List getSupportedPictureSizes() { return (huskProps.get("SupportedPictureSizes") != null ? (java.util.List) huskProps.get("SupportedPictureSizes") : new java.util.ArrayList()); }
-        public java.util.List getSupportedPreviewFormats() { return (huskProps.get("SupportedPreviewFormats") != null ? (java.util.List) huskProps.get("SupportedPreviewFormats") : new java.util.ArrayList()); }
-        public java.util.List getSupportedPreviewFpsRange() { return (huskProps.get("SupportedPreviewFpsRange") != null ? (java.util.List) huskProps.get("SupportedPreviewFpsRange") : new java.util.ArrayList()); }
-        public java.util.List getSupportedPreviewFrameRates() { return (huskProps.get("SupportedPreviewFrameRates") != null ? (java.util.List) huskProps.get("SupportedPreviewFrameRates") : new java.util.ArrayList()); }
-        public java.util.List getSupportedPreviewSizes() { return (huskProps.get("SupportedPreviewSizes") != null ? (java.util.List) huskProps.get("SupportedPreviewSizes") : new java.util.ArrayList()); }
-        public java.util.List getSupportedSceneModes() { return (huskProps.get("SupportedSceneModes") != null ? (java.util.List) huskProps.get("SupportedSceneModes") : new java.util.ArrayList()); }
-        public java.util.List getSupportedVideoSizes() { return (huskProps.get("SupportedVideoSizes") != null ? (java.util.List) huskProps.get("SupportedVideoSizes") : new java.util.ArrayList()); }
-        public java.util.List getSupportedWhiteBalance() { return (huskProps.get("SupportedWhiteBalance") != null ? (java.util.List) huskProps.get("SupportedWhiteBalance") : new java.util.ArrayList()); }
-        public float getVerticalViewAngle() { return (huskProps.get("VerticalViewAngle") instanceof Float ? (Float) huskProps.get("VerticalViewAngle") : 0f); }
-        public boolean getVideoStabilization() { return (huskProps.get("VideoStabilization") instanceof Boolean ? (Boolean) huskProps.get("VideoStabilization") : false); }
-        public java.lang.String getWhiteBalance() { return (java.lang.String) huskProps.get("WhiteBalance"); }
-        public int getZoom() { return (huskProps.get("Zoom") instanceof Integer ? (Integer) huskProps.get("Zoom") : 0); }
-        public java.util.List getZoomRatios() { return (huskProps.get("ZoomRatios") != null ? (java.util.List) huskProps.get("ZoomRatios") : new java.util.ArrayList()); }
-        public boolean isAutoExposureLockSupported() { return (huskProps.get("AutoExposureLockSupported") instanceof Boolean ? (Boolean) huskProps.get("AutoExposureLockSupported") : false); }
-        public boolean isAutoWhiteBalanceLockSupported() { return (huskProps.get("AutoWhiteBalanceLockSupported") instanceof Boolean ? (Boolean) huskProps.get("AutoWhiteBalanceLockSupported") : false); }
-        public boolean isSmoothZoomSupported() { return (huskProps.get("SmoothZoomSupported") instanceof Boolean ? (Boolean) huskProps.get("SmoothZoomSupported") : false); }
-        public boolean isVideoSnapshotSupported() { return (huskProps.get("VideoSnapshotSupported") instanceof Boolean ? (Boolean) huskProps.get("VideoSnapshotSupported") : false); }
-        public boolean isVideoStabilizationSupported() { return (huskProps.get("VideoStabilizationSupported") instanceof Boolean ? (Boolean) huskProps.get("VideoStabilizationSupported") : false); }
-        public boolean isZoomSupported() { return (huskProps.get("ZoomSupported") instanceof Boolean ? (Boolean) huskProps.get("ZoomSupported") : false); }
+        public int getPreviewFrameRate() { return (appleDroidProps.get("PreviewFrameRate") instanceof Integer ? (Integer) appleDroidProps.get("PreviewFrameRate") : 0); }
+        public android.hardware.Camera.Size getPreviewSize() { return (android.hardware.Camera.Size) appleDroidProps.get("PreviewSize"); }
+        public java.lang.String getSceneMode() { return (java.lang.String) appleDroidProps.get("SceneMode"); }
+        public java.util.List getSupportedAntibanding() { return (appleDroidProps.get("SupportedAntibanding") != null ? (java.util.List) appleDroidProps.get("SupportedAntibanding") : new java.util.ArrayList()); }
+        public java.util.List getSupportedColorEffects() { return (appleDroidProps.get("SupportedColorEffects") != null ? (java.util.List) appleDroidProps.get("SupportedColorEffects") : new java.util.ArrayList()); }
+        public java.util.List getSupportedFlashModes() { return (appleDroidProps.get("SupportedFlashModes") != null ? (java.util.List) appleDroidProps.get("SupportedFlashModes") : new java.util.ArrayList()); }
+        public java.util.List getSupportedFocusModes() { return (appleDroidProps.get("SupportedFocusModes") != null ? (java.util.List) appleDroidProps.get("SupportedFocusModes") : new java.util.ArrayList()); }
+        public java.util.List getSupportedJpegThumbnailSizes() { return (appleDroidProps.get("SupportedJpegThumbnailSizes") != null ? (java.util.List) appleDroidProps.get("SupportedJpegThumbnailSizes") : new java.util.ArrayList()); }
+        public java.util.List getSupportedPictureFormats() { return (appleDroidProps.get("SupportedPictureFormats") != null ? (java.util.List) appleDroidProps.get("SupportedPictureFormats") : new java.util.ArrayList()); }
+        public java.util.List getSupportedPictureSizes() { return (appleDroidProps.get("SupportedPictureSizes") != null ? (java.util.List) appleDroidProps.get("SupportedPictureSizes") : new java.util.ArrayList()); }
+        public java.util.List getSupportedPreviewFormats() { return (appleDroidProps.get("SupportedPreviewFormats") != null ? (java.util.List) appleDroidProps.get("SupportedPreviewFormats") : new java.util.ArrayList()); }
+        public java.util.List getSupportedPreviewFpsRange() { return (appleDroidProps.get("SupportedPreviewFpsRange") != null ? (java.util.List) appleDroidProps.get("SupportedPreviewFpsRange") : new java.util.ArrayList()); }
+        public java.util.List getSupportedPreviewFrameRates() { return (appleDroidProps.get("SupportedPreviewFrameRates") != null ? (java.util.List) appleDroidProps.get("SupportedPreviewFrameRates") : new java.util.ArrayList()); }
+        public java.util.List getSupportedPreviewSizes() { return (appleDroidProps.get("SupportedPreviewSizes") != null ? (java.util.List) appleDroidProps.get("SupportedPreviewSizes") : new java.util.ArrayList()); }
+        public java.util.List getSupportedSceneModes() { return (appleDroidProps.get("SupportedSceneModes") != null ? (java.util.List) appleDroidProps.get("SupportedSceneModes") : new java.util.ArrayList()); }
+        public java.util.List getSupportedVideoSizes() { return (appleDroidProps.get("SupportedVideoSizes") != null ? (java.util.List) appleDroidProps.get("SupportedVideoSizes") : new java.util.ArrayList()); }
+        public java.util.List getSupportedWhiteBalance() { return (appleDroidProps.get("SupportedWhiteBalance") != null ? (java.util.List) appleDroidProps.get("SupportedWhiteBalance") : new java.util.ArrayList()); }
+        public float getVerticalViewAngle() { return (appleDroidProps.get("VerticalViewAngle") instanceof Float ? (Float) appleDroidProps.get("VerticalViewAngle") : 0f); }
+        public boolean getVideoStabilization() { return (appleDroidProps.get("VideoStabilization") instanceof Boolean ? (Boolean) appleDroidProps.get("VideoStabilization") : false); }
+        public java.lang.String getWhiteBalance() { return (java.lang.String) appleDroidProps.get("WhiteBalance"); }
+        public int getZoom() { return (appleDroidProps.get("Zoom") instanceof Integer ? (Integer) appleDroidProps.get("Zoom") : 0); }
+        public java.util.List getZoomRatios() { return (appleDroidProps.get("ZoomRatios") != null ? (java.util.List) appleDroidProps.get("ZoomRatios") : new java.util.ArrayList()); }
+        public boolean isAutoExposureLockSupported() { return (appleDroidProps.get("AutoExposureLockSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("AutoExposureLockSupported") : false); }
+        public boolean isAutoWhiteBalanceLockSupported() { return (appleDroidProps.get("AutoWhiteBalanceLockSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("AutoWhiteBalanceLockSupported") : false); }
+        public boolean isSmoothZoomSupported() { return (appleDroidProps.get("SmoothZoomSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("SmoothZoomSupported") : false); }
+        public boolean isVideoSnapshotSupported() { return (appleDroidProps.get("VideoSnapshotSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("VideoSnapshotSupported") : false); }
+        public boolean isVideoStabilizationSupported() { return (appleDroidProps.get("VideoStabilizationSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("VideoStabilizationSupported") : false); }
+        public boolean isZoomSupported() { return (appleDroidProps.get("ZoomSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("ZoomSupported") : false); }
         public void remove(java.lang.String p0) {}
         public void removeGpsData() {}
         public boolean same(android.hardware.Camera.Parameters p0) { return false; }
         public void set(java.lang.String p0, int p1) {}
         public void set(java.lang.String p0, java.lang.String p1) {}
-        public void setAntibanding(java.lang.String p0) { huskProps.put("Antibanding", p0); }
-        public void setAutoExposureLock(boolean p0) { huskProps.put("AutoExposureLock", Boolean.valueOf(p0)); }
-        public void setAutoWhiteBalanceLock(boolean p0) { huskProps.put("AutoWhiteBalanceLock", Boolean.valueOf(p0)); }
-        public void setColorEffect(java.lang.String p0) { huskProps.put("ColorEffect", p0); }
-        public void setExposureCompensation(int p0) { huskProps.put("ExposureCompensation", Integer.valueOf(p0)); }
-        public void setFlashMode(java.lang.String p0) { huskProps.put("FlashMode", p0); }
-        public void setFocusAreas(java.util.List p0) { huskProps.put("FocusAreas", p0); }
-        public void setFocusMode(java.lang.String p0) { huskProps.put("FocusMode", p0); }
-        public void setGpsAltitude(double p0) { huskProps.put("GpsAltitude", Double.valueOf(p0)); }
-        public void setGpsLatitude(double p0) { huskProps.put("GpsLatitude", Double.valueOf(p0)); }
-        public void setGpsLongitude(double p0) { huskProps.put("GpsLongitude", Double.valueOf(p0)); }
-        public void setGpsProcessingMethod(java.lang.String p0) { huskProps.put("GpsProcessingMethod", p0); }
-        public void setGpsTimestamp(long p0) { huskProps.put("GpsTimestamp", Long.valueOf(p0)); }
-        public void setJpegQuality(int p0) { huskProps.put("JpegQuality", Integer.valueOf(p0)); }
-        public void setJpegThumbnailQuality(int p0) { huskProps.put("JpegThumbnailQuality", Integer.valueOf(p0)); }
+        public void setAntibanding(java.lang.String p0) { appleDroidProps.put("Antibanding", p0); }
+        public void setAutoExposureLock(boolean p0) { appleDroidProps.put("AutoExposureLock", Boolean.valueOf(p0)); }
+        public void setAutoWhiteBalanceLock(boolean p0) { appleDroidProps.put("AutoWhiteBalanceLock", Boolean.valueOf(p0)); }
+        public void setColorEffect(java.lang.String p0) { appleDroidProps.put("ColorEffect", p0); }
+        public void setExposureCompensation(int p0) { appleDroidProps.put("ExposureCompensation", Integer.valueOf(p0)); }
+        public void setFlashMode(java.lang.String p0) { appleDroidProps.put("FlashMode", p0); }
+        public void setFocusAreas(java.util.List p0) { appleDroidProps.put("FocusAreas", p0); }
+        public void setFocusMode(java.lang.String p0) { appleDroidProps.put("FocusMode", p0); }
+        public void setGpsAltitude(double p0) { appleDroidProps.put("GpsAltitude", Double.valueOf(p0)); }
+        public void setGpsLatitude(double p0) { appleDroidProps.put("GpsLatitude", Double.valueOf(p0)); }
+        public void setGpsLongitude(double p0) { appleDroidProps.put("GpsLongitude", Double.valueOf(p0)); }
+        public void setGpsProcessingMethod(java.lang.String p0) { appleDroidProps.put("GpsProcessingMethod", p0); }
+        public void setGpsTimestamp(long p0) { appleDroidProps.put("GpsTimestamp", Long.valueOf(p0)); }
+        public void setJpegQuality(int p0) { appleDroidProps.put("JpegQuality", Integer.valueOf(p0)); }
+        public void setJpegThumbnailQuality(int p0) { appleDroidProps.put("JpegThumbnailQuality", Integer.valueOf(p0)); }
         public void setJpegThumbnailSize(int p0, int p1) {}
-        public void setMeteringAreas(java.util.List p0) { huskProps.put("MeteringAreas", p0); }
-        public void setPictureFormat(int p0) { huskProps.put("PictureFormat", Integer.valueOf(p0)); }
+        public void setMeteringAreas(java.util.List p0) { appleDroidProps.put("MeteringAreas", p0); }
+        public void setPictureFormat(int p0) { appleDroidProps.put("PictureFormat", Integer.valueOf(p0)); }
         public void setPictureSize(int p0, int p1) {}
-        public void setPreviewFormat(int p0) { huskProps.put("PreviewFormat", Integer.valueOf(p0)); }
+        public void setPreviewFormat(int p0) { appleDroidProps.put("PreviewFormat", Integer.valueOf(p0)); }
         public void setPreviewFpsRange(int p0, int p1) {}
-        public void setPreviewFrameRate(int p0) { huskProps.put("PreviewFrameRate", Integer.valueOf(p0)); }
+        public void setPreviewFrameRate(int p0) { appleDroidProps.put("PreviewFrameRate", Integer.valueOf(p0)); }
         public void setPreviewSize(int p0, int p1) {}
-        public void setRecordingHint(boolean p0) { huskProps.put("RecordingHint", Boolean.valueOf(p0)); }
-        public void setRotation(int p0) { huskProps.put("Rotation", Integer.valueOf(p0)); }
-        public void setSceneMode(java.lang.String p0) { huskProps.put("SceneMode", p0); }
-        public void setVideoStabilization(boolean p0) { huskProps.put("VideoStabilization", Boolean.valueOf(p0)); }
-        public void setWhiteBalance(java.lang.String p0) { huskProps.put("WhiteBalance", p0); }
-        public void setZoom(int p0) { huskProps.put("Zoom", Integer.valueOf(p0)); }
+        public void setRecordingHint(boolean p0) { appleDroidProps.put("RecordingHint", Boolean.valueOf(p0)); }
+        public void setRotation(int p0) { appleDroidProps.put("Rotation", Integer.valueOf(p0)); }
+        public void setSceneMode(java.lang.String p0) { appleDroidProps.put("SceneMode", p0); }
+        public void setVideoStabilization(boolean p0) { appleDroidProps.put("VideoStabilization", Boolean.valueOf(p0)); }
+        public void setWhiteBalance(java.lang.String p0) { appleDroidProps.put("WhiteBalance", p0); }
+        public void setZoom(int p0) { appleDroidProps.put("Zoom", Integer.valueOf(p0)); }
         public void unflatten(java.lang.String p0) {}
         protected Parameters() {}
     }
@@ -267,7 +267,7 @@ public class Camera {
         void onShutter();
     }
     public static class Size {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public int height;
         public int width;
         public Size(android.hardware.Camera p0, int p1, int p2) {}

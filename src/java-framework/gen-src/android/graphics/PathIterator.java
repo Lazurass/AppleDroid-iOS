@@ -3,7 +3,7 @@ package android.graphics;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class PathIterator implements java.util.Iterator {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int VERB_CLOSE = 5;
     public static final int VERB_CONIC = 3;
     public static final int VERB_CUBIC = 4;
@@ -17,10 +17,10 @@ public class PathIterator implements java.util.Iterator {
     public int peek() { return 0; }
     protected PathIterator() {}
     public static class Segment {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public float getConicWeight() { return (huskProps.get("ConicWeight") instanceof Float ? (Float) huskProps.get("ConicWeight") : 0f); }
-        public float[] getPoints() { return (float[]) huskProps.get("Points"); }
-        public int getVerb() { return (huskProps.get("Verb") instanceof Integer ? (Integer) huskProps.get("Verb") : 0); }
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public float getConicWeight() { return (appleDroidProps.get("ConicWeight") instanceof Float ? (Float) appleDroidProps.get("ConicWeight") : 0f); }
+        public float[] getPoints() { return (float[]) appleDroidProps.get("Points"); }
+        public int getVerb() { return (appleDroidProps.get("Verb") instanceof Integer ? (Integer) appleDroidProps.get("Verb") : 0); }
         protected Segment() {}
     }
 }

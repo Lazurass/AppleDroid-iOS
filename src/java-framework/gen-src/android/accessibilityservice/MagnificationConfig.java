@@ -3,27 +3,27 @@ package android.accessibilityservice;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class MagnificationConfig implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(MagnificationConfig.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(MagnificationConfig.class);
     public static final int MAGNIFICATION_MODE_DEFAULT = 0;
     public static final int MAGNIFICATION_MODE_FULLSCREEN = 1;
     public static final int MAGNIFICATION_MODE_WINDOW = 2;
     public int describeContents() { return 0; }
-    public float getCenterX() { return (huskProps.get("CenterX") instanceof Float ? (Float) huskProps.get("CenterX") : 0f); }
-    public float getCenterY() { return (huskProps.get("CenterY") instanceof Float ? (Float) huskProps.get("CenterY") : 0f); }
-    public int getMode() { return (huskProps.get("Mode") instanceof Integer ? (Integer) huskProps.get("Mode") : 0); }
-    public float getScale() { return (huskProps.get("Scale") instanceof Float ? (Float) huskProps.get("Scale") : 0f); }
-    public boolean isActivated() { return (huskProps.get("Activated") instanceof Boolean ? (Boolean) huskProps.get("Activated") : false); }
+    public float getCenterX() { return (appleDroidProps.get("CenterX") instanceof Float ? (Float) appleDroidProps.get("CenterX") : 0f); }
+    public float getCenterY() { return (appleDroidProps.get("CenterY") instanceof Float ? (Float) appleDroidProps.get("CenterY") : 0f); }
+    public int getMode() { return (appleDroidProps.get("Mode") instanceof Integer ? (Integer) appleDroidProps.get("Mode") : 0); }
+    public float getScale() { return (appleDroidProps.get("Scale") instanceof Float ? (Float) appleDroidProps.get("Scale") : 0f); }
+    public boolean isActivated() { return (appleDroidProps.get("Activated") instanceof Boolean ? (Boolean) appleDroidProps.get("Activated") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected MagnificationConfig() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.accessibilityservice.MagnificationConfig build() { android.accessibilityservice.MagnificationConfig x = new android.accessibilityservice.MagnificationConfig(); x.huskProps.putAll(huskProps); return x; }
-        public android.accessibilityservice.MagnificationConfig.Builder setActivated(boolean p0) { huskProps.put("Activated", Boolean.valueOf(p0)); return this; }
-        public android.accessibilityservice.MagnificationConfig.Builder setCenterX(float p0) { huskProps.put("CenterX", Float.valueOf(p0)); return this; }
-        public android.accessibilityservice.MagnificationConfig.Builder setCenterY(float p0) { huskProps.put("CenterY", Float.valueOf(p0)); return this; }
-        public android.accessibilityservice.MagnificationConfig.Builder setMode(int p0) { huskProps.put("Mode", Integer.valueOf(p0)); return this; }
-        public android.accessibilityservice.MagnificationConfig.Builder setScale(float p0) { huskProps.put("Scale", Float.valueOf(p0)); return this; }
+        public android.accessibilityservice.MagnificationConfig build() { android.accessibilityservice.MagnificationConfig x = new android.accessibilityservice.MagnificationConfig(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.accessibilityservice.MagnificationConfig.Builder setActivated(boolean p0) { appleDroidProps.put("Activated", Boolean.valueOf(p0)); return this; }
+        public android.accessibilityservice.MagnificationConfig.Builder setCenterX(float p0) { appleDroidProps.put("CenterX", Float.valueOf(p0)); return this; }
+        public android.accessibilityservice.MagnificationConfig.Builder setCenterY(float p0) { appleDroidProps.put("CenterY", Float.valueOf(p0)); return this; }
+        public android.accessibilityservice.MagnificationConfig.Builder setMode(int p0) { appleDroidProps.put("Mode", Integer.valueOf(p0)); return this; }
+        public android.accessibilityservice.MagnificationConfig.Builder setScale(float p0) { appleDroidProps.put("Scale", Float.valueOf(p0)); return this; }
     }
 }

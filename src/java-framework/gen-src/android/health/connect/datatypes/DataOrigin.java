@@ -3,13 +3,13 @@ package android.health.connect.datatypes;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class DataOrigin {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
     protected DataOrigin() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.health.connect.datatypes.DataOrigin build() { android.health.connect.datatypes.DataOrigin x = new android.health.connect.datatypes.DataOrigin(); x.huskProps.putAll(huskProps); return x; }
-        public android.health.connect.datatypes.DataOrigin.Builder setPackageName(java.lang.String p0) { huskProps.put("PackageName", p0); return this; }
+        public android.health.connect.datatypes.DataOrigin build() { android.health.connect.datatypes.DataOrigin x = new android.health.connect.datatypes.DataOrigin(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.health.connect.datatypes.DataOrigin.Builder setPackageName(java.lang.String p0) { appleDroidProps.put("PackageName", p0); return this; }
     }
 }

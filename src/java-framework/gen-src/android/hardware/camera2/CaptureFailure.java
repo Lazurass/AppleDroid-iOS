@@ -3,15 +3,15 @@ package android.hardware.camera2;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class CaptureFailure {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int REASON_ERROR = 0;
     public static final int REASON_FLUSHED = 1;
     public CaptureFailure(android.hardware.camera2.CaptureRequest p0, int p1, boolean p2, int p3, long p4, java.lang.String p5) {}
-    public long getFrameNumber() { return (huskProps.get("FrameNumber") instanceof Long ? (Long) huskProps.get("FrameNumber") : 0L); }
-    public java.lang.String getPhysicalCameraId() { return (java.lang.String) huskProps.get("PhysicalCameraId"); }
-    public int getReason() { return (huskProps.get("Reason") instanceof Integer ? (Integer) huskProps.get("Reason") : 0); }
-    public android.hardware.camera2.CaptureRequest getRequest() { return (android.hardware.camera2.CaptureRequest) huskProps.get("Request"); }
-    public int getSequenceId() { return (huskProps.get("SequenceId") instanceof Integer ? (Integer) huskProps.get("SequenceId") : 0); }
+    public long getFrameNumber() { return (appleDroidProps.get("FrameNumber") instanceof Long ? (Long) appleDroidProps.get("FrameNumber") : 0L); }
+    public java.lang.String getPhysicalCameraId() { return (java.lang.String) appleDroidProps.get("PhysicalCameraId"); }
+    public int getReason() { return (appleDroidProps.get("Reason") instanceof Integer ? (Integer) appleDroidProps.get("Reason") : 0); }
+    public android.hardware.camera2.CaptureRequest getRequest() { return (android.hardware.camera2.CaptureRequest) appleDroidProps.get("Request"); }
+    public int getSequenceId() { return (appleDroidProps.get("SequenceId") instanceof Integer ? (Integer) appleDroidProps.get("SequenceId") : 0); }
     public boolean wasImageCaptured() { return false; }
     CaptureFailure() { this((android.hardware.camera2.CaptureRequest) null, (int) 0, (boolean) false, (int) 0, (long) 0L, (java.lang.String) null); }
 }

@@ -3,7 +3,7 @@ package android.bluetooth;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class BluetoothDevice implements android.os.Parcelable, android.bluetooth.Attributable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int ACCESS_ALLOWED = 1;
     public static final int ACCESS_REJECTED = 2;
     public static final int ACCESS_UNKNOWN = 0;
@@ -56,7 +56,7 @@ public final class BluetoothDevice implements android.os.Parcelable, android.blu
     public static final int CONNECTION_STATE_DISCONNECTED = 0;
     public static final int CONNECTION_STATE_ENCRYPTED_BREDR = 2;
     public static final int CONNECTION_STATE_ENCRYPTED_LE = 4;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(BluetoothDevice.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(BluetoothDevice.class);
     public static final java.lang.String DEVICE_TYPE_CARKIT = "Carkit";
     public static final int DEVICE_TYPE_CLASSIC = 1;
     public static final java.lang.String DEVICE_TYPE_DEFAULT = "Default";
@@ -207,42 +207,42 @@ public final class BluetoothDevice implements android.os.Parcelable, android.blu
     public int disconnect() { return 0; }
     public boolean fetchUuidsWithSdp() { return false; }
     public boolean fetchUuidsWithSdp(int p0) { return false; }
-    public int getActiveAudioDevicePolicy() { return (huskProps.get("ActiveAudioDevicePolicy") instanceof Integer ? (Integer) huskProps.get("ActiveAudioDevicePolicy") : 0); }
-    public java.lang.String getAddress() { return (java.lang.String) huskProps.get("Address"); }
-    public int getAddressType() { return (huskProps.get("AddressType") instanceof Integer ? (Integer) huskProps.get("AddressType") : 0); }
-    public java.lang.String getAlias() { return (java.lang.String) huskProps.get("Alias"); }
-    public java.lang.String getAnonymizedAddress() { return (java.lang.String) huskProps.get("AnonymizedAddress"); }
-    public int getBatteryLevel() { return (huskProps.get("BatteryLevel") instanceof Integer ? (Integer) huskProps.get("BatteryLevel") : 0); }
-    public android.bluetooth.BluetoothClass getBluetoothClass() { return (android.bluetooth.BluetoothClass) huskProps.get("BluetoothClass"); }
-    public int getBondState() { return (huskProps.get("BondState") instanceof Integer ? (Integer) huskProps.get("BondState") : 0); }
+    public int getActiveAudioDevicePolicy() { return (appleDroidProps.get("ActiveAudioDevicePolicy") instanceof Integer ? (Integer) appleDroidProps.get("ActiveAudioDevicePolicy") : 0); }
+    public java.lang.String getAddress() { return (java.lang.String) appleDroidProps.get("Address"); }
+    public int getAddressType() { return (appleDroidProps.get("AddressType") instanceof Integer ? (Integer) appleDroidProps.get("AddressType") : 0); }
+    public java.lang.String getAlias() { return (java.lang.String) appleDroidProps.get("Alias"); }
+    public java.lang.String getAnonymizedAddress() { return (java.lang.String) appleDroidProps.get("AnonymizedAddress"); }
+    public int getBatteryLevel() { return (appleDroidProps.get("BatteryLevel") instanceof Integer ? (Integer) appleDroidProps.get("BatteryLevel") : 0); }
+    public android.bluetooth.BluetoothClass getBluetoothClass() { return (android.bluetooth.BluetoothClass) appleDroidProps.get("BluetoothClass"); }
+    public int getBondState() { return (appleDroidProps.get("BondState") instanceof Integer ? (Integer) appleDroidProps.get("BondState") : 0); }
     public int getConnectionHandle(int p0) { return 0; }
     public android.bluetooth.EncryptionStatus getEncryptionStatus(int p0) { return null; }
-    public java.lang.String getIdentityAddress() { return (java.lang.String) huskProps.get("IdentityAddress"); }
-    public android.bluetooth.BluetoothDevice.BluetoothAddress getIdentityAddressWithType() { return (android.bluetooth.BluetoothDevice.BluetoothAddress) huskProps.get("IdentityAddressWithType"); }
-    public int getKeyMissingCount() { return (huskProps.get("KeyMissingCount") instanceof Integer ? (Integer) huskProps.get("KeyMissingCount") : 0); }
-    public int getMessageAccessPermission() { return (huskProps.get("MessageAccessPermission") instanceof Integer ? (Integer) huskProps.get("MessageAccessPermission") : 0); }
+    public java.lang.String getIdentityAddress() { return (java.lang.String) appleDroidProps.get("IdentityAddress"); }
+    public android.bluetooth.BluetoothDevice.BluetoothAddress getIdentityAddressWithType() { return (android.bluetooth.BluetoothDevice.BluetoothAddress) appleDroidProps.get("IdentityAddressWithType"); }
+    public int getKeyMissingCount() { return (appleDroidProps.get("KeyMissingCount") instanceof Integer ? (Integer) appleDroidProps.get("KeyMissingCount") : 0); }
+    public int getMessageAccessPermission() { return (appleDroidProps.get("MessageAccessPermission") instanceof Integer ? (Integer) appleDroidProps.get("MessageAccessPermission") : 0); }
     public byte[] getMetadata(int p0) { return null; }
-    public java.lang.String getName() { return (java.lang.String) huskProps.get("Name"); }
-    public java.lang.String getPackageNameOfBondingApplication() { return (java.lang.String) huskProps.get("PackageNameOfBondingApplication"); }
-    public int getPhonebookAccessPermission() { return (huskProps.get("PhonebookAccessPermission") instanceof Integer ? (Integer) huskProps.get("PhonebookAccessPermission") : 0); }
-    public android.bluetooth.BluetoothSinkAudioPolicy getRequestedAudioPolicyAsSink() { return (android.bluetooth.BluetoothSinkAudioPolicy) huskProps.get("RequestedAudioPolicyAsSink"); }
-    public int getSimAccessPermission() { return (huskProps.get("SimAccessPermission") instanceof Integer ? (Integer) huskProps.get("SimAccessPermission") : 0); }
-    public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
-    public android.os.ParcelUuid[] getUuids() { return (android.os.ParcelUuid[]) huskProps.get("Uuids"); }
-    public boolean isBondingInitiatedLocally() { return (huskProps.get("BondingInitiatedLocally") instanceof Boolean ? (Boolean) huskProps.get("BondingInitiatedLocally") : false); }
-    public boolean isConnected() { return (huskProps.get("Connected") instanceof Boolean ? (Boolean) huskProps.get("Connected") : false); }
+    public java.lang.String getName() { return (java.lang.String) appleDroidProps.get("Name"); }
+    public java.lang.String getPackageNameOfBondingApplication() { return (java.lang.String) appleDroidProps.get("PackageNameOfBondingApplication"); }
+    public int getPhonebookAccessPermission() { return (appleDroidProps.get("PhonebookAccessPermission") instanceof Integer ? (Integer) appleDroidProps.get("PhonebookAccessPermission") : 0); }
+    public android.bluetooth.BluetoothSinkAudioPolicy getRequestedAudioPolicyAsSink() { return (android.bluetooth.BluetoothSinkAudioPolicy) appleDroidProps.get("RequestedAudioPolicyAsSink"); }
+    public int getSimAccessPermission() { return (appleDroidProps.get("SimAccessPermission") instanceof Integer ? (Integer) appleDroidProps.get("SimAccessPermission") : 0); }
+    public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
+    public android.os.ParcelUuid[] getUuids() { return (android.os.ParcelUuid[]) appleDroidProps.get("Uuids"); }
+    public boolean isBondingInitiatedLocally() { return (appleDroidProps.get("BondingInitiatedLocally") instanceof Boolean ? (Boolean) appleDroidProps.get("BondingInitiatedLocally") : false); }
+    public boolean isConnected() { return (appleDroidProps.get("Connected") instanceof Boolean ? (Boolean) appleDroidProps.get("Connected") : false); }
     public boolean isConnected(int p0) { return false; }
-    public boolean isEncrypted() { return (huskProps.get("Encrypted") instanceof Boolean ? (Boolean) huskProps.get("Encrypted") : false); }
-    public boolean isInSilenceMode() { return (huskProps.get("InSilenceMode") instanceof Boolean ? (Boolean) huskProps.get("InSilenceMode") : false); }
-    public boolean isMicrophonePreferredForCalls() { return (huskProps.get("MicrophonePreferredForCalls") instanceof Boolean ? (Boolean) huskProps.get("MicrophonePreferredForCalls") : false); }
-    public int isRequestAudioPolicyAsSinkSupported() { return (huskProps.get("RequestAudioPolicyAsSinkSupported") instanceof Integer ? (Integer) huskProps.get("RequestAudioPolicyAsSinkSupported") : 0); }
+    public boolean isEncrypted() { return (appleDroidProps.get("Encrypted") instanceof Boolean ? (Boolean) appleDroidProps.get("Encrypted") : false); }
+    public boolean isInSilenceMode() { return (appleDroidProps.get("InSilenceMode") instanceof Boolean ? (Boolean) appleDroidProps.get("InSilenceMode") : false); }
+    public boolean isMicrophonePreferredForCalls() { return (appleDroidProps.get("MicrophonePreferredForCalls") instanceof Boolean ? (Boolean) appleDroidProps.get("MicrophonePreferredForCalls") : false); }
+    public int isRequestAudioPolicyAsSinkSupported() { return (appleDroidProps.get("RequestAudioPolicyAsSinkSupported") instanceof Integer ? (Integer) appleDroidProps.get("RequestAudioPolicyAsSinkSupported") : 0); }
     public void prepareToEnterProcess(android.content.AttributionSource p0) {}
     public boolean removeBond() { return false; }
     public int requestAudioPolicyAsSink(android.bluetooth.BluetoothSinkAudioPolicy p0) { return 0; }
     public boolean sdpSearch(android.os.ParcelUuid p0) { return false; }
     public int setActiveAudioDevicePolicy(int p0) { return 0; }
     public int setAlias(java.lang.String p0) { return 0; }
-    public void setAttributionSource(android.content.AttributionSource p0) { huskProps.put("AttributionSource", p0); }
+    public void setAttributionSource(android.content.AttributionSource p0) { appleDroidProps.put("AttributionSource", p0); }
     public boolean setLowLatencyAudioAllowed(boolean p0) { return false; }
     public boolean setMessageAccessPermission(int p0) { return false; }
     public boolean setMetadata(int p0, byte[] p1) { return false; }
@@ -258,12 +258,12 @@ public final class BluetoothDevice implements android.os.Parcelable, android.blu
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected BluetoothDevice() {}
     public static final class BluetoothAddress implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(BluetoothAddress.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(BluetoothAddress.class);
         public BluetoothAddress(java.lang.String p0, int p1) {}
         public int describeContents() { return 0; }
-        public java.lang.String getAddress() { return (java.lang.String) huskProps.get("Address"); }
-        public int getAddressType() { return (huskProps.get("AddressType") instanceof Integer ? (Integer) huskProps.get("AddressType") : 0); }
+        public java.lang.String getAddress() { return (java.lang.String) appleDroidProps.get("Address"); }
+        public int getAddressType() { return (appleDroidProps.get("AddressType") instanceof Integer ? (Integer) appleDroidProps.get("AddressType") : 0); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         BluetoothAddress() { this((java.lang.String) null, (int) 0); }
     }

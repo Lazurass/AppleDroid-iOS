@@ -3,20 +3,20 @@ package android.app.admin;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class FactoryResetProtectionPolicy implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(FactoryResetProtectionPolicy.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(FactoryResetProtectionPolicy.class);
     public int describeContents() { return 0; }
     public void dump(android.util.IndentingPrintWriter p0) {}
-    public java.util.List getFactoryResetProtectionAccounts() { return (huskProps.get("FactoryResetProtectionAccounts") != null ? (java.util.List) huskProps.get("FactoryResetProtectionAccounts") : new java.util.ArrayList()); }
-    public boolean isFactoryResetProtectionEnabled() { return (huskProps.get("FactoryResetProtectionEnabled") instanceof Boolean ? (Boolean) huskProps.get("FactoryResetProtectionEnabled") : false); }
-    public boolean isNotEmpty() { return (huskProps.get("NotEmpty") instanceof Boolean ? (Boolean) huskProps.get("NotEmpty") : false); }
+    public java.util.List getFactoryResetProtectionAccounts() { return (appleDroidProps.get("FactoryResetProtectionAccounts") != null ? (java.util.List) appleDroidProps.get("FactoryResetProtectionAccounts") : new java.util.ArrayList()); }
+    public boolean isFactoryResetProtectionEnabled() { return (appleDroidProps.get("FactoryResetProtectionEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("FactoryResetProtectionEnabled") : false); }
+    public boolean isNotEmpty() { return (appleDroidProps.get("NotEmpty") instanceof Boolean ? (Boolean) appleDroidProps.get("NotEmpty") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected FactoryResetProtectionPolicy() {}
     public static class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.app.admin.FactoryResetProtectionPolicy build() { android.app.admin.FactoryResetProtectionPolicy x = new android.app.admin.FactoryResetProtectionPolicy(); x.huskProps.putAll(huskProps); return x; }
-        public android.app.admin.FactoryResetProtectionPolicy.Builder setFactoryResetProtectionAccounts(java.util.List p0) { huskProps.put("FactoryResetProtectionAccounts", p0); return this; }
-        public android.app.admin.FactoryResetProtectionPolicy.Builder setFactoryResetProtectionEnabled(boolean p0) { huskProps.put("FactoryResetProtectionEnabled", Boolean.valueOf(p0)); return this; }
+        public android.app.admin.FactoryResetProtectionPolicy build() { android.app.admin.FactoryResetProtectionPolicy x = new android.app.admin.FactoryResetProtectionPolicy(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.app.admin.FactoryResetProtectionPolicy.Builder setFactoryResetProtectionAccounts(java.util.List p0) { appleDroidProps.put("FactoryResetProtectionAccounts", p0); return this; }
+        public android.app.admin.FactoryResetProtectionPolicy.Builder setFactoryResetProtectionEnabled(boolean p0) { appleDroidProps.put("FactoryResetProtectionEnabled", Boolean.valueOf(p0)); return this; }
     }
 }

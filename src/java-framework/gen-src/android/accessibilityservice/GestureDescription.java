@@ -3,23 +3,23 @@ package android.accessibilityservice;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class GestureDescription {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static long getMaxGestureDuration() { return 0L; }
     public static int getMaxStrokeCount() { return 0; }
-    public int getDisplayId() { return (huskProps.get("DisplayId") instanceof Integer ? (Integer) huskProps.get("DisplayId") : 0); }
+    public int getDisplayId() { return (appleDroidProps.get("DisplayId") instanceof Integer ? (Integer) appleDroidProps.get("DisplayId") : 0); }
     public android.accessibilityservice.GestureDescription.StrokeDescription getStroke(int p0) { return null; }
-    public int getStrokeCount() { return (huskProps.get("StrokeCount") instanceof Integer ? (Integer) huskProps.get("StrokeCount") : 0); }
+    public int getStrokeCount() { return (appleDroidProps.get("StrokeCount") instanceof Integer ? (Integer) appleDroidProps.get("StrokeCount") : 0); }
     protected GestureDescription() {}
     public static class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public android.accessibilityservice.GestureDescription.Builder addStroke(android.accessibilityservice.GestureDescription.StrokeDescription p0) { return this; }
-        public android.accessibilityservice.GestureDescription build() { android.accessibilityservice.GestureDescription x = new android.accessibilityservice.GestureDescription(); x.huskProps.putAll(huskProps); return x; }
-        public android.accessibilityservice.GestureDescription.Builder setDisplayId(int p0) { huskProps.put("DisplayId", Integer.valueOf(p0)); return this; }
+        public android.accessibilityservice.GestureDescription build() { android.accessibilityservice.GestureDescription x = new android.accessibilityservice.GestureDescription(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.accessibilityservice.GestureDescription.Builder setDisplayId(int p0) { appleDroidProps.put("DisplayId", Integer.valueOf(p0)); return this; }
     }
     public static class GestureStep implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(GestureStep.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(GestureStep.class);
         public int numTouchPoints;
         public long timeSinceGestureStart;
         public android.accessibilityservice.GestureDescription.TouchPoint[] touchPoints;
@@ -30,26 +30,26 @@ public final class GestureDescription {
         GestureStep() { this((android.os.Parcel) null); }
     }
     public static class MotionEventGenerator {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public MotionEventGenerator() {}
         public static java.util.List getGestureStepsFromGestureDescription(android.accessibilityservice.GestureDescription p0, int p1) { return new java.util.ArrayList(); }
     }
     public static class StrokeDescription {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public StrokeDescription(android.graphics.Path p0, long p1, long p2) {}
         public StrokeDescription(android.graphics.Path p0, long p1, long p2, boolean p3) {}
         public android.accessibilityservice.GestureDescription.StrokeDescription continueStroke(android.graphics.Path p0, long p1, long p2, boolean p3) { return this; }
-        public int getContinuedStrokeId() { return (huskProps.get("ContinuedStrokeId") instanceof Integer ? (Integer) huskProps.get("ContinuedStrokeId") : 0); }
-        public long getDuration() { return (huskProps.get("Duration") instanceof Long ? (Long) huskProps.get("Duration") : 0L); }
-        public int getId() { return (huskProps.get("Id") instanceof Integer ? (Integer) huskProps.get("Id") : 0); }
-        public android.graphics.Path getPath() { return (android.graphics.Path) huskProps.get("Path"); }
-        public long getStartTime() { return (huskProps.get("StartTime") instanceof Long ? (Long) huskProps.get("StartTime") : 0L); }
+        public int getContinuedStrokeId() { return (appleDroidProps.get("ContinuedStrokeId") instanceof Integer ? (Integer) appleDroidProps.get("ContinuedStrokeId") : 0); }
+        public long getDuration() { return (appleDroidProps.get("Duration") instanceof Long ? (Long) appleDroidProps.get("Duration") : 0L); }
+        public int getId() { return (appleDroidProps.get("Id") instanceof Integer ? (Integer) appleDroidProps.get("Id") : 0); }
+        public android.graphics.Path getPath() { return (android.graphics.Path) appleDroidProps.get("Path"); }
+        public long getStartTime() { return (appleDroidProps.get("StartTime") instanceof Long ? (Long) appleDroidProps.get("StartTime") : 0L); }
         public boolean willContinue() { return false; }
         StrokeDescription() { this((android.graphics.Path) null, (long) 0L, (long) 0L); }
     }
     public static class TouchPoint implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(TouchPoint.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(TouchPoint.class);
         public int mContinuedStrokeId;
         public boolean mIsEndOfPath;
         public boolean mIsStartOfPath;

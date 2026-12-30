@@ -3,12 +3,12 @@ package android.bluetooth;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class BluetoothHealthAppConfiguration implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(BluetoothHealthAppConfiguration.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(BluetoothHealthAppConfiguration.class);
     public int describeContents() { return 0; }
-    public int getDataType() { return (huskProps.get("DataType") instanceof Integer ? (Integer) huskProps.get("DataType") : 0); }
-    public java.lang.String getName() { return (java.lang.String) huskProps.get("Name"); }
-    public int getRole() { return (huskProps.get("Role") instanceof Integer ? (Integer) huskProps.get("Role") : 0); }
+    public int getDataType() { return (appleDroidProps.get("DataType") instanceof Integer ? (Integer) appleDroidProps.get("DataType") : 0); }
+    public java.lang.String getName() { return (java.lang.String) appleDroidProps.get("Name"); }
+    public int getRole() { return (appleDroidProps.get("Role") instanceof Integer ? (Integer) appleDroidProps.get("Role") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected BluetoothHealthAppConfiguration() {}
 }

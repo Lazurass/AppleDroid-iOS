@@ -3,20 +3,20 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AudioMixerAttributes implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AudioMixerAttributes.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AudioMixerAttributes.class);
     public static final int MIXER_BEHAVIOR_BIT_PERFECT = 1;
     public static int MIXER_BEHAVIOR_DEFAULT;
     public int describeContents() { return 0; }
-    public android.media.AudioFormat getFormat() { return (android.media.AudioFormat) huskProps.get("Format"); }
-    public int getMixerBehavior() { return (huskProps.get("MixerBehavior") instanceof Integer ? (Integer) huskProps.get("MixerBehavior") : 0); }
+    public android.media.AudioFormat getFormat() { return (android.media.AudioFormat) appleDroidProps.get("Format"); }
+    public int getMixerBehavior() { return (appleDroidProps.get("MixerBehavior") instanceof Integer ? (Integer) appleDroidProps.get("MixerBehavior") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected AudioMixerAttributes() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.media.AudioFormat p0) {}
-        public android.media.AudioMixerAttributes build() { android.media.AudioMixerAttributes x = new android.media.AudioMixerAttributes(); x.huskProps.putAll(huskProps); return x; }
-        public android.media.AudioMixerAttributes.Builder setMixerBehavior(int p0) { huskProps.put("MixerBehavior", Integer.valueOf(p0)); return this; }
+        public android.media.AudioMixerAttributes build() { android.media.AudioMixerAttributes x = new android.media.AudioMixerAttributes(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.media.AudioMixerAttributes.Builder setMixerBehavior(int p0) { appleDroidProps.put("MixerBehavior", Integer.valueOf(p0)); return this; }
         Builder() { this((android.media.AudioFormat) null); }
     }
 }

@@ -3,21 +3,21 @@ package android.location;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class GnssAutomaticGainControl implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(GnssAutomaticGainControl.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(GnssAutomaticGainControl.class);
     public int describeContents() { return 0; }
-    public long getCarrierFrequencyHz() { return (huskProps.get("CarrierFrequencyHz") instanceof Long ? (Long) huskProps.get("CarrierFrequencyHz") : 0L); }
-    public int getConstellationType() { return (huskProps.get("ConstellationType") instanceof Integer ? (Integer) huskProps.get("ConstellationType") : 0); }
-    public double getLevelDb() { return (huskProps.get("LevelDb") instanceof Double ? (Double) huskProps.get("LevelDb") : 0d); }
+    public long getCarrierFrequencyHz() { return (appleDroidProps.get("CarrierFrequencyHz") instanceof Long ? (Long) appleDroidProps.get("CarrierFrequencyHz") : 0L); }
+    public int getConstellationType() { return (appleDroidProps.get("ConstellationType") instanceof Integer ? (Integer) appleDroidProps.get("ConstellationType") : 0); }
+    public double getLevelDb() { return (appleDroidProps.get("LevelDb") instanceof Double ? (Double) appleDroidProps.get("LevelDb") : 0d); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected GnssAutomaticGainControl() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public Builder(android.location.GnssAutomaticGainControl p0) {}
-        public android.location.GnssAutomaticGainControl build() { android.location.GnssAutomaticGainControl x = new android.location.GnssAutomaticGainControl(); x.huskProps.putAll(huskProps); return x; }
-        public android.location.GnssAutomaticGainControl.Builder setCarrierFrequencyHz(long p0) { huskProps.put("CarrierFrequencyHz", Long.valueOf(p0)); return this; }
-        public android.location.GnssAutomaticGainControl.Builder setConstellationType(int p0) { huskProps.put("ConstellationType", Integer.valueOf(p0)); return this; }
-        public android.location.GnssAutomaticGainControl.Builder setLevelDb(double p0) { huskProps.put("LevelDb", Double.valueOf(p0)); return this; }
+        public android.location.GnssAutomaticGainControl build() { android.location.GnssAutomaticGainControl x = new android.location.GnssAutomaticGainControl(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.location.GnssAutomaticGainControl.Builder setCarrierFrequencyHz(long p0) { appleDroidProps.put("CarrierFrequencyHz", Long.valueOf(p0)); return this; }
+        public android.location.GnssAutomaticGainControl.Builder setConstellationType(int p0) { appleDroidProps.put("ConstellationType", Integer.valueOf(p0)); return this; }
+        public android.location.GnssAutomaticGainControl.Builder setLevelDb(double p0) { appleDroidProps.put("LevelDb", Double.valueOf(p0)); return this; }
     }
 }

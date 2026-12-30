@@ -3,23 +3,23 @@ package android.health.connect;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ReadRecordsRequestUsingFilters extends android.health.connect.ReadRecordsRequest {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.util.Set getDataOrigins() { return (huskProps.get("DataOrigins") != null ? (java.util.Set) huskProps.get("DataOrigins") : new java.util.HashSet()); }
-    public int getPageSize() { return (huskProps.get("PageSize") instanceof Integer ? (Integer) huskProps.get("PageSize") : 0); }
-    public long getPageToken() { return (huskProps.get("PageToken") instanceof Long ? (Long) huskProps.get("PageToken") : 0L); }
-    public android.health.connect.TimeRangeFilter getTimeRangeFilter() { return (android.health.connect.TimeRangeFilter) huskProps.get("TimeRangeFilter"); }
-    public boolean isAscending() { return (huskProps.get("Ascending") instanceof Boolean ? (Boolean) huskProps.get("Ascending") : false); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.util.Set getDataOrigins() { return (appleDroidProps.get("DataOrigins") != null ? (java.util.Set) appleDroidProps.get("DataOrigins") : new java.util.HashSet()); }
+    public int getPageSize() { return (appleDroidProps.get("PageSize") instanceof Integer ? (Integer) appleDroidProps.get("PageSize") : 0); }
+    public long getPageToken() { return (appleDroidProps.get("PageToken") instanceof Long ? (Long) appleDroidProps.get("PageToken") : 0L); }
+    public android.health.connect.TimeRangeFilter getTimeRangeFilter() { return (android.health.connect.TimeRangeFilter) appleDroidProps.get("TimeRangeFilter"); }
+    public boolean isAscending() { return (appleDroidProps.get("Ascending") instanceof Boolean ? (Boolean) appleDroidProps.get("Ascending") : false); }
     public android.health.connect.aidl.ReadRecordsRequestParcel toReadRecordsRequestParcel() { return null; }
     protected ReadRecordsRequestUsingFilters() { super((java.lang.Class) null); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(java.lang.Class p0) {}
         public android.health.connect.ReadRecordsRequestUsingFilters.Builder addDataOrigins(android.health.connect.datatypes.DataOrigin p0) { return this; }
-        public android.health.connect.ReadRecordsRequestUsingFilters build() { android.health.connect.ReadRecordsRequestUsingFilters x = new android.health.connect.ReadRecordsRequestUsingFilters(); x.huskProps.putAll(huskProps); return x; }
-        public android.health.connect.ReadRecordsRequestUsingFilters.Builder setAscending(boolean p0) { huskProps.put("Ascending", Boolean.valueOf(p0)); return this; }
-        public android.health.connect.ReadRecordsRequestUsingFilters.Builder setPageSize(int p0) { huskProps.put("PageSize", Integer.valueOf(p0)); return this; }
-        public android.health.connect.ReadRecordsRequestUsingFilters.Builder setPageToken(long p0) { huskProps.put("PageToken", Long.valueOf(p0)); return this; }
-        public android.health.connect.ReadRecordsRequestUsingFilters.Builder setTimeRangeFilter(android.health.connect.TimeRangeFilter p0) { huskProps.put("TimeRangeFilter", p0); return this; }
+        public android.health.connect.ReadRecordsRequestUsingFilters build() { android.health.connect.ReadRecordsRequestUsingFilters x = new android.health.connect.ReadRecordsRequestUsingFilters(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.health.connect.ReadRecordsRequestUsingFilters.Builder setAscending(boolean p0) { appleDroidProps.put("Ascending", Boolean.valueOf(p0)); return this; }
+        public android.health.connect.ReadRecordsRequestUsingFilters.Builder setPageSize(int p0) { appleDroidProps.put("PageSize", Integer.valueOf(p0)); return this; }
+        public android.health.connect.ReadRecordsRequestUsingFilters.Builder setPageToken(long p0) { appleDroidProps.put("PageToken", Long.valueOf(p0)); return this; }
+        public android.health.connect.ReadRecordsRequestUsingFilters.Builder setTimeRangeFilter(android.health.connect.TimeRangeFilter p0) { appleDroidProps.put("TimeRangeFilter", p0); return this; }
         Builder() { this((java.lang.Class) null); }
     }
 }

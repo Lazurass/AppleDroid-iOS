@@ -3,8 +3,8 @@ package android.health.connect;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class ReadRecordsRequest {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     protected ReadRecordsRequest(java.lang.Class p0) {}
-    public java.lang.Class getRecordType() { return (java.lang.Class) huskProps.get("RecordType"); }
+    public java.lang.Class getRecordType() { return (java.lang.Class) appleDroidProps.get("RecordType"); }
     ReadRecordsRequest() { this((java.lang.Class) null); }
 }

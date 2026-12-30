@@ -3,7 +3,7 @@ package android.hardware;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SensorDirectChannel implements java.nio.channels.Channel {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int RATE_FAST = 2;
     public static final int RATE_NORMAL = 1;
     public static final int RATE_STOP = 0;
@@ -13,7 +13,7 @@ public final class SensorDirectChannel implements java.nio.channels.Channel {
     public void close() {}
     public int configure(android.hardware.Sensor p0, int p1) { return 0; }
     protected void finalize() {}
-    public boolean isOpen() { return (huskProps.get("Open") instanceof Boolean ? (Boolean) huskProps.get("Open") : false); }
-    public boolean isValid() { return (huskProps.get("Valid") instanceof Boolean ? (Boolean) huskProps.get("Valid") : false); }
+    public boolean isOpen() { return (appleDroidProps.get("Open") instanceof Boolean ? (Boolean) appleDroidProps.get("Open") : false); }
+    public boolean isValid() { return (appleDroidProps.get("Valid") instanceof Boolean ? (Boolean) appleDroidProps.get("Valid") : false); }
     protected SensorDirectChannel() {}
 }

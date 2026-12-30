@@ -3,19 +3,19 @@ package android.hardware.usb;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class UsbInterface implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(UsbInterface.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(UsbInterface.class);
     public UsbInterface(int p0, int p1, java.lang.String p2, int p3, int p4, int p5) {}
     public int describeContents() { return 0; }
-    public int getAlternateSetting() { return (huskProps.get("AlternateSetting") instanceof Integer ? (Integer) huskProps.get("AlternateSetting") : 0); }
+    public int getAlternateSetting() { return (appleDroidProps.get("AlternateSetting") instanceof Integer ? (Integer) appleDroidProps.get("AlternateSetting") : 0); }
     public android.hardware.usb.UsbEndpoint getEndpoint(int p0) { return null; }
-    public int getEndpointCount() { return (huskProps.get("EndpointCount") instanceof Integer ? (Integer) huskProps.get("EndpointCount") : 0); }
-    public int getId() { return (huskProps.get("Id") instanceof Integer ? (Integer) huskProps.get("Id") : 0); }
-    public int getInterfaceClass() { return (huskProps.get("InterfaceClass") instanceof Integer ? (Integer) huskProps.get("InterfaceClass") : 0); }
-    public int getInterfaceProtocol() { return (huskProps.get("InterfaceProtocol") instanceof Integer ? (Integer) huskProps.get("InterfaceProtocol") : 0); }
-    public int getInterfaceSubclass() { return (huskProps.get("InterfaceSubclass") instanceof Integer ? (Integer) huskProps.get("InterfaceSubclass") : 0); }
-    public java.lang.String getName() { return (java.lang.String) huskProps.get("Name"); }
-    public void setEndpoints(android.os.Parcelable[] p0) { huskProps.put("Endpoints", p0); }
+    public int getEndpointCount() { return (appleDroidProps.get("EndpointCount") instanceof Integer ? (Integer) appleDroidProps.get("EndpointCount") : 0); }
+    public int getId() { return (appleDroidProps.get("Id") instanceof Integer ? (Integer) appleDroidProps.get("Id") : 0); }
+    public int getInterfaceClass() { return (appleDroidProps.get("InterfaceClass") instanceof Integer ? (Integer) appleDroidProps.get("InterfaceClass") : 0); }
+    public int getInterfaceProtocol() { return (appleDroidProps.get("InterfaceProtocol") instanceof Integer ? (Integer) appleDroidProps.get("InterfaceProtocol") : 0); }
+    public int getInterfaceSubclass() { return (appleDroidProps.get("InterfaceSubclass") instanceof Integer ? (Integer) appleDroidProps.get("InterfaceSubclass") : 0); }
+    public java.lang.String getName() { return (java.lang.String) appleDroidProps.get("Name"); }
+    public void setEndpoints(android.os.Parcelable[] p0) { appleDroidProps.put("Endpoints", p0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     UsbInterface() { this((int) 0, (int) 0, (java.lang.String) null, (int) 0, (int) 0, (int) 0); }
 }

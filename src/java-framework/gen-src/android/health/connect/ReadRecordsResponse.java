@@ -3,9 +3,9 @@ package android.health.connect;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class ReadRecordsResponse {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public ReadRecordsResponse(java.util.List p0, long p1) {}
-    public long getNextPageToken() { return (huskProps.get("NextPageToken") instanceof Long ? (Long) huskProps.get("NextPageToken") : 0L); }
-    public java.util.List getRecords() { return (huskProps.get("Records") != null ? (java.util.List) huskProps.get("Records") : new java.util.ArrayList()); }
+    public long getNextPageToken() { return (appleDroidProps.get("NextPageToken") instanceof Long ? (Long) appleDroidProps.get("NextPageToken") : 0L); }
+    public java.util.List getRecords() { return (appleDroidProps.get("Records") != null ? (java.util.List) appleDroidProps.get("Records") : new java.util.ArrayList()); }
     ReadRecordsResponse() { this((java.util.List) null, (long) 0L); }
 }

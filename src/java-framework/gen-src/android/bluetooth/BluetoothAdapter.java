@@ -3,7 +3,7 @@ package android.bluetooth;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class BluetoothAdapter {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String ACTION_AUTO_ON_STATE_CHANGED = "android.bluetooth.action.AUTO_ON_STATE_CHANGED";
     public static final java.lang.String ACTION_BLE_ACL_CONNECTED = "android.bluetooth.adapter.action.BLE_ACL_CONNECTED";
     public static final java.lang.String ACTION_BLE_ACL_DISCONNECTED = "android.bluetooth.adapter.action.BLE_ACL_DISCONNECTED";
@@ -85,60 +85,60 @@ public final class BluetoothAdapter {
     protected void finalize() {}
     public void generateLocalOobData(int p0, java.util.concurrent.Executor p1, android.bluetooth.BluetoothAdapter.OobDataCallback p2) {}
     public java.util.List getActiveDevices(int p0) { return new java.util.ArrayList(); }
-    public java.lang.String getAddress() { return (java.lang.String) huskProps.get("Address"); }
-    public android.content.AttributionSource getAttributionSource() { return (android.content.AttributionSource) huskProps.get("AttributionSource"); }
-    public android.bluetooth.IBluetoothAdvertise getBluetoothAdvertise() { return (android.bluetooth.IBluetoothAdvertise) huskProps.get("BluetoothAdvertise"); }
-    public android.bluetooth.IBluetoothGatt getBluetoothGatt() { return (android.bluetooth.IBluetoothGatt) huskProps.get("BluetoothGatt"); }
-    public int getBluetoothHciSnoopLoggingMode() { return (huskProps.get("BluetoothHciSnoopLoggingMode") instanceof Integer ? (Integer) huskProps.get("BluetoothHciSnoopLoggingMode") : 0); }
-    public android.bluetooth.le.BluetoothLeAdvertiser getBluetoothLeAdvertiser() { return (android.bluetooth.le.BluetoothLeAdvertiser) huskProps.get("BluetoothLeAdvertiser"); }
-    public android.bluetooth.le.BluetoothLeScanner getBluetoothLeScanner() { return (android.bluetooth.le.BluetoothLeScanner) huskProps.get("BluetoothLeScanner"); }
-    public android.bluetooth.IBluetoothManager getBluetoothManager() { return (android.bluetooth.IBluetoothManager) huskProps.get("BluetoothManager"); }
-    public android.bluetooth.IBluetoothScan getBluetoothScan() { return (android.bluetooth.IBluetoothScan) huskProps.get("BluetoothScan"); }
-    public java.util.Set getBondedDevices() { return (huskProps.get("BondedDevices") != null ? (java.util.Set) huskProps.get("BondedDevices") : new java.util.HashSet()); }
-    public int getConnectionState() { return (huskProps.get("ConnectionState") instanceof Integer ? (Integer) huskProps.get("ConnectionState") : 0); }
-    public java.time.Duration getDiscoverableTimeout() { return (java.time.Duration) huskProps.get("DiscoverableTimeout"); }
-    public long getDiscoveryEndMillis() { return (huskProps.get("DiscoveryEndMillis") instanceof Long ? (Long) huskProps.get("DiscoveryEndMillis") : 0L); }
-    public android.bluetooth.IDistanceMeasurement getDistanceMeasurement() { return (android.bluetooth.IDistanceMeasurement) huskProps.get("DistanceMeasurement"); }
-    public android.bluetooth.le.DistanceMeasurementManager getDistanceMeasurementManager() { return (android.bluetooth.le.DistanceMeasurementManager) huskProps.get("DistanceMeasurementManager"); }
-    public int getLeMaximumAdvertisingDataLength() { return (huskProps.get("LeMaximumAdvertisingDataLength") instanceof Integer ? (Integer) huskProps.get("LeMaximumAdvertisingDataLength") : 0); }
-    public int getLeState() { return (huskProps.get("LeState") instanceof Integer ? (Integer) huskProps.get("LeState") : 0); }
-    public int getMaxConnectedAudioDevices() { return (huskProps.get("MaxConnectedAudioDevices") instanceof Integer ? (Integer) huskProps.get("MaxConnectedAudioDevices") : 0); }
-    public java.util.List getMostRecentlyConnectedDevices() { return (huskProps.get("MostRecentlyConnectedDevices") != null ? (java.util.List) huskProps.get("MostRecentlyConnectedDevices") : new java.util.ArrayList()); }
-    public java.lang.String getName() { return huskProps.get("Name") instanceof String ? (String) huskProps.get("Name") : android.os.Build.MODEL; }
-    public int getNameLengthForAdvertise() { return (huskProps.get("NameLengthForAdvertise") instanceof Integer ? (Integer) huskProps.get("NameLengthForAdvertise") : 0); }
-    public int getOffloadedTransportDiscoveryDataScanSupported() { return (huskProps.get("OffloadedTransportDiscoveryDataScanSupported") instanceof Integer ? (Integer) huskProps.get("OffloadedTransportDiscoveryDataScanSupported") : 0); }
-    public android.bluetooth.le.PeriodicAdvertisingManager getPeriodicAdvertisingManager() { return (android.bluetooth.le.PeriodicAdvertisingManager) huskProps.get("PeriodicAdvertisingManager"); }
+    public java.lang.String getAddress() { return (java.lang.String) appleDroidProps.get("Address"); }
+    public android.content.AttributionSource getAttributionSource() { return (android.content.AttributionSource) appleDroidProps.get("AttributionSource"); }
+    public android.bluetooth.IBluetoothAdvertise getBluetoothAdvertise() { return (android.bluetooth.IBluetoothAdvertise) appleDroidProps.get("BluetoothAdvertise"); }
+    public android.bluetooth.IBluetoothGatt getBluetoothGatt() { return (android.bluetooth.IBluetoothGatt) appleDroidProps.get("BluetoothGatt"); }
+    public int getBluetoothHciSnoopLoggingMode() { return (appleDroidProps.get("BluetoothHciSnoopLoggingMode") instanceof Integer ? (Integer) appleDroidProps.get("BluetoothHciSnoopLoggingMode") : 0); }
+    public android.bluetooth.le.BluetoothLeAdvertiser getBluetoothLeAdvertiser() { return (android.bluetooth.le.BluetoothLeAdvertiser) appleDroidProps.get("BluetoothLeAdvertiser"); }
+    public android.bluetooth.le.BluetoothLeScanner getBluetoothLeScanner() { return (android.bluetooth.le.BluetoothLeScanner) appleDroidProps.get("BluetoothLeScanner"); }
+    public android.bluetooth.IBluetoothManager getBluetoothManager() { return (android.bluetooth.IBluetoothManager) appleDroidProps.get("BluetoothManager"); }
+    public android.bluetooth.IBluetoothScan getBluetoothScan() { return (android.bluetooth.IBluetoothScan) appleDroidProps.get("BluetoothScan"); }
+    public java.util.Set getBondedDevices() { return (appleDroidProps.get("BondedDevices") != null ? (java.util.Set) appleDroidProps.get("BondedDevices") : new java.util.HashSet()); }
+    public int getConnectionState() { return (appleDroidProps.get("ConnectionState") instanceof Integer ? (Integer) appleDroidProps.get("ConnectionState") : 0); }
+    public java.time.Duration getDiscoverableTimeout() { return (java.time.Duration) appleDroidProps.get("DiscoverableTimeout"); }
+    public long getDiscoveryEndMillis() { return (appleDroidProps.get("DiscoveryEndMillis") instanceof Long ? (Long) appleDroidProps.get("DiscoveryEndMillis") : 0L); }
+    public android.bluetooth.IDistanceMeasurement getDistanceMeasurement() { return (android.bluetooth.IDistanceMeasurement) appleDroidProps.get("DistanceMeasurement"); }
+    public android.bluetooth.le.DistanceMeasurementManager getDistanceMeasurementManager() { return (android.bluetooth.le.DistanceMeasurementManager) appleDroidProps.get("DistanceMeasurementManager"); }
+    public int getLeMaximumAdvertisingDataLength() { return (appleDroidProps.get("LeMaximumAdvertisingDataLength") instanceof Integer ? (Integer) appleDroidProps.get("LeMaximumAdvertisingDataLength") : 0); }
+    public int getLeState() { return (appleDroidProps.get("LeState") instanceof Integer ? (Integer) appleDroidProps.get("LeState") : 0); }
+    public int getMaxConnectedAudioDevices() { return (appleDroidProps.get("MaxConnectedAudioDevices") instanceof Integer ? (Integer) appleDroidProps.get("MaxConnectedAudioDevices") : 0); }
+    public java.util.List getMostRecentlyConnectedDevices() { return (appleDroidProps.get("MostRecentlyConnectedDevices") != null ? (java.util.List) appleDroidProps.get("MostRecentlyConnectedDevices") : new java.util.ArrayList()); }
+    public java.lang.String getName() { return appleDroidProps.get("Name") instanceof String ? (String) appleDroidProps.get("Name") : android.os.Build.MODEL; }
+    public int getNameLengthForAdvertise() { return (appleDroidProps.get("NameLengthForAdvertise") instanceof Integer ? (Integer) appleDroidProps.get("NameLengthForAdvertise") : 0); }
+    public int getOffloadedTransportDiscoveryDataScanSupported() { return (appleDroidProps.get("OffloadedTransportDiscoveryDataScanSupported") instanceof Integer ? (Integer) appleDroidProps.get("OffloadedTransportDiscoveryDataScanSupported") : 0); }
+    public android.bluetooth.le.PeriodicAdvertisingManager getPeriodicAdvertisingManager() { return (android.bluetooth.le.PeriodicAdvertisingManager) appleDroidProps.get("PeriodicAdvertisingManager"); }
     public android.os.Bundle getPreferredAudioProfiles(android.bluetooth.BluetoothDevice p0) { return null; }
     public int getProfileConnectionState(int p0) { return 0; }
     public boolean getProfileProxy(android.content.Context p0, android.bluetooth.BluetoothProfile.ServiceListener p1, int p2) { return false; }
     public android.bluetooth.BluetoothDevice getRemoteDevice(java.lang.String p0) { return null; }
     public android.bluetooth.BluetoothDevice getRemoteDevice(byte[] p0) { return null; }
     public android.bluetooth.BluetoothDevice getRemoteLeDevice(java.lang.String p0, int p1) { return null; }
-    public int getScanMode() { return (huskProps.get("ScanMode") instanceof Integer ? (Integer) huskProps.get("ScanMode") : 0); }
-    public int getState() { return (huskProps.get("State") instanceof Integer ? (Integer) huskProps.get("State") : 10); }   /* STATE_OFF */
-    public java.util.List getSupportedProfiles() { return (huskProps.get("SupportedProfiles") != null ? (java.util.List) huskProps.get("SupportedProfiles") : new java.util.ArrayList()); }
-    public android.os.ParcelUuid[] getUuids() { return (android.os.ParcelUuid[]) huskProps.get("Uuids"); }
-    public java.util.List getUuidsList() { return (huskProps.get("UuidsList") != null ? (java.util.List) huskProps.get("UuidsList") : new java.util.ArrayList()); }
-    public boolean isAutoOnEnabled() { return (huskProps.get("AutoOnEnabled") instanceof Boolean ? (Boolean) huskProps.get("AutoOnEnabled") : false); }
-    public boolean isAutoOnSupported() { return (huskProps.get("AutoOnSupported") instanceof Boolean ? (Boolean) huskProps.get("AutoOnSupported") : false); }
-    public boolean isBleScanAlwaysAvailable() { return (huskProps.get("BleScanAlwaysAvailable") instanceof Boolean ? (Boolean) huskProps.get("BleScanAlwaysAvailable") : false); }
-    public boolean isDiscovering() { return (huskProps.get("Discovering") instanceof Boolean ? (Boolean) huskProps.get("Discovering") : false); }
-    public int isDistanceMeasurementSupported() { return (huskProps.get("DistanceMeasurementSupported") instanceof Integer ? (Integer) huskProps.get("DistanceMeasurementSupported") : 0); }
-    public boolean isEnabled() { return (huskProps.get("Enabled") instanceof Boolean ? (Boolean) huskProps.get("Enabled") : false); }
-    public boolean isHardwareTrackingFiltersAvailable() { return (huskProps.get("HardwareTrackingFiltersAvailable") instanceof Boolean ? (Boolean) huskProps.get("HardwareTrackingFiltersAvailable") : false); }
-    public boolean isLe2MPhySupported() { return (huskProps.get("Le2MPhySupported") instanceof Boolean ? (Boolean) huskProps.get("Le2MPhySupported") : false); }
-    public int isLeAudioBroadcastAssistantSupported() { return (huskProps.get("LeAudioBroadcastAssistantSupported") instanceof Integer ? (Integer) huskProps.get("LeAudioBroadcastAssistantSupported") : 0); }
-    public int isLeAudioBroadcastSourceSupported() { return (huskProps.get("LeAudioBroadcastSourceSupported") instanceof Integer ? (Integer) huskProps.get("LeAudioBroadcastSourceSupported") : 0); }
-    public int isLeAudioSupported() { return (huskProps.get("LeAudioSupported") instanceof Integer ? (Integer) huskProps.get("LeAudioSupported") : 0); }
-    public boolean isLeCocSocketOffloadSupported() { return (huskProps.get("LeCocSocketOffloadSupported") instanceof Boolean ? (Boolean) huskProps.get("LeCocSocketOffloadSupported") : false); }
-    public boolean isLeCodedPhySupported() { return (huskProps.get("LeCodedPhySupported") instanceof Boolean ? (Boolean) huskProps.get("LeCodedPhySupported") : false); }
-    public boolean isLeEnabled() { return (huskProps.get("LeEnabled") instanceof Boolean ? (Boolean) huskProps.get("LeEnabled") : false); }
-    public boolean isLeExtendedAdvertisingSupported() { return (huskProps.get("LeExtendedAdvertisingSupported") instanceof Boolean ? (Boolean) huskProps.get("LeExtendedAdvertisingSupported") : false); }
-    public boolean isLePeriodicAdvertisingSupported() { return (huskProps.get("LePeriodicAdvertisingSupported") instanceof Boolean ? (Boolean) huskProps.get("LePeriodicAdvertisingSupported") : false); }
-    public boolean isMultipleAdvertisementSupported() { return (huskProps.get("MultipleAdvertisementSupported") instanceof Boolean ? (Boolean) huskProps.get("MultipleAdvertisementSupported") : false); }
-    public boolean isOffloadedFilteringSupported() { return (huskProps.get("OffloadedFilteringSupported") instanceof Boolean ? (Boolean) huskProps.get("OffloadedFilteringSupported") : false); }
-    public boolean isOffloadedScanBatchingSupported() { return (huskProps.get("OffloadedScanBatchingSupported") instanceof Boolean ? (Boolean) huskProps.get("OffloadedScanBatchingSupported") : false); }
-    public boolean isRfcommSocketOffloadSupported() { return (huskProps.get("RfcommSocketOffloadSupported") instanceof Boolean ? (Boolean) huskProps.get("RfcommSocketOffloadSupported") : false); }
+    public int getScanMode() { return (appleDroidProps.get("ScanMode") instanceof Integer ? (Integer) appleDroidProps.get("ScanMode") : 0); }
+    public int getState() { return (appleDroidProps.get("State") instanceof Integer ? (Integer) appleDroidProps.get("State") : 10); }   /* STATE_OFF */
+    public java.util.List getSupportedProfiles() { return (appleDroidProps.get("SupportedProfiles") != null ? (java.util.List) appleDroidProps.get("SupportedProfiles") : new java.util.ArrayList()); }
+    public android.os.ParcelUuid[] getUuids() { return (android.os.ParcelUuid[]) appleDroidProps.get("Uuids"); }
+    public java.util.List getUuidsList() { return (appleDroidProps.get("UuidsList") != null ? (java.util.List) appleDroidProps.get("UuidsList") : new java.util.ArrayList()); }
+    public boolean isAutoOnEnabled() { return (appleDroidProps.get("AutoOnEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("AutoOnEnabled") : false); }
+    public boolean isAutoOnSupported() { return (appleDroidProps.get("AutoOnSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("AutoOnSupported") : false); }
+    public boolean isBleScanAlwaysAvailable() { return (appleDroidProps.get("BleScanAlwaysAvailable") instanceof Boolean ? (Boolean) appleDroidProps.get("BleScanAlwaysAvailable") : false); }
+    public boolean isDiscovering() { return (appleDroidProps.get("Discovering") instanceof Boolean ? (Boolean) appleDroidProps.get("Discovering") : false); }
+    public int isDistanceMeasurementSupported() { return (appleDroidProps.get("DistanceMeasurementSupported") instanceof Integer ? (Integer) appleDroidProps.get("DistanceMeasurementSupported") : 0); }
+    public boolean isEnabled() { return (appleDroidProps.get("Enabled") instanceof Boolean ? (Boolean) appleDroidProps.get("Enabled") : false); }
+    public boolean isHardwareTrackingFiltersAvailable() { return (appleDroidProps.get("HardwareTrackingFiltersAvailable") instanceof Boolean ? (Boolean) appleDroidProps.get("HardwareTrackingFiltersAvailable") : false); }
+    public boolean isLe2MPhySupported() { return (appleDroidProps.get("Le2MPhySupported") instanceof Boolean ? (Boolean) appleDroidProps.get("Le2MPhySupported") : false); }
+    public int isLeAudioBroadcastAssistantSupported() { return (appleDroidProps.get("LeAudioBroadcastAssistantSupported") instanceof Integer ? (Integer) appleDroidProps.get("LeAudioBroadcastAssistantSupported") : 0); }
+    public int isLeAudioBroadcastSourceSupported() { return (appleDroidProps.get("LeAudioBroadcastSourceSupported") instanceof Integer ? (Integer) appleDroidProps.get("LeAudioBroadcastSourceSupported") : 0); }
+    public int isLeAudioSupported() { return (appleDroidProps.get("LeAudioSupported") instanceof Integer ? (Integer) appleDroidProps.get("LeAudioSupported") : 0); }
+    public boolean isLeCocSocketOffloadSupported() { return (appleDroidProps.get("LeCocSocketOffloadSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("LeCocSocketOffloadSupported") : false); }
+    public boolean isLeCodedPhySupported() { return (appleDroidProps.get("LeCodedPhySupported") instanceof Boolean ? (Boolean) appleDroidProps.get("LeCodedPhySupported") : false); }
+    public boolean isLeEnabled() { return (appleDroidProps.get("LeEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("LeEnabled") : false); }
+    public boolean isLeExtendedAdvertisingSupported() { return (appleDroidProps.get("LeExtendedAdvertisingSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("LeExtendedAdvertisingSupported") : false); }
+    public boolean isLePeriodicAdvertisingSupported() { return (appleDroidProps.get("LePeriodicAdvertisingSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("LePeriodicAdvertisingSupported") : false); }
+    public boolean isMultipleAdvertisementSupported() { return (appleDroidProps.get("MultipleAdvertisementSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("MultipleAdvertisementSupported") : false); }
+    public boolean isOffloadedFilteringSupported() { return (appleDroidProps.get("OffloadedFilteringSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("OffloadedFilteringSupported") : false); }
+    public boolean isOffloadedScanBatchingSupported() { return (appleDroidProps.get("OffloadedScanBatchingSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("OffloadedScanBatchingSupported") : false); }
+    public boolean isRfcommSocketOffloadSupported() { return (appleDroidProps.get("RfcommSocketOffloadSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("RfcommSocketOffloadSupported") : false); }
     public android.bluetooth.BluetoothServerSocket listenUsingEncryptedRfcommWithServiceRecord(java.lang.String p0, java.util.UUID p1) { return null; }
     public android.bluetooth.BluetoothServerSocket listenUsingInsecureL2capChannel() { return null; }
     public android.bluetooth.BluetoothServerSocket listenUsingInsecureL2capOn(int p0) { return null; }
@@ -162,7 +162,7 @@ public final class BluetoothAdapter {
     public android.bluetooth.BluetoothSocket retrieveConnectedRfcommSocket(java.util.UUID p0) { return null; }
     public void sendBluetoothHciVendorSpecificCommand(int p0, byte[] p1) {}
     public boolean setActiveDevice(android.bluetooth.BluetoothDevice p0, int p1) { return false; }
-    public void setAutoOnEnabled(boolean p0) { huskProps.put("AutoOnEnabled", Boolean.valueOf(p0)); }
+    public void setAutoOnEnabled(boolean p0) { appleDroidProps.put("AutoOnEnabled", Boolean.valueOf(p0)); }
     public int setBluetoothHciSnoopLoggingMode(int p0) { return 0; }
     public int setDiscoverableTimeout(java.time.Duration p0) { return 0; }
     public boolean setName(java.lang.String p0) { return false; }
@@ -180,7 +180,7 @@ public final class BluetoothAdapter {
     public int unregisterPreferredAudioProfilesChangedCallback(android.bluetooth.BluetoothAdapter.PreferredAudioProfilesChangedCallback p0) { return 0; }
     protected BluetoothAdapter() {}
     public static abstract class BluetoothConnectionCallback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public BluetoothConnectionCallback() {}
         public static java.lang.String disconnectReasonToString(int p0) { return null; }
         public void onDeviceConnected(android.bluetooth.BluetoothDevice p0) {}

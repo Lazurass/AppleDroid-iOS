@@ -3,17 +3,17 @@ package android.health.connect.datatypes;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class HeartRateVariabilityRmssdRecord extends android.health.connect.datatypes.InstantRecord {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public double getHeartRateVariabilityMillis() { return (huskProps.get("HeartRateVariabilityMillis") instanceof Double ? (Double) huskProps.get("HeartRateVariabilityMillis") : 0d); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public double getHeartRateVariabilityMillis() { return (appleDroidProps.get("HeartRateVariabilityMillis") instanceof Double ? (Double) appleDroidProps.get("HeartRateVariabilityMillis") : 0d); }
     public android.health.connect.internal.datatypes.HeartRateVariabilityRmssdRecordInternal toRecordInternal() { return null; }
     protected HeartRateVariabilityRmssdRecord() { super(); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.health.connect.datatypes.Metadata p0, java.time.Instant p1, double p2) {}
-        public android.health.connect.datatypes.HeartRateVariabilityRmssdRecord build() { android.health.connect.datatypes.HeartRateVariabilityRmssdRecord x = new android.health.connect.datatypes.HeartRateVariabilityRmssdRecord(); x.huskProps.putAll(huskProps); return x; }
+        public android.health.connect.datatypes.HeartRateVariabilityRmssdRecord build() { android.health.connect.datatypes.HeartRateVariabilityRmssdRecord x = new android.health.connect.datatypes.HeartRateVariabilityRmssdRecord(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.health.connect.datatypes.HeartRateVariabilityRmssdRecord buildWithoutValidation() { return null; }
         public android.health.connect.datatypes.HeartRateVariabilityRmssdRecord.Builder clearZoneOffset() { return this; }
-        public android.health.connect.datatypes.HeartRateVariabilityRmssdRecord.Builder setZoneOffset(java.time.ZoneOffset p0) { huskProps.put("ZoneOffset", p0); return this; }
+        public android.health.connect.datatypes.HeartRateVariabilityRmssdRecord.Builder setZoneOffset(java.time.ZoneOffset p0) { appleDroidProps.put("ZoneOffset", p0); return this; }
         Builder() { this((android.health.connect.datatypes.Metadata) null, (java.time.Instant) null, (double) 0d); }
     }
 }

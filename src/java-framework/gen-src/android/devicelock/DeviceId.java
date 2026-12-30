@@ -3,11 +3,11 @@ package android.devicelock;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class DeviceId {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int DEVICE_ID_TYPE_IMEI = 0;
     public static final int DEVICE_ID_TYPE_MEID = 1;
     public static final int DEVICE_ID_TYPE_SERIAL_NUMBER = 2;
-    public java.lang.String getId() { return (java.lang.String) huskProps.get("Id"); }
-    public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
+    public java.lang.String getId() { return (java.lang.String) appleDroidProps.get("Id"); }
+    public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
     protected DeviceId() {}
 }

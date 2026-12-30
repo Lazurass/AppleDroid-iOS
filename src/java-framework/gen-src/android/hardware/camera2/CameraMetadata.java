@@ -3,7 +3,7 @@ package android.hardware.camera2;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class CameraMetadata {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int AUTOMOTIVE_LENS_FACING_EXTERIOR_FRONT = 1;
     public static final int AUTOMOTIVE_LENS_FACING_EXTERIOR_LEFT = 3;
     public static final int AUTOMOTIVE_LENS_FACING_EXTERIOR_OTHER = 0;
@@ -322,9 +322,9 @@ public abstract class CameraMetadata {
     public static int TONEMAP_PRESET_CURVE_SRGB;
     protected CameraMetadata() {}
     protected abstract java.lang.Class getKeyClass();
-    public java.util.List getKeys() { return (huskProps.get("Keys") != null ? (java.util.List) huskProps.get("Keys") : new java.util.ArrayList()); }
-    public android.hardware.camera2.impl.CameraMetadataNative getNativeMetadata() { return (android.hardware.camera2.impl.CameraMetadataNative) huskProps.get("NativeMetadata"); }
-    public long getNativeMetadataPtr() { return (huskProps.get("NativeMetadataPtr") instanceof Long ? (Long) huskProps.get("NativeMetadataPtr") : 0L); }
+    public java.util.List getKeys() { return (appleDroidProps.get("Keys") != null ? (java.util.List) appleDroidProps.get("Keys") : new java.util.ArrayList()); }
+    public android.hardware.camera2.impl.CameraMetadataNative getNativeMetadata() { return (android.hardware.camera2.impl.CameraMetadataNative) appleDroidProps.get("NativeMetadata"); }
+    public long getNativeMetadataPtr() { return (appleDroidProps.get("NativeMetadataPtr") instanceof Long ? (Long) appleDroidProps.get("NativeMetadataPtr") : 0L); }
     protected abstract java.lang.Object getProtected(java.lang.Object p0);
-    protected void setNativeInstance(android.hardware.camera2.impl.CameraMetadataNative p0) { huskProps.put("NativeInstance", p0); }
+    protected void setNativeInstance(android.hardware.camera2.impl.CameraMetadataNative p0) { appleDroidProps.put("NativeInstance", p0); }
 }

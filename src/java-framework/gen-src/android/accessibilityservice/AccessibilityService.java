@@ -3,7 +3,7 @@ package android.accessibilityservice;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class AccessibilityService extends android.app.Service {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int ACCESSIBILITY_TAKE_SCREENSHOT_REQUEST_INTERVAL_TIMES_MS = 333;
     public static final int ERROR_TAKE_SCREENSHOT_INTERNAL_ERROR = 1;
     public static final int ERROR_TAKE_SCREENSHOT_INTERVAL_TIME_SHORT = 3;
@@ -108,23 +108,23 @@ public abstract class AccessibilityService extends android.app.Service {
     public void disableSelf() {}
     public boolean dispatchGesture(android.accessibilityservice.GestureDescription p0, android.accessibilityservice.AccessibilityService.GestureResultCallback p1, android.os.Handler p2) { return false; }
     public android.view.accessibility.AccessibilityNodeInfo findFocus(int p0) { return null; }
-    public android.accessibilityservice.AccessibilityButtonController getAccessibilityButtonController() { return (android.accessibilityservice.AccessibilityButtonController) huskProps.get("AccessibilityButtonController"); }
+    public android.accessibilityservice.AccessibilityButtonController getAccessibilityButtonController() { return (android.accessibilityservice.AccessibilityButtonController) appleDroidProps.get("AccessibilityButtonController"); }
     public android.accessibilityservice.AccessibilityButtonController getAccessibilityButtonController(int p0) { return null; }
-    public android.accessibilityservice.BrailleDisplayController getBrailleDisplayController() { return (android.accessibilityservice.BrailleDisplayController) huskProps.get("BrailleDisplayController"); }
-    public int getConnectionId() { return (huskProps.get("ConnectionId") instanceof Integer ? (Integer) huskProps.get("ConnectionId") : 0); }
-    public android.accessibilityservice.FingerprintGestureController getFingerprintGestureController() { return (android.accessibilityservice.FingerprintGestureController) huskProps.get("FingerprintGestureController"); }
-    public android.accessibilityservice.InputMethod getInputMethod() { return (android.accessibilityservice.InputMethod) huskProps.get("InputMethod"); }
-    public android.accessibilityservice.AccessibilityService.MagnificationController getMagnificationController() { return (android.accessibilityservice.AccessibilityService.MagnificationController) huskProps.get("MagnificationController"); }
+    public android.accessibilityservice.BrailleDisplayController getBrailleDisplayController() { return (android.accessibilityservice.BrailleDisplayController) appleDroidProps.get("BrailleDisplayController"); }
+    public int getConnectionId() { return (appleDroidProps.get("ConnectionId") instanceof Integer ? (Integer) appleDroidProps.get("ConnectionId") : 0); }
+    public android.accessibilityservice.FingerprintGestureController getFingerprintGestureController() { return (android.accessibilityservice.FingerprintGestureController) appleDroidProps.get("FingerprintGestureController"); }
+    public android.accessibilityservice.InputMethod getInputMethod() { return (android.accessibilityservice.InputMethod) appleDroidProps.get("InputMethod"); }
+    public android.accessibilityservice.AccessibilityService.MagnificationController getMagnificationController() { return (android.accessibilityservice.AccessibilityService.MagnificationController) appleDroidProps.get("MagnificationController"); }
     public android.accessibilityservice.AccessibilityService.MagnificationController getMagnificationController(int p0) { return null; }
-    public android.view.accessibility.AccessibilityNodeInfo getRootInActiveWindow() { return (android.view.accessibility.AccessibilityNodeInfo) huskProps.get("RootInActiveWindow"); }
+    public android.view.accessibility.AccessibilityNodeInfo getRootInActiveWindow() { return (android.view.accessibility.AccessibilityNodeInfo) appleDroidProps.get("RootInActiveWindow"); }
     public android.view.accessibility.AccessibilityNodeInfo getRootInActiveWindow(int p0) { return null; }
-    public android.accessibilityservice.AccessibilityServiceInfo getServiceInfo() { return (android.accessibilityservice.AccessibilityServiceInfo) huskProps.get("ServiceInfo"); }
-    public android.accessibilityservice.AccessibilityService.SoftKeyboardController getSoftKeyboardController() { return (android.accessibilityservice.AccessibilityService.SoftKeyboardController) huskProps.get("SoftKeyboardController"); }
-    public java.util.List getSystemActions() { return (huskProps.get("SystemActions") != null ? (java.util.List) huskProps.get("SystemActions") : new java.util.ArrayList()); }
+    public android.accessibilityservice.AccessibilityServiceInfo getServiceInfo() { return (android.accessibilityservice.AccessibilityServiceInfo) appleDroidProps.get("ServiceInfo"); }
+    public android.accessibilityservice.AccessibilityService.SoftKeyboardController getSoftKeyboardController() { return (android.accessibilityservice.AccessibilityService.SoftKeyboardController) appleDroidProps.get("SoftKeyboardController"); }
+    public java.util.List getSystemActions() { return (appleDroidProps.get("SystemActions") != null ? (java.util.List) appleDroidProps.get("SystemActions") : new java.util.ArrayList()); }
     public android.accessibilityservice.TouchInteractionController getTouchInteractionController(int p0) { return null; }
-    public java.util.List getWindows() { return (huskProps.get("Windows") != null ? (java.util.List) huskProps.get("Windows") : new java.util.ArrayList()); }
-    public android.util.SparseArray getWindowsOnAllDisplays() { return (android.util.SparseArray) huskProps.get("WindowsOnAllDisplays"); }
-    public boolean isCacheEnabled() { return (huskProps.get("CacheEnabled") instanceof Boolean ? (Boolean) huskProps.get("CacheEnabled") : false); }
+    public java.util.List getWindows() { return (appleDroidProps.get("Windows") != null ? (java.util.List) appleDroidProps.get("Windows") : new java.util.ArrayList()); }
+    public android.util.SparseArray getWindowsOnAllDisplays() { return (android.util.SparseArray) appleDroidProps.get("WindowsOnAllDisplays"); }
+    public boolean isCacheEnabled() { return (appleDroidProps.get("CacheEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("CacheEnabled") : false); }
     public boolean isNodeInCache(android.view.accessibility.AccessibilityNodeInfo p0) { return false; }
     public abstract void onAccessibilityEvent(android.view.accessibility.AccessibilityEvent p0);
     public android.os.IBinder onBind(android.content.Intent p0) { return null; }
@@ -138,10 +138,10 @@ public abstract class AccessibilityService extends android.app.Service {
     public void onSystemActionsChanged() {}
     public boolean performGlobalAction(int p0) { return false; }
     public void setAccessibilityFocusAppearance(int p0, int p1) {}
-    public void setAnimationScale(float p0) { huskProps.put("AnimationScale", Float.valueOf(p0)); }
+    public void setAnimationScale(float p0) { appleDroidProps.put("AnimationScale", Float.valueOf(p0)); }
     public boolean setCacheEnabled(boolean p0) { return false; }
     public void setGestureDetectionPassthroughRegion(int p0, android.graphics.Region p1) {}
-    public void setServiceInfo(android.accessibilityservice.AccessibilityServiceInfo p0) { huskProps.put("ServiceInfo", p0); }
+    public void setServiceInfo(android.accessibilityservice.AccessibilityServiceInfo p0) { appleDroidProps.put("ServiceInfo", p0); }
     public void setTouchExplorationPassthroughRegion(int p0, android.graphics.Region p1) {}
     public void takeScreenshot(int p0, java.util.concurrent.Executor p1, android.accessibilityservice.AccessibilityService.TakeScreenshotCallback p2) {}
     public void takeScreenshotOfWindow(int p0, java.util.concurrent.Executor p1, android.accessibilityservice.AccessibilityService.TakeScreenshotCallback p2) {}
@@ -164,13 +164,13 @@ public abstract class AccessibilityService extends android.app.Service {
         void onTouchStateChanged(int p0, int p1);
     }
     public static abstract class GestureResultCallback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public GestureResultCallback() {}
         public void onCancelled(android.accessibilityservice.GestureDescription p0) {}
         public void onCompleted(android.accessibilityservice.GestureDescription p0) {}
     }
     public static abstract class IAccessibilityServiceClientWrapper extends android.accessibilityservice.IAccessibilityServiceClient.Stub {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public IAccessibilityServiceClientWrapper(android.content.Context p0, android.os.Looper p1, android.accessibilityservice.AccessibilityService.Callbacks p2) { super(); }
         public IAccessibilityServiceClientWrapper(android.content.Context p0, java.util.concurrent.Executor p1, android.accessibilityservice.AccessibilityService.Callbacks p2) { super(); }
         public void bindInput() {}
@@ -194,15 +194,15 @@ public abstract class AccessibilityService extends android.app.Service {
         IAccessibilityServiceClientWrapper() { this((android.content.Context) null, (android.os.Looper) null, (android.accessibilityservice.AccessibilityService.Callbacks) null); }
     }
     public static final class MagnificationController {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public void addListener(android.accessibilityservice.AccessibilityService.MagnificationController.OnMagnificationChangedListener p0) {}
         public void addListener(android.accessibilityservice.AccessibilityService.MagnificationController.OnMagnificationChangedListener p0, android.os.Handler p1) {}
-        public float getCenterX() { return (huskProps.get("CenterX") instanceof Float ? (Float) huskProps.get("CenterX") : 0f); }
-        public float getCenterY() { return (huskProps.get("CenterY") instanceof Float ? (Float) huskProps.get("CenterY") : 0f); }
-        public android.graphics.Region getCurrentMagnificationRegion() { return (android.graphics.Region) huskProps.get("CurrentMagnificationRegion"); }
-        public android.accessibilityservice.MagnificationConfig getMagnificationConfig() { return (android.accessibilityservice.MagnificationConfig) huskProps.get("MagnificationConfig"); }
-        public android.graphics.Region getMagnificationRegion() { return (android.graphics.Region) huskProps.get("MagnificationRegion"); }
-        public float getScale() { return (huskProps.get("Scale") instanceof Float ? (Float) huskProps.get("Scale") : 0f); }
+        public float getCenterX() { return (appleDroidProps.get("CenterX") instanceof Float ? (Float) appleDroidProps.get("CenterX") : 0f); }
+        public float getCenterY() { return (appleDroidProps.get("CenterY") instanceof Float ? (Float) appleDroidProps.get("CenterY") : 0f); }
+        public android.graphics.Region getCurrentMagnificationRegion() { return (android.graphics.Region) appleDroidProps.get("CurrentMagnificationRegion"); }
+        public android.accessibilityservice.MagnificationConfig getMagnificationConfig() { return (android.accessibilityservice.MagnificationConfig) appleDroidProps.get("MagnificationConfig"); }
+        public android.graphics.Region getMagnificationRegion() { return (android.graphics.Region) appleDroidProps.get("MagnificationRegion"); }
+        public float getScale() { return (appleDroidProps.get("Scale") instanceof Float ? (Float) appleDroidProps.get("Scale") : 0f); }
         public boolean removeListener(android.accessibilityservice.AccessibilityService.MagnificationController.OnMagnificationChangedListener p0) { return false; }
         public boolean reset(boolean p0) { return false; }
         public boolean resetCurrentMagnification(boolean p0) { return false; }
@@ -216,21 +216,21 @@ public abstract class AccessibilityService extends android.app.Service {
         }
     }
     public static final class ScreenshotResult {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public ScreenshotResult(android.hardware.HardwareBuffer p0, android.graphics.ColorSpace p1, long p2) {}
-        public android.graphics.ColorSpace getColorSpace() { return (android.graphics.ColorSpace) huskProps.get("ColorSpace"); }
-        public android.hardware.HardwareBuffer getHardwareBuffer() { return (android.hardware.HardwareBuffer) huskProps.get("HardwareBuffer"); }
-        public long getTimestamp() { return (huskProps.get("Timestamp") instanceof Long ? (Long) huskProps.get("Timestamp") : 0L); }
+        public android.graphics.ColorSpace getColorSpace() { return (android.graphics.ColorSpace) appleDroidProps.get("ColorSpace"); }
+        public android.hardware.HardwareBuffer getHardwareBuffer() { return (android.hardware.HardwareBuffer) appleDroidProps.get("HardwareBuffer"); }
+        public long getTimestamp() { return (appleDroidProps.get("Timestamp") instanceof Long ? (Long) appleDroidProps.get("Timestamp") : 0L); }
         ScreenshotResult() { this((android.hardware.HardwareBuffer) null, (android.graphics.ColorSpace) null, (long) 0L); }
     }
     public static final class SoftKeyboardController {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int ENABLE_IME_FAIL_BY_ADMIN = 1;
         public static final int ENABLE_IME_FAIL_UNKNOWN = 2;
         public static int ENABLE_IME_SUCCESS;
         public void addOnShowModeChangedListener(android.accessibilityservice.AccessibilityService.SoftKeyboardController.OnShowModeChangedListener p0) {}
         public void addOnShowModeChangedListener(android.accessibilityservice.AccessibilityService.SoftKeyboardController.OnShowModeChangedListener p0, android.os.Handler p1) {}
-        public int getShowMode() { return (huskProps.get("ShowMode") instanceof Integer ? (Integer) huskProps.get("ShowMode") : 0); }
+        public int getShowMode() { return (appleDroidProps.get("ShowMode") instanceof Integer ? (Integer) appleDroidProps.get("ShowMode") : 0); }
         public boolean removeOnShowModeChangedListener(android.accessibilityservice.AccessibilityService.SoftKeyboardController.OnShowModeChangedListener p0) { return false; }
         public int setInputMethodEnabled(java.lang.String p0, boolean p1) { return 0; }
         public boolean setShowMode(int p0) { return false; }

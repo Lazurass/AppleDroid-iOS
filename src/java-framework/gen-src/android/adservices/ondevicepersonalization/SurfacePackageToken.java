@@ -3,8 +3,8 @@ package android.adservices.ondevicepersonalization;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class SurfacePackageToken {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public SurfacePackageToken(java.lang.String p0) {}
-    public java.lang.String getTokenString() { return (java.lang.String) huskProps.get("TokenString"); }
+    public java.lang.String getTokenString() { return (java.lang.String) appleDroidProps.get("TokenString"); }
     SurfacePackageToken() { this((java.lang.String) null); }
 }

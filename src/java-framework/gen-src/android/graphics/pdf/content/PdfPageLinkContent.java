@@ -3,12 +3,12 @@ package android.graphics.pdf.content;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PdfPageLinkContent implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(PdfPageLinkContent.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(PdfPageLinkContent.class);
     public PdfPageLinkContent(java.util.List p0, android.net.Uri p1) {}
     public int describeContents() { return 0; }
-    public java.util.List getBounds() { return (huskProps.get("Bounds") != null ? (java.util.List) huskProps.get("Bounds") : new java.util.ArrayList()); }
-    public android.net.Uri getUri() { return (android.net.Uri) huskProps.get("Uri"); }
+    public java.util.List getBounds() { return (appleDroidProps.get("Bounds") != null ? (java.util.List) appleDroidProps.get("Bounds") : new java.util.ArrayList()); }
+    public android.net.Uri getUri() { return (android.net.Uri) appleDroidProps.get("Uri"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     PdfPageLinkContent() { this((java.util.List) null, (android.net.Uri) null); }
 }

@@ -3,11 +3,11 @@ package android.bluetooth;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class BluetoothServerSocket implements java.io.Closeable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public android.bluetooth.BluetoothSocket accept() { return null; }
     public android.bluetooth.BluetoothSocket accept(int p0) { return null; }
     public void close() {}
-    public int getChannel() { return (huskProps.get("Channel") instanceof Integer ? (Integer) huskProps.get("Channel") : 0); }
-    public int getPsm() { return (huskProps.get("Psm") instanceof Integer ? (Integer) huskProps.get("Psm") : 0); }
+    public int getChannel() { return (appleDroidProps.get("Channel") instanceof Integer ? (Integer) appleDroidProps.get("Channel") : 0); }
+    public int getPsm() { return (appleDroidProps.get("Psm") instanceof Integer ? (Integer) appleDroidProps.get("Psm") : 0); }
     protected BluetoothServerSocket() {}
 }

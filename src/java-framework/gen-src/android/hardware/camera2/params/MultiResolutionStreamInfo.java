@@ -3,10 +3,10 @@ package android.hardware.camera2.params;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class MultiResolutionStreamInfo {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public MultiResolutionStreamInfo(int p0, int p1, java.lang.String p2) {}
-    public int getHeight() { return (huskProps.get("Height") instanceof Integer ? (Integer) huskProps.get("Height") : 0); }
-    public java.lang.String getPhysicalCameraId() { return (java.lang.String) huskProps.get("PhysicalCameraId"); }
-    public int getWidth() { return (huskProps.get("Width") instanceof Integer ? (Integer) huskProps.get("Width") : 0); }
+    public int getHeight() { return (appleDroidProps.get("Height") instanceof Integer ? (Integer) appleDroidProps.get("Height") : 0); }
+    public java.lang.String getPhysicalCameraId() { return (java.lang.String) appleDroidProps.get("PhysicalCameraId"); }
+    public int getWidth() { return (appleDroidProps.get("Width") instanceof Integer ? (Integer) appleDroidProps.get("Width") : 0); }
     MultiResolutionStreamInfo() { this((int) 0, (int) 0, (java.lang.String) null); }
 }

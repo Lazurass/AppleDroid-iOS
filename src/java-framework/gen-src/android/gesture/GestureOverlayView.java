@@ -3,7 +3,7 @@ package android.gesture;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class GestureOverlayView extends android.widget.FrameLayout {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int GESTURE_STROKE_TYPE_MULTIPLE = 1;
     public static final int GESTURE_STROKE_TYPE_SINGLE = 0;
     public static final int ORIENTATION_HORIZONTAL = 0;
@@ -20,24 +20,24 @@ public class GestureOverlayView extends android.widget.FrameLayout {
     public void clear(boolean p0) {}
     public boolean dispatchTouchEvent(android.view.MotionEvent p0) { return false; }
     public void draw(android.graphics.Canvas p0) {}
-    public java.util.ArrayList getCurrentStroke() { return (huskProps.get("CurrentStroke") != null ? (java.util.ArrayList) huskProps.get("CurrentStroke") : new java.util.ArrayList()); }
-    public long getFadeOffset() { return (huskProps.get("FadeOffset") instanceof Long ? (Long) huskProps.get("FadeOffset") : 0L); }
-    public android.gesture.Gesture getGesture() { return (android.gesture.Gesture) huskProps.get("Gesture"); }
-    public int getGestureColor() { return (huskProps.get("GestureColor") instanceof Integer ? (Integer) huskProps.get("GestureColor") : 0); }
-    public android.graphics.Paint getGesturePaint() { return (android.graphics.Paint) huskProps.get("GesturePaint"); }
-    public android.graphics.Path getGesturePath() { return (android.graphics.Path) huskProps.get("GesturePath"); }
+    public java.util.ArrayList getCurrentStroke() { return (appleDroidProps.get("CurrentStroke") != null ? (java.util.ArrayList) appleDroidProps.get("CurrentStroke") : new java.util.ArrayList()); }
+    public long getFadeOffset() { return (appleDroidProps.get("FadeOffset") instanceof Long ? (Long) appleDroidProps.get("FadeOffset") : 0L); }
+    public android.gesture.Gesture getGesture() { return (android.gesture.Gesture) appleDroidProps.get("Gesture"); }
+    public int getGestureColor() { return (appleDroidProps.get("GestureColor") instanceof Integer ? (Integer) appleDroidProps.get("GestureColor") : 0); }
+    public android.graphics.Paint getGesturePaint() { return (android.graphics.Paint) appleDroidProps.get("GesturePaint"); }
+    public android.graphics.Path getGesturePath() { return (android.graphics.Path) appleDroidProps.get("GesturePath"); }
     public android.graphics.Path getGesturePath(android.graphics.Path p0) { return null; }
-    public float getGestureStrokeAngleThreshold() { return (huskProps.get("GestureStrokeAngleThreshold") instanceof Float ? (Float) huskProps.get("GestureStrokeAngleThreshold") : 0f); }
-    public float getGestureStrokeLengthThreshold() { return (huskProps.get("GestureStrokeLengthThreshold") instanceof Float ? (Float) huskProps.get("GestureStrokeLengthThreshold") : 0f); }
-    public float getGestureStrokeSquarenessTreshold() { return (huskProps.get("GestureStrokeSquarenessTreshold") instanceof Float ? (Float) huskProps.get("GestureStrokeSquarenessTreshold") : 0f); }
-    public int getGestureStrokeType() { return (huskProps.get("GestureStrokeType") instanceof Integer ? (Integer) huskProps.get("GestureStrokeType") : 0); }
-    public float getGestureStrokeWidth() { return (huskProps.get("GestureStrokeWidth") instanceof Float ? (Float) huskProps.get("GestureStrokeWidth") : 0f); }
-    public int getOrientation() { return (huskProps.get("Orientation") instanceof Integer ? (Integer) huskProps.get("Orientation") : 0); }
-    public int getUncertainGestureColor() { return (huskProps.get("UncertainGestureColor") instanceof Integer ? (Integer) huskProps.get("UncertainGestureColor") : 0); }
-    public boolean isEventsInterceptionEnabled() { return (huskProps.get("EventsInterceptionEnabled") instanceof Boolean ? (Boolean) huskProps.get("EventsInterceptionEnabled") : false); }
-    public boolean isFadeEnabled() { return (huskProps.get("FadeEnabled") instanceof Boolean ? (Boolean) huskProps.get("FadeEnabled") : false); }
-    public boolean isGestureVisible() { return (huskProps.get("GestureVisible") instanceof Boolean ? (Boolean) huskProps.get("GestureVisible") : false); }
-    public boolean isGesturing() { return (huskProps.get("Gesturing") instanceof Boolean ? (Boolean) huskProps.get("Gesturing") : false); }
+    public float getGestureStrokeAngleThreshold() { return (appleDroidProps.get("GestureStrokeAngleThreshold") instanceof Float ? (Float) appleDroidProps.get("GestureStrokeAngleThreshold") : 0f); }
+    public float getGestureStrokeLengthThreshold() { return (appleDroidProps.get("GestureStrokeLengthThreshold") instanceof Float ? (Float) appleDroidProps.get("GestureStrokeLengthThreshold") : 0f); }
+    public float getGestureStrokeSquarenessTreshold() { return (appleDroidProps.get("GestureStrokeSquarenessTreshold") instanceof Float ? (Float) appleDroidProps.get("GestureStrokeSquarenessTreshold") : 0f); }
+    public int getGestureStrokeType() { return (appleDroidProps.get("GestureStrokeType") instanceof Integer ? (Integer) appleDroidProps.get("GestureStrokeType") : 0); }
+    public float getGestureStrokeWidth() { return (appleDroidProps.get("GestureStrokeWidth") instanceof Float ? (Float) appleDroidProps.get("GestureStrokeWidth") : 0f); }
+    public int getOrientation() { return (appleDroidProps.get("Orientation") instanceof Integer ? (Integer) appleDroidProps.get("Orientation") : 0); }
+    public int getUncertainGestureColor() { return (appleDroidProps.get("UncertainGestureColor") instanceof Integer ? (Integer) appleDroidProps.get("UncertainGestureColor") : 0); }
+    public boolean isEventsInterceptionEnabled() { return (appleDroidProps.get("EventsInterceptionEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("EventsInterceptionEnabled") : false); }
+    public boolean isFadeEnabled() { return (appleDroidProps.get("FadeEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("FadeEnabled") : false); }
+    public boolean isGestureVisible() { return (appleDroidProps.get("GestureVisible") instanceof Boolean ? (Boolean) appleDroidProps.get("GestureVisible") : false); }
+    public boolean isGesturing() { return (appleDroidProps.get("Gesturing") instanceof Boolean ? (Boolean) appleDroidProps.get("Gesturing") : false); }
     public void onDetachedFromWindow() {}
     public void removeAllOnGestureListeners() {}
     public void removeAllOnGesturePerformedListeners() {}
@@ -45,19 +45,19 @@ public class GestureOverlayView extends android.widget.FrameLayout {
     public void removeOnGestureListener(android.gesture.GestureOverlayView.OnGestureListener p0) {}
     public void removeOnGesturePerformedListener(android.gesture.GestureOverlayView.OnGesturePerformedListener p0) {}
     public void removeOnGesturingListener(android.gesture.GestureOverlayView.OnGesturingListener p0) {}
-    public void setEventsInterceptionEnabled(boolean p0) { huskProps.put("EventsInterceptionEnabled", Boolean.valueOf(p0)); }
-    public void setFadeEnabled(boolean p0) { huskProps.put("FadeEnabled", Boolean.valueOf(p0)); }
-    public void setFadeOffset(long p0) { huskProps.put("FadeOffset", Long.valueOf(p0)); }
-    public void setGesture(android.gesture.Gesture p0) { huskProps.put("Gesture", p0); }
-    public void setGestureColor(int p0) { huskProps.put("GestureColor", Integer.valueOf(p0)); }
-    public void setGestureStrokeAngleThreshold(float p0) { huskProps.put("GestureStrokeAngleThreshold", Float.valueOf(p0)); }
-    public void setGestureStrokeLengthThreshold(float p0) { huskProps.put("GestureStrokeLengthThreshold", Float.valueOf(p0)); }
-    public void setGestureStrokeSquarenessTreshold(float p0) { huskProps.put("GestureStrokeSquarenessTreshold", Float.valueOf(p0)); }
-    public void setGestureStrokeType(int p0) { huskProps.put("GestureStrokeType", Integer.valueOf(p0)); }
-    public void setGestureStrokeWidth(float p0) { huskProps.put("GestureStrokeWidth", Float.valueOf(p0)); }
-    public void setGestureVisible(boolean p0) { huskProps.put("GestureVisible", Boolean.valueOf(p0)); }
-    public void setOrientation(int p0) { huskProps.put("Orientation", Integer.valueOf(p0)); }
-    public void setUncertainGestureColor(int p0) { huskProps.put("UncertainGestureColor", Integer.valueOf(p0)); }
+    public void setEventsInterceptionEnabled(boolean p0) { appleDroidProps.put("EventsInterceptionEnabled", Boolean.valueOf(p0)); }
+    public void setFadeEnabled(boolean p0) { appleDroidProps.put("FadeEnabled", Boolean.valueOf(p0)); }
+    public void setFadeOffset(long p0) { appleDroidProps.put("FadeOffset", Long.valueOf(p0)); }
+    public void setGesture(android.gesture.Gesture p0) { appleDroidProps.put("Gesture", p0); }
+    public void setGestureColor(int p0) { appleDroidProps.put("GestureColor", Integer.valueOf(p0)); }
+    public void setGestureStrokeAngleThreshold(float p0) { appleDroidProps.put("GestureStrokeAngleThreshold", Float.valueOf(p0)); }
+    public void setGestureStrokeLengthThreshold(float p0) { appleDroidProps.put("GestureStrokeLengthThreshold", Float.valueOf(p0)); }
+    public void setGestureStrokeSquarenessTreshold(float p0) { appleDroidProps.put("GestureStrokeSquarenessTreshold", Float.valueOf(p0)); }
+    public void setGestureStrokeType(int p0) { appleDroidProps.put("GestureStrokeType", Integer.valueOf(p0)); }
+    public void setGestureStrokeWidth(float p0) { appleDroidProps.put("GestureStrokeWidth", Float.valueOf(p0)); }
+    public void setGestureVisible(boolean p0) { appleDroidProps.put("GestureVisible", Boolean.valueOf(p0)); }
+    public void setOrientation(int p0) { appleDroidProps.put("Orientation", Integer.valueOf(p0)); }
+    public void setUncertainGestureColor(int p0) { appleDroidProps.put("UncertainGestureColor", Integer.valueOf(p0)); }
     GestureOverlayView() { this((android.content.Context) null); }
     public interface OnGestureListener {
         void onGesture(android.gesture.GestureOverlayView p0, android.view.MotionEvent p1);

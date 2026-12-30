@@ -3,11 +3,11 @@ package android.app.appsearch;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class PackageIdentifier {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public PackageIdentifier(android.app.appsearch.safeparcel.PackageIdentifierParcel p0) {}
     public PackageIdentifier(java.lang.String p0, byte[] p1) {}
-    public android.app.appsearch.safeparcel.PackageIdentifierParcel getPackageIdentifierParcel() { return (android.app.appsearch.safeparcel.PackageIdentifierParcel) huskProps.get("PackageIdentifierParcel"); }
-    public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
-    public byte[] getSha256Certificate() { return (byte[]) huskProps.get("Sha256Certificate"); }
+    public android.app.appsearch.safeparcel.PackageIdentifierParcel getPackageIdentifierParcel() { return (android.app.appsearch.safeparcel.PackageIdentifierParcel) appleDroidProps.get("PackageIdentifierParcel"); }
+    public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
+    public byte[] getSha256Certificate() { return (byte[]) appleDroidProps.get("Sha256Certificate"); }
     PackageIdentifier() { this((android.app.appsearch.safeparcel.PackageIdentifierParcel) null); }
 }

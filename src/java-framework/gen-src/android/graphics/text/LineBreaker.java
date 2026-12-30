@@ -3,7 +3,7 @@ package android.graphics.text;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class LineBreaker {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int BREAK_STRATEGY_BALANCED = 2;
     public static final int BREAK_STRATEGY_HIGH_QUALITY = 1;
     public static final int BREAK_STRATEGY_SIMPLE = 0;
@@ -14,40 +14,40 @@ public class LineBreaker {
     public static final int JUSTIFICATION_MODE_INTER_WORD = 1;
     public static int JUSTIFICATION_MODE_NONE;
     public android.graphics.text.LineBreaker.Result computeLineBreaks(android.graphics.text.MeasuredText p0, android.graphics.text.LineBreaker.ParagraphConstraints p1, int p2) { return null; }
-    public int getBreakStrategy() { return (huskProps.get("BreakStrategy") instanceof Integer ? (Integer) huskProps.get("BreakStrategy") : 0); }
-    public int getHyphenationFrequency() { return (huskProps.get("HyphenationFrequency") instanceof Integer ? (Integer) huskProps.get("HyphenationFrequency") : 0); }
-    public int[] getIndents() { return (int[]) huskProps.get("Indents"); }
-    public int getJustificationMode() { return (huskProps.get("JustificationMode") instanceof Integer ? (Integer) huskProps.get("JustificationMode") : 0); }
-    public boolean getUseBoundsForWidth() { return (huskProps.get("UseBoundsForWidth") instanceof Boolean ? (Boolean) huskProps.get("UseBoundsForWidth") : false); }
+    public int getBreakStrategy() { return (appleDroidProps.get("BreakStrategy") instanceof Integer ? (Integer) appleDroidProps.get("BreakStrategy") : 0); }
+    public int getHyphenationFrequency() { return (appleDroidProps.get("HyphenationFrequency") instanceof Integer ? (Integer) appleDroidProps.get("HyphenationFrequency") : 0); }
+    public int[] getIndents() { return (int[]) appleDroidProps.get("Indents"); }
+    public int getJustificationMode() { return (appleDroidProps.get("JustificationMode") instanceof Integer ? (Integer) appleDroidProps.get("JustificationMode") : 0); }
+    public boolean getUseBoundsForWidth() { return (appleDroidProps.get("UseBoundsForWidth") instanceof Boolean ? (Boolean) appleDroidProps.get("UseBoundsForWidth") : false); }
     protected LineBreaker() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.graphics.text.LineBreaker build() { android.graphics.text.LineBreaker x = new android.graphics.text.LineBreaker(); x.huskProps.putAll(huskProps); return x; }
-        public android.graphics.text.LineBreaker.Builder setBreakStrategy(int p0) { huskProps.put("BreakStrategy", Integer.valueOf(p0)); return this; }
-        public android.graphics.text.LineBreaker.Builder setHyphenationFrequency(int p0) { huskProps.put("HyphenationFrequency", Integer.valueOf(p0)); return this; }
-        public android.graphics.text.LineBreaker.Builder setIndents(int[] p0) { huskProps.put("Indents", p0); return this; }
-        public android.graphics.text.LineBreaker.Builder setJustificationMode(int p0) { huskProps.put("JustificationMode", Integer.valueOf(p0)); return this; }
-        public android.graphics.text.LineBreaker.Builder setUseBoundsForWidth(boolean p0) { huskProps.put("UseBoundsForWidth", Boolean.valueOf(p0)); return this; }
+        public android.graphics.text.LineBreaker build() { android.graphics.text.LineBreaker x = new android.graphics.text.LineBreaker(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.graphics.text.LineBreaker.Builder setBreakStrategy(int p0) { appleDroidProps.put("BreakStrategy", Integer.valueOf(p0)); return this; }
+        public android.graphics.text.LineBreaker.Builder setHyphenationFrequency(int p0) { appleDroidProps.put("HyphenationFrequency", Integer.valueOf(p0)); return this; }
+        public android.graphics.text.LineBreaker.Builder setIndents(int[] p0) { appleDroidProps.put("Indents", p0); return this; }
+        public android.graphics.text.LineBreaker.Builder setJustificationMode(int p0) { appleDroidProps.put("JustificationMode", Integer.valueOf(p0)); return this; }
+        public android.graphics.text.LineBreaker.Builder setUseBoundsForWidth(boolean p0) { appleDroidProps.put("UseBoundsForWidth", Boolean.valueOf(p0)); return this; }
     }
     public static class ParagraphConstraints {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public ParagraphConstraints() {}
-        public float getDefaultTabStop() { return (huskProps.get("DefaultTabStop") instanceof Float ? (Float) huskProps.get("DefaultTabStop") : 0f); }
-        public float getFirstWidth() { return (huskProps.get("FirstWidth") instanceof Float ? (Float) huskProps.get("FirstWidth") : 0f); }
-        public int getFirstWidthLineCount() { return (huskProps.get("FirstWidthLineCount") instanceof Integer ? (Integer) huskProps.get("FirstWidthLineCount") : 0); }
-        public float[] getTabStops() { return (float[]) huskProps.get("TabStops"); }
-        public float getWidth() { return (huskProps.get("Width") instanceof Float ? (Float) huskProps.get("Width") : 0f); }
+        public float getDefaultTabStop() { return (appleDroidProps.get("DefaultTabStop") instanceof Float ? (Float) appleDroidProps.get("DefaultTabStop") : 0f); }
+        public float getFirstWidth() { return (appleDroidProps.get("FirstWidth") instanceof Float ? (Float) appleDroidProps.get("FirstWidth") : 0f); }
+        public int getFirstWidthLineCount() { return (appleDroidProps.get("FirstWidthLineCount") instanceof Integer ? (Integer) appleDroidProps.get("FirstWidthLineCount") : 0); }
+        public float[] getTabStops() { return (float[]) appleDroidProps.get("TabStops"); }
+        public float getWidth() { return (appleDroidProps.get("Width") instanceof Float ? (Float) appleDroidProps.get("Width") : 0f); }
         public void setIndent(float p0, int p1) {}
         public void setTabStops(float[] p0, float p1) {}
-        public void setWidth(float p0) { huskProps.put("Width", Float.valueOf(p0)); }
+        public void setWidth(float p0) { appleDroidProps.put("Width", Float.valueOf(p0)); }
     }
     public static class Result {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public int getEndLineHyphenEdit(int p0) { return 0; }
         public float getLineAscent(int p0) { return 0f; }
         public int getLineBreakOffset(int p0) { return 0; }
-        public int getLineCount() { return (huskProps.get("LineCount") instanceof Integer ? (Integer) huskProps.get("LineCount") : 0); }
+        public int getLineCount() { return (appleDroidProps.get("LineCount") instanceof Integer ? (Integer) appleDroidProps.get("LineCount") : 0); }
         public float getLineDescent(int p0) { return 0f; }
         public float getLineWidth(int p0) { return 0f; }
         public int getStartLineHyphenEdit(int p0) { return 0; }

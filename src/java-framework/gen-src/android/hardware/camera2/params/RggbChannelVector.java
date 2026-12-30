@@ -3,7 +3,7 @@ package android.hardware.camera2.params;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class RggbChannelVector {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int BLUE = 3;
     public static final int COUNT = 4;
     public static final int GREEN_EVEN = 1;
@@ -11,10 +11,10 @@ public final class RggbChannelVector {
     public static int RED;
     public RggbChannelVector(float p0, float p1, float p2, float p3) {}
     public void copyTo(float[] p0, int p1) {}
-    public float getBlue() { return (huskProps.get("Blue") instanceof Float ? (Float) huskProps.get("Blue") : 0f); }
+    public float getBlue() { return (appleDroidProps.get("Blue") instanceof Float ? (Float) appleDroidProps.get("Blue") : 0f); }
     public float getComponent(int p0) { return 0f; }
-    public float getGreenEven() { return (huskProps.get("GreenEven") instanceof Float ? (Float) huskProps.get("GreenEven") : 0f); }
-    public float getGreenOdd() { return (huskProps.get("GreenOdd") instanceof Float ? (Float) huskProps.get("GreenOdd") : 0f); }
-    public float getRed() { return (huskProps.get("Red") instanceof Float ? (Float) huskProps.get("Red") : 0f); }
+    public float getGreenEven() { return (appleDroidProps.get("GreenEven") instanceof Float ? (Float) appleDroidProps.get("GreenEven") : 0f); }
+    public float getGreenOdd() { return (appleDroidProps.get("GreenOdd") instanceof Float ? (Float) appleDroidProps.get("GreenOdd") : 0f); }
+    public float getRed() { return (appleDroidProps.get("Red") instanceof Float ? (Float) appleDroidProps.get("Red") : 0f); }
     RggbChannelVector() { this((float) 0f, (float) 0f, (float) 0f, (float) 0f); }
 }

@@ -3,10 +3,10 @@ package android.health.connect.datatypes.units;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Temperature implements java.lang.Comparable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static android.health.connect.datatypes.units.Temperature fromCelsius(double p0) { return new Temperature(); }
     public int compareTo(android.health.connect.datatypes.units.Temperature p0) { return 0; }
     public int compareTo(java.lang.Object p0) { return 0; }
-    public double getInCelsius() { return (huskProps.get("InCelsius") instanceof Double ? (Double) huskProps.get("InCelsius") : 0d); }
+    public double getInCelsius() { return (appleDroidProps.get("InCelsius") instanceof Double ? (Double) appleDroidProps.get("InCelsius") : 0d); }
     protected Temperature() {}
 }

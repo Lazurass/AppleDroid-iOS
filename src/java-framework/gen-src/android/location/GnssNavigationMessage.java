@@ -3,8 +3,8 @@ package android.location;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class GnssNavigationMessage implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(GnssNavigationMessage.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(GnssNavigationMessage.class);
     public static final int STATUS_PARITY_PASSED = 1;
     public static final int STATUS_PARITY_REBUILT = 2;
     public static final int STATUS_UNKNOWN = 0;
@@ -27,20 +27,20 @@ public final class GnssNavigationMessage implements android.os.Parcelable {
     public static int TYPE_UNKNOWN;
     public GnssNavigationMessage() {}
     public int describeContents() { return 0; }
-    public byte[] getData() { return (byte[]) huskProps.get("Data"); }
-    public int getMessageId() { return (huskProps.get("MessageId") instanceof Integer ? (Integer) huskProps.get("MessageId") : 0); }
-    public int getStatus() { return (huskProps.get("Status") instanceof Integer ? (Integer) huskProps.get("Status") : 0); }
-    public int getSubmessageId() { return (huskProps.get("SubmessageId") instanceof Integer ? (Integer) huskProps.get("SubmessageId") : 0); }
-    public int getSvid() { return (huskProps.get("Svid") instanceof Integer ? (Integer) huskProps.get("Svid") : 0); }
-    public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
+    public byte[] getData() { return (byte[]) appleDroidProps.get("Data"); }
+    public int getMessageId() { return (appleDroidProps.get("MessageId") instanceof Integer ? (Integer) appleDroidProps.get("MessageId") : 0); }
+    public int getStatus() { return (appleDroidProps.get("Status") instanceof Integer ? (Integer) appleDroidProps.get("Status") : 0); }
+    public int getSubmessageId() { return (appleDroidProps.get("SubmessageId") instanceof Integer ? (Integer) appleDroidProps.get("SubmessageId") : 0); }
+    public int getSvid() { return (appleDroidProps.get("Svid") instanceof Integer ? (Integer) appleDroidProps.get("Svid") : 0); }
+    public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
     public void reset() {}
     public void set(android.location.GnssNavigationMessage p0) {}
-    public void setData(byte[] p0) { huskProps.put("Data", p0); }
-    public void setMessageId(int p0) { huskProps.put("MessageId", Integer.valueOf(p0)); }
-    public void setStatus(int p0) { huskProps.put("Status", Integer.valueOf(p0)); }
-    public void setSubmessageId(int p0) { huskProps.put("SubmessageId", Integer.valueOf(p0)); }
-    public void setSvid(int p0) { huskProps.put("Svid", Integer.valueOf(p0)); }
-    public void setType(int p0) { huskProps.put("Type", Integer.valueOf(p0)); }
+    public void setData(byte[] p0) { appleDroidProps.put("Data", p0); }
+    public void setMessageId(int p0) { appleDroidProps.put("MessageId", Integer.valueOf(p0)); }
+    public void setStatus(int p0) { appleDroidProps.put("Status", Integer.valueOf(p0)); }
+    public void setSubmessageId(int p0) { appleDroidProps.put("SubmessageId", Integer.valueOf(p0)); }
+    public void setSvid(int p0) { appleDroidProps.put("Svid", Integer.valueOf(p0)); }
+    public void setType(int p0) { appleDroidProps.put("Type", Integer.valueOf(p0)); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     public static abstract class Callback {
         protected Callback() {}

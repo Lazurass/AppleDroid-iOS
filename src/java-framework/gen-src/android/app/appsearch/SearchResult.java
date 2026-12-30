@@ -3,20 +3,20 @@ package android.app.appsearch;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class SearchResult extends android.app.appsearch.safeparcel.AbstractSafeParcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SearchResult.class);
-    public java.lang.String getDatabaseName() { return (java.lang.String) huskProps.get("DatabaseName"); }
-    public android.app.appsearch.GenericDocument getGenericDocument() { return (android.app.appsearch.GenericDocument) huskProps.get("GenericDocument"); }
-    public java.util.List getInformationalRankingSignals() { return (huskProps.get("InformationalRankingSignals") != null ? (java.util.List) huskProps.get("InformationalRankingSignals") : new java.util.ArrayList()); }
-    public java.util.List getJoinedResults() { return (huskProps.get("JoinedResults") != null ? (java.util.List) huskProps.get("JoinedResults") : new java.util.ArrayList()); }
-    public java.util.List getMatchInfos() { return (huskProps.get("MatchInfos") != null ? (java.util.List) huskProps.get("MatchInfos") : new java.util.ArrayList()); }
-    public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
-    public java.util.Map getParentTypeMap() { return (huskProps.get("ParentTypeMap") != null ? (java.util.Map) huskProps.get("ParentTypeMap") : new java.util.HashMap()); }
-    public double getRankingSignal() { return (huskProps.get("RankingSignal") instanceof Double ? (Double) huskProps.get("RankingSignal") : 0d); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SearchResult.class);
+    public java.lang.String getDatabaseName() { return (java.lang.String) appleDroidProps.get("DatabaseName"); }
+    public android.app.appsearch.GenericDocument getGenericDocument() { return (android.app.appsearch.GenericDocument) appleDroidProps.get("GenericDocument"); }
+    public java.util.List getInformationalRankingSignals() { return (appleDroidProps.get("InformationalRankingSignals") != null ? (java.util.List) appleDroidProps.get("InformationalRankingSignals") : new java.util.ArrayList()); }
+    public java.util.List getJoinedResults() { return (appleDroidProps.get("JoinedResults") != null ? (java.util.List) appleDroidProps.get("JoinedResults") : new java.util.ArrayList()); }
+    public java.util.List getMatchInfos() { return (appleDroidProps.get("MatchInfos") != null ? (java.util.List) appleDroidProps.get("MatchInfos") : new java.util.ArrayList()); }
+    public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
+    public java.util.Map getParentTypeMap() { return (appleDroidProps.get("ParentTypeMap") != null ? (java.util.Map) appleDroidProps.get("ParentTypeMap") : new java.util.HashMap()); }
+    public double getRankingSignal() { return (appleDroidProps.get("RankingSignal") instanceof Double ? (Double) appleDroidProps.get("RankingSignal") : 0d); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected SearchResult() { super(); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.app.appsearch.SearchResult p0) {}
         public Builder(java.lang.String p0, java.lang.String p1) {}
         public android.app.appsearch.SearchResult.Builder addInformationalRankingSignal(double p0) { return this; }
@@ -25,69 +25,69 @@ public abstract class SearchResult extends android.app.appsearch.safeparcel.Abst
         public android.app.appsearch.SearchResult build() { return null; }
         public android.app.appsearch.SearchResult.Builder clearJoinedResults() { return this; }
         public android.app.appsearch.SearchResult.Builder clearMatchInfos() { return this; }
-        public android.app.appsearch.SearchResult.Builder setGenericDocument(android.app.appsearch.GenericDocument p0) { huskProps.put("GenericDocument", p0); return this; }
-        public android.app.appsearch.SearchResult.Builder setParentTypeMap(java.util.Map p0) { huskProps.put("ParentTypeMap", p0); return this; }
-        public android.app.appsearch.SearchResult.Builder setRankingSignal(double p0) { huskProps.put("RankingSignal", Double.valueOf(p0)); return this; }
+        public android.app.appsearch.SearchResult.Builder setGenericDocument(android.app.appsearch.GenericDocument p0) { appleDroidProps.put("GenericDocument", p0); return this; }
+        public android.app.appsearch.SearchResult.Builder setParentTypeMap(java.util.Map p0) { appleDroidProps.put("ParentTypeMap", p0); return this; }
+        public android.app.appsearch.SearchResult.Builder setRankingSignal(double p0) { appleDroidProps.put("RankingSignal", Double.valueOf(p0)); return this; }
         Builder() { this((android.app.appsearch.SearchResult) null); }
     }
     public static abstract class EmbeddingMatchInfo extends android.app.appsearch.safeparcel.AbstractSafeParcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(EmbeddingMatchInfo.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(EmbeddingMatchInfo.class);
         public EmbeddingMatchInfo(double p0, int p1, int p2) { super(); }
-        public int getEmbeddingSearchMetricType() { return (huskProps.get("EmbeddingSearchMetricType") instanceof Integer ? (Integer) huskProps.get("EmbeddingSearchMetricType") : 0); }
-        public int getQueryEmbeddingVectorIndex() { return (huskProps.get("QueryEmbeddingVectorIndex") instanceof Integer ? (Integer) huskProps.get("QueryEmbeddingVectorIndex") : 0); }
-        public double getSemanticScore() { return (huskProps.get("SemanticScore") instanceof Double ? (Double) huskProps.get("SemanticScore") : 0d); }
+        public int getEmbeddingSearchMetricType() { return (appleDroidProps.get("EmbeddingSearchMetricType") instanceof Integer ? (Integer) appleDroidProps.get("EmbeddingSearchMetricType") : 0); }
+        public int getQueryEmbeddingVectorIndex() { return (appleDroidProps.get("QueryEmbeddingVectorIndex") instanceof Integer ? (Integer) appleDroidProps.get("QueryEmbeddingVectorIndex") : 0); }
+        public double getSemanticScore() { return (appleDroidProps.get("SemanticScore") instanceof Double ? (Double) appleDroidProps.get("SemanticScore") : 0d); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         EmbeddingMatchInfo() { this((double) 0d, (int) 0, (int) 0); }
     }
     public static abstract class MatchInfo extends android.app.appsearch.safeparcel.AbstractSafeParcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(MatchInfo.class);
-        public android.app.appsearch.SearchResult.EmbeddingMatchInfo getEmbeddingMatch() { return (android.app.appsearch.SearchResult.EmbeddingMatchInfo) huskProps.get("EmbeddingMatch"); }
-        public java.lang.CharSequence getExactMatch() { return (java.lang.CharSequence) huskProps.get("ExactMatch"); }
-        public android.app.appsearch.SearchResult.MatchRange getExactMatchRange() { return (android.app.appsearch.SearchResult.MatchRange) huskProps.get("ExactMatchRange"); }
-        public java.lang.String getFullText() { return (java.lang.String) huskProps.get("FullText"); }
-        public java.lang.String getPropertyPath() { return (java.lang.String) huskProps.get("PropertyPath"); }
-        public android.app.appsearch.PropertyPath getPropertyPathObject() { return (android.app.appsearch.PropertyPath) huskProps.get("PropertyPathObject"); }
-        public java.lang.CharSequence getSnippet() { return (java.lang.CharSequence) huskProps.get("Snippet"); }
-        public android.app.appsearch.SearchResult.MatchRange getSnippetRange() { return (android.app.appsearch.SearchResult.MatchRange) huskProps.get("SnippetRange"); }
-        public java.lang.CharSequence getSubmatch() { return (java.lang.CharSequence) huskProps.get("Submatch"); }
-        public android.app.appsearch.SearchResult.MatchRange getSubmatchRange() { return (android.app.appsearch.SearchResult.MatchRange) huskProps.get("SubmatchRange"); }
-        public android.app.appsearch.SearchResult.TextMatchInfo getTextMatch() { return (android.app.appsearch.SearchResult.TextMatchInfo) huskProps.get("TextMatch"); }
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(MatchInfo.class);
+        public android.app.appsearch.SearchResult.EmbeddingMatchInfo getEmbeddingMatch() { return (android.app.appsearch.SearchResult.EmbeddingMatchInfo) appleDroidProps.get("EmbeddingMatch"); }
+        public java.lang.CharSequence getExactMatch() { return (java.lang.CharSequence) appleDroidProps.get("ExactMatch"); }
+        public android.app.appsearch.SearchResult.MatchRange getExactMatchRange() { return (android.app.appsearch.SearchResult.MatchRange) appleDroidProps.get("ExactMatchRange"); }
+        public java.lang.String getFullText() { return (java.lang.String) appleDroidProps.get("FullText"); }
+        public java.lang.String getPropertyPath() { return (java.lang.String) appleDroidProps.get("PropertyPath"); }
+        public android.app.appsearch.PropertyPath getPropertyPathObject() { return (android.app.appsearch.PropertyPath) appleDroidProps.get("PropertyPathObject"); }
+        public java.lang.CharSequence getSnippet() { return (java.lang.CharSequence) appleDroidProps.get("Snippet"); }
+        public android.app.appsearch.SearchResult.MatchRange getSnippetRange() { return (android.app.appsearch.SearchResult.MatchRange) appleDroidProps.get("SnippetRange"); }
+        public java.lang.CharSequence getSubmatch() { return (java.lang.CharSequence) appleDroidProps.get("Submatch"); }
+        public android.app.appsearch.SearchResult.MatchRange getSubmatchRange() { return (android.app.appsearch.SearchResult.MatchRange) appleDroidProps.get("SubmatchRange"); }
+        public android.app.appsearch.SearchResult.TextMatchInfo getTextMatch() { return (android.app.appsearch.SearchResult.TextMatchInfo) appleDroidProps.get("TextMatch"); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         protected MatchInfo() { super(); }
         public static final class Builder {
-            private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+            private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
             public Builder(android.app.appsearch.SearchResult.MatchInfo p0) {}
             public Builder(java.lang.String p0) {}
             public android.app.appsearch.SearchResult.MatchInfo build() { return null; }
-            public android.app.appsearch.SearchResult.MatchInfo.Builder setEmbeddingMatch(android.app.appsearch.SearchResult.EmbeddingMatchInfo p0) { huskProps.put("EmbeddingMatch", p0); return this; }
-            public android.app.appsearch.SearchResult.MatchInfo.Builder setExactMatchRange(android.app.appsearch.SearchResult.MatchRange p0) { huskProps.put("ExactMatchRange", p0); return this; }
-            public android.app.appsearch.SearchResult.MatchInfo.Builder setSnippetRange(android.app.appsearch.SearchResult.MatchRange p0) { huskProps.put("SnippetRange", p0); return this; }
-            public android.app.appsearch.SearchResult.MatchInfo.Builder setSubmatchRange(android.app.appsearch.SearchResult.MatchRange p0) { huskProps.put("SubmatchRange", p0); return this; }
+            public android.app.appsearch.SearchResult.MatchInfo.Builder setEmbeddingMatch(android.app.appsearch.SearchResult.EmbeddingMatchInfo p0) { appleDroidProps.put("EmbeddingMatch", p0); return this; }
+            public android.app.appsearch.SearchResult.MatchInfo.Builder setExactMatchRange(android.app.appsearch.SearchResult.MatchRange p0) { appleDroidProps.put("ExactMatchRange", p0); return this; }
+            public android.app.appsearch.SearchResult.MatchInfo.Builder setSnippetRange(android.app.appsearch.SearchResult.MatchRange p0) { appleDroidProps.put("SnippetRange", p0); return this; }
+            public android.app.appsearch.SearchResult.MatchInfo.Builder setSubmatchRange(android.app.appsearch.SearchResult.MatchRange p0) { appleDroidProps.put("SubmatchRange", p0); return this; }
             Builder() { this((android.app.appsearch.SearchResult.MatchInfo) null); }
         }
     }
     public static abstract class MatchRange extends android.app.appsearch.safeparcel.AbstractSafeParcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(MatchRange.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(MatchRange.class);
         public MatchRange(int p0, int p1) { super(); }
-        public int getEnd() { return (huskProps.get("End") instanceof Integer ? (Integer) huskProps.get("End") : 0); }
-        public int getStart() { return (huskProps.get("Start") instanceof Integer ? (Integer) huskProps.get("Start") : 0); }
+        public int getEnd() { return (appleDroidProps.get("End") instanceof Integer ? (Integer) appleDroidProps.get("End") : 0); }
+        public int getStart() { return (appleDroidProps.get("Start") instanceof Integer ? (Integer) appleDroidProps.get("Start") : 0); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         MatchRange() { this((int) 0, (int) 0); }
     }
     public static abstract class TextMatchInfo extends android.app.appsearch.safeparcel.AbstractSafeParcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(TextMatchInfo.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(TextMatchInfo.class);
         public TextMatchInfo(android.app.appsearch.SearchResult.MatchRange p0, android.app.appsearch.SearchResult.MatchRange p1, android.app.appsearch.SearchResult.MatchRange p2) { super(); }
-        public java.lang.CharSequence getExactMatch() { return (java.lang.CharSequence) huskProps.get("ExactMatch"); }
-        public android.app.appsearch.SearchResult.MatchRange getExactMatchRange() { return (android.app.appsearch.SearchResult.MatchRange) huskProps.get("ExactMatchRange"); }
-        public java.lang.String getFullText() { return (java.lang.String) huskProps.get("FullText"); }
-        public java.lang.CharSequence getSnippet() { return (java.lang.CharSequence) huskProps.get("Snippet"); }
-        public android.app.appsearch.SearchResult.MatchRange getSnippetRange() { return (android.app.appsearch.SearchResult.MatchRange) huskProps.get("SnippetRange"); }
-        public java.lang.CharSequence getSubmatch() { return (java.lang.CharSequence) huskProps.get("Submatch"); }
-        public android.app.appsearch.SearchResult.MatchRange getSubmatchRange() { return (android.app.appsearch.SearchResult.MatchRange) huskProps.get("SubmatchRange"); }
+        public java.lang.CharSequence getExactMatch() { return (java.lang.CharSequence) appleDroidProps.get("ExactMatch"); }
+        public android.app.appsearch.SearchResult.MatchRange getExactMatchRange() { return (android.app.appsearch.SearchResult.MatchRange) appleDroidProps.get("ExactMatchRange"); }
+        public java.lang.String getFullText() { return (java.lang.String) appleDroidProps.get("FullText"); }
+        public java.lang.CharSequence getSnippet() { return (java.lang.CharSequence) appleDroidProps.get("Snippet"); }
+        public android.app.appsearch.SearchResult.MatchRange getSnippetRange() { return (android.app.appsearch.SearchResult.MatchRange) appleDroidProps.get("SnippetRange"); }
+        public java.lang.CharSequence getSubmatch() { return (java.lang.CharSequence) appleDroidProps.get("Submatch"); }
+        public android.app.appsearch.SearchResult.MatchRange getSubmatchRange() { return (android.app.appsearch.SearchResult.MatchRange) appleDroidProps.get("SubmatchRange"); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         TextMatchInfo() { this((android.app.appsearch.SearchResult.MatchRange) null, (android.app.appsearch.SearchResult.MatchRange) null, (android.app.appsearch.SearchResult.MatchRange) null); }
     }

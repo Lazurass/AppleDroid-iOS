@@ -3,7 +3,7 @@ package android.health.connect.datatypes;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class NutritionRecord extends android.health.connect.datatypes.IntervalRecord {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static android.health.connect.datatypes.AggregationType BIOTIN_TOTAL;
     public static android.health.connect.datatypes.AggregationType CAFFEINE_TOTAL;
     public static android.health.connect.datatypes.AggregationType CALCIUM_TOTAL;
@@ -46,105 +46,105 @@ public final class NutritionRecord extends android.health.connect.datatypes.Inte
     public static android.health.connect.datatypes.AggregationType VITAMIN_E_TOTAL;
     public static android.health.connect.datatypes.AggregationType VITAMIN_K_TOTAL;
     public static android.health.connect.datatypes.AggregationType ZINC_TOTAL;
-    public android.health.connect.datatypes.units.Mass getBiotin() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Biotin"); }
-    public android.health.connect.datatypes.units.Mass getCaffeine() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Caffeine"); }
-    public android.health.connect.datatypes.units.Mass getCalcium() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Calcium"); }
-    public android.health.connect.datatypes.units.Mass getChloride() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Chloride"); }
-    public android.health.connect.datatypes.units.Mass getCholesterol() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Cholesterol"); }
-    public android.health.connect.datatypes.units.Mass getChromium() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Chromium"); }
-    public android.health.connect.datatypes.units.Mass getCopper() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Copper"); }
-    public android.health.connect.datatypes.units.Mass getDietaryFiber() { return (android.health.connect.datatypes.units.Mass) huskProps.get("DietaryFiber"); }
-    public android.health.connect.datatypes.units.Energy getEnergy() { return (android.health.connect.datatypes.units.Energy) huskProps.get("Energy"); }
-    public android.health.connect.datatypes.units.Energy getEnergyFromFat() { return (android.health.connect.datatypes.units.Energy) huskProps.get("EnergyFromFat"); }
-    public android.health.connect.datatypes.units.Mass getFolate() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Folate"); }
-    public android.health.connect.datatypes.units.Mass getFolicAcid() { return (android.health.connect.datatypes.units.Mass) huskProps.get("FolicAcid"); }
-    public android.health.connect.datatypes.units.Mass getIodine() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Iodine"); }
-    public android.health.connect.datatypes.units.Mass getIron() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Iron"); }
-    public android.health.connect.datatypes.units.Mass getMagnesium() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Magnesium"); }
-    public android.health.connect.datatypes.units.Mass getManganese() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Manganese"); }
-    public java.lang.String getMealName() { return (java.lang.String) huskProps.get("MealName"); }
-    public int getMealType() { return (huskProps.get("MealType") instanceof Integer ? (Integer) huskProps.get("MealType") : 0); }
-    public android.health.connect.datatypes.units.Mass getMolybdenum() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Molybdenum"); }
-    public android.health.connect.datatypes.units.Mass getMonounsaturatedFat() { return (android.health.connect.datatypes.units.Mass) huskProps.get("MonounsaturatedFat"); }
-    public android.health.connect.datatypes.units.Mass getNiacin() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Niacin"); }
-    public android.health.connect.datatypes.units.Mass getPantothenicAcid() { return (android.health.connect.datatypes.units.Mass) huskProps.get("PantothenicAcid"); }
-    public android.health.connect.datatypes.units.Mass getPhosphorus() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Phosphorus"); }
-    public android.health.connect.datatypes.units.Mass getPolyunsaturatedFat() { return (android.health.connect.datatypes.units.Mass) huskProps.get("PolyunsaturatedFat"); }
-    public android.health.connect.datatypes.units.Mass getPotassium() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Potassium"); }
-    public android.health.connect.datatypes.units.Mass getProtein() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Protein"); }
-    public android.health.connect.datatypes.units.Mass getRiboflavin() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Riboflavin"); }
-    public android.health.connect.datatypes.units.Mass getSaturatedFat() { return (android.health.connect.datatypes.units.Mass) huskProps.get("SaturatedFat"); }
-    public android.health.connect.datatypes.units.Mass getSelenium() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Selenium"); }
-    public android.health.connect.datatypes.units.Mass getSodium() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Sodium"); }
-    public android.health.connect.datatypes.units.Mass getSugar() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Sugar"); }
-    public android.health.connect.datatypes.units.Mass getThiamin() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Thiamin"); }
-    public android.health.connect.datatypes.units.Mass getTotalCarbohydrate() { return (android.health.connect.datatypes.units.Mass) huskProps.get("TotalCarbohydrate"); }
-    public android.health.connect.datatypes.units.Mass getTotalFat() { return (android.health.connect.datatypes.units.Mass) huskProps.get("TotalFat"); }
-    public android.health.connect.datatypes.units.Mass getTransFat() { return (android.health.connect.datatypes.units.Mass) huskProps.get("TransFat"); }
-    public android.health.connect.datatypes.units.Mass getUnsaturatedFat() { return (android.health.connect.datatypes.units.Mass) huskProps.get("UnsaturatedFat"); }
-    public android.health.connect.datatypes.units.Mass getVitaminA() { return (android.health.connect.datatypes.units.Mass) huskProps.get("VitaminA"); }
-    public android.health.connect.datatypes.units.Mass getVitaminB12() { return (android.health.connect.datatypes.units.Mass) huskProps.get("VitaminB12"); }
-    public android.health.connect.datatypes.units.Mass getVitaminB6() { return (android.health.connect.datatypes.units.Mass) huskProps.get("VitaminB6"); }
-    public android.health.connect.datatypes.units.Mass getVitaminC() { return (android.health.connect.datatypes.units.Mass) huskProps.get("VitaminC"); }
-    public android.health.connect.datatypes.units.Mass getVitaminD() { return (android.health.connect.datatypes.units.Mass) huskProps.get("VitaminD"); }
-    public android.health.connect.datatypes.units.Mass getVitaminE() { return (android.health.connect.datatypes.units.Mass) huskProps.get("VitaminE"); }
-    public android.health.connect.datatypes.units.Mass getVitaminK() { return (android.health.connect.datatypes.units.Mass) huskProps.get("VitaminK"); }
-    public android.health.connect.datatypes.units.Mass getZinc() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Zinc"); }
+    public android.health.connect.datatypes.units.Mass getBiotin() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Biotin"); }
+    public android.health.connect.datatypes.units.Mass getCaffeine() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Caffeine"); }
+    public android.health.connect.datatypes.units.Mass getCalcium() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Calcium"); }
+    public android.health.connect.datatypes.units.Mass getChloride() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Chloride"); }
+    public android.health.connect.datatypes.units.Mass getCholesterol() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Cholesterol"); }
+    public android.health.connect.datatypes.units.Mass getChromium() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Chromium"); }
+    public android.health.connect.datatypes.units.Mass getCopper() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Copper"); }
+    public android.health.connect.datatypes.units.Mass getDietaryFiber() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("DietaryFiber"); }
+    public android.health.connect.datatypes.units.Energy getEnergy() { return (android.health.connect.datatypes.units.Energy) appleDroidProps.get("Energy"); }
+    public android.health.connect.datatypes.units.Energy getEnergyFromFat() { return (android.health.connect.datatypes.units.Energy) appleDroidProps.get("EnergyFromFat"); }
+    public android.health.connect.datatypes.units.Mass getFolate() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Folate"); }
+    public android.health.connect.datatypes.units.Mass getFolicAcid() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("FolicAcid"); }
+    public android.health.connect.datatypes.units.Mass getIodine() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Iodine"); }
+    public android.health.connect.datatypes.units.Mass getIron() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Iron"); }
+    public android.health.connect.datatypes.units.Mass getMagnesium() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Magnesium"); }
+    public android.health.connect.datatypes.units.Mass getManganese() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Manganese"); }
+    public java.lang.String getMealName() { return (java.lang.String) appleDroidProps.get("MealName"); }
+    public int getMealType() { return (appleDroidProps.get("MealType") instanceof Integer ? (Integer) appleDroidProps.get("MealType") : 0); }
+    public android.health.connect.datatypes.units.Mass getMolybdenum() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Molybdenum"); }
+    public android.health.connect.datatypes.units.Mass getMonounsaturatedFat() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("MonounsaturatedFat"); }
+    public android.health.connect.datatypes.units.Mass getNiacin() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Niacin"); }
+    public android.health.connect.datatypes.units.Mass getPantothenicAcid() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("PantothenicAcid"); }
+    public android.health.connect.datatypes.units.Mass getPhosphorus() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Phosphorus"); }
+    public android.health.connect.datatypes.units.Mass getPolyunsaturatedFat() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("PolyunsaturatedFat"); }
+    public android.health.connect.datatypes.units.Mass getPotassium() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Potassium"); }
+    public android.health.connect.datatypes.units.Mass getProtein() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Protein"); }
+    public android.health.connect.datatypes.units.Mass getRiboflavin() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Riboflavin"); }
+    public android.health.connect.datatypes.units.Mass getSaturatedFat() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("SaturatedFat"); }
+    public android.health.connect.datatypes.units.Mass getSelenium() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Selenium"); }
+    public android.health.connect.datatypes.units.Mass getSodium() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Sodium"); }
+    public android.health.connect.datatypes.units.Mass getSugar() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Sugar"); }
+    public android.health.connect.datatypes.units.Mass getThiamin() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Thiamin"); }
+    public android.health.connect.datatypes.units.Mass getTotalCarbohydrate() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("TotalCarbohydrate"); }
+    public android.health.connect.datatypes.units.Mass getTotalFat() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("TotalFat"); }
+    public android.health.connect.datatypes.units.Mass getTransFat() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("TransFat"); }
+    public android.health.connect.datatypes.units.Mass getUnsaturatedFat() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("UnsaturatedFat"); }
+    public android.health.connect.datatypes.units.Mass getVitaminA() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("VitaminA"); }
+    public android.health.connect.datatypes.units.Mass getVitaminB12() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("VitaminB12"); }
+    public android.health.connect.datatypes.units.Mass getVitaminB6() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("VitaminB6"); }
+    public android.health.connect.datatypes.units.Mass getVitaminC() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("VitaminC"); }
+    public android.health.connect.datatypes.units.Mass getVitaminD() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("VitaminD"); }
+    public android.health.connect.datatypes.units.Mass getVitaminE() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("VitaminE"); }
+    public android.health.connect.datatypes.units.Mass getVitaminK() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("VitaminK"); }
+    public android.health.connect.datatypes.units.Mass getZinc() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Zinc"); }
     public android.health.connect.internal.datatypes.NutritionRecordInternal toRecordInternal() { return null; }
     protected NutritionRecord() { super(); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.health.connect.datatypes.Metadata p0, java.time.Instant p1, java.time.Instant p2) {}
-        public android.health.connect.datatypes.NutritionRecord build() { android.health.connect.datatypes.NutritionRecord x = new android.health.connect.datatypes.NutritionRecord(); x.huskProps.putAll(huskProps); return x; }
+        public android.health.connect.datatypes.NutritionRecord build() { android.health.connect.datatypes.NutritionRecord x = new android.health.connect.datatypes.NutritionRecord(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.health.connect.datatypes.NutritionRecord buildWithoutValidation() { return null; }
         public android.health.connect.datatypes.NutritionRecord.Builder clearEndZoneOffset() { return this; }
         public android.health.connect.datatypes.NutritionRecord.Builder clearStartZoneOffset() { return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setBiotin(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Biotin", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setCaffeine(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Caffeine", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setCalcium(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Calcium", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setChloride(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Chloride", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setCholesterol(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Cholesterol", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setChromium(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Chromium", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setCopper(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Copper", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setDietaryFiber(android.health.connect.datatypes.units.Mass p0) { huskProps.put("DietaryFiber", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setEndZoneOffset(java.time.ZoneOffset p0) { huskProps.put("EndZoneOffset", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setEnergy(android.health.connect.datatypes.units.Energy p0) { huskProps.put("Energy", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setEnergyFromFat(android.health.connect.datatypes.units.Energy p0) { huskProps.put("EnergyFromFat", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setFolate(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Folate", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setFolicAcid(android.health.connect.datatypes.units.Mass p0) { huskProps.put("FolicAcid", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setIodine(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Iodine", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setIron(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Iron", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setMagnesium(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Magnesium", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setManganese(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Manganese", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setMealName(java.lang.String p0) { huskProps.put("MealName", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setMealType(int p0) { huskProps.put("MealType", Integer.valueOf(p0)); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setMolybdenum(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Molybdenum", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setMonounsaturatedFat(android.health.connect.datatypes.units.Mass p0) { huskProps.put("MonounsaturatedFat", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setNiacin(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Niacin", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setPantothenicAcid(android.health.connect.datatypes.units.Mass p0) { huskProps.put("PantothenicAcid", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setPhosphorus(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Phosphorus", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setPolyunsaturatedFat(android.health.connect.datatypes.units.Mass p0) { huskProps.put("PolyunsaturatedFat", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setPotassium(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Potassium", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setProtein(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Protein", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setRiboflavin(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Riboflavin", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setSaturatedFat(android.health.connect.datatypes.units.Mass p0) { huskProps.put("SaturatedFat", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setSelenium(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Selenium", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setSodium(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Sodium", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setStartZoneOffset(java.time.ZoneOffset p0) { huskProps.put("StartZoneOffset", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setSugar(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Sugar", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setThiamin(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Thiamin", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setTotalCarbohydrate(android.health.connect.datatypes.units.Mass p0) { huskProps.put("TotalCarbohydrate", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setTotalFat(android.health.connect.datatypes.units.Mass p0) { huskProps.put("TotalFat", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setTransFat(android.health.connect.datatypes.units.Mass p0) { huskProps.put("TransFat", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setUnsaturatedFat(android.health.connect.datatypes.units.Mass p0) { huskProps.put("UnsaturatedFat", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setVitaminA(android.health.connect.datatypes.units.Mass p0) { huskProps.put("VitaminA", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setVitaminB12(android.health.connect.datatypes.units.Mass p0) { huskProps.put("VitaminB12", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setVitaminB6(android.health.connect.datatypes.units.Mass p0) { huskProps.put("VitaminB6", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setVitaminC(android.health.connect.datatypes.units.Mass p0) { huskProps.put("VitaminC", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setVitaminD(android.health.connect.datatypes.units.Mass p0) { huskProps.put("VitaminD", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setVitaminE(android.health.connect.datatypes.units.Mass p0) { huskProps.put("VitaminE", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setVitaminK(android.health.connect.datatypes.units.Mass p0) { huskProps.put("VitaminK", p0); return this; }
-        public android.health.connect.datatypes.NutritionRecord.Builder setZinc(android.health.connect.datatypes.units.Mass p0) { huskProps.put("Zinc", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setBiotin(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Biotin", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setCaffeine(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Caffeine", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setCalcium(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Calcium", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setChloride(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Chloride", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setCholesterol(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Cholesterol", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setChromium(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Chromium", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setCopper(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Copper", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setDietaryFiber(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("DietaryFiber", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setEndZoneOffset(java.time.ZoneOffset p0) { appleDroidProps.put("EndZoneOffset", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setEnergy(android.health.connect.datatypes.units.Energy p0) { appleDroidProps.put("Energy", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setEnergyFromFat(android.health.connect.datatypes.units.Energy p0) { appleDroidProps.put("EnergyFromFat", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setFolate(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Folate", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setFolicAcid(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("FolicAcid", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setIodine(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Iodine", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setIron(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Iron", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setMagnesium(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Magnesium", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setManganese(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Manganese", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setMealName(java.lang.String p0) { appleDroidProps.put("MealName", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setMealType(int p0) { appleDroidProps.put("MealType", Integer.valueOf(p0)); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setMolybdenum(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Molybdenum", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setMonounsaturatedFat(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("MonounsaturatedFat", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setNiacin(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Niacin", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setPantothenicAcid(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("PantothenicAcid", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setPhosphorus(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Phosphorus", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setPolyunsaturatedFat(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("PolyunsaturatedFat", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setPotassium(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Potassium", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setProtein(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Protein", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setRiboflavin(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Riboflavin", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setSaturatedFat(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("SaturatedFat", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setSelenium(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Selenium", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setSodium(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Sodium", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setStartZoneOffset(java.time.ZoneOffset p0) { appleDroidProps.put("StartZoneOffset", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setSugar(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Sugar", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setThiamin(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Thiamin", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setTotalCarbohydrate(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("TotalCarbohydrate", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setTotalFat(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("TotalFat", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setTransFat(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("TransFat", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setUnsaturatedFat(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("UnsaturatedFat", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setVitaminA(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("VitaminA", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setVitaminB12(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("VitaminB12", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setVitaminB6(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("VitaminB6", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setVitaminC(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("VitaminC", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setVitaminD(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("VitaminD", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setVitaminE(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("VitaminE", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setVitaminK(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("VitaminK", p0); return this; }
+        public android.health.connect.datatypes.NutritionRecord.Builder setZinc(android.health.connect.datatypes.units.Mass p0) { appleDroidProps.put("Zinc", p0); return this; }
         Builder() { this((android.health.connect.datatypes.Metadata) null, (java.time.Instant) null, (java.time.Instant) null); }
     }
 }

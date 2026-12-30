@@ -3,13 +3,13 @@ package android.adservices.ondevicepersonalization;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class FederatedComputeInput {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.lang.String getPopulationName() { return (java.lang.String) huskProps.get("PopulationName"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.lang.String getPopulationName() { return (java.lang.String) appleDroidProps.get("PopulationName"); }
     protected FederatedComputeInput() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.adservices.ondevicepersonalization.FederatedComputeInput build() { android.adservices.ondevicepersonalization.FederatedComputeInput x = new android.adservices.ondevicepersonalization.FederatedComputeInput(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.ondevicepersonalization.FederatedComputeInput.Builder setPopulationName(java.lang.String p0) { huskProps.put("PopulationName", p0); return this; }
+        public android.adservices.ondevicepersonalization.FederatedComputeInput build() { android.adservices.ondevicepersonalization.FederatedComputeInput x = new android.adservices.ondevicepersonalization.FederatedComputeInput(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.ondevicepersonalization.FederatedComputeInput.Builder setPopulationName(java.lang.String p0) { appleDroidProps.put("PopulationName", p0); return this; }
     }
 }

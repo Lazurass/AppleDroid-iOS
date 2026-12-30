@@ -3,23 +3,23 @@ package android.bluetooth;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class BluetoothCodecStatus implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(BluetoothCodecStatus.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(BluetoothCodecStatus.class);
     public static final java.lang.String EXTRA_CODEC_STATUS = "android.bluetooth.extra.CODEC_STATUS";
     public BluetoothCodecStatus(android.bluetooth.BluetoothCodecConfig p0, java.util.List p1, java.util.List p2) {}
     public int describeContents() { return 0; }
-    public android.bluetooth.BluetoothCodecConfig getCodecConfig() { return (android.bluetooth.BluetoothCodecConfig) huskProps.get("CodecConfig"); }
-    public java.util.List getCodecsLocalCapabilities() { return (huskProps.get("CodecsLocalCapabilities") != null ? (java.util.List) huskProps.get("CodecsLocalCapabilities") : new java.util.ArrayList()); }
-    public java.util.List getCodecsSelectableCapabilities() { return (huskProps.get("CodecsSelectableCapabilities") != null ? (java.util.List) huskProps.get("CodecsSelectableCapabilities") : new java.util.ArrayList()); }
+    public android.bluetooth.BluetoothCodecConfig getCodecConfig() { return (android.bluetooth.BluetoothCodecConfig) appleDroidProps.get("CodecConfig"); }
+    public java.util.List getCodecsLocalCapabilities() { return (appleDroidProps.get("CodecsLocalCapabilities") != null ? (java.util.List) appleDroidProps.get("CodecsLocalCapabilities") : new java.util.ArrayList()); }
+    public java.util.List getCodecsSelectableCapabilities() { return (appleDroidProps.get("CodecsSelectableCapabilities") != null ? (java.util.List) appleDroidProps.get("CodecsSelectableCapabilities") : new java.util.ArrayList()); }
     public boolean isCodecConfigSelectable(android.bluetooth.BluetoothCodecConfig p0) { return false; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     BluetoothCodecStatus() { this((android.bluetooth.BluetoothCodecConfig) null, (java.util.List) null, (java.util.List) null); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.bluetooth.BluetoothCodecStatus build() { android.bluetooth.BluetoothCodecStatus x = new android.bluetooth.BluetoothCodecStatus(); x.huskProps.putAll(huskProps); return x; }
-        public android.bluetooth.BluetoothCodecStatus.Builder setCodecConfig(android.bluetooth.BluetoothCodecConfig p0) { huskProps.put("CodecConfig", p0); return this; }
-        public android.bluetooth.BluetoothCodecStatus.Builder setCodecsLocalCapabilities(java.util.List p0) { huskProps.put("CodecsLocalCapabilities", p0); return this; }
-        public android.bluetooth.BluetoothCodecStatus.Builder setCodecsSelectableCapabilities(java.util.List p0) { huskProps.put("CodecsSelectableCapabilities", p0); return this; }
+        public android.bluetooth.BluetoothCodecStatus build() { android.bluetooth.BluetoothCodecStatus x = new android.bluetooth.BluetoothCodecStatus(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.bluetooth.BluetoothCodecStatus.Builder setCodecConfig(android.bluetooth.BluetoothCodecConfig p0) { appleDroidProps.put("CodecConfig", p0); return this; }
+        public android.bluetooth.BluetoothCodecStatus.Builder setCodecsLocalCapabilities(java.util.List p0) { appleDroidProps.put("CodecsLocalCapabilities", p0); return this; }
+        public android.bluetooth.BluetoothCodecStatus.Builder setCodecsSelectableCapabilities(java.util.List p0) { appleDroidProps.put("CodecsSelectableCapabilities", p0); return this; }
     }
 }

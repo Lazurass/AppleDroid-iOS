@@ -3,7 +3,7 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class MediaRouter2 {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int SCANNING_STATE_NOT_SCANNING = 0;
     public static final int SCANNING_STATE_SCANNING_FULL = 2;
     public static final int SCANNING_STATE_WHILE_INTERACTIVE = 1;
@@ -13,15 +13,15 @@ public final class MediaRouter2 {
     public static android.media.MediaRouter2 getInstance(android.content.Context p0, java.lang.String p1, java.util.concurrent.Executor p2, java.lang.Runnable p3) { return new MediaRouter2(); }
     public void cancelScanRequest(android.media.MediaRouter2.ScanToken p0) {}
     public void clearDeviceSuggestions() {}
-    public java.util.List getAllRoutes() { return (huskProps.get("AllRoutes") != null ? (java.util.List) huskProps.get("AllRoutes") : new java.util.ArrayList()); }
-    public java.lang.String getClientPackageName() { return (java.lang.String) huskProps.get("ClientPackageName"); }
+    public java.util.List getAllRoutes() { return (appleDroidProps.get("AllRoutes") != null ? (java.util.List) appleDroidProps.get("AllRoutes") : new java.util.ArrayList()); }
+    public java.lang.String getClientPackageName() { return (java.lang.String) appleDroidProps.get("ClientPackageName"); }
     public android.media.MediaRouter2.RoutingController getController(java.lang.String p0) { return null; }
-    public java.util.List getControllers() { return (huskProps.get("Controllers") != null ? (java.util.List) huskProps.get("Controllers") : new java.util.ArrayList()); }
-    public java.util.Map getDeviceSuggestions() { return (huskProps.get("DeviceSuggestions") != null ? (java.util.Map) huskProps.get("DeviceSuggestions") : new java.util.HashMap()); }
-    public android.media.RouteListingPreference getRouteListingPreference() { return (android.media.RouteListingPreference) huskProps.get("RouteListingPreference"); }
-    public java.util.List getRoutes() { return (huskProps.get("Routes") != null ? (java.util.List) huskProps.get("Routes") : new java.util.ArrayList()); }
-    public android.media.MediaRouter2.RoutingController getSystemController() { return (android.media.MediaRouter2.RoutingController) huskProps.get("SystemController"); }
-    public java.util.Set getSystemSessionOverridesAppIds() { return (huskProps.get("SystemSessionOverridesAppIds") != null ? (java.util.Set) huskProps.get("SystemSessionOverridesAppIds") : new java.util.HashSet()); }
+    public java.util.List getControllers() { return (appleDroidProps.get("Controllers") != null ? (java.util.List) appleDroidProps.get("Controllers") : new java.util.ArrayList()); }
+    public java.util.Map getDeviceSuggestions() { return (appleDroidProps.get("DeviceSuggestions") != null ? (java.util.Map) appleDroidProps.get("DeviceSuggestions") : new java.util.HashMap()); }
+    public android.media.RouteListingPreference getRouteListingPreference() { return (android.media.RouteListingPreference) appleDroidProps.get("RouteListingPreference"); }
+    public java.util.List getRoutes() { return (appleDroidProps.get("Routes") != null ? (java.util.List) appleDroidProps.get("Routes") : new java.util.ArrayList()); }
+    public android.media.MediaRouter2.RoutingController getSystemController() { return (android.media.MediaRouter2.RoutingController) appleDroidProps.get("SystemController"); }
+    public java.util.Set getSystemSessionOverridesAppIds() { return (appleDroidProps.get("SystemSessionOverridesAppIds") != null ? (java.util.Set) appleDroidProps.get("SystemSessionOverridesAppIds") : new java.util.HashSet()); }
     public void notifyDeviceSuggestionRequested() {}
     public void registerControllerCallback(java.util.concurrent.Executor p0, android.media.MediaRouter2.ControllerCallback p1) {}
     public void registerDeviceSuggestionsUpdatesCallback(java.util.concurrent.Executor p0, android.media.MediaRouter2.DeviceSuggestionsUpdatesCallback p1) {}
@@ -30,9 +30,9 @@ public final class MediaRouter2 {
     public void registerSystemSessionOverridesListener(java.util.concurrent.Executor p0, android.media.MediaRouter2.SystemSessionOverridesListener p1) {}
     public void registerTransferCallback(java.util.concurrent.Executor p0, android.media.MediaRouter2.TransferCallback p1) {}
     public android.media.MediaRouter2.ScanToken requestScan(android.media.MediaRouter2.ScanRequest p0) { return null; }
-    public void setDeviceSuggestions(java.util.List p0) { huskProps.put("DeviceSuggestions", p0); }
-    public void setOnGetControllerHintsListener(android.media.MediaRouter2.OnGetControllerHintsListener p0) { huskProps.put("OnGetControllerHintsListener", p0); }
-    public void setRouteListingPreference(android.media.RouteListingPreference p0) { huskProps.put("RouteListingPreference", p0); }
+    public void setDeviceSuggestions(java.util.List p0) { appleDroidProps.put("DeviceSuggestions", p0); }
+    public void setOnGetControllerHintsListener(android.media.MediaRouter2.OnGetControllerHintsListener p0) { appleDroidProps.put("OnGetControllerHintsListener", p0); }
+    public void setRouteListingPreference(android.media.RouteListingPreference p0) { appleDroidProps.put("RouteListingPreference", p0); }
     public void setRouteVolume(android.media.MediaRoute2Info p0, int p1) {}
     public boolean showSystemOutputSwitcher() { return false; }
     public boolean showSystemOutputSwitcher(android.media.session.MediaSession.Token p0) { return false; }
@@ -51,7 +51,7 @@ public final class MediaRouter2 {
     public void unregisterTransferCallback(android.media.MediaRouter2.TransferCallback p0) {}
     protected MediaRouter2() {}
     public static abstract class ControllerCallback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public ControllerCallback() {}
         public void onControllerUpdated(android.media.MediaRouter2.RoutingController p0) {}
         public void onControllerUpdated(android.media.MediaRouter2.RoutingController p0, boolean p1) {}
@@ -65,7 +65,7 @@ public final class MediaRouter2 {
         android.os.Bundle onGetControllerHints(android.media.MediaRoute2Info p0);
     }
     public static abstract class RouteCallback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public RouteCallback() {}
         public void onPreferredFeaturesChanged(java.util.List p0) {}
         public void onRoutesAdded(java.util.List p0) {}
@@ -74,48 +74,48 @@ public final class MediaRouter2 {
         public void onRoutesUpdated(java.util.List p0) {}
     }
     public static class RoutingController {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public void deselectRoute(android.media.MediaRoute2Info p0) {}
         public void deselectRoute(android.media.MediaRoute2Info p0, android.media.RoutingChangeInfo p1) {}
-        public android.os.Bundle getControlHints() { return (android.os.Bundle) huskProps.get("ControlHints"); }
-        public java.util.List getDeselectableRoutes() { return (huskProps.get("DeselectableRoutes") != null ? (java.util.List) huskProps.get("DeselectableRoutes") : new java.util.ArrayList()); }
-        public java.lang.String getId() { return (java.lang.String) huskProps.get("Id"); }
-        public java.lang.String getOriginalId() { return (java.lang.String) huskProps.get("OriginalId"); }
-        public android.media.RoutingSessionInfo getRoutingSessionInfo() { return (android.media.RoutingSessionInfo) huskProps.get("RoutingSessionInfo"); }
-        public java.util.List getSelectableRoutes() { return (huskProps.get("SelectableRoutes") != null ? (java.util.List) huskProps.get("SelectableRoutes") : new java.util.ArrayList()); }
-        public java.util.List getSelectedRoutes() { return (huskProps.get("SelectedRoutes") != null ? (java.util.List) huskProps.get("SelectedRoutes") : new java.util.ArrayList()); }
-        public java.util.List getTransferableRoutes() { return (huskProps.get("TransferableRoutes") != null ? (java.util.List) huskProps.get("TransferableRoutes") : new java.util.ArrayList()); }
-        public int getVolume() { return (huskProps.get("Volume") instanceof Integer ? (Integer) huskProps.get("Volume") : 0); }
-        public int getVolumeHandling() { return (huskProps.get("VolumeHandling") instanceof Integer ? (Integer) huskProps.get("VolumeHandling") : 0); }
-        public int getVolumeMax() { return (huskProps.get("VolumeMax") instanceof Integer ? (Integer) huskProps.get("VolumeMax") : 0); }
-        public boolean isReleased() { return (huskProps.get("Released") instanceof Boolean ? (Boolean) huskProps.get("Released") : false); }
+        public android.os.Bundle getControlHints() { return (android.os.Bundle) appleDroidProps.get("ControlHints"); }
+        public java.util.List getDeselectableRoutes() { return (appleDroidProps.get("DeselectableRoutes") != null ? (java.util.List) appleDroidProps.get("DeselectableRoutes") : new java.util.ArrayList()); }
+        public java.lang.String getId() { return (java.lang.String) appleDroidProps.get("Id"); }
+        public java.lang.String getOriginalId() { return (java.lang.String) appleDroidProps.get("OriginalId"); }
+        public android.media.RoutingSessionInfo getRoutingSessionInfo() { return (android.media.RoutingSessionInfo) appleDroidProps.get("RoutingSessionInfo"); }
+        public java.util.List getSelectableRoutes() { return (appleDroidProps.get("SelectableRoutes") != null ? (java.util.List) appleDroidProps.get("SelectableRoutes") : new java.util.ArrayList()); }
+        public java.util.List getSelectedRoutes() { return (appleDroidProps.get("SelectedRoutes") != null ? (java.util.List) appleDroidProps.get("SelectedRoutes") : new java.util.ArrayList()); }
+        public java.util.List getTransferableRoutes() { return (appleDroidProps.get("TransferableRoutes") != null ? (java.util.List) appleDroidProps.get("TransferableRoutes") : new java.util.ArrayList()); }
+        public int getVolume() { return (appleDroidProps.get("Volume") instanceof Integer ? (Integer) appleDroidProps.get("Volume") : 0); }
+        public int getVolumeHandling() { return (appleDroidProps.get("VolumeHandling") instanceof Integer ? (Integer) appleDroidProps.get("VolumeHandling") : 0); }
+        public int getVolumeMax() { return (appleDroidProps.get("VolumeMax") instanceof Integer ? (Integer) appleDroidProps.get("VolumeMax") : 0); }
+        public boolean isReleased() { return (appleDroidProps.get("Released") instanceof Boolean ? (Boolean) appleDroidProps.get("Released") : false); }
         public void release() {}
         public void selectRoute(android.media.MediaRoute2Info p0) {}
         public void selectRoute(android.media.MediaRoute2Info p0, android.media.RoutingChangeInfo p1) {}
-        public void setVolume(int p0) { huskProps.put("Volume", Integer.valueOf(p0)); }
+        public void setVolume(int p0) { appleDroidProps.put("Volume", Integer.valueOf(p0)); }
         public boolean wasTransferInitiatedBySelf() { return false; }
         protected RoutingController() {}
     }
     public static final class ScanRequest {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public boolean isScreenOffScan() { return (huskProps.get("ScreenOffScan") instanceof Boolean ? (Boolean) huskProps.get("ScreenOffScan") : false); }
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public boolean isScreenOffScan() { return (appleDroidProps.get("ScreenOffScan") instanceof Boolean ? (Boolean) appleDroidProps.get("ScreenOffScan") : false); }
         protected ScanRequest() {}
         public static final class Builder {
-            private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+            private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
             public Builder() {}
-            public android.media.MediaRouter2.ScanRequest build() { android.media.MediaRouter2.ScanRequest x = new android.media.MediaRouter2.ScanRequest(); x.huskProps.putAll(huskProps); return x; }
-            public android.media.MediaRouter2.ScanRequest.Builder setScreenOffScan(boolean p0) { huskProps.put("ScreenOffScan", Boolean.valueOf(p0)); return this; }
+            public android.media.MediaRouter2.ScanRequest build() { android.media.MediaRouter2.ScanRequest x = new android.media.MediaRouter2.ScanRequest(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+            public android.media.MediaRouter2.ScanRequest.Builder setScreenOffScan(boolean p0) { appleDroidProps.put("ScreenOffScan", Boolean.valueOf(p0)); return this; }
         }
     }
     public static final class ScanToken {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         protected ScanToken() {}
     }
     public interface SystemSessionOverridesListener {
         void onSystemSessionOverridesChanged(java.util.Set p0);
     }
     public static abstract class TransferCallback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public TransferCallback() {}
         public void onRequestFailed(int p0) {}
         public void onStop(android.media.MediaRouter2.RoutingController p0) {}

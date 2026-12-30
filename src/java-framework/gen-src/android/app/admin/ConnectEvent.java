@@ -3,12 +3,12 @@ package android.app.admin;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ConnectEvent extends android.app.admin.NetworkEvent implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ConnectEvent.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ConnectEvent.class);
     public ConnectEvent(java.lang.String p0, int p1, java.lang.String p2, long p3) { super(); }
     public int describeContents() { return 0; }
-    public java.net.InetAddress getInetAddress() { return (java.net.InetAddress) huskProps.get("InetAddress"); }
-    public int getPort() { return (huskProps.get("Port") instanceof Integer ? (Integer) huskProps.get("Port") : 0); }
+    public java.net.InetAddress getInetAddress() { return (java.net.InetAddress) appleDroidProps.get("InetAddress"); }
+    public int getPort() { return (appleDroidProps.get("Port") instanceof Integer ? (Integer) appleDroidProps.get("Port") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     ConnectEvent() { this((java.lang.String) null, (int) 0, (java.lang.String) null, (long) 0L); }
 }

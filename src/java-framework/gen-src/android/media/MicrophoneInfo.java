@@ -3,7 +3,7 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class MicrophoneInfo {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int CHANNEL_MAPPING_DIRECT = 1;
     public static final int CHANNEL_MAPPING_PROCESSED = 2;
     public static final int DIRECTIONALITY_BI_DIRECTIONAL = 2;
@@ -22,27 +22,27 @@ public final class MicrophoneInfo {
     public static android.media.MicrophoneInfo.Coordinate3F POSITION_UNKNOWN;
     public static final float SENSITIVITY_UNKNOWN = -3.4028234663852886e+38f;
     public static final float SPL_UNKNOWN = -3.4028234663852886e+38f;
-    public java.lang.String getAddress() { return (java.lang.String) huskProps.get("Address"); }
-    public java.util.List getChannelMapping() { return (huskProps.get("ChannelMapping") != null ? (java.util.List) huskProps.get("ChannelMapping") : new java.util.ArrayList()); }
-    public java.lang.String getDescription() { return (java.lang.String) huskProps.get("Description"); }
-    public int getDirectionality() { return (huskProps.get("Directionality") instanceof Integer ? (Integer) huskProps.get("Directionality") : 0); }
-    public java.util.List getFrequencyResponse() { return (huskProps.get("FrequencyResponse") != null ? (java.util.List) huskProps.get("FrequencyResponse") : new java.util.ArrayList()); }
-    public int getGroup() { return (huskProps.get("Group") instanceof Integer ? (Integer) huskProps.get("Group") : 0); }
-    public int getId() { return (huskProps.get("Id") instanceof Integer ? (Integer) huskProps.get("Id") : 0); }
-    public int getIndexInTheGroup() { return (huskProps.get("IndexInTheGroup") instanceof Integer ? (Integer) huskProps.get("IndexInTheGroup") : 0); }
-    public int getInternalDeviceType() { return (huskProps.get("InternalDeviceType") instanceof Integer ? (Integer) huskProps.get("InternalDeviceType") : 0); }
-    public int getLocation() { return (huskProps.get("Location") instanceof Integer ? (Integer) huskProps.get("Location") : 0); }
-    public float getMaxSpl() { return (huskProps.get("MaxSpl") instanceof Float ? (Float) huskProps.get("MaxSpl") : 0f); }
-    public float getMinSpl() { return (huskProps.get("MinSpl") instanceof Float ? (Float) huskProps.get("MinSpl") : 0f); }
-    public android.media.MicrophoneInfo.Coordinate3F getOrientation() { return (android.media.MicrophoneInfo.Coordinate3F) huskProps.get("Orientation"); }
-    public android.media.MicrophoneInfo.Coordinate3F getPosition() { return (android.media.MicrophoneInfo.Coordinate3F) huskProps.get("Position"); }
-    public float getSensitivity() { return (huskProps.get("Sensitivity") instanceof Float ? (Float) huskProps.get("Sensitivity") : 0f); }
-    public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
-    public void setChannelMapping(java.util.List p0) { huskProps.put("ChannelMapping", p0); }
-    public void setId(int p0) { huskProps.put("Id", Integer.valueOf(p0)); }
+    public java.lang.String getAddress() { return (java.lang.String) appleDroidProps.get("Address"); }
+    public java.util.List getChannelMapping() { return (appleDroidProps.get("ChannelMapping") != null ? (java.util.List) appleDroidProps.get("ChannelMapping") : new java.util.ArrayList()); }
+    public java.lang.String getDescription() { return (java.lang.String) appleDroidProps.get("Description"); }
+    public int getDirectionality() { return (appleDroidProps.get("Directionality") instanceof Integer ? (Integer) appleDroidProps.get("Directionality") : 0); }
+    public java.util.List getFrequencyResponse() { return (appleDroidProps.get("FrequencyResponse") != null ? (java.util.List) appleDroidProps.get("FrequencyResponse") : new java.util.ArrayList()); }
+    public int getGroup() { return (appleDroidProps.get("Group") instanceof Integer ? (Integer) appleDroidProps.get("Group") : 0); }
+    public int getId() { return (appleDroidProps.get("Id") instanceof Integer ? (Integer) appleDroidProps.get("Id") : 0); }
+    public int getIndexInTheGroup() { return (appleDroidProps.get("IndexInTheGroup") instanceof Integer ? (Integer) appleDroidProps.get("IndexInTheGroup") : 0); }
+    public int getInternalDeviceType() { return (appleDroidProps.get("InternalDeviceType") instanceof Integer ? (Integer) appleDroidProps.get("InternalDeviceType") : 0); }
+    public int getLocation() { return (appleDroidProps.get("Location") instanceof Integer ? (Integer) appleDroidProps.get("Location") : 0); }
+    public float getMaxSpl() { return (appleDroidProps.get("MaxSpl") instanceof Float ? (Float) appleDroidProps.get("MaxSpl") : 0f); }
+    public float getMinSpl() { return (appleDroidProps.get("MinSpl") instanceof Float ? (Float) appleDroidProps.get("MinSpl") : 0f); }
+    public android.media.MicrophoneInfo.Coordinate3F getOrientation() { return (android.media.MicrophoneInfo.Coordinate3F) appleDroidProps.get("Orientation"); }
+    public android.media.MicrophoneInfo.Coordinate3F getPosition() { return (android.media.MicrophoneInfo.Coordinate3F) appleDroidProps.get("Position"); }
+    public float getSensitivity() { return (appleDroidProps.get("Sensitivity") instanceof Float ? (Float) appleDroidProps.get("Sensitivity") : 0f); }
+    public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
+    public void setChannelMapping(java.util.List p0) { appleDroidProps.put("ChannelMapping", p0); }
+    public void setId(int p0) { appleDroidProps.put("Id", Integer.valueOf(p0)); }
     protected MicrophoneInfo() {}
     public static final class Coordinate3F {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public float x;
         public float y;
         public float z;

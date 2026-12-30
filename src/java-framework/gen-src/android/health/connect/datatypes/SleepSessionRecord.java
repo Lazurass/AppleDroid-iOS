@@ -3,39 +3,39 @@ package android.health.connect.datatypes;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SleepSessionRecord extends android.health.connect.datatypes.IntervalRecord {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static android.health.connect.datatypes.AggregationType SLEEP_DURATION_TOTAL;
-    public java.lang.CharSequence getNotes() { return (java.lang.CharSequence) huskProps.get("Notes"); }
-    public java.util.List getStages() { return (huskProps.get("Stages") != null ? (java.util.List) huskProps.get("Stages") : new java.util.ArrayList()); }
-    public java.lang.CharSequence getTitle() { return (java.lang.CharSequence) huskProps.get("Title"); }
+    public java.lang.CharSequence getNotes() { return (java.lang.CharSequence) appleDroidProps.get("Notes"); }
+    public java.util.List getStages() { return (appleDroidProps.get("Stages") != null ? (java.util.List) appleDroidProps.get("Stages") : new java.util.ArrayList()); }
+    public java.lang.CharSequence getTitle() { return (java.lang.CharSequence) appleDroidProps.get("Title"); }
     public android.health.connect.internal.datatypes.SleepSessionRecordInternal toRecordInternal() { return null; }
     protected SleepSessionRecord() { super(); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.health.connect.datatypes.Metadata p0, java.time.Instant p1, java.time.Instant p2) {}
-        public android.health.connect.datatypes.SleepSessionRecord build() { android.health.connect.datatypes.SleepSessionRecord x = new android.health.connect.datatypes.SleepSessionRecord(); x.huskProps.putAll(huskProps); return x; }
+        public android.health.connect.datatypes.SleepSessionRecord build() { android.health.connect.datatypes.SleepSessionRecord x = new android.health.connect.datatypes.SleepSessionRecord(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.health.connect.datatypes.SleepSessionRecord buildWithoutValidation() { return null; }
         public android.health.connect.datatypes.SleepSessionRecord.Builder clearEndZoneOffset() { return this; }
         public android.health.connect.datatypes.SleepSessionRecord.Builder clearStartZoneOffset() { return this; }
-        public android.health.connect.datatypes.SleepSessionRecord.Builder setEndZoneOffset(java.time.ZoneOffset p0) { huskProps.put("EndZoneOffset", p0); return this; }
-        public android.health.connect.datatypes.SleepSessionRecord.Builder setNotes(java.lang.CharSequence p0) { huskProps.put("Notes", p0); return this; }
-        public android.health.connect.datatypes.SleepSessionRecord.Builder setStages(java.util.List p0) { huskProps.put("Stages", p0); return this; }
-        public android.health.connect.datatypes.SleepSessionRecord.Builder setStartZoneOffset(java.time.ZoneOffset p0) { huskProps.put("StartZoneOffset", p0); return this; }
-        public android.health.connect.datatypes.SleepSessionRecord.Builder setTitle(java.lang.CharSequence p0) { huskProps.put("Title", p0); return this; }
+        public android.health.connect.datatypes.SleepSessionRecord.Builder setEndZoneOffset(java.time.ZoneOffset p0) { appleDroidProps.put("EndZoneOffset", p0); return this; }
+        public android.health.connect.datatypes.SleepSessionRecord.Builder setNotes(java.lang.CharSequence p0) { appleDroidProps.put("Notes", p0); return this; }
+        public android.health.connect.datatypes.SleepSessionRecord.Builder setStages(java.util.List p0) { appleDroidProps.put("Stages", p0); return this; }
+        public android.health.connect.datatypes.SleepSessionRecord.Builder setStartZoneOffset(java.time.ZoneOffset p0) { appleDroidProps.put("StartZoneOffset", p0); return this; }
+        public android.health.connect.datatypes.SleepSessionRecord.Builder setTitle(java.lang.CharSequence p0) { appleDroidProps.put("Title", p0); return this; }
         Builder() { this((android.health.connect.datatypes.Metadata) null, (java.time.Instant) null, (java.time.Instant) null); }
     }
     public static class Stage implements android.health.connect.datatypes.TimeInterval.TimeIntervalHolder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Stage(java.time.Instant p0, java.time.Instant p1, int p2) {}
-        public java.time.Instant getEndTime() { return (java.time.Instant) huskProps.get("EndTime"); }
-        public android.health.connect.datatypes.TimeInterval getInterval() { return (android.health.connect.datatypes.TimeInterval) huskProps.get("Interval"); }
-        public java.time.Instant getStartTime() { return (java.time.Instant) huskProps.get("StartTime"); }
-        public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
+        public java.time.Instant getEndTime() { return (java.time.Instant) appleDroidProps.get("EndTime"); }
+        public android.health.connect.datatypes.TimeInterval getInterval() { return (android.health.connect.datatypes.TimeInterval) appleDroidProps.get("Interval"); }
+        public java.time.Instant getStartTime() { return (java.time.Instant) appleDroidProps.get("StartTime"); }
+        public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
         public android.health.connect.internal.datatypes.SleepStageInternal toInternalStage() { return null; }
         Stage() { this((java.time.Instant) null, (java.time.Instant) null, (int) 0); }
     }
     public static final class StageType {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static java.util.List DURATION_EXCLUDE_TYPES;
         public static final int STAGE_TYPE_AWAKE = 1;
         public static final int STAGE_TYPE_AWAKE_IN_BED = 7;

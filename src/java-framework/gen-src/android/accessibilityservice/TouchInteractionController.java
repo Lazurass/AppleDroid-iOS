@@ -3,16 +3,16 @@ package android.accessibilityservice;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class TouchInteractionController {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int STATE_CLEAR = 0;
     public static final int STATE_DELEGATING = 4;
     public static final int STATE_DRAGGING = 3;
     public static final int STATE_TOUCH_EXPLORING = 2;
     public static final int STATE_TOUCH_INTERACTING = 1;
     public static java.lang.String stateToString(int p0) { return null; }
-    public int getDisplayId() { return (huskProps.get("DisplayId") instanceof Integer ? (Integer) huskProps.get("DisplayId") : 0); }
-    public int getMaxPointerCount() { return (huskProps.get("MaxPointerCount") instanceof Integer ? (Integer) huskProps.get("MaxPointerCount") : 0); }
-    public int getState() { return (huskProps.get("State") instanceof Integer ? (Integer) huskProps.get("State") : 0); }
+    public int getDisplayId() { return (appleDroidProps.get("DisplayId") instanceof Integer ? (Integer) appleDroidProps.get("DisplayId") : 0); }
+    public int getMaxPointerCount() { return (appleDroidProps.get("MaxPointerCount") instanceof Integer ? (Integer) appleDroidProps.get("MaxPointerCount") : 0); }
+    public int getState() { return (appleDroidProps.get("State") instanceof Integer ? (Integer) appleDroidProps.get("State") : 0); }
     public void performClick() {}
     public void performLongClickAndStartDrag() {}
     public void registerCallback(java.util.concurrent.Executor p0, android.accessibilityservice.TouchInteractionController.Callback p1) {}

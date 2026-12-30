@@ -3,12 +3,12 @@ package android.app.appsearch.observer;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class DocumentChangeInfo {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public DocumentChangeInfo(java.lang.String p0, java.lang.String p1, java.lang.String p2, java.lang.String p3, java.util.Set p4) {}
-    public java.util.Set getChangedDocumentIds() { return (huskProps.get("ChangedDocumentIds") != null ? (java.util.Set) huskProps.get("ChangedDocumentIds") : new java.util.HashSet()); }
-    public java.lang.String getDatabaseName() { return (java.lang.String) huskProps.get("DatabaseName"); }
-    public java.lang.String getNamespace() { return (java.lang.String) huskProps.get("Namespace"); }
-    public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
-    public java.lang.String getSchemaName() { return (java.lang.String) huskProps.get("SchemaName"); }
+    public java.util.Set getChangedDocumentIds() { return (appleDroidProps.get("ChangedDocumentIds") != null ? (java.util.Set) appleDroidProps.get("ChangedDocumentIds") : new java.util.HashSet()); }
+    public java.lang.String getDatabaseName() { return (java.lang.String) appleDroidProps.get("DatabaseName"); }
+    public java.lang.String getNamespace() { return (java.lang.String) appleDroidProps.get("Namespace"); }
+    public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
+    public java.lang.String getSchemaName() { return (java.lang.String) appleDroidProps.get("SchemaName"); }
     DocumentChangeInfo() { this((java.lang.String) null, (java.lang.String) null, (java.lang.String) null, (java.lang.String) null, (java.util.Set) null); }
 }

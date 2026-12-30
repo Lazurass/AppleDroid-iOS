@@ -3,8 +3,8 @@ package android.health.connect;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class InsertRecordsResponse {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public InsertRecordsResponse(java.util.List p0) {}
-    public java.util.List getRecords() { return (huskProps.get("Records") != null ? (java.util.List) huskProps.get("Records") : new java.util.ArrayList()); }
+    public java.util.List getRecords() { return (appleDroidProps.get("Records") != null ? (java.util.List) appleDroidProps.get("Records") : new java.util.ArrayList()); }
     InsertRecordsResponse() { this((java.util.List) null); }
 }

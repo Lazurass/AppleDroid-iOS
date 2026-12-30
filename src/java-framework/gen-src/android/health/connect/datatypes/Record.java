@@ -3,9 +3,9 @@ package android.health.connect.datatypes;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class Record {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public android.health.connect.datatypes.Metadata getMetadata() { return (android.health.connect.datatypes.Metadata) huskProps.get("Metadata"); }
-    public int getRecordType() { return (huskProps.get("RecordType") instanceof Integer ? (Integer) huskProps.get("RecordType") : 0); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public android.health.connect.datatypes.Metadata getMetadata() { return (android.health.connect.datatypes.Metadata) appleDroidProps.get("Metadata"); }
+    public int getRecordType() { return (appleDroidProps.get("RecordType") instanceof Integer ? (Integer) appleDroidProps.get("RecordType") : 0); }
     public abstract android.health.connect.internal.datatypes.RecordInternal toRecordInternal();
     protected Record() {}
 }

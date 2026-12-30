@@ -3,8 +3,8 @@ package android.graphics.pdf.models;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class FormWidgetInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(FormWidgetInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(FormWidgetInfo.class);
     public static final int WIDGET_TYPE_CHECKBOX = 2;
     public static final int WIDGET_TYPE_COMBOBOX = 4;
     public static final int WIDGET_TYPE_LISTBOX = 5;
@@ -15,31 +15,31 @@ public final class FormWidgetInfo implements android.os.Parcelable {
     public static int WIDGET_TYPE_UNKNOWN;
     public FormWidgetInfo(int p0, int p1, android.graphics.Rect p2, boolean p3, java.lang.String p4, java.lang.String p5, boolean p6, boolean p7, boolean p8, int p9, float p10, java.util.List p11) {}
     public int describeContents() { return 0; }
-    public java.lang.String getAccessibilityLabel() { return (java.lang.String) huskProps.get("AccessibilityLabel"); }
-    public float getFontSize() { return (huskProps.get("FontSize") instanceof Float ? (Float) huskProps.get("FontSize") : 0f); }
-    public java.util.List getListItems() { return (huskProps.get("ListItems") != null ? (java.util.List) huskProps.get("ListItems") : new java.util.ArrayList()); }
-    public int getMaxLength() { return (huskProps.get("MaxLength") instanceof Integer ? (Integer) huskProps.get("MaxLength") : 0); }
-    public java.lang.String getTextValue() { return (java.lang.String) huskProps.get("TextValue"); }
-    public int getWidgetIndex() { return (huskProps.get("WidgetIndex") instanceof Integer ? (Integer) huskProps.get("WidgetIndex") : 0); }
-    public android.graphics.Rect getWidgetRect() { return (android.graphics.Rect) huskProps.get("WidgetRect"); }
-    public int getWidgetType() { return (huskProps.get("WidgetType") instanceof Integer ? (Integer) huskProps.get("WidgetType") : 0); }
-    public boolean isEditableText() { return (huskProps.get("EditableText") instanceof Boolean ? (Boolean) huskProps.get("EditableText") : false); }
-    public boolean isMultiLineText() { return (huskProps.get("MultiLineText") instanceof Boolean ? (Boolean) huskProps.get("MultiLineText") : false); }
-    public boolean isMultiSelect() { return (huskProps.get("MultiSelect") instanceof Boolean ? (Boolean) huskProps.get("MultiSelect") : false); }
-    public boolean isReadOnly() { return (huskProps.get("ReadOnly") instanceof Boolean ? (Boolean) huskProps.get("ReadOnly") : false); }
+    public java.lang.String getAccessibilityLabel() { return (java.lang.String) appleDroidProps.get("AccessibilityLabel"); }
+    public float getFontSize() { return (appleDroidProps.get("FontSize") instanceof Float ? (Float) appleDroidProps.get("FontSize") : 0f); }
+    public java.util.List getListItems() { return (appleDroidProps.get("ListItems") != null ? (java.util.List) appleDroidProps.get("ListItems") : new java.util.ArrayList()); }
+    public int getMaxLength() { return (appleDroidProps.get("MaxLength") instanceof Integer ? (Integer) appleDroidProps.get("MaxLength") : 0); }
+    public java.lang.String getTextValue() { return (java.lang.String) appleDroidProps.get("TextValue"); }
+    public int getWidgetIndex() { return (appleDroidProps.get("WidgetIndex") instanceof Integer ? (Integer) appleDroidProps.get("WidgetIndex") : 0); }
+    public android.graphics.Rect getWidgetRect() { return (android.graphics.Rect) appleDroidProps.get("WidgetRect"); }
+    public int getWidgetType() { return (appleDroidProps.get("WidgetType") instanceof Integer ? (Integer) appleDroidProps.get("WidgetType") : 0); }
+    public boolean isEditableText() { return (appleDroidProps.get("EditableText") instanceof Boolean ? (Boolean) appleDroidProps.get("EditableText") : false); }
+    public boolean isMultiLineText() { return (appleDroidProps.get("MultiLineText") instanceof Boolean ? (Boolean) appleDroidProps.get("MultiLineText") : false); }
+    public boolean isMultiSelect() { return (appleDroidProps.get("MultiSelect") instanceof Boolean ? (Boolean) appleDroidProps.get("MultiSelect") : false); }
+    public boolean isReadOnly() { return (appleDroidProps.get("ReadOnly") instanceof Boolean ? (Boolean) appleDroidProps.get("ReadOnly") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     FormWidgetInfo() { this((int) 0, (int) 0, (android.graphics.Rect) null, (boolean) false, (java.lang.String) null, (java.lang.String) null, (boolean) false, (boolean) false, (boolean) false, (int) 0, (float) 0f, (java.util.List) null); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(int p0, int p1, android.graphics.Rect p2, java.lang.String p3, java.lang.String p4) {}
-        public android.graphics.pdf.models.FormWidgetInfo build() { android.graphics.pdf.models.FormWidgetInfo x = new android.graphics.pdf.models.FormWidgetInfo(); x.huskProps.putAll(huskProps); return x; }
-        public android.graphics.pdf.models.FormWidgetInfo.Builder setEditableText(boolean p0) { huskProps.put("EditableText", Boolean.valueOf(p0)); return this; }
-        public android.graphics.pdf.models.FormWidgetInfo.Builder setFontSize(float p0) { huskProps.put("FontSize", Float.valueOf(p0)); return this; }
-        public android.graphics.pdf.models.FormWidgetInfo.Builder setListItems(java.util.List p0) { huskProps.put("ListItems", p0); return this; }
-        public android.graphics.pdf.models.FormWidgetInfo.Builder setMaxLength(int p0) { huskProps.put("MaxLength", Integer.valueOf(p0)); return this; }
-        public android.graphics.pdf.models.FormWidgetInfo.Builder setMultiLineText(boolean p0) { huskProps.put("MultiLineText", Boolean.valueOf(p0)); return this; }
-        public android.graphics.pdf.models.FormWidgetInfo.Builder setMultiSelect(boolean p0) { huskProps.put("MultiSelect", Boolean.valueOf(p0)); return this; }
-        public android.graphics.pdf.models.FormWidgetInfo.Builder setReadOnly(boolean p0) { huskProps.put("ReadOnly", Boolean.valueOf(p0)); return this; }
+        public android.graphics.pdf.models.FormWidgetInfo build() { android.graphics.pdf.models.FormWidgetInfo x = new android.graphics.pdf.models.FormWidgetInfo(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.graphics.pdf.models.FormWidgetInfo.Builder setEditableText(boolean p0) { appleDroidProps.put("EditableText", Boolean.valueOf(p0)); return this; }
+        public android.graphics.pdf.models.FormWidgetInfo.Builder setFontSize(float p0) { appleDroidProps.put("FontSize", Float.valueOf(p0)); return this; }
+        public android.graphics.pdf.models.FormWidgetInfo.Builder setListItems(java.util.List p0) { appleDroidProps.put("ListItems", p0); return this; }
+        public android.graphics.pdf.models.FormWidgetInfo.Builder setMaxLength(int p0) { appleDroidProps.put("MaxLength", Integer.valueOf(p0)); return this; }
+        public android.graphics.pdf.models.FormWidgetInfo.Builder setMultiLineText(boolean p0) { appleDroidProps.put("MultiLineText", Boolean.valueOf(p0)); return this; }
+        public android.graphics.pdf.models.FormWidgetInfo.Builder setMultiSelect(boolean p0) { appleDroidProps.put("MultiSelect", Boolean.valueOf(p0)); return this; }
+        public android.graphics.pdf.models.FormWidgetInfo.Builder setReadOnly(boolean p0) { appleDroidProps.put("ReadOnly", Boolean.valueOf(p0)); return this; }
         Builder() { this((int) 0, (int) 0, (android.graphics.Rect) null, (java.lang.String) null, (java.lang.String) null); }
     }
 }

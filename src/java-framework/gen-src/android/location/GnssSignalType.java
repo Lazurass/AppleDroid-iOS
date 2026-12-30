@@ -3,13 +3,13 @@ package android.location;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class GnssSignalType implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(GnssSignalType.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(GnssSignalType.class);
     public static android.location.GnssSignalType create(int p0, double p1, java.lang.String p2) { return new GnssSignalType(); }
     public int describeContents() { return 0; }
-    public double getCarrierFrequencyHz() { return (huskProps.get("CarrierFrequencyHz") instanceof Double ? (Double) huskProps.get("CarrierFrequencyHz") : 0d); }
-    public java.lang.String getCodeType() { return (java.lang.String) huskProps.get("CodeType"); }
-    public int getConstellationType() { return (huskProps.get("ConstellationType") instanceof Integer ? (Integer) huskProps.get("ConstellationType") : 0); }
+    public double getCarrierFrequencyHz() { return (appleDroidProps.get("CarrierFrequencyHz") instanceof Double ? (Double) appleDroidProps.get("CarrierFrequencyHz") : 0d); }
+    public java.lang.String getCodeType() { return (java.lang.String) appleDroidProps.get("CodeType"); }
+    public int getConstellationType() { return (appleDroidProps.get("ConstellationType") instanceof Integer ? (Integer) appleDroidProps.get("ConstellationType") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected GnssSignalType() {}
 }

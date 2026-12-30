@@ -3,10 +3,10 @@ package android.app;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class TabActivity extends android.app.ActivityGroup {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public TabActivity() { super(); }
-    public android.widget.TabHost getTabHost() { return (android.widget.TabHost) huskProps.get("TabHost"); }
-    public android.widget.TabWidget getTabWidget() { return (android.widget.TabWidget) huskProps.get("TabWidget"); }
-    public void setDefaultTab(int p0) { huskProps.put("DefaultTab", Integer.valueOf(p0)); }
-    public void setDefaultTab(java.lang.String p0) { huskProps.put("DefaultTab", p0); }
+    public android.widget.TabHost getTabHost() { return (android.widget.TabHost) appleDroidProps.get("TabHost"); }
+    public android.widget.TabWidget getTabWidget() { return (android.widget.TabWidget) appleDroidProps.get("TabWidget"); }
+    public void setDefaultTab(int p0) { appleDroidProps.put("DefaultTab", Integer.valueOf(p0)); }
+    public void setDefaultTab(java.lang.String p0) { appleDroidProps.put("DefaultTab", p0); }
 }

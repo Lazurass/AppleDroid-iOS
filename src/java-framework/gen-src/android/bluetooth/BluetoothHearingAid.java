@@ -3,7 +3,7 @@ package android.bluetooth;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class BluetoothHearingAid implements android.bluetooth.BluetoothProfile {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String ACTION_ACTIVE_DEVICE_CHANGED = "android.bluetooth.hearingaid.profile.action.ACTIVE_DEVICE_CHANGED";
     public static final java.lang.String ACTION_CONNECTION_STATE_CHANGED = "android.bluetooth.hearingaid.profile.action.CONNECTION_STATE_CHANGED";
     public static final long HI_SYNC_ID_INVALID = 0L;
@@ -15,10 +15,10 @@ public final class BluetoothHearingAid implements android.bluetooth.BluetoothPro
     public static final int SIDE_UNKNOWN = -1;
     public boolean connect(android.bluetooth.BluetoothDevice p0) { return false; }
     public boolean disconnect(android.bluetooth.BluetoothDevice p0) { return false; }
-    public java.util.List getActiveDevices() { return (huskProps.get("ActiveDevices") != null ? (java.util.List) huskProps.get("ActiveDevices") : new java.util.ArrayList()); }
-    public android.bluetooth.BluetoothAdapter getAdapter() { return (android.bluetooth.BluetoothAdapter) huskProps.get("Adapter"); }
+    public java.util.List getActiveDevices() { return (appleDroidProps.get("ActiveDevices") != null ? (java.util.List) appleDroidProps.get("ActiveDevices") : new java.util.ArrayList()); }
+    public android.bluetooth.BluetoothAdapter getAdapter() { return (android.bluetooth.BluetoothAdapter) appleDroidProps.get("Adapter"); }
     public android.bluetooth.BluetoothHearingAid.AdvertisementServiceData getAdvertisementServiceData(android.bluetooth.BluetoothDevice p0) { return null; }
-    public java.util.List getConnectedDevices() { return (huskProps.get("ConnectedDevices") != null ? (java.util.List) huskProps.get("ConnectedDevices") : new java.util.ArrayList()); }
+    public java.util.List getConnectedDevices() { return (appleDroidProps.get("ConnectedDevices") != null ? (java.util.List) appleDroidProps.get("ConnectedDevices") : new java.util.ArrayList()); }
     public int getConnectionPolicy(android.bluetooth.BluetoothDevice p0) { return 0; }
     public int getConnectionState(android.bluetooth.BluetoothDevice p0) { return 0; }
     public int getDeviceMode(android.bluetooth.BluetoothDevice p0) { return 0; }
@@ -29,17 +29,17 @@ public final class BluetoothHearingAid implements android.bluetooth.BluetoothPro
     public void onServiceDisconnected() {}
     public boolean setActiveDevice(android.bluetooth.BluetoothDevice p0) { return false; }
     public boolean setConnectionPolicy(android.bluetooth.BluetoothDevice p0, int p1) { return false; }
-    public void setVolume(int p0) { huskProps.put("Volume", Integer.valueOf(p0)); }
+    public void setVolume(int p0) { appleDroidProps.put("Volume", Integer.valueOf(p0)); }
     protected BluetoothHearingAid() {}
     public static final class AdvertisementServiceData implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AdvertisementServiceData.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AdvertisementServiceData.class);
         public AdvertisementServiceData(int p0, int p1) {}
         public int describeContents() { return 0; }
-        public int getDeviceMode() { return (huskProps.get("DeviceMode") instanceof Integer ? (Integer) huskProps.get("DeviceMode") : 0); }
-        public int getDeviceSide() { return (huskProps.get("DeviceSide") instanceof Integer ? (Integer) huskProps.get("DeviceSide") : 0); }
-        public int getTruncatedHiSyncId() { return (huskProps.get("TruncatedHiSyncId") instanceof Integer ? (Integer) huskProps.get("TruncatedHiSyncId") : 0); }
-        public boolean isCsipSupported() { return (huskProps.get("CsipSupported") instanceof Boolean ? (Boolean) huskProps.get("CsipSupported") : false); }
+        public int getDeviceMode() { return (appleDroidProps.get("DeviceMode") instanceof Integer ? (Integer) appleDroidProps.get("DeviceMode") : 0); }
+        public int getDeviceSide() { return (appleDroidProps.get("DeviceSide") instanceof Integer ? (Integer) appleDroidProps.get("DeviceSide") : 0); }
+        public int getTruncatedHiSyncId() { return (appleDroidProps.get("TruncatedHiSyncId") instanceof Integer ? (Integer) appleDroidProps.get("TruncatedHiSyncId") : 0); }
+        public boolean isCsipSupported() { return (appleDroidProps.get("CsipSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("CsipSupported") : false); }
         public boolean isInPairWith(android.bluetooth.BluetoothHearingAid.AdvertisementServiceData p0) { return false; }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         AdvertisementServiceData() { this((int) 0, (int) 0); }

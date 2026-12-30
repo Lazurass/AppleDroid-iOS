@@ -3,17 +3,17 @@ package android.hardware.display;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class VirtualDisplay {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public android.view.Display getDisplay() { return (android.view.Display) huskProps.get("Display"); }
-    public android.view.Surface getSurface() { return (android.view.Surface) huskProps.get("Surface"); }
-    public android.hardware.display.IVirtualDisplayCallback getToken() { return (android.hardware.display.IVirtualDisplayCallback) huskProps.get("Token"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public android.view.Display getDisplay() { return (android.view.Display) appleDroidProps.get("Display"); }
+    public android.view.Surface getSurface() { return (android.view.Surface) appleDroidProps.get("Surface"); }
+    public android.hardware.display.IVirtualDisplayCallback getToken() { return (android.hardware.display.IVirtualDisplayCallback) appleDroidProps.get("Token"); }
     public void release() {}
     public void resize(int p0, int p1, int p2) {}
-    public void setRotation(int p0) { huskProps.put("Rotation", Integer.valueOf(p0)); }
-    public void setSurface(android.view.Surface p0) { huskProps.put("Surface", p0); }
+    public void setRotation(int p0) { appleDroidProps.put("Rotation", Integer.valueOf(p0)); }
+    public void setSurface(android.view.Surface p0) { appleDroidProps.put("Surface", p0); }
     protected VirtualDisplay() {}
     public static abstract class Callback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Callback() {}
         public void onPaused() {}
         public void onResumed() {}

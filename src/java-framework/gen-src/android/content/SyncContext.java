@@ -3,10 +3,10 @@ package android.content;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class SyncContext {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public SyncContext(android.content.ISyncContext p0) {}
-    public android.os.IBinder getSyncContextBinder() { return (android.os.IBinder) huskProps.get("SyncContextBinder"); }
+    public android.os.IBinder getSyncContextBinder() { return (android.os.IBinder) appleDroidProps.get("SyncContextBinder"); }
     public void onFinished(android.content.SyncResult p0) {}
-    public void setStatusText(java.lang.String p0) { huskProps.put("StatusText", p0); }
+    public void setStatusText(java.lang.String p0) { appleDroidProps.put("StatusText", p0); }
     SyncContext() { this((android.content.ISyncContext) null); }
 }

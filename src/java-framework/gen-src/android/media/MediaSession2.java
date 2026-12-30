@@ -3,38 +3,38 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class MediaSession2 implements java.lang.AutoCloseable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public void broadcastSessionCommand(android.media.Session2Command p0, android.os.Bundle p1) {}
     public void cancelSessionCommand(android.media.MediaSession2.ControllerInfo p0, java.lang.Object p1) {}
     public void close() {}
-    public java.util.List getConnectedControllers() { return (huskProps.get("ConnectedControllers") != null ? (java.util.List) huskProps.get("ConnectedControllers") : new java.util.ArrayList()); }
-    public java.lang.String getId() { return (java.lang.String) huskProps.get("Id"); }
-    public android.media.Session2Token getToken() { return (android.media.Session2Token) huskProps.get("Token"); }
-    public boolean isPlaybackActive() { return (huskProps.get("PlaybackActive") instanceof Boolean ? (Boolean) huskProps.get("PlaybackActive") : false); }
+    public java.util.List getConnectedControllers() { return (appleDroidProps.get("ConnectedControllers") != null ? (java.util.List) appleDroidProps.get("ConnectedControllers") : new java.util.ArrayList()); }
+    public java.lang.String getId() { return (java.lang.String) appleDroidProps.get("Id"); }
+    public android.media.Session2Token getToken() { return (android.media.Session2Token) appleDroidProps.get("Token"); }
+    public boolean isPlaybackActive() { return (appleDroidProps.get("PlaybackActive") instanceof Boolean ? (Boolean) appleDroidProps.get("PlaybackActive") : false); }
     public java.lang.Object sendSessionCommand(android.media.MediaSession2.ControllerInfo p0, android.media.Session2Command p1, android.os.Bundle p2) { return null; }
-    public void setPlaybackActive(boolean p0) { huskProps.put("PlaybackActive", Boolean.valueOf(p0)); }
+    public void setPlaybackActive(boolean p0) { appleDroidProps.put("PlaybackActive", Boolean.valueOf(p0)); }
     protected MediaSession2() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.content.Context p0) {}
-        public android.media.MediaSession2 build() { android.media.MediaSession2 x = new android.media.MediaSession2(); x.huskProps.putAll(huskProps); return x; }
-        public android.media.MediaSession2.Builder setExtras(android.os.Bundle p0) { huskProps.put("Extras", p0); return this; }
-        public android.media.MediaSession2.Builder setId(java.lang.String p0) { huskProps.put("Id", p0); return this; }
-        public android.media.MediaSession2.Builder setSessionActivity(android.app.PendingIntent p0) { huskProps.put("SessionActivity", p0); return this; }
+        public android.media.MediaSession2 build() { android.media.MediaSession2 x = new android.media.MediaSession2(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.media.MediaSession2.Builder setExtras(android.os.Bundle p0) { appleDroidProps.put("Extras", p0); return this; }
+        public android.media.MediaSession2.Builder setId(java.lang.String p0) { appleDroidProps.put("Id", p0); return this; }
+        public android.media.MediaSession2.Builder setSessionActivity(android.app.PendingIntent p0) { appleDroidProps.put("SessionActivity", p0); return this; }
         public android.media.MediaSession2.Builder setSessionCallback(java.util.concurrent.Executor p0, android.media.MediaSession2.SessionCallback p1) { return this; }
         Builder() { this((android.content.Context) null); }
     }
     public static final class ControllerInfo {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public android.os.Bundle getConnectionHints() { return (android.os.Bundle) huskProps.get("ConnectionHints"); }
-        public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
-        public android.media.session.MediaSessionManager.RemoteUserInfo getRemoteUserInfo() { return (android.media.session.MediaSessionManager.RemoteUserInfo) huskProps.get("RemoteUserInfo"); }
-        public int getUid() { return (huskProps.get("Uid") instanceof Integer ? (Integer) huskProps.get("Uid") : 0); }
-        public boolean isTrusted() { return (huskProps.get("Trusted") instanceof Boolean ? (Boolean) huskProps.get("Trusted") : false); }
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public android.os.Bundle getConnectionHints() { return (android.os.Bundle) appleDroidProps.get("ConnectionHints"); }
+        public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
+        public android.media.session.MediaSessionManager.RemoteUserInfo getRemoteUserInfo() { return (android.media.session.MediaSessionManager.RemoteUserInfo) appleDroidProps.get("RemoteUserInfo"); }
+        public int getUid() { return (appleDroidProps.get("Uid") instanceof Integer ? (Integer) appleDroidProps.get("Uid") : 0); }
+        public boolean isTrusted() { return (appleDroidProps.get("Trusted") instanceof Boolean ? (Boolean) appleDroidProps.get("Trusted") : false); }
         protected ControllerInfo() {}
     }
     public static abstract class SessionCallback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public SessionCallback() {}
         public void onCommandResult(android.media.MediaSession2 p0, android.media.MediaSession2.ControllerInfo p1, java.lang.Object p2, android.media.Session2Command p3, android.media.Session2Command.Result p4) {}
         public android.media.Session2CommandGroup onConnect(android.media.MediaSession2 p0, android.media.MediaSession2.ControllerInfo p1) { return null; }

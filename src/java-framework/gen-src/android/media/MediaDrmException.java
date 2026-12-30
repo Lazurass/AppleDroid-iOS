@@ -3,11 +3,11 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class MediaDrmException extends java.lang.Exception implements android.media.MediaDrmThrowable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public MediaDrmException(java.lang.String p0) { super(); }
     public MediaDrmException(java.lang.String p0, int p1, int p2, int p3) { super(); }
-    public int getErrorContext() { return (huskProps.get("ErrorContext") instanceof Integer ? (Integer) huskProps.get("ErrorContext") : 0); }
-    public int getOemError() { return (huskProps.get("OemError") instanceof Integer ? (Integer) huskProps.get("OemError") : 0); }
-    public int getVendorError() { return (huskProps.get("VendorError") instanceof Integer ? (Integer) huskProps.get("VendorError") : 0); }
+    public int getErrorContext() { return (appleDroidProps.get("ErrorContext") instanceof Integer ? (Integer) appleDroidProps.get("ErrorContext") : 0); }
+    public int getOemError() { return (appleDroidProps.get("OemError") instanceof Integer ? (Integer) appleDroidProps.get("OemError") : 0); }
+    public int getVendorError() { return (appleDroidProps.get("VendorError") instanceof Integer ? (Integer) appleDroidProps.get("VendorError") : 0); }
     MediaDrmException() { this((java.lang.String) null); }
 }

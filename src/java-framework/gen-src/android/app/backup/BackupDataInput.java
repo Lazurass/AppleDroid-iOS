@@ -3,11 +3,11 @@ package android.app.backup;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class BackupDataInput {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public BackupDataInput(java.io.FileDescriptor p0) {}
     protected void finalize() {}
-    public int getDataSize() { return (huskProps.get("DataSize") instanceof Integer ? (Integer) huskProps.get("DataSize") : 0); }
-    public java.lang.String getKey() { return (java.lang.String) huskProps.get("Key"); }
+    public int getDataSize() { return (appleDroidProps.get("DataSize") instanceof Integer ? (Integer) appleDroidProps.get("DataSize") : 0); }
+    public java.lang.String getKey() { return (java.lang.String) appleDroidProps.get("Key"); }
     public int readEntityData(byte[] p0, int p1, int p2) { return 0; }
     public boolean readNextHeader() { return false; }
     public void skipEntityData() {}

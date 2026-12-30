@@ -3,8 +3,8 @@ package android.content;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class SyncAdapterType implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SyncAdapterType.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SyncAdapterType.class);
     public java.lang.String accountType;
     public java.lang.String authority;
     public boolean isKey;
@@ -14,10 +14,10 @@ public class SyncAdapterType implements android.os.Parcelable {
     public static android.content.SyncAdapterType newKey(java.lang.String p0, java.lang.String p1) { return new SyncAdapterType(); }
     public boolean allowParallelSyncs() { return false; }
     public int describeContents() { return 0; }
-    public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
-    public java.lang.String getSettingsActivity() { return (java.lang.String) huskProps.get("SettingsActivity"); }
-    public boolean isAlwaysSyncable() { return (huskProps.get("AlwaysSyncable") instanceof Boolean ? (Boolean) huskProps.get("AlwaysSyncable") : false); }
-    public boolean isUserVisible() { return (huskProps.get("UserVisible") instanceof Boolean ? (Boolean) huskProps.get("UserVisible") : false); }
+    public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
+    public java.lang.String getSettingsActivity() { return (java.lang.String) appleDroidProps.get("SettingsActivity"); }
+    public boolean isAlwaysSyncable() { return (appleDroidProps.get("AlwaysSyncable") instanceof Boolean ? (Boolean) appleDroidProps.get("AlwaysSyncable") : false); }
+    public boolean isUserVisible() { return (appleDroidProps.get("UserVisible") instanceof Boolean ? (Boolean) appleDroidProps.get("UserVisible") : false); }
     public boolean supportsUploading() { return false; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     SyncAdapterType() { this((android.os.Parcel) null); }

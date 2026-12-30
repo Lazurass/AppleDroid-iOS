@@ -3,8 +3,8 @@ package android.app;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class WallpaperColors implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(WallpaperColors.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(WallpaperColors.class);
     public static final int HINT_FROM_BITMAP = 4;
     public static final int HINT_SUPPORTS_DARK_TEXT = 1;
     public static final int HINT_SUPPORTS_DARK_THEME = 2;
@@ -16,12 +16,12 @@ public final class WallpaperColors implements android.os.Parcelable {
     public static android.app.WallpaperColors fromBitmap(android.graphics.Bitmap p0, float p1) { return new WallpaperColors(); }
     public static android.app.WallpaperColors fromDrawable(android.graphics.drawable.Drawable p0) { return new WallpaperColors(); }
     public int describeContents() { return 0; }
-    public java.util.Map getAllColors() { return (huskProps.get("AllColors") != null ? (java.util.Map) huskProps.get("AllColors") : new java.util.HashMap()); }
-    public int getColorHints() { return (huskProps.get("ColorHints") instanceof Integer ? (Integer) huskProps.get("ColorHints") : 0); }
-    public java.util.List getMainColors() { return (huskProps.get("MainColors") != null ? (java.util.List) huskProps.get("MainColors") : new java.util.ArrayList()); }
-    public android.graphics.Color getPrimaryColor() { return (android.graphics.Color) huskProps.get("PrimaryColor"); }
-    public android.graphics.Color getSecondaryColor() { return (android.graphics.Color) huskProps.get("SecondaryColor"); }
-    public android.graphics.Color getTertiaryColor() { return (android.graphics.Color) huskProps.get("TertiaryColor"); }
+    public java.util.Map getAllColors() { return (appleDroidProps.get("AllColors") != null ? (java.util.Map) appleDroidProps.get("AllColors") : new java.util.HashMap()); }
+    public int getColorHints() { return (appleDroidProps.get("ColorHints") instanceof Integer ? (Integer) appleDroidProps.get("ColorHints") : 0); }
+    public java.util.List getMainColors() { return (appleDroidProps.get("MainColors") != null ? (java.util.List) appleDroidProps.get("MainColors") : new java.util.ArrayList()); }
+    public android.graphics.Color getPrimaryColor() { return (android.graphics.Color) appleDroidProps.get("PrimaryColor"); }
+    public android.graphics.Color getSecondaryColor() { return (android.graphics.Color) appleDroidProps.get("SecondaryColor"); }
+    public android.graphics.Color getTertiaryColor() { return (android.graphics.Color) appleDroidProps.get("TertiaryColor"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     WallpaperColors() { this((android.os.Parcel) null); }
 }

@@ -3,13 +3,13 @@ package android.bluetooth.le;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ScanSettings implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final long AUTO_BATCH_MIN_REPORT_DELAY_MILLIS = 600000L;
     public static final int CALLBACK_TYPE_ALL_MATCHES = 1;
     public static final int CALLBACK_TYPE_ALL_MATCHES_AUTO_BATCH = 8;
     public static final int CALLBACK_TYPE_FIRST_MATCH = 2;
     public static final int CALLBACK_TYPE_MATCH_LOST = 4;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ScanSettings.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ScanSettings.class);
     public static final int MATCH_MODE_AGGRESSIVE = 1;
     public static final int MATCH_MODE_STICKY = 2;
     public static final int MATCH_NUM_FEW_ADVERTISEMENT = 2;
@@ -30,31 +30,31 @@ public final class ScanSettings implements android.os.Parcelable {
     public static int SCAN_TYPE_UNKNOWN;
     public static java.lang.String getScanModeString(int p0) { return null; }
     public int describeContents() { return 0; }
-    public int getCallbackType() { return (huskProps.get("CallbackType") instanceof Integer ? (Integer) huskProps.get("CallbackType") : 0); }
-    public boolean getLegacy() { return (huskProps.get("Legacy") instanceof Boolean ? (Boolean) huskProps.get("Legacy") : false); }
-    public int getMatchMode() { return (huskProps.get("MatchMode") instanceof Integer ? (Integer) huskProps.get("MatchMode") : 0); }
-    public int getNumOfMatches() { return (huskProps.get("NumOfMatches") instanceof Integer ? (Integer) huskProps.get("NumOfMatches") : 0); }
-    public int getPhy() { return (huskProps.get("Phy") instanceof Integer ? (Integer) huskProps.get("Phy") : 0); }
-    public long getReportDelayMillis() { return (huskProps.get("ReportDelayMillis") instanceof Long ? (Long) huskProps.get("ReportDelayMillis") : 0L); }
-    public int getRssiThreshold() { return (huskProps.get("RssiThreshold") instanceof Integer ? (Integer) huskProps.get("RssiThreshold") : 0); }
-    public int getScanMode() { return (huskProps.get("ScanMode") instanceof Integer ? (Integer) huskProps.get("ScanMode") : 0); }
-    public int getScanResultType() { return (huskProps.get("ScanResultType") instanceof Integer ? (Integer) huskProps.get("ScanResultType") : 0); }
-    public int getScanType() { return (huskProps.get("ScanType") instanceof Integer ? (Integer) huskProps.get("ScanType") : 0); }
+    public int getCallbackType() { return (appleDroidProps.get("CallbackType") instanceof Integer ? (Integer) appleDroidProps.get("CallbackType") : 0); }
+    public boolean getLegacy() { return (appleDroidProps.get("Legacy") instanceof Boolean ? (Boolean) appleDroidProps.get("Legacy") : false); }
+    public int getMatchMode() { return (appleDroidProps.get("MatchMode") instanceof Integer ? (Integer) appleDroidProps.get("MatchMode") : 0); }
+    public int getNumOfMatches() { return (appleDroidProps.get("NumOfMatches") instanceof Integer ? (Integer) appleDroidProps.get("NumOfMatches") : 0); }
+    public int getPhy() { return (appleDroidProps.get("Phy") instanceof Integer ? (Integer) appleDroidProps.get("Phy") : 0); }
+    public long getReportDelayMillis() { return (appleDroidProps.get("ReportDelayMillis") instanceof Long ? (Long) appleDroidProps.get("ReportDelayMillis") : 0L); }
+    public int getRssiThreshold() { return (appleDroidProps.get("RssiThreshold") instanceof Integer ? (Integer) appleDroidProps.get("RssiThreshold") : 0); }
+    public int getScanMode() { return (appleDroidProps.get("ScanMode") instanceof Integer ? (Integer) appleDroidProps.get("ScanMode") : 0); }
+    public int getScanResultType() { return (appleDroidProps.get("ScanResultType") instanceof Integer ? (Integer) appleDroidProps.get("ScanResultType") : 0); }
+    public int getScanType() { return (appleDroidProps.get("ScanType") instanceof Integer ? (Integer) appleDroidProps.get("ScanType") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected ScanSettings() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.bluetooth.le.ScanSettings build() { android.bluetooth.le.ScanSettings x = new android.bluetooth.le.ScanSettings(); x.huskProps.putAll(huskProps); return x; }
-        public android.bluetooth.le.ScanSettings.Builder setCallbackType(int p0) { huskProps.put("CallbackType", Integer.valueOf(p0)); return this; }
-        public android.bluetooth.le.ScanSettings.Builder setLegacy(boolean p0) { huskProps.put("Legacy", Boolean.valueOf(p0)); return this; }
-        public android.bluetooth.le.ScanSettings.Builder setMatchMode(int p0) { huskProps.put("MatchMode", Integer.valueOf(p0)); return this; }
-        public android.bluetooth.le.ScanSettings.Builder setNumOfMatches(int p0) { huskProps.put("NumOfMatches", Integer.valueOf(p0)); return this; }
-        public android.bluetooth.le.ScanSettings.Builder setPhy(int p0) { huskProps.put("Phy", Integer.valueOf(p0)); return this; }
-        public android.bluetooth.le.ScanSettings.Builder setReportDelay(long p0) { huskProps.put("ReportDelay", Long.valueOf(p0)); huskProps.put("ReportDelayMillis", Long.valueOf(p0)); return this; }
-        public android.bluetooth.le.ScanSettings.Builder setRssiThreshold(int p0) { huskProps.put("RssiThreshold", Integer.valueOf(p0)); return this; }
-        public android.bluetooth.le.ScanSettings.Builder setScanMode(int p0) { huskProps.put("ScanMode", Integer.valueOf(p0)); return this; }
-        public android.bluetooth.le.ScanSettings.Builder setScanResultType(int p0) { huskProps.put("ScanResultType", Integer.valueOf(p0)); return this; }
-        public android.bluetooth.le.ScanSettings.Builder setScanType(int p0) { huskProps.put("ScanType", Integer.valueOf(p0)); return this; }
+        public android.bluetooth.le.ScanSettings build() { android.bluetooth.le.ScanSettings x = new android.bluetooth.le.ScanSettings(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.bluetooth.le.ScanSettings.Builder setCallbackType(int p0) { appleDroidProps.put("CallbackType", Integer.valueOf(p0)); return this; }
+        public android.bluetooth.le.ScanSettings.Builder setLegacy(boolean p0) { appleDroidProps.put("Legacy", Boolean.valueOf(p0)); return this; }
+        public android.bluetooth.le.ScanSettings.Builder setMatchMode(int p0) { appleDroidProps.put("MatchMode", Integer.valueOf(p0)); return this; }
+        public android.bluetooth.le.ScanSettings.Builder setNumOfMatches(int p0) { appleDroidProps.put("NumOfMatches", Integer.valueOf(p0)); return this; }
+        public android.bluetooth.le.ScanSettings.Builder setPhy(int p0) { appleDroidProps.put("Phy", Integer.valueOf(p0)); return this; }
+        public android.bluetooth.le.ScanSettings.Builder setReportDelay(long p0) { appleDroidProps.put("ReportDelay", Long.valueOf(p0)); appleDroidProps.put("ReportDelayMillis", Long.valueOf(p0)); return this; }
+        public android.bluetooth.le.ScanSettings.Builder setRssiThreshold(int p0) { appleDroidProps.put("RssiThreshold", Integer.valueOf(p0)); return this; }
+        public android.bluetooth.le.ScanSettings.Builder setScanMode(int p0) { appleDroidProps.put("ScanMode", Integer.valueOf(p0)); return this; }
+        public android.bluetooth.le.ScanSettings.Builder setScanResultType(int p0) { appleDroidProps.put("ScanResultType", Integer.valueOf(p0)); return this; }
+        public android.bluetooth.le.ScanSettings.Builder setScanType(int p0) { appleDroidProps.put("ScanType", Integer.valueOf(p0)); return this; }
     }
 }

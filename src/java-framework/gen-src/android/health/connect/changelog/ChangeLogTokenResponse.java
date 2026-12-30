@@ -3,11 +3,11 @@ package android.health.connect.changelog;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ChangeLogTokenResponse implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ChangeLogTokenResponse.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ChangeLogTokenResponse.class);
     public ChangeLogTokenResponse(java.lang.String p0) {}
     public int describeContents() { return 0; }
-    public java.lang.String getToken() { return (java.lang.String) huskProps.get("Token"); }
+    public java.lang.String getToken() { return (java.lang.String) appleDroidProps.get("Token"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     ChangeLogTokenResponse() { this((java.lang.String) null); }
 }

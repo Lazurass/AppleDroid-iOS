@@ -3,11 +3,11 @@ package android.location;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class GpsSatellite {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public float getAzimuth() { return (huskProps.get("Azimuth") instanceof Float ? (Float) huskProps.get("Azimuth") : 0f); }
-    public float getElevation() { return (huskProps.get("Elevation") instanceof Float ? (Float) huskProps.get("Elevation") : 0f); }
-    public int getPrn() { return (huskProps.get("Prn") instanceof Integer ? (Integer) huskProps.get("Prn") : 0); }
-    public float getSnr() { return (huskProps.get("Snr") instanceof Float ? (Float) huskProps.get("Snr") : 0f); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public float getAzimuth() { return (appleDroidProps.get("Azimuth") instanceof Float ? (Float) appleDroidProps.get("Azimuth") : 0f); }
+    public float getElevation() { return (appleDroidProps.get("Elevation") instanceof Float ? (Float) appleDroidProps.get("Elevation") : 0f); }
+    public int getPrn() { return (appleDroidProps.get("Prn") instanceof Integer ? (Integer) appleDroidProps.get("Prn") : 0); }
+    public float getSnr() { return (appleDroidProps.get("Snr") instanceof Float ? (Float) appleDroidProps.get("Snr") : 0f); }
     public boolean hasAlmanac() { return false; }
     public boolean hasEphemeris() { return false; }
     public boolean usedInFix() { return false; }

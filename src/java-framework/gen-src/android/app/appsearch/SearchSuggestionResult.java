@@ -3,15 +3,15 @@ package android.app.appsearch;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class SearchSuggestionResult extends android.app.appsearch.safeparcel.AbstractSafeParcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SearchSuggestionResult.class);
-    public java.lang.String getSuggestedResult() { return (java.lang.String) huskProps.get("SuggestedResult"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SearchSuggestionResult.class);
+    public java.lang.String getSuggestedResult() { return (java.lang.String) appleDroidProps.get("SuggestedResult"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected SearchSuggestionResult() { super(); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public android.app.appsearch.SearchSuggestionResult build() { return null; }
-        public android.app.appsearch.SearchSuggestionResult.Builder setSuggestedResult(java.lang.String p0) { huskProps.put("SuggestedResult", p0); return this; }
+        public android.app.appsearch.SearchSuggestionResult.Builder setSuggestedResult(java.lang.String p0) { appleDroidProps.put("SuggestedResult", p0); return this; }
     }
 }

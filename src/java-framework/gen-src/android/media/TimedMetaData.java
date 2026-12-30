@@ -3,9 +3,9 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class TimedMetaData {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public TimedMetaData(long p0, byte[] p1) {}
-    public byte[] getMetaData() { return (byte[]) huskProps.get("MetaData"); }
-    public long getTimestamp() { return (huskProps.get("Timestamp") instanceof Long ? (Long) huskProps.get("Timestamp") : 0L); }
+    public byte[] getMetaData() { return (byte[]) appleDroidProps.get("MetaData"); }
+    public long getTimestamp() { return (appleDroidProps.get("Timestamp") instanceof Long ? (Long) appleDroidProps.get("Timestamp") : 0L); }
     TimedMetaData() { this((long) 0L, (byte[]) null); }
 }

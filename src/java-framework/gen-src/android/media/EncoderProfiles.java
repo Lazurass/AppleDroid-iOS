@@ -3,20 +3,20 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class EncoderProfiles {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.util.List getAudioProfiles() { return (huskProps.get("AudioProfiles") != null ? (java.util.List) huskProps.get("AudioProfiles") : new java.util.ArrayList()); }
-    public int getDefaultDurationSeconds() { return (huskProps.get("DefaultDurationSeconds") instanceof Integer ? (Integer) huskProps.get("DefaultDurationSeconds") : 0); }
-    public int getRecommendedFileFormat() { return (huskProps.get("RecommendedFileFormat") instanceof Integer ? (Integer) huskProps.get("RecommendedFileFormat") : 0); }
-    public java.util.List getVideoProfiles() { return (huskProps.get("VideoProfiles") != null ? (java.util.List) huskProps.get("VideoProfiles") : new java.util.ArrayList()); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.util.List getAudioProfiles() { return (appleDroidProps.get("AudioProfiles") != null ? (java.util.List) appleDroidProps.get("AudioProfiles") : new java.util.ArrayList()); }
+    public int getDefaultDurationSeconds() { return (appleDroidProps.get("DefaultDurationSeconds") instanceof Integer ? (Integer) appleDroidProps.get("DefaultDurationSeconds") : 0); }
+    public int getRecommendedFileFormat() { return (appleDroidProps.get("RecommendedFileFormat") instanceof Integer ? (Integer) appleDroidProps.get("RecommendedFileFormat") : 0); }
+    public java.util.List getVideoProfiles() { return (appleDroidProps.get("VideoProfiles") != null ? (java.util.List) appleDroidProps.get("VideoProfiles") : new java.util.ArrayList()); }
     protected EncoderProfiles() {}
     public static final class AudioProfile {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public int getBitrate() { return (huskProps.get("Bitrate") instanceof Integer ? (Integer) huskProps.get("Bitrate") : 0); }
-        public int getChannels() { return (huskProps.get("Channels") instanceof Integer ? (Integer) huskProps.get("Channels") : 0); }
-        public int getCodec() { return (huskProps.get("Codec") instanceof Integer ? (Integer) huskProps.get("Codec") : 0); }
-        public java.lang.String getMediaType() { return (java.lang.String) huskProps.get("MediaType"); }
-        public int getProfile() { return (huskProps.get("Profile") instanceof Integer ? (Integer) huskProps.get("Profile") : 0); }
-        public int getSampleRate() { return (huskProps.get("SampleRate") instanceof Integer ? (Integer) huskProps.get("SampleRate") : 0); }
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public int getBitrate() { return (appleDroidProps.get("Bitrate") instanceof Integer ? (Integer) appleDroidProps.get("Bitrate") : 0); }
+        public int getChannels() { return (appleDroidProps.get("Channels") instanceof Integer ? (Integer) appleDroidProps.get("Channels") : 0); }
+        public int getCodec() { return (appleDroidProps.get("Codec") instanceof Integer ? (Integer) appleDroidProps.get("Codec") : 0); }
+        public java.lang.String getMediaType() { return (java.lang.String) appleDroidProps.get("MediaType"); }
+        public int getProfile() { return (appleDroidProps.get("Profile") instanceof Integer ? (Integer) appleDroidProps.get("Profile") : 0); }
+        public int getSampleRate() { return (appleDroidProps.get("SampleRate") instanceof Integer ? (Integer) appleDroidProps.get("SampleRate") : 0); }
         protected AudioProfile() {}
     }
     public static abstract class VideoProfile {

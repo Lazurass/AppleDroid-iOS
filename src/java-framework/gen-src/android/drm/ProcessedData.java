@@ -3,9 +3,9 @@ package android.drm;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class ProcessedData {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.lang.String getAccountId() { return (java.lang.String) huskProps.get("AccountId"); }
-    public byte[] getData() { return (byte[]) huskProps.get("Data"); }
-    public java.lang.String getSubscriptionId() { return (java.lang.String) huskProps.get("SubscriptionId"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.lang.String getAccountId() { return (java.lang.String) appleDroidProps.get("AccountId"); }
+    public byte[] getData() { return (byte[]) appleDroidProps.get("Data"); }
+    public java.lang.String getSubscriptionId() { return (java.lang.String) appleDroidProps.get("SubscriptionId"); }
     protected ProcessedData() {}
 }

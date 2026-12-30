@@ -3,18 +3,18 @@ package android.app;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class WallpaperInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(WallpaperInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(WallpaperInfo.class);
     public WallpaperInfo(android.content.Context p0, android.content.pm.ResolveInfo p1) {}
     public int describeContents() { return 0; }
     public void dump(android.util.Printer p0, java.lang.String p1) {}
-    public android.content.ComponentName getComponent() { return (android.content.ComponentName) huskProps.get("Component"); }
-    public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
-    public android.content.pm.ServiceInfo getServiceInfo() { return (android.content.pm.ServiceInfo) huskProps.get("ServiceInfo"); }
-    public java.lang.String getServiceName() { return (java.lang.String) huskProps.get("ServiceName"); }
-    public java.lang.String getSettingsActivity() { return (java.lang.String) huskProps.get("SettingsActivity"); }
-    public android.net.Uri getSettingsSliceUri() { return (android.net.Uri) huskProps.get("SettingsSliceUri"); }
-    public boolean getShowMetadataInPreview() { return (huskProps.get("ShowMetadataInPreview") instanceof Boolean ? (Boolean) huskProps.get("ShowMetadataInPreview") : false); }
+    public android.content.ComponentName getComponent() { return (android.content.ComponentName) appleDroidProps.get("Component"); }
+    public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
+    public android.content.pm.ServiceInfo getServiceInfo() { return (android.content.pm.ServiceInfo) appleDroidProps.get("ServiceInfo"); }
+    public java.lang.String getServiceName() { return (java.lang.String) appleDroidProps.get("ServiceName"); }
+    public java.lang.String getSettingsActivity() { return (java.lang.String) appleDroidProps.get("SettingsActivity"); }
+    public android.net.Uri getSettingsSliceUri() { return (android.net.Uri) appleDroidProps.get("SettingsSliceUri"); }
+    public boolean getShowMetadataInPreview() { return (appleDroidProps.get("ShowMetadataInPreview") instanceof Boolean ? (Boolean) appleDroidProps.get("ShowMetadataInPreview") : false); }
     public java.lang.CharSequence loadAuthor(android.content.pm.PackageManager p0) { return null; }
     public java.lang.CharSequence loadContextDescription(android.content.pm.PackageManager p0) { return null; }
     public android.net.Uri loadContextUri(android.content.pm.PackageManager p0) { return null; }

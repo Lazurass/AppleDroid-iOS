@@ -3,8 +3,8 @@ package android.graphics.text;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class LineBreakConfig implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(LineBreakConfig.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(LineBreakConfig.class);
     public static final int HYPHENATION_DISABLED = 0;
     public static final int HYPHENATION_ENABLED = 1;
     public static final int HYPHENATION_UNSPECIFIED = -1;
@@ -26,20 +26,20 @@ public final class LineBreakConfig implements android.os.Parcelable {
     public static int getResolvedLineBreakStyle(android.graphics.text.LineBreakConfig p0) { return 0; }
     public static int getResolvedLineBreakWordStyle(android.graphics.text.LineBreakConfig p0) { return 0; }
     public int describeContents() { return 0; }
-    public int getHyphenation() { return (huskProps.get("Hyphenation") instanceof Integer ? (Integer) huskProps.get("Hyphenation") : 0); }
-    public int getLineBreakStyle() { return (huskProps.get("LineBreakStyle") instanceof Integer ? (Integer) huskProps.get("LineBreakStyle") : 0); }
-    public int getLineBreakWordStyle() { return (huskProps.get("LineBreakWordStyle") instanceof Integer ? (Integer) huskProps.get("LineBreakWordStyle") : 0); }
+    public int getHyphenation() { return (appleDroidProps.get("Hyphenation") instanceof Integer ? (Integer) appleDroidProps.get("Hyphenation") : 0); }
+    public int getLineBreakStyle() { return (appleDroidProps.get("LineBreakStyle") instanceof Integer ? (Integer) appleDroidProps.get("LineBreakStyle") : 0); }
+    public int getLineBreakWordStyle() { return (appleDroidProps.get("LineBreakWordStyle") instanceof Integer ? (Integer) appleDroidProps.get("LineBreakWordStyle") : 0); }
     public android.graphics.text.LineBreakConfig merge(android.graphics.text.LineBreakConfig p0) { return this; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     LineBreakConfig() { this((int) 0, (int) 0, (int) 0); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.graphics.text.LineBreakConfig build() { android.graphics.text.LineBreakConfig x = new android.graphics.text.LineBreakConfig(); x.huskProps.putAll(huskProps); return x; }
+        public android.graphics.text.LineBreakConfig build() { android.graphics.text.LineBreakConfig x = new android.graphics.text.LineBreakConfig(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.graphics.text.LineBreakConfig.Builder merge(android.graphics.text.LineBreakConfig p0) { return this; }
         public android.graphics.text.LineBreakConfig.Builder reset(android.graphics.text.LineBreakConfig p0) { return this; }
-        public android.graphics.text.LineBreakConfig.Builder setHyphenation(int p0) { huskProps.put("Hyphenation", Integer.valueOf(p0)); return this; }
-        public android.graphics.text.LineBreakConfig.Builder setLineBreakStyle(int p0) { huskProps.put("LineBreakStyle", Integer.valueOf(p0)); return this; }
-        public android.graphics.text.LineBreakConfig.Builder setLineBreakWordStyle(int p0) { huskProps.put("LineBreakWordStyle", Integer.valueOf(p0)); return this; }
+        public android.graphics.text.LineBreakConfig.Builder setHyphenation(int p0) { appleDroidProps.put("Hyphenation", Integer.valueOf(p0)); return this; }
+        public android.graphics.text.LineBreakConfig.Builder setLineBreakStyle(int p0) { appleDroidProps.put("LineBreakStyle", Integer.valueOf(p0)); return this; }
+        public android.graphics.text.LineBreakConfig.Builder setLineBreakWordStyle(int p0) { appleDroidProps.put("LineBreakWordStyle", Integer.valueOf(p0)); return this; }
     }
 }

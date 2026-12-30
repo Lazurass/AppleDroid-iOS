@@ -3,10 +3,10 @@ package android.adservices.adid;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class AdId {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String ZERO_OUT = "00000000-0000-0000-0000-000000000000";
     public AdId(java.lang.String p0, boolean p1) {}
-    public java.lang.String getAdId() { return (java.lang.String) huskProps.get("AdId"); }
-    public boolean isLimitAdTrackingEnabled() { return (huskProps.get("LimitAdTrackingEnabled") instanceof Boolean ? (Boolean) huskProps.get("LimitAdTrackingEnabled") : false); }
+    public java.lang.String getAdId() { return (java.lang.String) appleDroidProps.get("AdId"); }
+    public boolean isLimitAdTrackingEnabled() { return (appleDroidProps.get("LimitAdTrackingEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("LimitAdTrackingEnabled") : false); }
     AdId() { this((java.lang.String) null, (boolean) false); }
 }

@@ -3,8 +3,8 @@ package android.app.slice;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Slice implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(Slice.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(Slice.class);
     public static final java.lang.String EXTRA_RANGE_VALUE = "android.app.slice.extra.RANGE_VALUE";
     public static final java.lang.String EXTRA_TOGGLE_STATE = "android.app.slice.extra.TOGGLE_STATE";
     public static final java.lang.String HINT_ACTIONS = "actions";
@@ -39,16 +39,16 @@ public final class Slice implements android.os.Parcelable {
     public static final java.lang.String SUBTYPE_VALUE = "value";
     protected Slice(android.os.Parcel p0) {}
     public int describeContents() { return 0; }
-    public java.util.List getHints() { return (huskProps.get("Hints") != null ? (java.util.List) huskProps.get("Hints") : new java.util.ArrayList()); }
-    public java.util.List getItems() { return (huskProps.get("Items") != null ? (java.util.List) huskProps.get("Items") : new java.util.ArrayList()); }
-    public android.app.slice.SliceSpec getSpec() { return (android.app.slice.SliceSpec) huskProps.get("Spec"); }
-    public android.net.Uri getUri() { return (android.net.Uri) huskProps.get("Uri"); }
+    public java.util.List getHints() { return (appleDroidProps.get("Hints") != null ? (java.util.List) appleDroidProps.get("Hints") : new java.util.ArrayList()); }
+    public java.util.List getItems() { return (appleDroidProps.get("Items") != null ? (java.util.List) appleDroidProps.get("Items") : new java.util.ArrayList()); }
+    public android.app.slice.SliceSpec getSpec() { return (android.app.slice.SliceSpec) appleDroidProps.get("Spec"); }
+    public android.net.Uri getUri() { return (android.net.Uri) appleDroidProps.get("Uri"); }
     public boolean hasHint(java.lang.String p0) { return false; }
-    public boolean isCallerNeeded() { return (huskProps.get("CallerNeeded") instanceof Boolean ? (Boolean) huskProps.get("CallerNeeded") : false); }
+    public boolean isCallerNeeded() { return (appleDroidProps.get("CallerNeeded") instanceof Boolean ? (Boolean) appleDroidProps.get("CallerNeeded") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     Slice() { this((android.os.Parcel) null); }
     public static class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.app.slice.Slice.Builder p0) {}
         public Builder(android.net.Uri p0, android.app.slice.SliceSpec p1) {}
         public android.app.slice.Slice.Builder addAction(android.app.PendingIntent p0, android.app.slice.Slice p1, java.lang.String p2) { return this; }
@@ -60,8 +60,8 @@ public final class Slice implements android.os.Parcelable {
         public android.app.slice.Slice.Builder addRemoteInput(android.app.RemoteInput p0, java.lang.String p1, java.util.List p2) { return this; }
         public android.app.slice.Slice.Builder addSubSlice(android.app.slice.Slice p0, java.lang.String p1) { return this; }
         public android.app.slice.Slice.Builder addText(java.lang.CharSequence p0, java.lang.String p1, java.util.List p2) { return this; }
-        public android.app.slice.Slice build() { android.app.slice.Slice x = new android.app.slice.Slice(); x.huskProps.putAll(huskProps); return x; }
-        public android.app.slice.Slice.Builder setCallerNeeded(boolean p0) { huskProps.put("CallerNeeded", Boolean.valueOf(p0)); return this; }
+        public android.app.slice.Slice build() { android.app.slice.Slice x = new android.app.slice.Slice(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.app.slice.Slice.Builder setCallerNeeded(boolean p0) { appleDroidProps.put("CallerNeeded", Boolean.valueOf(p0)); return this; }
         Builder() { this((android.app.slice.Slice.Builder) null); }
     }
 }

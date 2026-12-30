@@ -3,13 +3,13 @@ package android.drm;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class DrmSupportInfo {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public DrmSupportInfo() {}
     public void addFileSuffix(java.lang.String p0) {}
     public void addMimeType(java.lang.String p0) {}
-    public java.lang.String getDescriprition() { return (java.lang.String) huskProps.get("Descriprition"); }
-    public java.lang.String getDescription() { return (java.lang.String) huskProps.get("Description"); }
-    public java.util.Iterator getFileSuffixIterator() { return (java.util.Iterator) huskProps.get("FileSuffixIterator"); }
-    public java.util.Iterator getMimeTypeIterator() { return (java.util.Iterator) huskProps.get("MimeTypeIterator"); }
-    public void setDescription(java.lang.String p0) { huskProps.put("Description", p0); }
+    public java.lang.String getDescriprition() { return (java.lang.String) appleDroidProps.get("Descriprition"); }
+    public java.lang.String getDescription() { return (java.lang.String) appleDroidProps.get("Description"); }
+    public java.util.Iterator getFileSuffixIterator() { return (java.util.Iterator) appleDroidProps.get("FileSuffixIterator"); }
+    public java.util.Iterator getMimeTypeIterator() { return (java.util.Iterator) appleDroidProps.get("MimeTypeIterator"); }
+    public void setDescription(java.lang.String p0) { appleDroidProps.put("Description", p0); }
 }

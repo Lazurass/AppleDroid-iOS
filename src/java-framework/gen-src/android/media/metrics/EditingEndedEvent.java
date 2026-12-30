@@ -3,8 +3,8 @@ package android.media.metrics;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class EditingEndedEvent extends android.media.metrics.Event implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(EditingEndedEvent.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(EditingEndedEvent.class);
     public static final int ERROR_CODE_AUDIO_PROCESSING_FAILED = 18;
     public static final int ERROR_CODE_DECODER_INIT_FAILED = 11;
     public static final int ERROR_CODE_DECODING_FAILED = 12;
@@ -38,31 +38,31 @@ public final class EditingEndedEvent extends android.media.metrics.Event impleme
     public static final int PROGRESS_PERCENT_UNKNOWN = -1;
     public static final int TIME_SINCE_CREATED_UNKNOWN = -1;
     public int describeContents() { return 0; }
-    public int getErrorCode() { return (huskProps.get("ErrorCode") instanceof Integer ? (Integer) huskProps.get("ErrorCode") : 0); }
-    public java.lang.String getExporterName() { return (java.lang.String) huskProps.get("ExporterName"); }
-    public float getFinalProgressPercent() { return (huskProps.get("FinalProgressPercent") instanceof Float ? (Float) huskProps.get("FinalProgressPercent") : 0f); }
-    public int getFinalState() { return (huskProps.get("FinalState") instanceof Integer ? (Integer) huskProps.get("FinalState") : 0); }
-    public java.util.List getInputMediaItemInfos() { return (huskProps.get("InputMediaItemInfos") != null ? (java.util.List) huskProps.get("InputMediaItemInfos") : new java.util.ArrayList()); }
-    public android.os.Bundle getMetricsBundle() { return (android.os.Bundle) huskProps.get("MetricsBundle"); }
-    public java.lang.String getMuxerName() { return (java.lang.String) huskProps.get("MuxerName"); }
-    public long getOperationTypes() { return (huskProps.get("OperationTypes") instanceof Long ? (Long) huskProps.get("OperationTypes") : 0L); }
-    public android.media.metrics.MediaItemInfo getOutputMediaItemInfo() { return (android.media.metrics.MediaItemInfo) huskProps.get("OutputMediaItemInfo"); }
-    public long getTimeSinceCreatedMillis() { return (huskProps.get("TimeSinceCreatedMillis") instanceof Long ? (Long) huskProps.get("TimeSinceCreatedMillis") : 0L); }
+    public int getErrorCode() { return (appleDroidProps.get("ErrorCode") instanceof Integer ? (Integer) appleDroidProps.get("ErrorCode") : 0); }
+    public java.lang.String getExporterName() { return (java.lang.String) appleDroidProps.get("ExporterName"); }
+    public float getFinalProgressPercent() { return (appleDroidProps.get("FinalProgressPercent") instanceof Float ? (Float) appleDroidProps.get("FinalProgressPercent") : 0f); }
+    public int getFinalState() { return (appleDroidProps.get("FinalState") instanceof Integer ? (Integer) appleDroidProps.get("FinalState") : 0); }
+    public java.util.List getInputMediaItemInfos() { return (appleDroidProps.get("InputMediaItemInfos") != null ? (java.util.List) appleDroidProps.get("InputMediaItemInfos") : new java.util.ArrayList()); }
+    public android.os.Bundle getMetricsBundle() { return (android.os.Bundle) appleDroidProps.get("MetricsBundle"); }
+    public java.lang.String getMuxerName() { return (java.lang.String) appleDroidProps.get("MuxerName"); }
+    public long getOperationTypes() { return (appleDroidProps.get("OperationTypes") instanceof Long ? (Long) appleDroidProps.get("OperationTypes") : 0L); }
+    public android.media.metrics.MediaItemInfo getOutputMediaItemInfo() { return (android.media.metrics.MediaItemInfo) appleDroidProps.get("OutputMediaItemInfo"); }
+    public long getTimeSinceCreatedMillis() { return (appleDroidProps.get("TimeSinceCreatedMillis") instanceof Long ? (Long) appleDroidProps.get("TimeSinceCreatedMillis") : 0L); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected EditingEndedEvent() { super(); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(int p0) {}
         public android.media.metrics.EditingEndedEvent.Builder addInputMediaItemInfo(android.media.metrics.MediaItemInfo p0) { return this; }
         public android.media.metrics.EditingEndedEvent.Builder addOperationType(long p0) { return this; }
-        public android.media.metrics.EditingEndedEvent build() { android.media.metrics.EditingEndedEvent x = new android.media.metrics.EditingEndedEvent(); x.huskProps.putAll(huskProps); return x; }
-        public android.media.metrics.EditingEndedEvent.Builder setErrorCode(int p0) { huskProps.put("ErrorCode", Integer.valueOf(p0)); return this; }
-        public android.media.metrics.EditingEndedEvent.Builder setExporterName(java.lang.String p0) { huskProps.put("ExporterName", p0); return this; }
-        public android.media.metrics.EditingEndedEvent.Builder setFinalProgressPercent(float p0) { huskProps.put("FinalProgressPercent", Float.valueOf(p0)); return this; }
-        public android.media.metrics.EditingEndedEvent.Builder setMetricsBundle(android.os.Bundle p0) { huskProps.put("MetricsBundle", p0); return this; }
-        public android.media.metrics.EditingEndedEvent.Builder setMuxerName(java.lang.String p0) { huskProps.put("MuxerName", p0); return this; }
-        public android.media.metrics.EditingEndedEvent.Builder setOutputMediaItemInfo(android.media.metrics.MediaItemInfo p0) { huskProps.put("OutputMediaItemInfo", p0); return this; }
-        public android.media.metrics.EditingEndedEvent.Builder setTimeSinceCreatedMillis(long p0) { huskProps.put("TimeSinceCreatedMillis", Long.valueOf(p0)); return this; }
+        public android.media.metrics.EditingEndedEvent build() { android.media.metrics.EditingEndedEvent x = new android.media.metrics.EditingEndedEvent(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.media.metrics.EditingEndedEvent.Builder setErrorCode(int p0) { appleDroidProps.put("ErrorCode", Integer.valueOf(p0)); return this; }
+        public android.media.metrics.EditingEndedEvent.Builder setExporterName(java.lang.String p0) { appleDroidProps.put("ExporterName", p0); return this; }
+        public android.media.metrics.EditingEndedEvent.Builder setFinalProgressPercent(float p0) { appleDroidProps.put("FinalProgressPercent", Float.valueOf(p0)); return this; }
+        public android.media.metrics.EditingEndedEvent.Builder setMetricsBundle(android.os.Bundle p0) { appleDroidProps.put("MetricsBundle", p0); return this; }
+        public android.media.metrics.EditingEndedEvent.Builder setMuxerName(java.lang.String p0) { appleDroidProps.put("MuxerName", p0); return this; }
+        public android.media.metrics.EditingEndedEvent.Builder setOutputMediaItemInfo(android.media.metrics.MediaItemInfo p0) { appleDroidProps.put("OutputMediaItemInfo", p0); return this; }
+        public android.media.metrics.EditingEndedEvent.Builder setTimeSinceCreatedMillis(long p0) { appleDroidProps.put("TimeSinceCreatedMillis", Long.valueOf(p0)); return this; }
         Builder() { this((int) 0); }
     }
 }

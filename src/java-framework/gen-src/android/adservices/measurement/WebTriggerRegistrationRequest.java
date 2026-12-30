@@ -3,17 +3,17 @@ package android.adservices.measurement;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class WebTriggerRegistrationRequest implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(WebTriggerRegistrationRequest.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(WebTriggerRegistrationRequest.class);
     public int describeContents() { return 0; }
-    public android.net.Uri getDestination() { return (android.net.Uri) huskProps.get("Destination"); }
-    public java.util.List getTriggerParams() { return (huskProps.get("TriggerParams") != null ? (java.util.List) huskProps.get("TriggerParams") : new java.util.ArrayList()); }
+    public android.net.Uri getDestination() { return (android.net.Uri) appleDroidProps.get("Destination"); }
+    public java.util.List getTriggerParams() { return (appleDroidProps.get("TriggerParams") != null ? (java.util.List) appleDroidProps.get("TriggerParams") : new java.util.ArrayList()); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected WebTriggerRegistrationRequest() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(java.util.List p0, android.net.Uri p1) {}
-        public android.adservices.measurement.WebTriggerRegistrationRequest build() { android.adservices.measurement.WebTriggerRegistrationRequest x = new android.adservices.measurement.WebTriggerRegistrationRequest(); x.huskProps.putAll(huskProps); return x; }
+        public android.adservices.measurement.WebTriggerRegistrationRequest build() { android.adservices.measurement.WebTriggerRegistrationRequest x = new android.adservices.measurement.WebTriggerRegistrationRequest(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         Builder() { this((java.util.List) null, (android.net.Uri) null); }
     }
 }

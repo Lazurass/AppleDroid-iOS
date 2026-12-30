@@ -3,8 +3,8 @@ package android.media.metrics;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class NetworkEvent extends android.media.metrics.Event implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(NetworkEvent.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(NetworkEvent.class);
     public static final int NETWORK_TYPE_2G = 4;
     public static final int NETWORK_TYPE_3G = 5;
     public static final int NETWORK_TYPE_4G = 6;
@@ -17,17 +17,17 @@ public final class NetworkEvent extends android.media.metrics.Event implements a
     public static final int NETWORK_TYPE_WIFI = 2;
     public static java.lang.String networkTypeToString(int p0) { return null; }
     public int describeContents() { return 0; }
-    public android.os.Bundle getMetricsBundle() { return (android.os.Bundle) huskProps.get("MetricsBundle"); }
-    public int getNetworkType() { return (huskProps.get("NetworkType") instanceof Integer ? (Integer) huskProps.get("NetworkType") : 0); }
-    public long getTimeSinceCreatedMillis() { return (huskProps.get("TimeSinceCreatedMillis") instanceof Long ? (Long) huskProps.get("TimeSinceCreatedMillis") : 0L); }
+    public android.os.Bundle getMetricsBundle() { return (android.os.Bundle) appleDroidProps.get("MetricsBundle"); }
+    public int getNetworkType() { return (appleDroidProps.get("NetworkType") instanceof Integer ? (Integer) appleDroidProps.get("NetworkType") : 0); }
+    public long getTimeSinceCreatedMillis() { return (appleDroidProps.get("TimeSinceCreatedMillis") instanceof Long ? (Long) appleDroidProps.get("TimeSinceCreatedMillis") : 0L); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected NetworkEvent() { super(); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.media.metrics.NetworkEvent build() { android.media.metrics.NetworkEvent x = new android.media.metrics.NetworkEvent(); x.huskProps.putAll(huskProps); return x; }
-        public android.media.metrics.NetworkEvent.Builder setMetricsBundle(android.os.Bundle p0) { huskProps.put("MetricsBundle", p0); return this; }
-        public android.media.metrics.NetworkEvent.Builder setNetworkType(int p0) { huskProps.put("NetworkType", Integer.valueOf(p0)); return this; }
-        public android.media.metrics.NetworkEvent.Builder setTimeSinceCreatedMillis(long p0) { huskProps.put("TimeSinceCreatedMillis", Long.valueOf(p0)); return this; }
+        public android.media.metrics.NetworkEvent build() { android.media.metrics.NetworkEvent x = new android.media.metrics.NetworkEvent(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.media.metrics.NetworkEvent.Builder setMetricsBundle(android.os.Bundle p0) { appleDroidProps.put("MetricsBundle", p0); return this; }
+        public android.media.metrics.NetworkEvent.Builder setNetworkType(int p0) { appleDroidProps.put("NetworkType", Integer.valueOf(p0)); return this; }
+        public android.media.metrics.NetworkEvent.Builder setTimeSinceCreatedMillis(long p0) { appleDroidProps.put("TimeSinceCreatedMillis", Long.valueOf(p0)); return this; }
     }
 }

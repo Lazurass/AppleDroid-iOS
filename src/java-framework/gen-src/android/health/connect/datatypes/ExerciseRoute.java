@@ -3,35 +3,35 @@ package android.health.connect.datatypes;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ExerciseRoute implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ExerciseRoute.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ExerciseRoute.class);
     public ExerciseRoute(java.util.List p0) {}
     public int describeContents() { return 0; }
-    public java.util.List getRouteLocations() { return (huskProps.get("RouteLocations") != null ? (java.util.List) huskProps.get("RouteLocations") : new java.util.ArrayList()); }
+    public java.util.List getRouteLocations() { return (appleDroidProps.get("RouteLocations") != null ? (java.util.List) appleDroidProps.get("RouteLocations") : new java.util.ArrayList()); }
     public android.health.connect.internal.datatypes.ExerciseRouteInternal toRouteInternal() { return null; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     ExerciseRoute() { this((java.util.List) null); }
     public static final class Location implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(Location.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(Location.class);
         public int describeContents() { return 0; }
-        public android.health.connect.datatypes.units.Length getAltitude() { return (android.health.connect.datatypes.units.Length) huskProps.get("Altitude"); }
-        public android.health.connect.datatypes.units.Length getHorizontalAccuracy() { return (android.health.connect.datatypes.units.Length) huskProps.get("HorizontalAccuracy"); }
-        public double getLatitude() { return (huskProps.get("Latitude") instanceof Double ? (Double) huskProps.get("Latitude") : 0d); }
-        public double getLongitude() { return (huskProps.get("Longitude") instanceof Double ? (Double) huskProps.get("Longitude") : 0d); }
-        public java.time.Instant getTime() { return (java.time.Instant) huskProps.get("Time"); }
-        public android.health.connect.datatypes.units.Length getVerticalAccuracy() { return (android.health.connect.datatypes.units.Length) huskProps.get("VerticalAccuracy"); }
+        public android.health.connect.datatypes.units.Length getAltitude() { return (android.health.connect.datatypes.units.Length) appleDroidProps.get("Altitude"); }
+        public android.health.connect.datatypes.units.Length getHorizontalAccuracy() { return (android.health.connect.datatypes.units.Length) appleDroidProps.get("HorizontalAccuracy"); }
+        public double getLatitude() { return (appleDroidProps.get("Latitude") instanceof Double ? (Double) appleDroidProps.get("Latitude") : 0d); }
+        public double getLongitude() { return (appleDroidProps.get("Longitude") instanceof Double ? (Double) appleDroidProps.get("Longitude") : 0d); }
+        public java.time.Instant getTime() { return (java.time.Instant) appleDroidProps.get("Time"); }
+        public android.health.connect.datatypes.units.Length getVerticalAccuracy() { return (android.health.connect.datatypes.units.Length) appleDroidProps.get("VerticalAccuracy"); }
         public android.health.connect.internal.datatypes.ExerciseRouteInternal.LocationInternal toExerciseRouteLocationInternal() { return null; }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         protected Location() {}
         public static final class Builder {
-            private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+            private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
             public Builder(java.time.Instant p0, double p1, double p2) {}
-            public android.health.connect.datatypes.ExerciseRoute.Location build() { android.health.connect.datatypes.ExerciseRoute.Location x = new android.health.connect.datatypes.ExerciseRoute.Location(); x.huskProps.putAll(huskProps); return x; }
+            public android.health.connect.datatypes.ExerciseRoute.Location build() { android.health.connect.datatypes.ExerciseRoute.Location x = new android.health.connect.datatypes.ExerciseRoute.Location(); x.appleDroidProps.putAll(appleDroidProps); return x; }
             public android.health.connect.datatypes.ExerciseRoute.Location buildWithoutValidation() { return null; }
-            public android.health.connect.datatypes.ExerciseRoute.Location.Builder setAltitude(android.health.connect.datatypes.units.Length p0) { huskProps.put("Altitude", p0); return this; }
-            public android.health.connect.datatypes.ExerciseRoute.Location.Builder setHorizontalAccuracy(android.health.connect.datatypes.units.Length p0) { huskProps.put("HorizontalAccuracy", p0); return this; }
-            public android.health.connect.datatypes.ExerciseRoute.Location.Builder setVerticalAccuracy(android.health.connect.datatypes.units.Length p0) { huskProps.put("VerticalAccuracy", p0); return this; }
+            public android.health.connect.datatypes.ExerciseRoute.Location.Builder setAltitude(android.health.connect.datatypes.units.Length p0) { appleDroidProps.put("Altitude", p0); return this; }
+            public android.health.connect.datatypes.ExerciseRoute.Location.Builder setHorizontalAccuracy(android.health.connect.datatypes.units.Length p0) { appleDroidProps.put("HorizontalAccuracy", p0); return this; }
+            public android.health.connect.datatypes.ExerciseRoute.Location.Builder setVerticalAccuracy(android.health.connect.datatypes.units.Length p0) { appleDroidProps.put("VerticalAccuracy", p0); return this; }
             Builder() { this((java.time.Instant) null, (double) 0d, (double) 0d); }
         }
     }

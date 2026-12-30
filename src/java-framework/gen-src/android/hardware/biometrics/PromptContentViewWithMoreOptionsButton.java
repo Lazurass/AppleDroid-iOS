@@ -3,18 +3,18 @@ package android.hardware.biometrics;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PromptContentViewWithMoreOptionsButton implements android.hardware.biometrics.PromptContentViewParcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(PromptContentViewWithMoreOptionsButton.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(PromptContentViewWithMoreOptionsButton.class);
     public int describeContents() { return 0; }
-    public java.lang.String getDescription() { return (java.lang.String) huskProps.get("Description"); }
-    public android.content.DialogInterface.OnClickListener getMoreOptionsButtonListener() { return (android.content.DialogInterface.OnClickListener) huskProps.get("MoreOptionsButtonListener"); }
+    public java.lang.String getDescription() { return (java.lang.String) appleDroidProps.get("Description"); }
+    public android.content.DialogInterface.OnClickListener getMoreOptionsButtonListener() { return (android.content.DialogInterface.OnClickListener) appleDroidProps.get("MoreOptionsButtonListener"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected PromptContentViewWithMoreOptionsButton() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.hardware.biometrics.PromptContentViewWithMoreOptionsButton build() { android.hardware.biometrics.PromptContentViewWithMoreOptionsButton x = new android.hardware.biometrics.PromptContentViewWithMoreOptionsButton(); x.huskProps.putAll(huskProps); return x; }
-        public android.hardware.biometrics.PromptContentViewWithMoreOptionsButton.Builder setDescription(java.lang.String p0) { huskProps.put("Description", p0); return this; }
+        public android.hardware.biometrics.PromptContentViewWithMoreOptionsButton build() { android.hardware.biometrics.PromptContentViewWithMoreOptionsButton x = new android.hardware.biometrics.PromptContentViewWithMoreOptionsButton(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.hardware.biometrics.PromptContentViewWithMoreOptionsButton.Builder setDescription(java.lang.String p0) { appleDroidProps.put("Description", p0); return this; }
         public android.hardware.biometrics.PromptContentViewWithMoreOptionsButton.Builder setMoreOptionsButtonListener(java.util.concurrent.Executor p0, android.content.DialogInterface.OnClickListener p1) { return this; }
     }
 }

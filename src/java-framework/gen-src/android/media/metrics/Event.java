@@ -3,8 +3,8 @@ package android.media.metrics;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class Event {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public android.os.Bundle getMetricsBundle() { return (android.os.Bundle) huskProps.get("MetricsBundle"); }
-    public long getTimeSinceCreatedMillis() { return (huskProps.get("TimeSinceCreatedMillis") instanceof Long ? (Long) huskProps.get("TimeSinceCreatedMillis") : 0L); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public android.os.Bundle getMetricsBundle() { return (android.os.Bundle) appleDroidProps.get("MetricsBundle"); }
+    public long getTimeSinceCreatedMillis() { return (appleDroidProps.get("TimeSinceCreatedMillis") instanceof Long ? (Long) appleDroidProps.get("TimeSinceCreatedMillis") : 0L); }
     protected Event() {}
 }

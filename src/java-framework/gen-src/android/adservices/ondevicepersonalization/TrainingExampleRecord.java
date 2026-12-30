@@ -3,18 +3,18 @@ package android.adservices.ondevicepersonalization;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class TrainingExampleRecord implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(TrainingExampleRecord.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(TrainingExampleRecord.class);
     public int describeContents() { return 0; }
-    public byte[] getResumptionToken() { return (byte[]) huskProps.get("ResumptionToken"); }
-    public byte[] getTrainingExample() { return (byte[]) huskProps.get("TrainingExample"); }
+    public byte[] getResumptionToken() { return (byte[]) appleDroidProps.get("ResumptionToken"); }
+    public byte[] getTrainingExample() { return (byte[]) appleDroidProps.get("TrainingExample"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected TrainingExampleRecord() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.adservices.ondevicepersonalization.TrainingExampleRecord build() { android.adservices.ondevicepersonalization.TrainingExampleRecord x = new android.adservices.ondevicepersonalization.TrainingExampleRecord(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.ondevicepersonalization.TrainingExampleRecord.Builder setResumptionToken(byte[] p0) { huskProps.put("ResumptionToken", p0); return this; }
-        public android.adservices.ondevicepersonalization.TrainingExampleRecord.Builder setTrainingExample(byte[] p0) { huskProps.put("TrainingExample", p0); return this; }
+        public android.adservices.ondevicepersonalization.TrainingExampleRecord build() { android.adservices.ondevicepersonalization.TrainingExampleRecord x = new android.adservices.ondevicepersonalization.TrainingExampleRecord(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.ondevicepersonalization.TrainingExampleRecord.Builder setResumptionToken(byte[] p0) { appleDroidProps.put("ResumptionToken", p0); return this; }
+        public android.adservices.ondevicepersonalization.TrainingExampleRecord.Builder setTrainingExample(byte[] p0) { appleDroidProps.put("TrainingExample", p0); return this; }
     }
 }

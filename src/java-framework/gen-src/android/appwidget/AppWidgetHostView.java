@@ -3,7 +3,7 @@ package android.appwidget;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class AppWidgetHostView extends android.widget.FrameLayout implements android.appwidget.AppWidgetHost.AppWidgetHostListener {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public AppWidgetHostView(android.content.Context p0) { super(p0); }
     public AppWidgetHostView(android.content.Context p0, int p1, int p2) { super((android.content.Context) null); }
     public AppWidgetHostView(android.content.Context p0, android.widget.RemoteViews.InteractionHandler p1) { super((android.content.Context) null); }
@@ -15,12 +15,12 @@ public class AppWidgetHostView extends android.widget.FrameLayout implements and
     public void dispatchRestoreInstanceState(android.util.SparseArray p0) {}
     public void dispatchSaveInstanceState(android.util.SparseArray p0) {}
     public android.widget.FrameLayout.LayoutParams generateLayoutParams(android.content.Context p0, android.util.AttributeSet p1) { return null; }
-    public int getAppWidgetId() { return (huskProps.get("AppWidgetId") instanceof Integer ? (Integer) huskProps.get("AppWidgetId") : 0); }
-    public android.appwidget.AppWidgetProviderInfo getAppWidgetInfo() { return (android.appwidget.AppWidgetProviderInfo) huskProps.get("AppWidgetInfo"); }
-    protected android.view.View getDefaultView() { return (android.view.View) huskProps.get("DefaultView"); }
-    protected android.view.View getErrorView() { return (android.view.View) huskProps.get("ErrorView"); }
-    public android.appwidget.AppWidgetHostView.InteractionLogger getInteractionLogger() { return (android.appwidget.AppWidgetHostView.InteractionLogger) huskProps.get("InteractionLogger"); }
-    protected boolean isVisibilityTrackingPermitted() { return (huskProps.get("VisibilityTrackingPermitted") instanceof Boolean ? (Boolean) huskProps.get("VisibilityTrackingPermitted") : false); }
+    public int getAppWidgetId() { return (appleDroidProps.get("AppWidgetId") instanceof Integer ? (Integer) appleDroidProps.get("AppWidgetId") : 0); }
+    public android.appwidget.AppWidgetProviderInfo getAppWidgetInfo() { return (android.appwidget.AppWidgetProviderInfo) appleDroidProps.get("AppWidgetInfo"); }
+    protected android.view.View getDefaultView() { return (android.view.View) appleDroidProps.get("DefaultView"); }
+    protected android.view.View getErrorView() { return (android.view.View) appleDroidProps.get("ErrorView"); }
+    public android.appwidget.AppWidgetHostView.InteractionLogger getInteractionLogger() { return (android.appwidget.AppWidgetHostView.InteractionLogger) appleDroidProps.get("InteractionLogger"); }
+    protected boolean isVisibilityTrackingPermitted() { return (appleDroidProps.get("VisibilityTrackingPermitted") instanceof Boolean ? (Boolean) appleDroidProps.get("VisibilityTrackingPermitted") : false); }
     protected void onDefaultViewClicked(android.view.View p0) {}
     public void onInitializeAccessibilityNodeInfoInternal(android.view.accessibility.AccessibilityNodeInfo p0) {}
     public void onUpdateProviderInfo(android.appwidget.AppWidgetProviderInfo p0) {}
@@ -30,12 +30,12 @@ public class AppWidgetHostView extends android.widget.FrameLayout implements and
     protected void prepareView(android.view.View p0) {}
     public void resetColorResources() {}
     public void setAppWidget(int p0, android.appwidget.AppWidgetProviderInfo p1) {}
-    public void setColorResources(android.util.SparseIntArray p0) { huskProps.put("ColorResources", p0); }
-    public void setColorResources(android.widget.RemoteViews.ColorResources p0) { huskProps.put("ColorResources", p0); }
-    public void setColorResourcesNoReapply(android.widget.RemoteViews.ColorResources p0) { huskProps.put("ColorResourcesNoReapply", p0); }
-    public void setExecutor(java.util.concurrent.Executor p0) { huskProps.put("Executor", p0); }
-    public void setInteractionHandler(android.widget.RemoteViews.InteractionHandler p0) { huskProps.put("InteractionHandler", p0); }
-    public void setOnLightBackground(boolean p0) { huskProps.put("OnLightBackground", Boolean.valueOf(p0)); }
+    public void setColorResources(android.util.SparseIntArray p0) { appleDroidProps.put("ColorResources", p0); }
+    public void setColorResources(android.widget.RemoteViews.ColorResources p0) { appleDroidProps.put("ColorResources", p0); }
+    public void setColorResourcesNoReapply(android.widget.RemoteViews.ColorResources p0) { appleDroidProps.put("ColorResourcesNoReapply", p0); }
+    public void setExecutor(java.util.concurrent.Executor p0) { appleDroidProps.put("Executor", p0); }
+    public void setInteractionHandler(android.widget.RemoteViews.InteractionHandler p0) { appleDroidProps.put("InteractionHandler", p0); }
+    public void setOnLightBackground(boolean p0) { appleDroidProps.put("OnLightBackground", Boolean.valueOf(p0)); }
     public void startVisibilityTracking() {}
     public void stopVisibilityTracking() {}
     public void updateAppWidget(android.widget.RemoteViews p0) {}
@@ -45,14 +45,14 @@ public class AppWidgetHostView extends android.widget.FrameLayout implements and
     public void updateAppWidgetSize(android.os.Bundle p0, java.util.List p1) {}
     AppWidgetHostView() { this((android.content.Context) null); }
     public static class AdapterChildHostView extends android.appwidget.AppWidgetHostView {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public AdapterChildHostView(android.content.Context p0) { super(p0); }
-        public boolean isVisibilityTrackingPermitted() { return (huskProps.get("VisibilityTrackingPermitted") instanceof Boolean ? (Boolean) huskProps.get("VisibilityTrackingPermitted") : false); }
+        public boolean isVisibilityTrackingPermitted() { return (appleDroidProps.get("VisibilityTrackingPermitted") instanceof Boolean ? (Boolean) appleDroidProps.get("VisibilityTrackingPermitted") : false); }
         AdapterChildHostView() { this((android.content.Context) null); }
     }
     public static class InteractionLogger implements android.widget.RemoteViews.InteractionHandler {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public android.appwidget.AppWidgetEvent getEvent() { return (android.appwidget.AppWidgetEvent) huskProps.get("Event"); }
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public android.appwidget.AppWidgetEvent getEvent() { return (android.appwidget.AppWidgetEvent) appleDroidProps.get("Event"); }
         public boolean onInteraction(android.view.View p0, android.app.PendingIntent p1, android.widget.RemoteViews.RemoteResponse p2) { return false; }
         public void onScroll(android.widget.AbsListView p0) {}
         protected InteractionLogger() {}

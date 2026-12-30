@@ -3,16 +3,16 @@ package android.adservices.adselection;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class GetAdSelectionDataOutcome {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public byte[] getAdSelectionData() { return (byte[]) huskProps.get("AdSelectionData"); }
-    public long getAdSelectionDataId() { return (huskProps.get("AdSelectionDataId") instanceof Long ? (Long) huskProps.get("AdSelectionDataId") : 0L); }
-    public long getAdSelectionId() { return (huskProps.get("AdSelectionId") instanceof Long ? (Long) huskProps.get("AdSelectionId") : 0L); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public byte[] getAdSelectionData() { return (byte[]) appleDroidProps.get("AdSelectionData"); }
+    public long getAdSelectionDataId() { return (appleDroidProps.get("AdSelectionDataId") instanceof Long ? (Long) appleDroidProps.get("AdSelectionDataId") : 0L); }
+    public long getAdSelectionId() { return (appleDroidProps.get("AdSelectionId") instanceof Long ? (Long) appleDroidProps.get("AdSelectionId") : 0L); }
     protected GetAdSelectionDataOutcome() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.adservices.adselection.GetAdSelectionDataOutcome build() { android.adservices.adselection.GetAdSelectionDataOutcome x = new android.adservices.adselection.GetAdSelectionDataOutcome(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.adselection.GetAdSelectionDataOutcome.Builder setAdSelectionData(byte[] p0) { huskProps.put("AdSelectionData", p0); return this; }
-        public android.adservices.adselection.GetAdSelectionDataOutcome.Builder setAdSelectionId(long p0) { huskProps.put("AdSelectionId", Long.valueOf(p0)); return this; }
+        public android.adservices.adselection.GetAdSelectionDataOutcome build() { android.adservices.adselection.GetAdSelectionDataOutcome x = new android.adservices.adselection.GetAdSelectionDataOutcome(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.adselection.GetAdSelectionDataOutcome.Builder setAdSelectionData(byte[] p0) { appleDroidProps.put("AdSelectionData", p0); return this; }
+        public android.adservices.adselection.GetAdSelectionDataOutcome.Builder setAdSelectionId(long p0) { appleDroidProps.put("AdSelectionId", Long.valueOf(p0)); return this; }
     }
 }

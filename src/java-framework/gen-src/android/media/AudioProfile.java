@@ -3,18 +3,18 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class AudioProfile implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int AUDIO_ENCAPSULATION_TYPE_IEC61937 = 1;
     public static final int AUDIO_ENCAPSULATION_TYPE_NONE = 0;
     public static final int AUDIO_ENCAPSULATION_TYPE_PCM = 2;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AudioProfile.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AudioProfile.class);
     public AudioProfile(int p0, int[] p1, int[] p2, int[] p3, int p4) {}
     public int describeContents() { return 0; }
-    public int[] getChannelIndexMasks() { return (int[]) huskProps.get("ChannelIndexMasks"); }
-    public int[] getChannelMasks() { return (int[]) huskProps.get("ChannelMasks"); }
-    public int getEncapsulationType() { return (huskProps.get("EncapsulationType") instanceof Integer ? (Integer) huskProps.get("EncapsulationType") : 0); }
-    public int getFormat() { return (huskProps.get("Format") instanceof Integer ? (Integer) huskProps.get("Format") : 0); }
-    public int[] getSampleRates() { return (int[]) huskProps.get("SampleRates"); }
+    public int[] getChannelIndexMasks() { return (int[]) appleDroidProps.get("ChannelIndexMasks"); }
+    public int[] getChannelMasks() { return (int[]) appleDroidProps.get("ChannelMasks"); }
+    public int getEncapsulationType() { return (appleDroidProps.get("EncapsulationType") instanceof Integer ? (Integer) appleDroidProps.get("EncapsulationType") : 0); }
+    public int getFormat() { return (appleDroidProps.get("Format") instanceof Integer ? (Integer) appleDroidProps.get("Format") : 0); }
+    public int[] getSampleRates() { return (int[]) appleDroidProps.get("SampleRates"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     AudioProfile() { this((int) 0, (int[]) null, (int[]) null, (int[]) null, (int) 0); }
 }

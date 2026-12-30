@@ -3,16 +3,16 @@ package android.accessibilityservice;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AccessibilityGestureEvent implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AccessibilityGestureEvent.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AccessibilityGestureEvent.class);
     public AccessibilityGestureEvent(int p0, int p1) {}
     public AccessibilityGestureEvent(int p0, int p1, java.util.List p2) {}
     public static java.lang.String gestureIdToString(int p0) { return null; }
     public android.accessibilityservice.AccessibilityGestureEvent copyForAsync() { return this; }
     public int describeContents() { return 0; }
-    public int getDisplayId() { return (huskProps.get("DisplayId") instanceof Integer ? (Integer) huskProps.get("DisplayId") : 0); }
-    public int getGestureId() { return (huskProps.get("GestureId") instanceof Integer ? (Integer) huskProps.get("GestureId") : 0); }
-    public java.util.List getMotionEvents() { return (huskProps.get("MotionEvents") != null ? (java.util.List) huskProps.get("MotionEvents") : new java.util.ArrayList()); }
+    public int getDisplayId() { return (appleDroidProps.get("DisplayId") instanceof Integer ? (Integer) appleDroidProps.get("DisplayId") : 0); }
+    public int getGestureId() { return (appleDroidProps.get("GestureId") instanceof Integer ? (Integer) appleDroidProps.get("GestureId") : 0); }
+    public java.util.List getMotionEvents() { return (appleDroidProps.get("MotionEvents") != null ? (java.util.List) appleDroidProps.get("MotionEvents") : new java.util.ArrayList()); }
     public void recycle() {}
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     AccessibilityGestureEvent() { this((int) 0, (int) 0); }

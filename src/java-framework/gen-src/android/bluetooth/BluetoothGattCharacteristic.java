@@ -3,8 +3,8 @@ package android.bluetooth;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class BluetoothGattCharacteristic implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(BluetoothGattCharacteristic.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(BluetoothGattCharacteristic.class);
     public static final int FORMAT_FLOAT = 52;
     public static final int FORMAT_SFLOAT = 50;
     public static final int FORMAT_SINT16 = 34;
@@ -46,25 +46,25 @@ public class BluetoothGattCharacteristic implements android.os.Parcelable {
     public boolean addDescriptor(android.bluetooth.BluetoothGattDescriptor p0) { return false; }
     public int describeContents() { return 0; }
     public android.bluetooth.BluetoothGattDescriptor getDescriptor(java.util.UUID p0) { return null; }
-    public java.util.List getDescriptors() { return (huskProps.get("Descriptors") != null ? (java.util.List) huskProps.get("Descriptors") : new java.util.ArrayList()); }
+    public java.util.List getDescriptors() { return (appleDroidProps.get("Descriptors") != null ? (java.util.List) appleDroidProps.get("Descriptors") : new java.util.ArrayList()); }
     public java.lang.Float getFloatValue(int p0, int p1) { return null; }
-    public int getInstanceId() { return (huskProps.get("InstanceId") instanceof Integer ? (Integer) huskProps.get("InstanceId") : 0); }
+    public int getInstanceId() { return (appleDroidProps.get("InstanceId") instanceof Integer ? (Integer) appleDroidProps.get("InstanceId") : 0); }
     public java.lang.Integer getIntValue(int p0, int p1) { return null; }
-    public int getKeySize() { return (huskProps.get("KeySize") instanceof Integer ? (Integer) huskProps.get("KeySize") : 0); }
-    public int getPermissions() { return (huskProps.get("Permissions") instanceof Integer ? (Integer) huskProps.get("Permissions") : 0); }
-    public int getProperties() { return (huskProps.get("Properties") instanceof Integer ? (Integer) huskProps.get("Properties") : 0); }
-    public android.bluetooth.BluetoothGattService getService() { return (android.bluetooth.BluetoothGattService) huskProps.get("Service"); }
+    public int getKeySize() { return (appleDroidProps.get("KeySize") instanceof Integer ? (Integer) appleDroidProps.get("KeySize") : 0); }
+    public int getPermissions() { return (appleDroidProps.get("Permissions") instanceof Integer ? (Integer) appleDroidProps.get("Permissions") : 0); }
+    public int getProperties() { return (appleDroidProps.get("Properties") instanceof Integer ? (Integer) appleDroidProps.get("Properties") : 0); }
+    public android.bluetooth.BluetoothGattService getService() { return (android.bluetooth.BluetoothGattService) appleDroidProps.get("Service"); }
     public java.lang.String getStringValue(int p0) { return null; }
-    public java.util.UUID getUuid() { return (java.util.UUID) huskProps.get("Uuid"); }
-    public byte[] getValue() { return (byte[]) huskProps.get("Value"); }
-    public int getWriteType() { return (huskProps.get("WriteType") instanceof Integer ? (Integer) huskProps.get("WriteType") : 0); }
-    public void setInstanceId(int p0) { huskProps.put("InstanceId", Integer.valueOf(p0)); }
-    public void setKeySize(int p0) { huskProps.put("KeySize", Integer.valueOf(p0)); }
+    public java.util.UUID getUuid() { return (java.util.UUID) appleDroidProps.get("Uuid"); }
+    public byte[] getValue() { return (byte[]) appleDroidProps.get("Value"); }
+    public int getWriteType() { return (appleDroidProps.get("WriteType") instanceof Integer ? (Integer) appleDroidProps.get("WriteType") : 0); }
+    public void setInstanceId(int p0) { appleDroidProps.put("InstanceId", Integer.valueOf(p0)); }
+    public void setKeySize(int p0) { appleDroidProps.put("KeySize", Integer.valueOf(p0)); }
     public boolean setValue(int p0, int p1, int p2) { return false; }
     public boolean setValue(int p0, int p1, int p2, int p3) { return false; }
     public boolean setValue(java.lang.String p0) { return false; }
     public boolean setValue(byte[] p0) { return false; }
-    public void setWriteType(int p0) { huskProps.put("WriteType", Integer.valueOf(p0)); }
+    public void setWriteType(int p0) { appleDroidProps.put("WriteType", Integer.valueOf(p0)); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     BluetoothGattCharacteristic() { this((java.util.UUID) null, (int) 0, (int) 0); }
 }

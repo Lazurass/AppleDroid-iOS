@@ -3,12 +3,12 @@ package android.media.metrics;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PlaybackMetrics implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int CONTENT_TYPE_AD = 2;
     public static final int CONTENT_TYPE_MAIN = 1;
     public static final int CONTENT_TYPE_OTHER = 3;
     public static final int CONTENT_TYPE_UNKNOWN = 0;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(PlaybackMetrics.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(PlaybackMetrics.class);
     public static final int DRM_TYPE_CLEARKEY = 6;
     public static final int DRM_TYPE_NONE = 0;
     public static final int DRM_TYPE_OTHER = 1;
@@ -32,45 +32,45 @@ public final class PlaybackMetrics implements android.os.Parcelable {
     public static int STREAM_TYPE_UNKNOWN;
     public PlaybackMetrics(long p0, int p1, int p2, int p3, int p4, int p5, java.lang.String p6, java.lang.String p7, long[] p8, int p9, int p10, int p11, long p12, long p13, long p14, byte[] p15, android.os.Bundle p16) {}
     public int describeContents() { return 0; }
-    public int getAudioUnderrunCount() { return (huskProps.get("AudioUnderrunCount") instanceof Integer ? (Integer) huskProps.get("AudioUnderrunCount") : 0); }
-    public int getContentType() { return (huskProps.get("ContentType") instanceof Integer ? (Integer) huskProps.get("ContentType") : 0); }
-    public byte[] getDrmSessionId() { return (byte[]) huskProps.get("DrmSessionId"); }
-    public int getDrmType() { return (huskProps.get("DrmType") instanceof Integer ? (Integer) huskProps.get("DrmType") : 0); }
-    public long[] getExperimentIds() { return (long[]) huskProps.get("ExperimentIds"); }
-    public long getLocalBytesRead() { return (huskProps.get("LocalBytesRead") instanceof Long ? (Long) huskProps.get("LocalBytesRead") : 0L); }
-    public long getMediaDurationMillis() { return (huskProps.get("MediaDurationMillis") instanceof Long ? (Long) huskProps.get("MediaDurationMillis") : 0L); }
-    public android.os.Bundle getMetricsBundle() { return (android.os.Bundle) huskProps.get("MetricsBundle"); }
-    public long getNetworkBytesRead() { return (huskProps.get("NetworkBytesRead") instanceof Long ? (Long) huskProps.get("NetworkBytesRead") : 0L); }
-    public long getNetworkTransferDurationMillis() { return (huskProps.get("NetworkTransferDurationMillis") instanceof Long ? (Long) huskProps.get("NetworkTransferDurationMillis") : 0L); }
-    public int getPlaybackType() { return (huskProps.get("PlaybackType") instanceof Integer ? (Integer) huskProps.get("PlaybackType") : 0); }
-    public java.lang.String getPlayerName() { return (java.lang.String) huskProps.get("PlayerName"); }
-    public java.lang.String getPlayerVersion() { return (java.lang.String) huskProps.get("PlayerVersion"); }
-    public int getStreamSource() { return (huskProps.get("StreamSource") instanceof Integer ? (Integer) huskProps.get("StreamSource") : 0); }
-    public int getStreamType() { return (huskProps.get("StreamType") instanceof Integer ? (Integer) huskProps.get("StreamType") : 0); }
-    public int getVideoFramesDropped() { return (huskProps.get("VideoFramesDropped") instanceof Integer ? (Integer) huskProps.get("VideoFramesDropped") : 0); }
-    public int getVideoFramesPlayed() { return (huskProps.get("VideoFramesPlayed") instanceof Integer ? (Integer) huskProps.get("VideoFramesPlayed") : 0); }
+    public int getAudioUnderrunCount() { return (appleDroidProps.get("AudioUnderrunCount") instanceof Integer ? (Integer) appleDroidProps.get("AudioUnderrunCount") : 0); }
+    public int getContentType() { return (appleDroidProps.get("ContentType") instanceof Integer ? (Integer) appleDroidProps.get("ContentType") : 0); }
+    public byte[] getDrmSessionId() { return (byte[]) appleDroidProps.get("DrmSessionId"); }
+    public int getDrmType() { return (appleDroidProps.get("DrmType") instanceof Integer ? (Integer) appleDroidProps.get("DrmType") : 0); }
+    public long[] getExperimentIds() { return (long[]) appleDroidProps.get("ExperimentIds"); }
+    public long getLocalBytesRead() { return (appleDroidProps.get("LocalBytesRead") instanceof Long ? (Long) appleDroidProps.get("LocalBytesRead") : 0L); }
+    public long getMediaDurationMillis() { return (appleDroidProps.get("MediaDurationMillis") instanceof Long ? (Long) appleDroidProps.get("MediaDurationMillis") : 0L); }
+    public android.os.Bundle getMetricsBundle() { return (android.os.Bundle) appleDroidProps.get("MetricsBundle"); }
+    public long getNetworkBytesRead() { return (appleDroidProps.get("NetworkBytesRead") instanceof Long ? (Long) appleDroidProps.get("NetworkBytesRead") : 0L); }
+    public long getNetworkTransferDurationMillis() { return (appleDroidProps.get("NetworkTransferDurationMillis") instanceof Long ? (Long) appleDroidProps.get("NetworkTransferDurationMillis") : 0L); }
+    public int getPlaybackType() { return (appleDroidProps.get("PlaybackType") instanceof Integer ? (Integer) appleDroidProps.get("PlaybackType") : 0); }
+    public java.lang.String getPlayerName() { return (java.lang.String) appleDroidProps.get("PlayerName"); }
+    public java.lang.String getPlayerVersion() { return (java.lang.String) appleDroidProps.get("PlayerVersion"); }
+    public int getStreamSource() { return (appleDroidProps.get("StreamSource") instanceof Integer ? (Integer) appleDroidProps.get("StreamSource") : 0); }
+    public int getStreamType() { return (appleDroidProps.get("StreamType") instanceof Integer ? (Integer) appleDroidProps.get("StreamType") : 0); }
+    public int getVideoFramesDropped() { return (appleDroidProps.get("VideoFramesDropped") instanceof Integer ? (Integer) appleDroidProps.get("VideoFramesDropped") : 0); }
+    public int getVideoFramesPlayed() { return (appleDroidProps.get("VideoFramesPlayed") instanceof Integer ? (Integer) appleDroidProps.get("VideoFramesPlayed") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     PlaybackMetrics() { this((long) 0L, (int) 0, (int) 0, (int) 0, (int) 0, (int) 0, (java.lang.String) null, (java.lang.String) null, (long[]) null, (int) 0, (int) 0, (int) 0, (long) 0L, (long) 0L, (long) 0L, (byte[]) null, (android.os.Bundle) null); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public android.media.metrics.PlaybackMetrics.Builder addExperimentId(long p0) { return this; }
-        public android.media.metrics.PlaybackMetrics build() { android.media.metrics.PlaybackMetrics x = new android.media.metrics.PlaybackMetrics(); x.huskProps.putAll(huskProps); return x; }
-        public android.media.metrics.PlaybackMetrics.Builder setAudioUnderrunCount(int p0) { huskProps.put("AudioUnderrunCount", Integer.valueOf(p0)); return this; }
-        public android.media.metrics.PlaybackMetrics.Builder setContentType(int p0) { huskProps.put("ContentType", Integer.valueOf(p0)); return this; }
-        public android.media.metrics.PlaybackMetrics.Builder setDrmSessionId(byte[] p0) { huskProps.put("DrmSessionId", p0); return this; }
-        public android.media.metrics.PlaybackMetrics.Builder setDrmType(int p0) { huskProps.put("DrmType", Integer.valueOf(p0)); return this; }
-        public android.media.metrics.PlaybackMetrics.Builder setLocalBytesRead(long p0) { huskProps.put("LocalBytesRead", Long.valueOf(p0)); return this; }
-        public android.media.metrics.PlaybackMetrics.Builder setMediaDurationMillis(long p0) { huskProps.put("MediaDurationMillis", Long.valueOf(p0)); return this; }
-        public android.media.metrics.PlaybackMetrics.Builder setMetricsBundle(android.os.Bundle p0) { huskProps.put("MetricsBundle", p0); return this; }
-        public android.media.metrics.PlaybackMetrics.Builder setNetworkBytesRead(long p0) { huskProps.put("NetworkBytesRead", Long.valueOf(p0)); return this; }
-        public android.media.metrics.PlaybackMetrics.Builder setNetworkTransferDurationMillis(long p0) { huskProps.put("NetworkTransferDurationMillis", Long.valueOf(p0)); return this; }
-        public android.media.metrics.PlaybackMetrics.Builder setPlaybackType(int p0) { huskProps.put("PlaybackType", Integer.valueOf(p0)); return this; }
-        public android.media.metrics.PlaybackMetrics.Builder setPlayerName(java.lang.String p0) { huskProps.put("PlayerName", p0); return this; }
-        public android.media.metrics.PlaybackMetrics.Builder setPlayerVersion(java.lang.String p0) { huskProps.put("PlayerVersion", p0); return this; }
-        public android.media.metrics.PlaybackMetrics.Builder setStreamSource(int p0) { huskProps.put("StreamSource", Integer.valueOf(p0)); return this; }
-        public android.media.metrics.PlaybackMetrics.Builder setStreamType(int p0) { huskProps.put("StreamType", Integer.valueOf(p0)); return this; }
-        public android.media.metrics.PlaybackMetrics.Builder setVideoFramesDropped(int p0) { huskProps.put("VideoFramesDropped", Integer.valueOf(p0)); return this; }
-        public android.media.metrics.PlaybackMetrics.Builder setVideoFramesPlayed(int p0) { huskProps.put("VideoFramesPlayed", Integer.valueOf(p0)); return this; }
+        public android.media.metrics.PlaybackMetrics build() { android.media.metrics.PlaybackMetrics x = new android.media.metrics.PlaybackMetrics(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.media.metrics.PlaybackMetrics.Builder setAudioUnderrunCount(int p0) { appleDroidProps.put("AudioUnderrunCount", Integer.valueOf(p0)); return this; }
+        public android.media.metrics.PlaybackMetrics.Builder setContentType(int p0) { appleDroidProps.put("ContentType", Integer.valueOf(p0)); return this; }
+        public android.media.metrics.PlaybackMetrics.Builder setDrmSessionId(byte[] p0) { appleDroidProps.put("DrmSessionId", p0); return this; }
+        public android.media.metrics.PlaybackMetrics.Builder setDrmType(int p0) { appleDroidProps.put("DrmType", Integer.valueOf(p0)); return this; }
+        public android.media.metrics.PlaybackMetrics.Builder setLocalBytesRead(long p0) { appleDroidProps.put("LocalBytesRead", Long.valueOf(p0)); return this; }
+        public android.media.metrics.PlaybackMetrics.Builder setMediaDurationMillis(long p0) { appleDroidProps.put("MediaDurationMillis", Long.valueOf(p0)); return this; }
+        public android.media.metrics.PlaybackMetrics.Builder setMetricsBundle(android.os.Bundle p0) { appleDroidProps.put("MetricsBundle", p0); return this; }
+        public android.media.metrics.PlaybackMetrics.Builder setNetworkBytesRead(long p0) { appleDroidProps.put("NetworkBytesRead", Long.valueOf(p0)); return this; }
+        public android.media.metrics.PlaybackMetrics.Builder setNetworkTransferDurationMillis(long p0) { appleDroidProps.put("NetworkTransferDurationMillis", Long.valueOf(p0)); return this; }
+        public android.media.metrics.PlaybackMetrics.Builder setPlaybackType(int p0) { appleDroidProps.put("PlaybackType", Integer.valueOf(p0)); return this; }
+        public android.media.metrics.PlaybackMetrics.Builder setPlayerName(java.lang.String p0) { appleDroidProps.put("PlayerName", p0); return this; }
+        public android.media.metrics.PlaybackMetrics.Builder setPlayerVersion(java.lang.String p0) { appleDroidProps.put("PlayerVersion", p0); return this; }
+        public android.media.metrics.PlaybackMetrics.Builder setStreamSource(int p0) { appleDroidProps.put("StreamSource", Integer.valueOf(p0)); return this; }
+        public android.media.metrics.PlaybackMetrics.Builder setStreamType(int p0) { appleDroidProps.put("StreamType", Integer.valueOf(p0)); return this; }
+        public android.media.metrics.PlaybackMetrics.Builder setVideoFramesDropped(int p0) { appleDroidProps.put("VideoFramesDropped", Integer.valueOf(p0)); return this; }
+        public android.media.metrics.PlaybackMetrics.Builder setVideoFramesPlayed(int p0) { appleDroidProps.put("VideoFramesPlayed", Integer.valueOf(p0)); return this; }
     }
 }

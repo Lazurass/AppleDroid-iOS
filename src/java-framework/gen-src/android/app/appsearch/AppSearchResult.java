@@ -3,7 +3,7 @@ package android.app.appsearch;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AppSearchResult {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int RESULT_ABORTED = 13;
     public static final int RESULT_ALREADY_EXISTS = 12;
     public static final int RESULT_DENIED = 9;
@@ -22,9 +22,9 @@ public final class AppSearchResult {
     public static android.app.appsearch.AppSearchResult newFailedResult(android.app.appsearch.AppSearchResult p0) { return new AppSearchResult(); }
     public static android.app.appsearch.AppSearchResult newSuccessfulResult(java.lang.Object p0) { return new AppSearchResult(); }
     public static android.app.appsearch.AppSearchResult throwableToFailedResult(java.lang.Throwable p0) { return new AppSearchResult(); }
-    public java.lang.String getErrorMessage() { return (java.lang.String) huskProps.get("ErrorMessage"); }
-    public int getResultCode() { return (huskProps.get("ResultCode") instanceof Integer ? (Integer) huskProps.get("ResultCode") : 0); }
-    public java.lang.Object getResultValue() { return (java.lang.Object) huskProps.get("ResultValue"); }
-    public boolean isSuccess() { return (huskProps.get("Success") instanceof Boolean ? (Boolean) huskProps.get("Success") : false); }
+    public java.lang.String getErrorMessage() { return (java.lang.String) appleDroidProps.get("ErrorMessage"); }
+    public int getResultCode() { return (appleDroidProps.get("ResultCode") instanceof Integer ? (Integer) appleDroidProps.get("ResultCode") : 0); }
+    public java.lang.Object getResultValue() { return (java.lang.Object) appleDroidProps.get("ResultValue"); }
+    public boolean isSuccess() { return (appleDroidProps.get("Success") instanceof Boolean ? (Boolean) appleDroidProps.get("Success") : false); }
     protected AppSearchResult() {}
 }

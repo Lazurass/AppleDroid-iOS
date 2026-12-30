@@ -3,10 +3,10 @@ package android.adservices.topics;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class EncryptedTopic {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public EncryptedTopic(byte[] p0, java.lang.String p1, byte[] p2) {}
-    public byte[] getEncapsulatedKey() { return (byte[]) huskProps.get("EncapsulatedKey"); }
-    public byte[] getEncryptedTopic() { return (byte[]) huskProps.get("EncryptedTopic"); }
-    public java.lang.String getKeyIdentifier() { return (java.lang.String) huskProps.get("KeyIdentifier"); }
+    public byte[] getEncapsulatedKey() { return (byte[]) appleDroidProps.get("EncapsulatedKey"); }
+    public byte[] getEncryptedTopic() { return (byte[]) appleDroidProps.get("EncryptedTopic"); }
+    public java.lang.String getKeyIdentifier() { return (java.lang.String) appleDroidProps.get("KeyIdentifier"); }
     EncryptedTopic() { this((byte[]) null, (java.lang.String) null, (byte[]) null); }
 }

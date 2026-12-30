@@ -3,12 +3,12 @@ package android.credentials;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class UnregisterCredentialDescriptionRequest implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(UnregisterCredentialDescriptionRequest.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(UnregisterCredentialDescriptionRequest.class);
     public UnregisterCredentialDescriptionRequest(android.credentials.CredentialDescription p0) {}
     public UnregisterCredentialDescriptionRequest(java.util.Set p0) {}
     public int describeContents() { return 0; }
-    public java.util.Set getCredentialDescriptions() { return (huskProps.get("CredentialDescriptions") != null ? (java.util.Set) huskProps.get("CredentialDescriptions") : new java.util.HashSet()); }
+    public java.util.Set getCredentialDescriptions() { return (appleDroidProps.get("CredentialDescriptions") != null ? (java.util.Set) appleDroidProps.get("CredentialDescriptions") : new java.util.HashSet()); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     UnregisterCredentialDescriptionRequest() { this((android.credentials.CredentialDescription) null); }
 }

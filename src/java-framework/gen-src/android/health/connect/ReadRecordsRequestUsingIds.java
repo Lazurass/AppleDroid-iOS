@@ -3,16 +3,16 @@ package android.health.connect;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ReadRecordsRequestUsingIds extends android.health.connect.ReadRecordsRequest {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.util.List getRecordIdFilters() { return (huskProps.get("RecordIdFilters") != null ? (java.util.List) huskProps.get("RecordIdFilters") : new java.util.ArrayList()); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.util.List getRecordIdFilters() { return (appleDroidProps.get("RecordIdFilters") != null ? (java.util.List) appleDroidProps.get("RecordIdFilters") : new java.util.ArrayList()); }
     public android.health.connect.aidl.ReadRecordsRequestParcel toReadRecordsRequestParcel() { return null; }
     protected ReadRecordsRequestUsingIds() { super((java.lang.Class) null); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(java.lang.Class p0) {}
         public android.health.connect.ReadRecordsRequestUsingIds.Builder addClientRecordId(java.lang.String p0) { return this; }
         public android.health.connect.ReadRecordsRequestUsingIds.Builder addId(java.lang.String p0) { return this; }
-        public android.health.connect.ReadRecordsRequestUsingIds build() { android.health.connect.ReadRecordsRequestUsingIds x = new android.health.connect.ReadRecordsRequestUsingIds(); x.huskProps.putAll(huskProps); return x; }
+        public android.health.connect.ReadRecordsRequestUsingIds build() { android.health.connect.ReadRecordsRequestUsingIds x = new android.health.connect.ReadRecordsRequestUsingIds(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         Builder() { this((java.lang.Class) null); }
     }
 }

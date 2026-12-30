@@ -3,15 +3,15 @@ package android.adservices.topics;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class GetTopicsRequest {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.lang.String getAdsSdkName() { return (java.lang.String) huskProps.get("AdsSdkName"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.lang.String getAdsSdkName() { return (java.lang.String) appleDroidProps.get("AdsSdkName"); }
     public boolean shouldRecordObservation() { return false; }
     protected GetTopicsRequest() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.adservices.topics.GetTopicsRequest build() { android.adservices.topics.GetTopicsRequest x = new android.adservices.topics.GetTopicsRequest(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.topics.GetTopicsRequest.Builder setAdsSdkName(java.lang.String p0) { huskProps.put("AdsSdkName", p0); return this; }
-        public android.adservices.topics.GetTopicsRequest.Builder setShouldRecordObservation(boolean p0) { huskProps.put("ShouldRecordObservation", Boolean.valueOf(p0)); return this; }
+        public android.adservices.topics.GetTopicsRequest build() { android.adservices.topics.GetTopicsRequest x = new android.adservices.topics.GetTopicsRequest(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.topics.GetTopicsRequest.Builder setAdsSdkName(java.lang.String p0) { appleDroidProps.put("AdsSdkName", p0); return this; }
+        public android.adservices.topics.GetTopicsRequest.Builder setShouldRecordObservation(boolean p0) { appleDroidProps.put("ShouldRecordObservation", Boolean.valueOf(p0)); return this; }
     }
 }

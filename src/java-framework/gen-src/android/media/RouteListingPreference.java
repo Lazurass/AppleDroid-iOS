@@ -3,27 +3,27 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class RouteListingPreference implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String ACTION_TRANSFER_MEDIA = "android.media.action.TRANSFER_MEDIA";
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(RouteListingPreference.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(RouteListingPreference.class);
     public static final java.lang.String EXTRA_ROUTE_ID = "android.media.extra.ROUTE_ID";
     public int describeContents() { return 0; }
-    public java.util.List getItems() { return (huskProps.get("Items") != null ? (java.util.List) huskProps.get("Items") : new java.util.ArrayList()); }
-    public android.content.ComponentName getLinkedItemComponentName() { return (android.content.ComponentName) huskProps.get("LinkedItemComponentName"); }
-    public boolean getUseSystemOrdering() { return (huskProps.get("UseSystemOrdering") instanceof Boolean ? (Boolean) huskProps.get("UseSystemOrdering") : false); }
+    public java.util.List getItems() { return (appleDroidProps.get("Items") != null ? (java.util.List) appleDroidProps.get("Items") : new java.util.ArrayList()); }
+    public android.content.ComponentName getLinkedItemComponentName() { return (android.content.ComponentName) appleDroidProps.get("LinkedItemComponentName"); }
+    public boolean getUseSystemOrdering() { return (appleDroidProps.get("UseSystemOrdering") instanceof Boolean ? (Boolean) appleDroidProps.get("UseSystemOrdering") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected RouteListingPreference() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.media.RouteListingPreference build() { android.media.RouteListingPreference x = new android.media.RouteListingPreference(); x.huskProps.putAll(huskProps); return x; }
-        public android.media.RouteListingPreference.Builder setItems(java.util.List p0) { huskProps.put("Items", p0); return this; }
-        public android.media.RouteListingPreference.Builder setLinkedItemComponentName(android.content.ComponentName p0) { huskProps.put("LinkedItemComponentName", p0); return this; }
-        public android.media.RouteListingPreference.Builder setUseSystemOrdering(boolean p0) { huskProps.put("UseSystemOrdering", Boolean.valueOf(p0)); return this; }
+        public android.media.RouteListingPreference build() { android.media.RouteListingPreference x = new android.media.RouteListingPreference(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.media.RouteListingPreference.Builder setItems(java.util.List p0) { appleDroidProps.put("Items", p0); return this; }
+        public android.media.RouteListingPreference.Builder setLinkedItemComponentName(android.content.ComponentName p0) { appleDroidProps.put("LinkedItemComponentName", p0); return this; }
+        public android.media.RouteListingPreference.Builder setUseSystemOrdering(boolean p0) { appleDroidProps.put("UseSystemOrdering", Boolean.valueOf(p0)); return this; }
     }
     public static final class Item implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(Item.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(Item.class);
         public static final int FLAG_ONGOING_SESSION = 1;
         public static final int FLAG_ONGOING_SESSION_MANAGED = 2;
         public static final int FLAG_SUGGESTED = 4;
@@ -40,21 +40,21 @@ public final class RouteListingPreference implements android.os.Parcelable {
         public static final int SUBTEXT_TRACK_UNSUPPORTED = 7;
         public static final int SUBTEXT_UNAUTHORIZED = 6;
         public int describeContents() { return 0; }
-        public java.lang.CharSequence getCustomSubtextMessage() { return (java.lang.CharSequence) huskProps.get("CustomSubtextMessage"); }
-        public int getFlags() { return (huskProps.get("Flags") instanceof Integer ? (Integer) huskProps.get("Flags") : 0); }
-        public java.lang.String getRouteId() { return (java.lang.String) huskProps.get("RouteId"); }
-        public int getSelectionBehavior() { return (huskProps.get("SelectionBehavior") instanceof Integer ? (Integer) huskProps.get("SelectionBehavior") : 0); }
-        public int getSubText() { return (huskProps.get("SubText") instanceof Integer ? (Integer) huskProps.get("SubText") : 0); }
+        public java.lang.CharSequence getCustomSubtextMessage() { return (java.lang.CharSequence) appleDroidProps.get("CustomSubtextMessage"); }
+        public int getFlags() { return (appleDroidProps.get("Flags") instanceof Integer ? (Integer) appleDroidProps.get("Flags") : 0); }
+        public java.lang.String getRouteId() { return (java.lang.String) appleDroidProps.get("RouteId"); }
+        public int getSelectionBehavior() { return (appleDroidProps.get("SelectionBehavior") instanceof Integer ? (Integer) appleDroidProps.get("SelectionBehavior") : 0); }
+        public int getSubText() { return (appleDroidProps.get("SubText") instanceof Integer ? (Integer) appleDroidProps.get("SubText") : 0); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         protected Item() {}
         public static final class Builder {
-            private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+            private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
             public Builder(java.lang.String p0) {}
-            public android.media.RouteListingPreference.Item build() { android.media.RouteListingPreference.Item x = new android.media.RouteListingPreference.Item(); x.huskProps.putAll(huskProps); return x; }
-            public android.media.RouteListingPreference.Item.Builder setCustomSubtextMessage(java.lang.CharSequence p0) { huskProps.put("CustomSubtextMessage", p0); return this; }
-            public android.media.RouteListingPreference.Item.Builder setFlags(int p0) { huskProps.put("Flags", Integer.valueOf(p0)); return this; }
-            public android.media.RouteListingPreference.Item.Builder setSelectionBehavior(int p0) { huskProps.put("SelectionBehavior", Integer.valueOf(p0)); return this; }
-            public android.media.RouteListingPreference.Item.Builder setSubText(int p0) { huskProps.put("SubText", Integer.valueOf(p0)); return this; }
+            public android.media.RouteListingPreference.Item build() { android.media.RouteListingPreference.Item x = new android.media.RouteListingPreference.Item(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+            public android.media.RouteListingPreference.Item.Builder setCustomSubtextMessage(java.lang.CharSequence p0) { appleDroidProps.put("CustomSubtextMessage", p0); return this; }
+            public android.media.RouteListingPreference.Item.Builder setFlags(int p0) { appleDroidProps.put("Flags", Integer.valueOf(p0)); return this; }
+            public android.media.RouteListingPreference.Item.Builder setSelectionBehavior(int p0) { appleDroidProps.put("SelectionBehavior", Integer.valueOf(p0)); return this; }
+            public android.media.RouteListingPreference.Item.Builder setSubText(int p0) { appleDroidProps.put("SubText", Integer.valueOf(p0)); return this; }
             Builder() { this((java.lang.String) null); }
         }
     }

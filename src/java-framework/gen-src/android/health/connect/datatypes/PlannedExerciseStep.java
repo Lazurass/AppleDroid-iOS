@@ -3,7 +3,7 @@ package android.health.connect.datatypes;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PlannedExerciseStep {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int EXERCISE_CATEGORY_ACTIVE = 3;
     public static final int EXERCISE_CATEGORY_COOLDOWN = 4;
     public static final int EXERCISE_CATEGORY_RECOVERY = 5;
@@ -11,24 +11,24 @@ public final class PlannedExerciseStep {
     public static final int EXERCISE_CATEGORY_UNKNOWN = 0;
     public static final int EXERCISE_CATEGORY_WARMUP = 1;
     public static boolean isValidExerciseCategory(int p0) { return false; }
-    public android.health.connect.datatypes.ExerciseCompletionGoal getCompletionGoal() { return (android.health.connect.datatypes.ExerciseCompletionGoal) huskProps.get("CompletionGoal"); }
-    public java.lang.CharSequence getDescription() { return (java.lang.CharSequence) huskProps.get("Description"); }
-    public int getExerciseCategory() { return (huskProps.get("ExerciseCategory") instanceof Integer ? (Integer) huskProps.get("ExerciseCategory") : 0); }
-    public int getExerciseType() { return (huskProps.get("ExerciseType") instanceof Integer ? (Integer) huskProps.get("ExerciseType") : 0); }
-    public java.util.List getPerformanceGoals() { return (huskProps.get("PerformanceGoals") != null ? (java.util.List) huskProps.get("PerformanceGoals") : new java.util.ArrayList()); }
+    public android.health.connect.datatypes.ExerciseCompletionGoal getCompletionGoal() { return (android.health.connect.datatypes.ExerciseCompletionGoal) appleDroidProps.get("CompletionGoal"); }
+    public java.lang.CharSequence getDescription() { return (java.lang.CharSequence) appleDroidProps.get("Description"); }
+    public int getExerciseCategory() { return (appleDroidProps.get("ExerciseCategory") instanceof Integer ? (Integer) appleDroidProps.get("ExerciseCategory") : 0); }
+    public int getExerciseType() { return (appleDroidProps.get("ExerciseType") instanceof Integer ? (Integer) appleDroidProps.get("ExerciseType") : 0); }
+    public java.util.List getPerformanceGoals() { return (appleDroidProps.get("PerformanceGoals") != null ? (java.util.List) appleDroidProps.get("PerformanceGoals") : new java.util.ArrayList()); }
     public android.health.connect.internal.datatypes.PlannedExerciseStepInternal toInternalObject() { return null; }
     protected PlannedExerciseStep() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(int p0, int p1, android.health.connect.datatypes.ExerciseCompletionGoal p2) {}
         public android.health.connect.datatypes.PlannedExerciseStep.Builder addPerformanceGoal(android.health.connect.datatypes.ExercisePerformanceGoal p0) { return this; }
-        public android.health.connect.datatypes.PlannedExerciseStep build() { android.health.connect.datatypes.PlannedExerciseStep x = new android.health.connect.datatypes.PlannedExerciseStep(); x.huskProps.putAll(huskProps); return x; }
+        public android.health.connect.datatypes.PlannedExerciseStep build() { android.health.connect.datatypes.PlannedExerciseStep x = new android.health.connect.datatypes.PlannedExerciseStep(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.health.connect.datatypes.PlannedExerciseStep.Builder clearPerformanceGoals() { return this; }
-        public android.health.connect.datatypes.PlannedExerciseStep.Builder setCompletionGoal(android.health.connect.datatypes.ExerciseCompletionGoal p0) { huskProps.put("CompletionGoal", p0); return this; }
-        public android.health.connect.datatypes.PlannedExerciseStep.Builder setDescription(java.lang.CharSequence p0) { huskProps.put("Description", p0); return this; }
-        public android.health.connect.datatypes.PlannedExerciseStep.Builder setExerciseCategory(int p0) { huskProps.put("ExerciseCategory", Integer.valueOf(p0)); return this; }
-        public android.health.connect.datatypes.PlannedExerciseStep.Builder setExerciseType(int p0) { huskProps.put("ExerciseType", Integer.valueOf(p0)); return this; }
-        public android.health.connect.datatypes.PlannedExerciseStep.Builder setPerformanceGoals(java.util.List p0) { huskProps.put("PerformanceGoals", p0); return this; }
+        public android.health.connect.datatypes.PlannedExerciseStep.Builder setCompletionGoal(android.health.connect.datatypes.ExerciseCompletionGoal p0) { appleDroidProps.put("CompletionGoal", p0); return this; }
+        public android.health.connect.datatypes.PlannedExerciseStep.Builder setDescription(java.lang.CharSequence p0) { appleDroidProps.put("Description", p0); return this; }
+        public android.health.connect.datatypes.PlannedExerciseStep.Builder setExerciseCategory(int p0) { appleDroidProps.put("ExerciseCategory", Integer.valueOf(p0)); return this; }
+        public android.health.connect.datatypes.PlannedExerciseStep.Builder setExerciseType(int p0) { appleDroidProps.put("ExerciseType", Integer.valueOf(p0)); return this; }
+        public android.health.connect.datatypes.PlannedExerciseStep.Builder setPerformanceGoals(java.util.List p0) { appleDroidProps.put("PerformanceGoals", p0); return this; }
         Builder() { this((int) 0, (int) 0, (android.health.connect.datatypes.ExerciseCompletionGoal) null); }
     }
 }

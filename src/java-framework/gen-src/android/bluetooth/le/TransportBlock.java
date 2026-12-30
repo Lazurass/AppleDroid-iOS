@@ -3,14 +3,14 @@ package android.bluetooth.le;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class TransportBlock implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(TransportBlock.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(TransportBlock.class);
     public TransportBlock(int p0, int p1, int p2, byte[] p3) {}
     public int describeContents() { return 0; }
-    public int getOrgId() { return (huskProps.get("OrgId") instanceof Integer ? (Integer) huskProps.get("OrgId") : 0); }
-    public int getTdsFlags() { return (huskProps.get("TdsFlags") instanceof Integer ? (Integer) huskProps.get("TdsFlags") : 0); }
-    public byte[] getTransportData() { return (byte[]) huskProps.get("TransportData"); }
-    public int getTransportDataLength() { return (huskProps.get("TransportDataLength") instanceof Integer ? (Integer) huskProps.get("TransportDataLength") : 0); }
+    public int getOrgId() { return (appleDroidProps.get("OrgId") instanceof Integer ? (Integer) appleDroidProps.get("OrgId") : 0); }
+    public int getTdsFlags() { return (appleDroidProps.get("TdsFlags") instanceof Integer ? (Integer) appleDroidProps.get("TdsFlags") : 0); }
+    public byte[] getTransportData() { return (byte[]) appleDroidProps.get("TransportData"); }
+    public int getTransportDataLength() { return (appleDroidProps.get("TransportDataLength") instanceof Integer ? (Integer) appleDroidProps.get("TransportDataLength") : 0); }
     public byte[] toByteArray() { return null; }
     public int totalBytes() { return 0; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}

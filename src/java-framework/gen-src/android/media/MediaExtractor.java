@@ -3,7 +3,7 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class MediaExtractor {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int SAMPLE_FLAG_ENCRYPTED = 2;
     public static final int SAMPLE_FLAG_PARTIAL_FRAME = 4;
     public static final int SAMPLE_FLAG_SYNC = 1;
@@ -14,18 +14,18 @@ public final class MediaExtractor {
     public boolean advance() { return false; }
     protected void finalize() {}
     public java.util.List getAudioPresentations(int p0) { return new java.util.ArrayList(); }
-    public long getCachedDuration() { return (huskProps.get("CachedDuration") instanceof Long ? (Long) huskProps.get("CachedDuration") : 0L); }
+    public long getCachedDuration() { return (appleDroidProps.get("CachedDuration") instanceof Long ? (Long) appleDroidProps.get("CachedDuration") : 0L); }
     public android.media.MediaExtractor.CasInfo getCasInfo(int p0) { return null; }
-    public android.media.DrmInitData getDrmInitData() { return (android.media.DrmInitData) huskProps.get("DrmInitData"); }
-    public android.media.metrics.LogSessionId getLogSessionId() { return (android.media.metrics.LogSessionId) huskProps.get("LogSessionId"); }
-    public android.os.PersistableBundle getMetrics() { return (android.os.PersistableBundle) huskProps.get("Metrics"); }
-    public java.util.Map getPsshInfo() { return (huskProps.get("PsshInfo") != null ? (java.util.Map) huskProps.get("PsshInfo") : new java.util.HashMap()); }
+    public android.media.DrmInitData getDrmInitData() { return (android.media.DrmInitData) appleDroidProps.get("DrmInitData"); }
+    public android.media.metrics.LogSessionId getLogSessionId() { return (android.media.metrics.LogSessionId) appleDroidProps.get("LogSessionId"); }
+    public android.os.PersistableBundle getMetrics() { return (android.os.PersistableBundle) appleDroidProps.get("Metrics"); }
+    public java.util.Map getPsshInfo() { return (appleDroidProps.get("PsshInfo") != null ? (java.util.Map) appleDroidProps.get("PsshInfo") : new java.util.HashMap()); }
     public boolean getSampleCryptoInfo(android.media.MediaCodec.CryptoInfo p0) { return false; }
-    public int getSampleFlags() { return (huskProps.get("SampleFlags") instanceof Integer ? (Integer) huskProps.get("SampleFlags") : 0); }
-    public long getSampleSize() { return (huskProps.get("SampleSize") instanceof Long ? (Long) huskProps.get("SampleSize") : 0L); }
-    public long getSampleTime() { return (huskProps.get("SampleTime") instanceof Long ? (Long) huskProps.get("SampleTime") : 0L); }
-    public int getSampleTrackIndex() { return (huskProps.get("SampleTrackIndex") instanceof Integer ? (Integer) huskProps.get("SampleTrackIndex") : 0); }
-    public int getTrackCount() { return (huskProps.get("TrackCount") instanceof Integer ? (Integer) huskProps.get("TrackCount") : 0); }
+    public int getSampleFlags() { return (appleDroidProps.get("SampleFlags") instanceof Integer ? (Integer) appleDroidProps.get("SampleFlags") : 0); }
+    public long getSampleSize() { return (appleDroidProps.get("SampleSize") instanceof Long ? (Long) appleDroidProps.get("SampleSize") : 0L); }
+    public long getSampleTime() { return (appleDroidProps.get("SampleTime") instanceof Long ? (Long) appleDroidProps.get("SampleTime") : 0L); }
+    public int getSampleTrackIndex() { return (appleDroidProps.get("SampleTrackIndex") instanceof Integer ? (Integer) appleDroidProps.get("SampleTrackIndex") : 0); }
+    public int getTrackCount() { return (appleDroidProps.get("TrackCount") instanceof Integer ? (Integer) appleDroidProps.get("TrackCount") : 0); }
     public android.media.MediaFormat getTrackFormat(int p0) { return null; }
     public boolean hasCacheReachedEndOfStream() { return false; }
     public int readSampleData(java.nio.ByteBuffer p0, int p1) { return 0; }
@@ -33,24 +33,24 @@ public final class MediaExtractor {
     public void seekTo(long p0, int p1) {}
     public void selectTrack(int p0) {}
     public void setDataSource(android.content.Context p0, android.net.Uri p1, java.util.Map p2) {}
-    public void setDataSource(android.content.res.AssetFileDescriptor p0) { huskProps.put("DataSource", p0); }
-    public void setDataSource(android.media.MediaDataSource p0) { huskProps.put("DataSource", p0); }
-    public void setDataSource(java.io.FileDescriptor p0) { huskProps.put("DataSource", p0); }
+    public void setDataSource(android.content.res.AssetFileDescriptor p0) { appleDroidProps.put("DataSource", p0); }
+    public void setDataSource(android.media.MediaDataSource p0) { appleDroidProps.put("DataSource", p0); }
+    public void setDataSource(java.io.FileDescriptor p0) { appleDroidProps.put("DataSource", p0); }
     public void setDataSource(java.io.FileDescriptor p0, long p1, long p2) {}
-    public void setDataSource(java.lang.String p0) { huskProps.put("DataSource", p0); }
+    public void setDataSource(java.lang.String p0) { appleDroidProps.put("DataSource", p0); }
     public void setDataSource(java.lang.String p0, java.util.Map p1) {}
-    public void setLogSessionId(android.media.metrics.LogSessionId p0) { huskProps.put("LogSessionId", p0); }
-    public void setMediaCas(android.media.MediaCas p0) { huskProps.put("MediaCas", p0); }
+    public void setLogSessionId(android.media.metrics.LogSessionId p0) { appleDroidProps.put("LogSessionId", p0); }
+    public void setMediaCas(android.media.MediaCas p0) { appleDroidProps.put("MediaCas", p0); }
     public void unselectTrack(int p0) {}
     public static final class CasInfo {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public byte[] getPrivateData() { return (byte[]) huskProps.get("PrivateData"); }
-        public android.media.MediaCas.Session getSession() { return (android.media.MediaCas.Session) huskProps.get("Session"); }
-        public int getSystemId() { return (huskProps.get("SystemId") instanceof Integer ? (Integer) huskProps.get("SystemId") : 0); }
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public byte[] getPrivateData() { return (byte[]) appleDroidProps.get("PrivateData"); }
+        public android.media.MediaCas.Session getSession() { return (android.media.MediaCas.Session) appleDroidProps.get("Session"); }
+        public int getSystemId() { return (appleDroidProps.get("SystemId") instanceof Integer ? (Integer) appleDroidProps.get("SystemId") : 0); }
         protected CasInfo() {}
     }
     public static final class MetricsConstants {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final java.lang.String FORMAT = "android.media.mediaextractor.fmt";
         public static final java.lang.String MIME_TYPE = "android.media.mediaextractor.mime";
         public static final java.lang.String TRACKS = "android.media.mediaextractor.ntrk";

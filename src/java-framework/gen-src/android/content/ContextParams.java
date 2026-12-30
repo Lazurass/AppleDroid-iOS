@@ -3,22 +3,22 @@ package android.content;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ContextParams {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static android.content.ContextParams EMPTY;
-    public java.lang.String getAttributionTag() { return (java.lang.String) huskProps.get("AttributionTag"); }
-    public android.content.AttributionSource getNextAttributionSource() { return (android.content.AttributionSource) huskProps.get("NextAttributionSource"); }
-    public java.util.Set getRenouncedPermissions() { return (huskProps.get("RenouncedPermissions") != null ? (java.util.Set) huskProps.get("RenouncedPermissions") : new java.util.HashSet()); }
+    public java.lang.String getAttributionTag() { return (java.lang.String) appleDroidProps.get("AttributionTag"); }
+    public android.content.AttributionSource getNextAttributionSource() { return (android.content.AttributionSource) appleDroidProps.get("NextAttributionSource"); }
+    public java.util.Set getRenouncedPermissions() { return (appleDroidProps.get("RenouncedPermissions") != null ? (java.util.Set) appleDroidProps.get("RenouncedPermissions") : new java.util.HashSet()); }
     public boolean isRenouncedPermission(java.lang.String p0) { return false; }
     public boolean shouldRegisterAttributionSource() { return false; }
     protected ContextParams() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public Builder(android.content.ContextParams p0) {}
-        public android.content.ContextParams build() { android.content.ContextParams x = new android.content.ContextParams(); x.huskProps.putAll(huskProps); return x; }
-        public android.content.ContextParams.Builder setAttributionTag(java.lang.String p0) { huskProps.put("AttributionTag", p0); return this; }
-        public android.content.ContextParams.Builder setNextAttributionSource(android.content.AttributionSource p0) { huskProps.put("NextAttributionSource", p0); return this; }
-        public android.content.ContextParams.Builder setRenouncedPermissions(java.util.Set p0) { huskProps.put("RenouncedPermissions", p0); return this; }
-        public android.content.ContextParams.Builder setShouldRegisterAttributionSource(boolean p0) { huskProps.put("ShouldRegisterAttributionSource", Boolean.valueOf(p0)); return this; }
+        public android.content.ContextParams build() { android.content.ContextParams x = new android.content.ContextParams(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.content.ContextParams.Builder setAttributionTag(java.lang.String p0) { appleDroidProps.put("AttributionTag", p0); return this; }
+        public android.content.ContextParams.Builder setNextAttributionSource(android.content.AttributionSource p0) { appleDroidProps.put("NextAttributionSource", p0); return this; }
+        public android.content.ContextParams.Builder setRenouncedPermissions(java.util.Set p0) { appleDroidProps.put("RenouncedPermissions", p0); return this; }
+        public android.content.ContextParams.Builder setShouldRegisterAttributionSource(boolean p0) { appleDroidProps.put("ShouldRegisterAttributionSource", Boolean.valueOf(p0)); return this; }
     }
 }

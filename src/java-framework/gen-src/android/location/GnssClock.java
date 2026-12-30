@@ -3,24 +3,24 @@ package android.location;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class GnssClock implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(GnssClock.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(GnssClock.class);
     public GnssClock() {}
     public int describeContents() { return 0; }
-    public double getBiasNanos() { return (huskProps.get("BiasNanos") instanceof Double ? (Double) huskProps.get("BiasNanos") : 0d); }
-    public double getBiasUncertaintyNanos() { return (huskProps.get("BiasUncertaintyNanos") instanceof Double ? (Double) huskProps.get("BiasUncertaintyNanos") : 0d); }
-    public double getDriftNanosPerSecond() { return (huskProps.get("DriftNanosPerSecond") instanceof Double ? (Double) huskProps.get("DriftNanosPerSecond") : 0d); }
-    public double getDriftUncertaintyNanosPerSecond() { return (huskProps.get("DriftUncertaintyNanosPerSecond") instanceof Double ? (Double) huskProps.get("DriftUncertaintyNanosPerSecond") : 0d); }
-    public long getElapsedRealtimeNanos() { return (huskProps.get("ElapsedRealtimeNanos") instanceof Long ? (Long) huskProps.get("ElapsedRealtimeNanos") : 0L); }
-    public double getElapsedRealtimeUncertaintyNanos() { return (huskProps.get("ElapsedRealtimeUncertaintyNanos") instanceof Double ? (Double) huskProps.get("ElapsedRealtimeUncertaintyNanos") : 0d); }
-    public long getFullBiasNanos() { return (huskProps.get("FullBiasNanos") instanceof Long ? (Long) huskProps.get("FullBiasNanos") : 0L); }
-    public int getHardwareClockDiscontinuityCount() { return (huskProps.get("HardwareClockDiscontinuityCount") instanceof Integer ? (Integer) huskProps.get("HardwareClockDiscontinuityCount") : 0); }
-    public int getLeapSecond() { return (huskProps.get("LeapSecond") instanceof Integer ? (Integer) huskProps.get("LeapSecond") : 0); }
-    public double getReferenceCarrierFrequencyHzForIsb() { return (huskProps.get("ReferenceCarrierFrequencyHzForIsb") instanceof Double ? (Double) huskProps.get("ReferenceCarrierFrequencyHzForIsb") : 0d); }
-    public java.lang.String getReferenceCodeTypeForIsb() { return (java.lang.String) huskProps.get("ReferenceCodeTypeForIsb"); }
-    public int getReferenceConstellationTypeForIsb() { return (huskProps.get("ReferenceConstellationTypeForIsb") instanceof Integer ? (Integer) huskProps.get("ReferenceConstellationTypeForIsb") : 0); }
-    public long getTimeNanos() { return (huskProps.get("TimeNanos") instanceof Long ? (Long) huskProps.get("TimeNanos") : 0L); }
-    public double getTimeUncertaintyNanos() { return (huskProps.get("TimeUncertaintyNanos") instanceof Double ? (Double) huskProps.get("TimeUncertaintyNanos") : 0d); }
+    public double getBiasNanos() { return (appleDroidProps.get("BiasNanos") instanceof Double ? (Double) appleDroidProps.get("BiasNanos") : 0d); }
+    public double getBiasUncertaintyNanos() { return (appleDroidProps.get("BiasUncertaintyNanos") instanceof Double ? (Double) appleDroidProps.get("BiasUncertaintyNanos") : 0d); }
+    public double getDriftNanosPerSecond() { return (appleDroidProps.get("DriftNanosPerSecond") instanceof Double ? (Double) appleDroidProps.get("DriftNanosPerSecond") : 0d); }
+    public double getDriftUncertaintyNanosPerSecond() { return (appleDroidProps.get("DriftUncertaintyNanosPerSecond") instanceof Double ? (Double) appleDroidProps.get("DriftUncertaintyNanosPerSecond") : 0d); }
+    public long getElapsedRealtimeNanos() { return (appleDroidProps.get("ElapsedRealtimeNanos") instanceof Long ? (Long) appleDroidProps.get("ElapsedRealtimeNanos") : 0L); }
+    public double getElapsedRealtimeUncertaintyNanos() { return (appleDroidProps.get("ElapsedRealtimeUncertaintyNanos") instanceof Double ? (Double) appleDroidProps.get("ElapsedRealtimeUncertaintyNanos") : 0d); }
+    public long getFullBiasNanos() { return (appleDroidProps.get("FullBiasNanos") instanceof Long ? (Long) appleDroidProps.get("FullBiasNanos") : 0L); }
+    public int getHardwareClockDiscontinuityCount() { return (appleDroidProps.get("HardwareClockDiscontinuityCount") instanceof Integer ? (Integer) appleDroidProps.get("HardwareClockDiscontinuityCount") : 0); }
+    public int getLeapSecond() { return (appleDroidProps.get("LeapSecond") instanceof Integer ? (Integer) appleDroidProps.get("LeapSecond") : 0); }
+    public double getReferenceCarrierFrequencyHzForIsb() { return (appleDroidProps.get("ReferenceCarrierFrequencyHzForIsb") instanceof Double ? (Double) appleDroidProps.get("ReferenceCarrierFrequencyHzForIsb") : 0d); }
+    public java.lang.String getReferenceCodeTypeForIsb() { return (java.lang.String) appleDroidProps.get("ReferenceCodeTypeForIsb"); }
+    public int getReferenceConstellationTypeForIsb() { return (appleDroidProps.get("ReferenceConstellationTypeForIsb") instanceof Integer ? (Integer) appleDroidProps.get("ReferenceConstellationTypeForIsb") : 0); }
+    public long getTimeNanos() { return (appleDroidProps.get("TimeNanos") instanceof Long ? (Long) appleDroidProps.get("TimeNanos") : 0L); }
+    public double getTimeUncertaintyNanos() { return (appleDroidProps.get("TimeUncertaintyNanos") instanceof Double ? (Double) appleDroidProps.get("TimeUncertaintyNanos") : 0d); }
     public boolean hasBiasNanos() { return false; }
     public boolean hasBiasUncertaintyNanos() { return false; }
     public boolean hasDriftNanosPerSecond() { return false; }
@@ -47,19 +47,19 @@ public final class GnssClock implements android.os.Parcelable {
     public void resetReferenceConstellationTypeForIsb() {}
     public void resetTimeUncertaintyNanos() {}
     public void set(android.location.GnssClock p0) {}
-    public void setBiasNanos(double p0) { huskProps.put("BiasNanos", Double.valueOf(p0)); }
-    public void setBiasUncertaintyNanos(double p0) { huskProps.put("BiasUncertaintyNanos", Double.valueOf(p0)); }
-    public void setDriftNanosPerSecond(double p0) { huskProps.put("DriftNanosPerSecond", Double.valueOf(p0)); }
-    public void setDriftUncertaintyNanosPerSecond(double p0) { huskProps.put("DriftUncertaintyNanosPerSecond", Double.valueOf(p0)); }
-    public void setElapsedRealtimeNanos(long p0) { huskProps.put("ElapsedRealtimeNanos", Long.valueOf(p0)); }
-    public void setElapsedRealtimeUncertaintyNanos(double p0) { huskProps.put("ElapsedRealtimeUncertaintyNanos", Double.valueOf(p0)); }
-    public void setFullBiasNanos(long p0) { huskProps.put("FullBiasNanos", Long.valueOf(p0)); }
-    public void setHardwareClockDiscontinuityCount(int p0) { huskProps.put("HardwareClockDiscontinuityCount", Integer.valueOf(p0)); }
-    public void setLeapSecond(int p0) { huskProps.put("LeapSecond", Integer.valueOf(p0)); }
-    public void setReferenceCarrierFrequencyHzForIsb(double p0) { huskProps.put("ReferenceCarrierFrequencyHzForIsb", Double.valueOf(p0)); }
-    public void setReferenceCodeTypeForIsb(java.lang.String p0) { huskProps.put("ReferenceCodeTypeForIsb", p0); }
-    public void setReferenceConstellationTypeForIsb(int p0) { huskProps.put("ReferenceConstellationTypeForIsb", Integer.valueOf(p0)); }
-    public void setTimeNanos(long p0) { huskProps.put("TimeNanos", Long.valueOf(p0)); }
-    public void setTimeUncertaintyNanos(double p0) { huskProps.put("TimeUncertaintyNanos", Double.valueOf(p0)); }
+    public void setBiasNanos(double p0) { appleDroidProps.put("BiasNanos", Double.valueOf(p0)); }
+    public void setBiasUncertaintyNanos(double p0) { appleDroidProps.put("BiasUncertaintyNanos", Double.valueOf(p0)); }
+    public void setDriftNanosPerSecond(double p0) { appleDroidProps.put("DriftNanosPerSecond", Double.valueOf(p0)); }
+    public void setDriftUncertaintyNanosPerSecond(double p0) { appleDroidProps.put("DriftUncertaintyNanosPerSecond", Double.valueOf(p0)); }
+    public void setElapsedRealtimeNanos(long p0) { appleDroidProps.put("ElapsedRealtimeNanos", Long.valueOf(p0)); }
+    public void setElapsedRealtimeUncertaintyNanos(double p0) { appleDroidProps.put("ElapsedRealtimeUncertaintyNanos", Double.valueOf(p0)); }
+    public void setFullBiasNanos(long p0) { appleDroidProps.put("FullBiasNanos", Long.valueOf(p0)); }
+    public void setHardwareClockDiscontinuityCount(int p0) { appleDroidProps.put("HardwareClockDiscontinuityCount", Integer.valueOf(p0)); }
+    public void setLeapSecond(int p0) { appleDroidProps.put("LeapSecond", Integer.valueOf(p0)); }
+    public void setReferenceCarrierFrequencyHzForIsb(double p0) { appleDroidProps.put("ReferenceCarrierFrequencyHzForIsb", Double.valueOf(p0)); }
+    public void setReferenceCodeTypeForIsb(java.lang.String p0) { appleDroidProps.put("ReferenceCodeTypeForIsb", p0); }
+    public void setReferenceConstellationTypeForIsb(int p0) { appleDroidProps.put("ReferenceConstellationTypeForIsb", Integer.valueOf(p0)); }
+    public void setTimeNanos(long p0) { appleDroidProps.put("TimeNanos", Long.valueOf(p0)); }
+    public void setTimeUncertaintyNanos(double p0) { appleDroidProps.put("TimeUncertaintyNanos", Double.valueOf(p0)); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
 }

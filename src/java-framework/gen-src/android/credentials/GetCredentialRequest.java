@@ -3,23 +3,23 @@ package android.credentials;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class GetCredentialRequest implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(GetCredentialRequest.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(GetCredentialRequest.class);
     public boolean alwaysSendAppInfoToProvider() { return false; }
     public int describeContents() { return 0; }
-    public java.util.List getCredentialOptions() { return (huskProps.get("CredentialOptions") != null ? (java.util.List) huskProps.get("CredentialOptions") : new java.util.ArrayList()); }
-    public android.os.Bundle getData() { return (android.os.Bundle) huskProps.get("Data"); }
-    public java.lang.String getOrigin() { return (java.lang.String) huskProps.get("Origin"); }
+    public java.util.List getCredentialOptions() { return (appleDroidProps.get("CredentialOptions") != null ? (java.util.List) appleDroidProps.get("CredentialOptions") : new java.util.ArrayList()); }
+    public android.os.Bundle getData() { return (android.os.Bundle) appleDroidProps.get("Data"); }
+    public java.lang.String getOrigin() { return (java.lang.String) appleDroidProps.get("Origin"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected GetCredentialRequest() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.os.Bundle p0) {}
         public android.credentials.GetCredentialRequest.Builder addCredentialOption(android.credentials.CredentialOption p0) { return this; }
-        public android.credentials.GetCredentialRequest build() { android.credentials.GetCredentialRequest x = new android.credentials.GetCredentialRequest(); x.huskProps.putAll(huskProps); return x; }
-        public android.credentials.GetCredentialRequest.Builder setAlwaysSendAppInfoToProvider(boolean p0) { huskProps.put("AlwaysSendAppInfoToProvider", Boolean.valueOf(p0)); return this; }
-        public android.credentials.GetCredentialRequest.Builder setCredentialOptions(java.util.List p0) { huskProps.put("CredentialOptions", p0); return this; }
-        public android.credentials.GetCredentialRequest.Builder setOrigin(java.lang.String p0) { huskProps.put("Origin", p0); return this; }
+        public android.credentials.GetCredentialRequest build() { android.credentials.GetCredentialRequest x = new android.credentials.GetCredentialRequest(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.credentials.GetCredentialRequest.Builder setAlwaysSendAppInfoToProvider(boolean p0) { appleDroidProps.put("AlwaysSendAppInfoToProvider", Boolean.valueOf(p0)); return this; }
+        public android.credentials.GetCredentialRequest.Builder setCredentialOptions(java.util.List p0) { appleDroidProps.put("CredentialOptions", p0); return this; }
+        public android.credentials.GetCredentialRequest.Builder setOrigin(java.lang.String p0) { appleDroidProps.put("Origin", p0); return this; }
         Builder() { this((android.os.Bundle) null); }
     }
 }

@@ -3,10 +3,10 @@ package android.health.connect.datatypes.units;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Percentage implements java.lang.Comparable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static android.health.connect.datatypes.units.Percentage fromValue(double p0) { return new Percentage(); }
     public int compareTo(android.health.connect.datatypes.units.Percentage p0) { return 0; }
     public int compareTo(java.lang.Object p0) { return 0; }
-    public double getValue() { return (huskProps.get("Value") instanceof Double ? (Double) huskProps.get("Value") : 0d); }
+    public double getValue() { return (appleDroidProps.get("Value") instanceof Double ? (Double) appleDroidProps.get("Value") : 0d); }
     protected Percentage() {}
 }

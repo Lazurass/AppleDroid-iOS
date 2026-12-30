@@ -3,11 +3,11 @@ package android.adservices.appsetid;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class AppSetId {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int SCOPE_APP = 1;
     public static final int SCOPE_DEVELOPER = 2;
     public AppSetId(java.lang.String p0, int p1) {}
-    public java.lang.String getId() { return (java.lang.String) huskProps.get("Id"); }
-    public int getScope() { return (huskProps.get("Scope") instanceof Integer ? (Integer) huskProps.get("Scope") : 0); }
+    public java.lang.String getId() { return (java.lang.String) appleDroidProps.get("Id"); }
+    public int getScope() { return (appleDroidProps.get("Scope") instanceof Integer ? (Integer) appleDroidProps.get("Scope") : 0); }
     AppSetId() { this((java.lang.String) null, (int) 0); }
 }

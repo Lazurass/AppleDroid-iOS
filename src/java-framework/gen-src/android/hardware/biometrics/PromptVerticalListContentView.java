@@ -3,21 +3,21 @@ package android.hardware.biometrics;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PromptVerticalListContentView implements android.hardware.biometrics.PromptContentViewParcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(PromptVerticalListContentView.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(PromptVerticalListContentView.class);
     public static int getMaxEachItemCharacterNumber() { return 0; }
     public static int getMaxItemCount() { return 0; }
     public int describeContents() { return 0; }
-    public java.lang.String getDescription() { return (java.lang.String) huskProps.get("Description"); }
-    public java.util.List getListItems() { return (huskProps.get("ListItems") != null ? (java.util.List) huskProps.get("ListItems") : new java.util.ArrayList()); }
+    public java.lang.String getDescription() { return (java.lang.String) appleDroidProps.get("Description"); }
+    public java.util.List getListItems() { return (appleDroidProps.get("ListItems") != null ? (java.util.List) appleDroidProps.get("ListItems") : new java.util.ArrayList()); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected PromptVerticalListContentView() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public android.hardware.biometrics.PromptVerticalListContentView.Builder addListItem(android.hardware.biometrics.PromptContentItem p0) { return this; }
         public android.hardware.biometrics.PromptVerticalListContentView.Builder addListItem(android.hardware.biometrics.PromptContentItem p0, int p1) { return this; }
-        public android.hardware.biometrics.PromptVerticalListContentView build() { android.hardware.biometrics.PromptVerticalListContentView x = new android.hardware.biometrics.PromptVerticalListContentView(); x.huskProps.putAll(huskProps); return x; }
-        public android.hardware.biometrics.PromptVerticalListContentView.Builder setDescription(java.lang.String p0) { huskProps.put("Description", p0); return this; }
+        public android.hardware.biometrics.PromptVerticalListContentView build() { android.hardware.biometrics.PromptVerticalListContentView x = new android.hardware.biometrics.PromptVerticalListContentView(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.hardware.biometrics.PromptVerticalListContentView.Builder setDescription(java.lang.String p0) { appleDroidProps.put("Description", p0); return this; }
     }
 }

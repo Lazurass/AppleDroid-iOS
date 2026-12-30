@@ -3,8 +3,8 @@ package android.media.metrics;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PlaybackStateEvent extends android.media.metrics.Event implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(PlaybackStateEvent.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(PlaybackStateEvent.class);
     public static final int STATE_ABANDONED = 15;
     public static final int STATE_BUFFERING = 6;
     public static final int STATE_ENDED = 11;
@@ -22,17 +22,17 @@ public final class PlaybackStateEvent extends android.media.metrics.Event implem
     public static final int STATE_SUPPRESSED_BUFFERING = 10;
     public static java.lang.String stateToString(int p0) { return null; }
     public int describeContents() { return 0; }
-    public android.os.Bundle getMetricsBundle() { return (android.os.Bundle) huskProps.get("MetricsBundle"); }
-    public int getState() { return (huskProps.get("State") instanceof Integer ? (Integer) huskProps.get("State") : 0); }
-    public long getTimeSinceCreatedMillis() { return (huskProps.get("TimeSinceCreatedMillis") instanceof Long ? (Long) huskProps.get("TimeSinceCreatedMillis") : 0L); }
+    public android.os.Bundle getMetricsBundle() { return (android.os.Bundle) appleDroidProps.get("MetricsBundle"); }
+    public int getState() { return (appleDroidProps.get("State") instanceof Integer ? (Integer) appleDroidProps.get("State") : 0); }
+    public long getTimeSinceCreatedMillis() { return (appleDroidProps.get("TimeSinceCreatedMillis") instanceof Long ? (Long) appleDroidProps.get("TimeSinceCreatedMillis") : 0L); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected PlaybackStateEvent() { super(); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.media.metrics.PlaybackStateEvent build() { android.media.metrics.PlaybackStateEvent x = new android.media.metrics.PlaybackStateEvent(); x.huskProps.putAll(huskProps); return x; }
-        public android.media.metrics.PlaybackStateEvent.Builder setMetricsBundle(android.os.Bundle p0) { huskProps.put("MetricsBundle", p0); return this; }
-        public android.media.metrics.PlaybackStateEvent.Builder setState(int p0) { huskProps.put("State", Integer.valueOf(p0)); return this; }
-        public android.media.metrics.PlaybackStateEvent.Builder setTimeSinceCreatedMillis(long p0) { huskProps.put("TimeSinceCreatedMillis", Long.valueOf(p0)); return this; }
+        public android.media.metrics.PlaybackStateEvent build() { android.media.metrics.PlaybackStateEvent x = new android.media.metrics.PlaybackStateEvent(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.media.metrics.PlaybackStateEvent.Builder setMetricsBundle(android.os.Bundle p0) { appleDroidProps.put("MetricsBundle", p0); return this; }
+        public android.media.metrics.PlaybackStateEvent.Builder setState(int p0) { appleDroidProps.put("State", Integer.valueOf(p0)); return this; }
+        public android.media.metrics.PlaybackStateEvent.Builder setTimeSinceCreatedMillis(long p0) { appleDroidProps.put("TimeSinceCreatedMillis", Long.valueOf(p0)); return this; }
     }
 }

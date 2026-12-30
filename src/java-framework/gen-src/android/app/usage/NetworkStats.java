@@ -3,14 +3,14 @@ package android.app.usage;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class NetworkStats implements java.lang.AutoCloseable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public void close() {}
     protected void finalize() {}
     public boolean getNextBucket(android.app.usage.NetworkStats.Bucket p0) { return false; }
     public boolean hasNextBucket() { return false; }
     protected NetworkStats() {}
     public static class Bucket {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int DEFAULT_NETWORK_ALL = -1;
         public static final int DEFAULT_NETWORK_NO = 1;
         public static final int DEFAULT_NETWORK_YES = 2;
@@ -28,17 +28,17 @@ public final class NetworkStats implements java.lang.AutoCloseable {
         public static final int UID_REMOVED = -4;
         public static final int UID_TETHERING = -5;
         public Bucket() {}
-        public int getDefaultNetworkStatus() { return (huskProps.get("DefaultNetworkStatus") instanceof Integer ? (Integer) huskProps.get("DefaultNetworkStatus") : 0); }
-        public long getEndTimeStamp() { return (huskProps.get("EndTimeStamp") instanceof Long ? (Long) huskProps.get("EndTimeStamp") : 0L); }
-        public int getMetered() { return (huskProps.get("Metered") instanceof Integer ? (Integer) huskProps.get("Metered") : 0); }
-        public int getRoaming() { return (huskProps.get("Roaming") instanceof Integer ? (Integer) huskProps.get("Roaming") : 0); }
-        public long getRxBytes() { return (huskProps.get("RxBytes") instanceof Long ? (Long) huskProps.get("RxBytes") : 0L); }
-        public long getRxPackets() { return (huskProps.get("RxPackets") instanceof Long ? (Long) huskProps.get("RxPackets") : 0L); }
-        public long getStartTimeStamp() { return (huskProps.get("StartTimeStamp") instanceof Long ? (Long) huskProps.get("StartTimeStamp") : 0L); }
-        public int getState() { return (huskProps.get("State") instanceof Integer ? (Integer) huskProps.get("State") : 0); }
-        public int getTag() { return (huskProps.get("Tag") instanceof Integer ? (Integer) huskProps.get("Tag") : 0); }
-        public long getTxBytes() { return (huskProps.get("TxBytes") instanceof Long ? (Long) huskProps.get("TxBytes") : 0L); }
-        public long getTxPackets() { return (huskProps.get("TxPackets") instanceof Long ? (Long) huskProps.get("TxPackets") : 0L); }
-        public int getUid() { return (huskProps.get("Uid") instanceof Integer ? (Integer) huskProps.get("Uid") : 0); }
+        public int getDefaultNetworkStatus() { return (appleDroidProps.get("DefaultNetworkStatus") instanceof Integer ? (Integer) appleDroidProps.get("DefaultNetworkStatus") : 0); }
+        public long getEndTimeStamp() { return (appleDroidProps.get("EndTimeStamp") instanceof Long ? (Long) appleDroidProps.get("EndTimeStamp") : 0L); }
+        public int getMetered() { return (appleDroidProps.get("Metered") instanceof Integer ? (Integer) appleDroidProps.get("Metered") : 0); }
+        public int getRoaming() { return (appleDroidProps.get("Roaming") instanceof Integer ? (Integer) appleDroidProps.get("Roaming") : 0); }
+        public long getRxBytes() { return (appleDroidProps.get("RxBytes") instanceof Long ? (Long) appleDroidProps.get("RxBytes") : 0L); }
+        public long getRxPackets() { return (appleDroidProps.get("RxPackets") instanceof Long ? (Long) appleDroidProps.get("RxPackets") : 0L); }
+        public long getStartTimeStamp() { return (appleDroidProps.get("StartTimeStamp") instanceof Long ? (Long) appleDroidProps.get("StartTimeStamp") : 0L); }
+        public int getState() { return (appleDroidProps.get("State") instanceof Integer ? (Integer) appleDroidProps.get("State") : 0); }
+        public int getTag() { return (appleDroidProps.get("Tag") instanceof Integer ? (Integer) appleDroidProps.get("Tag") : 0); }
+        public long getTxBytes() { return (appleDroidProps.get("TxBytes") instanceof Long ? (Long) appleDroidProps.get("TxBytes") : 0L); }
+        public long getTxPackets() { return (appleDroidProps.get("TxPackets") instanceof Long ? (Long) appleDroidProps.get("TxPackets") : 0L); }
+        public int getUid() { return (appleDroidProps.get("Uid") instanceof Integer ? (Integer) appleDroidProps.get("Uid") : 0); }
     }
 }

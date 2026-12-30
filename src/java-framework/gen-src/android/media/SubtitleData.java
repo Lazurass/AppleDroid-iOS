@@ -3,12 +3,12 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SubtitleData {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public SubtitleData(int p0, long p1, long p2, byte[] p3) {}
     public SubtitleData(android.os.Parcel p0) {}
-    public byte[] getData() { return (byte[]) huskProps.get("Data"); }
-    public long getDurationUs() { return (huskProps.get("DurationUs") instanceof Long ? (Long) huskProps.get("DurationUs") : 0L); }
-    public long getStartTimeUs() { return (huskProps.get("StartTimeUs") instanceof Long ? (Long) huskProps.get("StartTimeUs") : 0L); }
-    public int getTrackIndex() { return (huskProps.get("TrackIndex") instanceof Integer ? (Integer) huskProps.get("TrackIndex") : 0); }
+    public byte[] getData() { return (byte[]) appleDroidProps.get("Data"); }
+    public long getDurationUs() { return (appleDroidProps.get("DurationUs") instanceof Long ? (Long) appleDroidProps.get("DurationUs") : 0L); }
+    public long getStartTimeUs() { return (appleDroidProps.get("StartTimeUs") instanceof Long ? (Long) appleDroidProps.get("StartTimeUs") : 0L); }
+    public int getTrackIndex() { return (appleDroidProps.get("TrackIndex") instanceof Integer ? (Integer) appleDroidProps.get("TrackIndex") : 0); }
     SubtitleData() { this((android.os.Parcel) null); }
 }

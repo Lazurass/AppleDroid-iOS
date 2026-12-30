@@ -3,22 +3,22 @@ package android.adservices.ondevicepersonalization;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ExecuteOutput {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public int getBestValue() { return (huskProps.get("BestValue") instanceof Integer ? (Integer) huskProps.get("BestValue") : 0); }
-    public java.util.List getEventLogRecords() { return (huskProps.get("EventLogRecords") != null ? (java.util.List) huskProps.get("EventLogRecords") : new java.util.ArrayList()); }
-    public byte[] getOutputData() { return (byte[]) huskProps.get("OutputData"); }
-    public android.adservices.ondevicepersonalization.RenderingConfig getRenderingConfig() { return (android.adservices.ondevicepersonalization.RenderingConfig) huskProps.get("RenderingConfig"); }
-    public android.adservices.ondevicepersonalization.RequestLogRecord getRequestLogRecord() { return (android.adservices.ondevicepersonalization.RequestLogRecord) huskProps.get("RequestLogRecord"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public int getBestValue() { return (appleDroidProps.get("BestValue") instanceof Integer ? (Integer) appleDroidProps.get("BestValue") : 0); }
+    public java.util.List getEventLogRecords() { return (appleDroidProps.get("EventLogRecords") != null ? (java.util.List) appleDroidProps.get("EventLogRecords") : new java.util.ArrayList()); }
+    public byte[] getOutputData() { return (byte[]) appleDroidProps.get("OutputData"); }
+    public android.adservices.ondevicepersonalization.RenderingConfig getRenderingConfig() { return (android.adservices.ondevicepersonalization.RenderingConfig) appleDroidProps.get("RenderingConfig"); }
+    public android.adservices.ondevicepersonalization.RequestLogRecord getRequestLogRecord() { return (android.adservices.ondevicepersonalization.RequestLogRecord) appleDroidProps.get("RequestLogRecord"); }
     protected ExecuteOutput() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public android.adservices.ondevicepersonalization.ExecuteOutput.Builder addEventLogRecord(android.adservices.ondevicepersonalization.EventLogRecord p0) { return this; }
-        public android.adservices.ondevicepersonalization.ExecuteOutput build() { android.adservices.ondevicepersonalization.ExecuteOutput x = new android.adservices.ondevicepersonalization.ExecuteOutput(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.ondevicepersonalization.ExecuteOutput.Builder setBestValue(int p0) { huskProps.put("BestValue", Integer.valueOf(p0)); return this; }
-        public android.adservices.ondevicepersonalization.ExecuteOutput.Builder setEventLogRecords(java.util.List p0) { huskProps.put("EventLogRecords", p0); return this; }
-        public android.adservices.ondevicepersonalization.ExecuteOutput.Builder setOutputData(byte[] p0) { huskProps.put("OutputData", p0); return this; }
-        public android.adservices.ondevicepersonalization.ExecuteOutput.Builder setRenderingConfig(android.adservices.ondevicepersonalization.RenderingConfig p0) { huskProps.put("RenderingConfig", p0); return this; }
-        public android.adservices.ondevicepersonalization.ExecuteOutput.Builder setRequestLogRecord(android.adservices.ondevicepersonalization.RequestLogRecord p0) { huskProps.put("RequestLogRecord", p0); return this; }
+        public android.adservices.ondevicepersonalization.ExecuteOutput build() { android.adservices.ondevicepersonalization.ExecuteOutput x = new android.adservices.ondevicepersonalization.ExecuteOutput(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.ondevicepersonalization.ExecuteOutput.Builder setBestValue(int p0) { appleDroidProps.put("BestValue", Integer.valueOf(p0)); return this; }
+        public android.adservices.ondevicepersonalization.ExecuteOutput.Builder setEventLogRecords(java.util.List p0) { appleDroidProps.put("EventLogRecords", p0); return this; }
+        public android.adservices.ondevicepersonalization.ExecuteOutput.Builder setOutputData(byte[] p0) { appleDroidProps.put("OutputData", p0); return this; }
+        public android.adservices.ondevicepersonalization.ExecuteOutput.Builder setRenderingConfig(android.adservices.ondevicepersonalization.RenderingConfig p0) { appleDroidProps.put("RenderingConfig", p0); return this; }
+        public android.adservices.ondevicepersonalization.ExecuteOutput.Builder setRequestLogRecord(android.adservices.ondevicepersonalization.RequestLogRecord p0) { appleDroidProps.put("RequestLogRecord", p0); return this; }
     }
 }

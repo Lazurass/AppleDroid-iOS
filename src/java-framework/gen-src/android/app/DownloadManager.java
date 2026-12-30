@@ -3,7 +3,7 @@ package android.app;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class DownloadManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String ACTION_DOWNLOAD_COMPLETE = "android.intent.action.DOWNLOAD_COMPLETE";
     public static final java.lang.String ACTION_DOWNLOAD_COMPLETED = "android.intent.action.DOWNLOAD_COMPLETED";
     public static final java.lang.String ACTION_NOTIFICATION_CLICKED = "android.intent.action.DOWNLOAD_NOTIFICATION_CLICKED";
@@ -73,22 +73,22 @@ public class DownloadManager {
     public boolean rename(android.content.Context p0, long p1, java.lang.String p2) { return false; }
     public void restartDownload(long[] p0) {}
     public int resumeDownload(long p0) { return 0; }
-    public void setAccessAllDownloads(boolean p0) { huskProps.put("AccessAllDownloads", Boolean.valueOf(p0)); }
-    public void setAccessFilename(boolean p0) { huskProps.put("AccessFilename", Boolean.valueOf(p0)); }
+    public void setAccessAllDownloads(boolean p0) { appleDroidProps.put("AccessAllDownloads", Boolean.valueOf(p0)); }
+    public void setAccessFilename(boolean p0) { appleDroidProps.put("AccessFilename", Boolean.valueOf(p0)); }
     DownloadManager() { this((android.content.Context) null); }
     public static class Query {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int ORDER_ASCENDING = 1;
         public static final int ORDER_DESCENDING = 2;
         public Query() {}
         public android.app.DownloadManager.Query orderBy(java.lang.String p0, int p1) { return this; }
-        public android.app.DownloadManager.Query setFilterById(long[] p0) { huskProps.put("FilterById", p0); return this; }
-        public android.app.DownloadManager.Query setFilterByStatus(int p0) { huskProps.put("FilterByStatus", Integer.valueOf(p0)); return this; }
-        public android.app.DownloadManager.Query setFilterByString(java.lang.String p0) { huskProps.put("FilterByString", p0); return this; }
-        public android.app.DownloadManager.Query setOnlyIncludeVisibleInDownloadsUi(boolean p0) { huskProps.put("OnlyIncludeVisibleInDownloadsUi", Boolean.valueOf(p0)); return this; }
+        public android.app.DownloadManager.Query setFilterById(long[] p0) { appleDroidProps.put("FilterById", p0); return this; }
+        public android.app.DownloadManager.Query setFilterByStatus(int p0) { appleDroidProps.put("FilterByStatus", Integer.valueOf(p0)); return this; }
+        public android.app.DownloadManager.Query setFilterByString(java.lang.String p0) { appleDroidProps.put("FilterByString", p0); return this; }
+        public android.app.DownloadManager.Query setOnlyIncludeVisibleInDownloadsUi(boolean p0) { appleDroidProps.put("OnlyIncludeVisibleInDownloadsUi", Boolean.valueOf(p0)); return this; }
     }
     public static class Request {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int NETWORK_BLUETOOTH = 4;
         public static final int NETWORK_MOBILE = 1;
         public static final int NETWORK_WIFI = 2;
@@ -99,20 +99,20 @@ public class DownloadManager {
         public Request(android.net.Uri p0) {}
         public android.app.DownloadManager.Request addRequestHeader(java.lang.String p0, java.lang.String p1) { return this; }
         public void allowScanningByMediaScanner() {}
-        public android.app.DownloadManager.Request setAllowedNetworkTypes(int p0) { huskProps.put("AllowedNetworkTypes", Integer.valueOf(p0)); return this; }
-        public android.app.DownloadManager.Request setAllowedOverMetered(boolean p0) { huskProps.put("AllowedOverMetered", Boolean.valueOf(p0)); return this; }
-        public android.app.DownloadManager.Request setAllowedOverRoaming(boolean p0) { huskProps.put("AllowedOverRoaming", Boolean.valueOf(p0)); return this; }
-        public android.app.DownloadManager.Request setDescription(java.lang.CharSequence p0) { huskProps.put("Description", p0); return this; }
+        public android.app.DownloadManager.Request setAllowedNetworkTypes(int p0) { appleDroidProps.put("AllowedNetworkTypes", Integer.valueOf(p0)); return this; }
+        public android.app.DownloadManager.Request setAllowedOverMetered(boolean p0) { appleDroidProps.put("AllowedOverMetered", Boolean.valueOf(p0)); return this; }
+        public android.app.DownloadManager.Request setAllowedOverRoaming(boolean p0) { appleDroidProps.put("AllowedOverRoaming", Boolean.valueOf(p0)); return this; }
+        public android.app.DownloadManager.Request setDescription(java.lang.CharSequence p0) { appleDroidProps.put("Description", p0); return this; }
         public android.app.DownloadManager.Request setDestinationInExternalFilesDir(android.content.Context p0, java.lang.String p1, java.lang.String p2) { return this; }
         public android.app.DownloadManager.Request setDestinationInExternalPublicDir(java.lang.String p0, java.lang.String p1) { return this; }
-        public android.app.DownloadManager.Request setDestinationUri(android.net.Uri p0) { huskProps.put("DestinationUri", p0); return this; }
-        public android.app.DownloadManager.Request setMimeType(java.lang.String p0) { huskProps.put("MimeType", p0); return this; }
-        public android.app.DownloadManager.Request setNotificationVisibility(int p0) { huskProps.put("NotificationVisibility", Integer.valueOf(p0)); return this; }
-        public android.app.DownloadManager.Request setRequiresCharging(boolean p0) { huskProps.put("RequiresCharging", Boolean.valueOf(p0)); return this; }
-        public android.app.DownloadManager.Request setRequiresDeviceIdle(boolean p0) { huskProps.put("RequiresDeviceIdle", Boolean.valueOf(p0)); return this; }
-        public android.app.DownloadManager.Request setShowRunningNotification(boolean p0) { huskProps.put("ShowRunningNotification", Boolean.valueOf(p0)); return this; }
-        public android.app.DownloadManager.Request setTitle(java.lang.CharSequence p0) { huskProps.put("Title", p0); return this; }
-        public android.app.DownloadManager.Request setVisibleInDownloadsUi(boolean p0) { huskProps.put("VisibleInDownloadsUi", Boolean.valueOf(p0)); return this; }
+        public android.app.DownloadManager.Request setDestinationUri(android.net.Uri p0) { appleDroidProps.put("DestinationUri", p0); return this; }
+        public android.app.DownloadManager.Request setMimeType(java.lang.String p0) { appleDroidProps.put("MimeType", p0); return this; }
+        public android.app.DownloadManager.Request setNotificationVisibility(int p0) { appleDroidProps.put("NotificationVisibility", Integer.valueOf(p0)); return this; }
+        public android.app.DownloadManager.Request setRequiresCharging(boolean p0) { appleDroidProps.put("RequiresCharging", Boolean.valueOf(p0)); return this; }
+        public android.app.DownloadManager.Request setRequiresDeviceIdle(boolean p0) { appleDroidProps.put("RequiresDeviceIdle", Boolean.valueOf(p0)); return this; }
+        public android.app.DownloadManager.Request setShowRunningNotification(boolean p0) { appleDroidProps.put("ShowRunningNotification", Boolean.valueOf(p0)); return this; }
+        public android.app.DownloadManager.Request setTitle(java.lang.CharSequence p0) { appleDroidProps.put("Title", p0); return this; }
+        public android.app.DownloadManager.Request setVisibleInDownloadsUi(boolean p0) { appleDroidProps.put("VisibleInDownloadsUi", Boolean.valueOf(p0)); return this; }
         Request() { this((android.net.Uri) null); }
     }
 }

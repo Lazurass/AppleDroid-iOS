@@ -3,8 +3,8 @@ package android.media.midi;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class MidiDeviceInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(MidiDeviceInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(MidiDeviceInfo.class);
     public static final java.lang.String PROPERTY_ALSA_CARD = "alsa_card";
     public static final java.lang.String PROPERTY_ALSA_DEVICE = "alsa_device";
     public static final java.lang.String PROPERTY_BLUETOOTH_DEVICE = "bluetooth_device";
@@ -28,23 +28,23 @@ public final class MidiDeviceInfo implements android.os.Parcelable {
     public static final int TYPE_VIRTUAL = 2;
     public MidiDeviceInfo(int p0, int p1, int p2, int p3, java.lang.String[] p4, java.lang.String[] p5, android.os.Bundle p6, boolean p7, int p8) {}
     public int describeContents() { return 0; }
-    public int getDefaultProtocol() { return (huskProps.get("DefaultProtocol") instanceof Integer ? (Integer) huskProps.get("DefaultProtocol") : 0); }
-    public int getId() { return (huskProps.get("Id") instanceof Integer ? (Integer) huskProps.get("Id") : 0); }
-    public int getInputPortCount() { return (huskProps.get("InputPortCount") instanceof Integer ? (Integer) huskProps.get("InputPortCount") : 0); }
-    public int getOutputPortCount() { return (huskProps.get("OutputPortCount") instanceof Integer ? (Integer) huskProps.get("OutputPortCount") : 0); }
-    public android.media.midi.MidiDeviceInfo.PortInfo[] getPorts() { return (android.media.midi.MidiDeviceInfo.PortInfo[]) huskProps.get("Ports"); }
-    public android.os.Bundle getProperties() { return (android.os.Bundle) huskProps.get("Properties"); }
-    public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
-    public boolean isPrivate() { return (huskProps.get("Private") instanceof Boolean ? (Boolean) huskProps.get("Private") : false); }
+    public int getDefaultProtocol() { return (appleDroidProps.get("DefaultProtocol") instanceof Integer ? (Integer) appleDroidProps.get("DefaultProtocol") : 0); }
+    public int getId() { return (appleDroidProps.get("Id") instanceof Integer ? (Integer) appleDroidProps.get("Id") : 0); }
+    public int getInputPortCount() { return (appleDroidProps.get("InputPortCount") instanceof Integer ? (Integer) appleDroidProps.get("InputPortCount") : 0); }
+    public int getOutputPortCount() { return (appleDroidProps.get("OutputPortCount") instanceof Integer ? (Integer) appleDroidProps.get("OutputPortCount") : 0); }
+    public android.media.midi.MidiDeviceInfo.PortInfo[] getPorts() { return (android.media.midi.MidiDeviceInfo.PortInfo[]) appleDroidProps.get("Ports"); }
+    public android.os.Bundle getProperties() { return (android.os.Bundle) appleDroidProps.get("Properties"); }
+    public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
+    public boolean isPrivate() { return (appleDroidProps.get("Private") instanceof Boolean ? (Boolean) appleDroidProps.get("Private") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     MidiDeviceInfo() { this((int) 0, (int) 0, (int) 0, (int) 0, (java.lang.String[]) null, (java.lang.String[]) null, (android.os.Bundle) null, (boolean) false, (int) 0); }
     public static final class PortInfo {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int TYPE_INPUT = 1;
         public static final int TYPE_OUTPUT = 2;
-        public java.lang.String getName() { return (java.lang.String) huskProps.get("Name"); }
-        public int getPortNumber() { return (huskProps.get("PortNumber") instanceof Integer ? (Integer) huskProps.get("PortNumber") : 0); }
-        public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
+        public java.lang.String getName() { return (java.lang.String) appleDroidProps.get("Name"); }
+        public int getPortNumber() { return (appleDroidProps.get("PortNumber") instanceof Integer ? (Integer) appleDroidProps.get("PortNumber") : 0); }
+        public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
         protected PortInfo() {}
     }
 }

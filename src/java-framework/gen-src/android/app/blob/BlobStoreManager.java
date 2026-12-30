@@ -3,7 +3,7 @@ package android.app.blob;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class BlobStoreManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int COMMIT_RESULT_ERROR = 1;
     public static final int COMMIT_RESULT_SUCCESS = 0;
     public static final int INVALID_RES_ID = -1;
@@ -18,8 +18,8 @@ public class BlobStoreManager {
     public long createSession(android.app.blob.BlobHandle p0) { return 0L; }
     public void deleteBlob(android.app.blob.BlobInfo p0) {}
     public android.app.blob.LeaseInfo getLeaseInfo(android.app.blob.BlobHandle p0) { return null; }
-    public java.util.List getLeasedBlobs() { return (huskProps.get("LeasedBlobs") != null ? (java.util.List) huskProps.get("LeasedBlobs") : new java.util.ArrayList()); }
-    public long getRemainingLeaseQuotaBytes() { return (huskProps.get("RemainingLeaseQuotaBytes") instanceof Long ? (Long) huskProps.get("RemainingLeaseQuotaBytes") : 0L); }
+    public java.util.List getLeasedBlobs() { return (appleDroidProps.get("LeasedBlobs") != null ? (java.util.List) appleDroidProps.get("LeasedBlobs") : new java.util.ArrayList()); }
+    public long getRemainingLeaseQuotaBytes() { return (appleDroidProps.get("RemainingLeaseQuotaBytes") instanceof Long ? (Long) appleDroidProps.get("RemainingLeaseQuotaBytes") : 0L); }
     public android.os.ParcelFileDescriptor openBlob(android.app.blob.BlobHandle p0) { return null; }
     public android.app.blob.BlobStoreManager.Session openSession(long p0) { return null; }
     public java.util.List queryBlobsForUser(android.os.UserHandle p0) { return new java.util.ArrayList(); }
@@ -28,17 +28,17 @@ public class BlobStoreManager {
     public void waitForIdle(long p0) {}
     BlobStoreManager() { this((android.content.Context) null, (android.app.blob.IBlobStoreManager) null); }
     public static class Session implements java.io.Closeable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public void abandon() {}
         public void allowPackageAccess(java.lang.String p0, byte[] p1) {}
         public void allowPublicAccess() {}
         public void allowSameSignatureAccess() {}
         public void close() {}
         public void commit(java.util.concurrent.Executor p0, java.util.function.Consumer p1) {}
-        public long getSize() { return (huskProps.get("Size") instanceof Long ? (Long) huskProps.get("Size") : 0L); }
+        public long getSize() { return (appleDroidProps.get("Size") instanceof Long ? (Long) appleDroidProps.get("Size") : 0L); }
         public boolean isPackageAccessAllowed(java.lang.String p0, byte[] p1) { return false; }
-        public boolean isPublicAccessAllowed() { return (huskProps.get("PublicAccessAllowed") instanceof Boolean ? (Boolean) huskProps.get("PublicAccessAllowed") : false); }
-        public boolean isSameSignatureAccessAllowed() { return (huskProps.get("SameSignatureAccessAllowed") instanceof Boolean ? (Boolean) huskProps.get("SameSignatureAccessAllowed") : false); }
+        public boolean isPublicAccessAllowed() { return (appleDroidProps.get("PublicAccessAllowed") instanceof Boolean ? (Boolean) appleDroidProps.get("PublicAccessAllowed") : false); }
+        public boolean isSameSignatureAccessAllowed() { return (appleDroidProps.get("SameSignatureAccessAllowed") instanceof Boolean ? (Boolean) appleDroidProps.get("SameSignatureAccessAllowed") : false); }
         public android.os.ParcelFileDescriptor openRead() { return null; }
         public android.os.ParcelFileDescriptor openWrite(long p0, long p1) { return null; }
         protected Session() {}

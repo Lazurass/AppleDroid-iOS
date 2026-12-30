@@ -3,7 +3,7 @@ package android.bluetooth;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class BluetoothCodecType implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final long CODEC_ID_AAC = 2L;
     public static final long CODEC_ID_APTX = 16797695L;
     public static final long CODEC_ID_APTX_HD = 604035071L;
@@ -11,15 +11,15 @@ public final class BluetoothCodecType implements android.os.Parcelable {
     public static final long CODEC_ID_LHDCV5 = 327307049727L;
     public static final long CODEC_ID_OPUS = 16834815L;
     public static long CODEC_ID_SBC;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(BluetoothCodecType.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(BluetoothCodecType.class);
     public BluetoothCodecType(int p0, long p1, java.lang.String p2) {}
     public static android.bluetooth.BluetoothCodecType createFromParcel(android.os.Parcel p0) { return new BluetoothCodecType(); }
     public static android.bluetooth.BluetoothCodecType createFromType(int p0) { return new BluetoothCodecType(); }
     public int describeContents() { return 0; }
-    public long getCodecId() { return (huskProps.get("CodecId") instanceof Long ? (Long) huskProps.get("CodecId") : 0L); }
-    public java.lang.String getCodecName() { return (java.lang.String) huskProps.get("CodecName"); }
-    public int getNativeCodecType() { return (huskProps.get("NativeCodecType") instanceof Integer ? (Integer) huskProps.get("NativeCodecType") : 0); }
-    public boolean isMandatoryCodec() { return (huskProps.get("MandatoryCodec") instanceof Boolean ? (Boolean) huskProps.get("MandatoryCodec") : false); }
+    public long getCodecId() { return (appleDroidProps.get("CodecId") instanceof Long ? (Long) appleDroidProps.get("CodecId") : 0L); }
+    public java.lang.String getCodecName() { return (java.lang.String) appleDroidProps.get("CodecName"); }
+    public int getNativeCodecType() { return (appleDroidProps.get("NativeCodecType") instanceof Integer ? (Integer) appleDroidProps.get("NativeCodecType") : 0); }
+    public boolean isMandatoryCodec() { return (appleDroidProps.get("MandatoryCodec") instanceof Boolean ? (Boolean) appleDroidProps.get("MandatoryCodec") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     BluetoothCodecType() { this((int) 0, (long) 0L, (java.lang.String) null); }
 }

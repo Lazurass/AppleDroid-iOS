@@ -3,7 +3,7 @@ package android.media.session;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class MediaSession {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int FLAG_EXCLUSIVE_GLOBAL_PRIORITY = 65536;
     public static final int FLAG_HANDLES_MEDIA_BUTTONS = 1;
     public static final int FLAG_HANDLES_TRANSPORT_CONTROLS = 2;
@@ -12,32 +12,32 @@ public final class MediaSession {
     public MediaSession(android.content.Context p0, java.lang.String p1) {}
     public MediaSession(android.content.Context p0, java.lang.String p1, android.os.Bundle p2) {}
     protected void finalize() {}
-    public java.lang.String getCallingPackage() { return (java.lang.String) huskProps.get("CallingPackage"); }
-    public android.media.session.MediaController getController() { return (android.media.session.MediaController) huskProps.get("Controller"); }
-    public android.media.session.MediaSessionManager.RemoteUserInfo getCurrentControllerInfo() { return (android.media.session.MediaSessionManager.RemoteUserInfo) huskProps.get("CurrentControllerInfo"); }
-    public android.media.session.MediaSession.Token getSessionToken() { return (android.media.session.MediaSession.Token) huskProps.get("SessionToken"); }
-    public boolean isActive() { return (huskProps.get("Active") instanceof Boolean ? (Boolean) huskProps.get("Active") : false); }
+    public java.lang.String getCallingPackage() { return (java.lang.String) appleDroidProps.get("CallingPackage"); }
+    public android.media.session.MediaController getController() { return (android.media.session.MediaController) appleDroidProps.get("Controller"); }
+    public android.media.session.MediaSessionManager.RemoteUserInfo getCurrentControllerInfo() { return (android.media.session.MediaSessionManager.RemoteUserInfo) appleDroidProps.get("CurrentControllerInfo"); }
+    public android.media.session.MediaSession.Token getSessionToken() { return (android.media.session.MediaSession.Token) appleDroidProps.get("SessionToken"); }
+    public boolean isActive() { return (appleDroidProps.get("Active") instanceof Boolean ? (Boolean) appleDroidProps.get("Active") : false); }
     public void notifyRemoteVolumeChanged(android.media.VolumeProvider p0) {}
     public void release() {}
     public void sendSessionEvent(java.lang.String p0, android.os.Bundle p1) {}
-    public void setActive(boolean p0) { huskProps.put("Active", Boolean.valueOf(p0)); }
-    public void setCallback(android.media.session.MediaSession.Callback p0) { huskProps.put("Callback", p0); }
+    public void setActive(boolean p0) { appleDroidProps.put("Active", Boolean.valueOf(p0)); }
+    public void setCallback(android.media.session.MediaSession.Callback p0) { appleDroidProps.put("Callback", p0); }
     public void setCallback(android.media.session.MediaSession.Callback p0, android.os.Handler p1) {}
-    public void setExtras(android.os.Bundle p0) { huskProps.put("Extras", p0); }
-    public void setFlags(int p0) { huskProps.put("Flags", Integer.valueOf(p0)); }
-    public void setMediaButtonBroadcastReceiver(android.content.ComponentName p0) { huskProps.put("MediaButtonBroadcastReceiver", p0); }
-    public void setMediaButtonReceiver(android.app.PendingIntent p0) { huskProps.put("MediaButtonReceiver", p0); }
-    public void setMetadata(android.media.MediaMetadata p0) { huskProps.put("Metadata", p0); }
-    public void setPlaybackState(android.media.session.PlaybackState p0) { huskProps.put("PlaybackState", p0); }
-    public void setPlaybackToLocal(android.media.AudioAttributes p0) { huskProps.put("PlaybackToLocal", p0); }
-    public void setPlaybackToRemote(android.media.VolumeProvider p0) { huskProps.put("PlaybackToRemote", p0); }
-    public void setQueue(java.util.List p0) { huskProps.put("Queue", p0); }
-    public void setQueueTitle(java.lang.CharSequence p0) { huskProps.put("QueueTitle", p0); }
-    public void setRatingType(int p0) { huskProps.put("RatingType", Integer.valueOf(p0)); }
-    public void setSessionActivity(android.app.PendingIntent p0) { huskProps.put("SessionActivity", p0); }
+    public void setExtras(android.os.Bundle p0) { appleDroidProps.put("Extras", p0); }
+    public void setFlags(int p0) { appleDroidProps.put("Flags", Integer.valueOf(p0)); }
+    public void setMediaButtonBroadcastReceiver(android.content.ComponentName p0) { appleDroidProps.put("MediaButtonBroadcastReceiver", p0); }
+    public void setMediaButtonReceiver(android.app.PendingIntent p0) { appleDroidProps.put("MediaButtonReceiver", p0); }
+    public void setMetadata(android.media.MediaMetadata p0) { appleDroidProps.put("Metadata", p0); }
+    public void setPlaybackState(android.media.session.PlaybackState p0) { appleDroidProps.put("PlaybackState", p0); }
+    public void setPlaybackToLocal(android.media.AudioAttributes p0) { appleDroidProps.put("PlaybackToLocal", p0); }
+    public void setPlaybackToRemote(android.media.VolumeProvider p0) { appleDroidProps.put("PlaybackToRemote", p0); }
+    public void setQueue(java.util.List p0) { appleDroidProps.put("Queue", p0); }
+    public void setQueueTitle(java.lang.CharSequence p0) { appleDroidProps.put("QueueTitle", p0); }
+    public void setRatingType(int p0) { appleDroidProps.put("RatingType", Integer.valueOf(p0)); }
+    public void setSessionActivity(android.app.PendingIntent p0) { appleDroidProps.put("SessionActivity", p0); }
     MediaSession() { this((android.content.Context) null, (java.lang.String) null); }
     public static abstract class Callback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Callback() {}
         public void onCommand(java.lang.String p0, android.os.Bundle p1, android.os.ResultReceiver p2) {}
         public void onCustomAction(java.lang.String p0, android.os.Bundle p1) {}
@@ -62,7 +62,7 @@ public final class MediaSession {
         public void onStop() {}
     }
     public static abstract class CallbackStub extends android.media.session.ISessionCallback.Stub {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public CallbackStub(android.media.session.MediaSession p0) { super(); }
         public void onAdjustVolume(java.lang.String p0, int p1, int p2, int p3) {}
         public void onCommand(java.lang.String p0, int p1, int p2, java.lang.String p3, android.os.Bundle p4, android.os.ResultReceiver p5) {}
@@ -91,23 +91,23 @@ public final class MediaSession {
         CallbackStub() { this((android.media.session.MediaSession) null); }
     }
     public static final class QueueItem implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(QueueItem.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(QueueItem.class);
         public static final int UNKNOWN_ID = -1;
         public QueueItem(android.media.MediaDescription p0, long p1) {}
         public int describeContents() { return 0; }
-        public android.media.MediaDescription getDescription() { return (android.media.MediaDescription) huskProps.get("Description"); }
-        public long getQueueId() { return (huskProps.get("QueueId") instanceof Long ? (Long) huskProps.get("QueueId") : 0L); }
+        public android.media.MediaDescription getDescription() { return (android.media.MediaDescription) appleDroidProps.get("Description"); }
+        public long getQueueId() { return (appleDroidProps.get("QueueId") instanceof Long ? (Long) appleDroidProps.get("QueueId") : 0L); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         QueueItem() { this((android.media.MediaDescription) null, (long) 0L); }
     }
     public static final class Token implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(Token.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(Token.class);
         public Token(int p0, android.media.session.ISessionController p1) {}
         public int describeContents() { return 0; }
-        public android.media.session.ISessionController getBinder() { return (android.media.session.ISessionController) huskProps.get("Binder"); }
-        public int getUid() { return (huskProps.get("Uid") instanceof Integer ? (Integer) huskProps.get("Uid") : 0); }
+        public android.media.session.ISessionController getBinder() { return (android.media.session.ISessionController) appleDroidProps.get("Binder"); }
+        public int getUid() { return (appleDroidProps.get("Uid") instanceof Integer ? (Integer) appleDroidProps.get("Uid") : 0); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         Token() { this((int) 0, (android.media.session.ISessionController) null); }
     }

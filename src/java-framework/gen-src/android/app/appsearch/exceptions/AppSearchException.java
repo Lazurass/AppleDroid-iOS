@@ -3,11 +3,11 @@ package android.app.appsearch.exceptions;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class AppSearchException extends java.lang.Exception {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public AppSearchException(int p0) { super(); }
     public AppSearchException(int p0, java.lang.String p1) { super(); }
     public AppSearchException(int p0, java.lang.String p1, java.lang.Throwable p2) { super(); }
-    public int getResultCode() { return (huskProps.get("ResultCode") instanceof Integer ? (Integer) huskProps.get("ResultCode") : 0); }
+    public int getResultCode() { return (appleDroidProps.get("ResultCode") instanceof Integer ? (Integer) appleDroidProps.get("ResultCode") : 0); }
     public android.app.appsearch.AppSearchResult toAppSearchResult() { return null; }
     AppSearchException() { this((int) 0); }
 }

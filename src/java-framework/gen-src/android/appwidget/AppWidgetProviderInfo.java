@@ -3,8 +3,8 @@ package android.appwidget;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class AppWidgetProviderInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AppWidgetProviderInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AppWidgetProviderInfo.class);
     public static final int RESIZE_BOTH = 3;
     public static final int RESIZE_HORIZONTAL = 1;
     public static final int RESIZE_NONE = 0;
@@ -46,8 +46,8 @@ public class AppWidgetProviderInfo implements android.os.Parcelable {
     public AppWidgetProviderInfo(android.os.Parcel p0) {}
     public android.appwidget.AppWidgetProviderInfo clone() { return new android.appwidget.AppWidgetProviderInfo(); }
     public int describeContents() { return 0; }
-    public android.content.pm.ActivityInfo getActivityInfo() { return (android.content.pm.ActivityInfo) huskProps.get("ActivityInfo"); }
-    public android.os.UserHandle getProfile() { return (android.os.UserHandle) huskProps.get("Profile"); }
+    public android.content.pm.ActivityInfo getActivityInfo() { return (android.content.pm.ActivityInfo) appleDroidProps.get("ActivityInfo"); }
+    public android.os.UserHandle getProfile() { return (android.os.UserHandle) appleDroidProps.get("Profile"); }
     public java.lang.CharSequence loadDescription(android.content.Context p0) { return null; }
     public android.graphics.drawable.Drawable loadIcon(android.content.Context p0, int p1) { return null; }
     public java.lang.String loadLabel(android.content.pm.PackageManager p0) { return null; }

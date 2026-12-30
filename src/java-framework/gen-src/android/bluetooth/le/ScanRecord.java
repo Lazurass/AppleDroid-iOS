@@ -3,7 +3,7 @@ package android.bluetooth.le;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ScanRecord {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int DATA_TYPE_3D_INFORMATION_DATA = 61;
     public static final int DATA_TYPE_ADVERTISING_INTERVAL = 26;
     public static final int DATA_TYPE_ADVERTISING_INTERVAL_LONG = 47;
@@ -52,18 +52,18 @@ public final class ScanRecord {
     public static final int DATA_TYPE_TX_POWER_LEVEL = 10;
     public static final int DATA_TYPE_URI = 36;
     public static android.bluetooth.le.ScanRecord parseFromBytes(byte[] p0) { return new ScanRecord(); }
-    public int getAdvertiseFlags() { return (huskProps.get("AdvertiseFlags") instanceof Integer ? (Integer) huskProps.get("AdvertiseFlags") : 0); }
-    public java.util.Map getAdvertisingDataMap() { return (huskProps.get("AdvertisingDataMap") != null ? (java.util.Map) huskProps.get("AdvertisingDataMap") : new java.util.HashMap()); }
-    public byte[] getBytes() { return (byte[]) huskProps.get("Bytes"); }
-    public java.lang.String getDeviceName() { return (java.lang.String) huskProps.get("DeviceName"); }
-    public android.util.SparseArray getManufacturerSpecificData() { return (android.util.SparseArray) huskProps.get("ManufacturerSpecificData"); }
+    public int getAdvertiseFlags() { return (appleDroidProps.get("AdvertiseFlags") instanceof Integer ? (Integer) appleDroidProps.get("AdvertiseFlags") : 0); }
+    public java.util.Map getAdvertisingDataMap() { return (appleDroidProps.get("AdvertisingDataMap") != null ? (java.util.Map) appleDroidProps.get("AdvertisingDataMap") : new java.util.HashMap()); }
+    public byte[] getBytes() { return (byte[]) appleDroidProps.get("Bytes"); }
+    public java.lang.String getDeviceName() { return (java.lang.String) appleDroidProps.get("DeviceName"); }
+    public android.util.SparseArray getManufacturerSpecificData() { return (android.util.SparseArray) appleDroidProps.get("ManufacturerSpecificData"); }
     public byte[] getManufacturerSpecificData(int p0) { return null; }
-    public java.util.Map getServiceData() { return (huskProps.get("ServiceData") != null ? (java.util.Map) huskProps.get("ServiceData") : new java.util.HashMap()); }
+    public java.util.Map getServiceData() { return (appleDroidProps.get("ServiceData") != null ? (java.util.Map) appleDroidProps.get("ServiceData") : new java.util.HashMap()); }
     public byte[] getServiceData(android.os.ParcelUuid p0) { return null; }
-    public java.util.List getServiceSolicitationUuids() { return (huskProps.get("ServiceSolicitationUuids") != null ? (java.util.List) huskProps.get("ServiceSolicitationUuids") : new java.util.ArrayList()); }
-    public java.util.List getServiceUuids() { return (huskProps.get("ServiceUuids") != null ? (java.util.List) huskProps.get("ServiceUuids") : new java.util.ArrayList()); }
-    public android.bluetooth.le.TransportDiscoveryData getTransportDiscoveryData() { return (android.bluetooth.le.TransportDiscoveryData) huskProps.get("TransportDiscoveryData"); }
-    public int getTxPowerLevel() { return (huskProps.get("TxPowerLevel") instanceof Integer ? (Integer) huskProps.get("TxPowerLevel") : 0); }
+    public java.util.List getServiceSolicitationUuids() { return (appleDroidProps.get("ServiceSolicitationUuids") != null ? (java.util.List) appleDroidProps.get("ServiceSolicitationUuids") : new java.util.ArrayList()); }
+    public java.util.List getServiceUuids() { return (appleDroidProps.get("ServiceUuids") != null ? (java.util.List) appleDroidProps.get("ServiceUuids") : new java.util.ArrayList()); }
+    public android.bluetooth.le.TransportDiscoveryData getTransportDiscoveryData() { return (android.bluetooth.le.TransportDiscoveryData) appleDroidProps.get("TransportDiscoveryData"); }
+    public int getTxPowerLevel() { return (appleDroidProps.get("TxPowerLevel") instanceof Integer ? (Integer) appleDroidProps.get("TxPowerLevel") : 0); }
     public boolean matchesAnyField(java.util.function.Predicate p0) { return false; }
     protected ScanRecord() {}
 }

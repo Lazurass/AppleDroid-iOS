@@ -3,7 +3,7 @@ package android.database.sqlite;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SQLiteRawStatement implements java.io.Closeable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int SQLITE_DATA_TYPE_BLOB = 4;
     public static final int SQLITE_DATA_TYPE_FLOAT = 2;
     public static final int SQLITE_DATA_TYPE_INTEGER = 1;
@@ -26,11 +26,11 @@ public final class SQLiteRawStatement implements java.io.Closeable {
     public java.lang.String getColumnName(int p0) { return null; }
     public java.lang.String getColumnText(int p0) { return null; }
     public int getColumnType(int p0) { return 0; }
-    public int getParameterCount() { return (huskProps.get("ParameterCount") instanceof Integer ? (Integer) huskProps.get("ParameterCount") : 0); }
+    public int getParameterCount() { return (appleDroidProps.get("ParameterCount") instanceof Integer ? (Integer) appleDroidProps.get("ParameterCount") : 0); }
     public int getParameterIndex(java.lang.String p0) { return 0; }
     public java.lang.String getParameterName(int p0) { return null; }
-    public int getResultColumnCount() { return (huskProps.get("ResultColumnCount") instanceof Integer ? (Integer) huskProps.get("ResultColumnCount") : 0); }
-    public boolean isOpen() { return (huskProps.get("Open") instanceof Boolean ? (Boolean) huskProps.get("Open") : false); }
+    public int getResultColumnCount() { return (appleDroidProps.get("ResultColumnCount") instanceof Integer ? (Integer) appleDroidProps.get("ResultColumnCount") : 0); }
+    public boolean isOpen() { return (appleDroidProps.get("Open") instanceof Boolean ? (Boolean) appleDroidProps.get("Open") : false); }
     public int readColumnBlob(int p0, byte[] p1, int p2, int p3, int p4) { return 0; }
     public void reset() {}
     public boolean step() { return false; }

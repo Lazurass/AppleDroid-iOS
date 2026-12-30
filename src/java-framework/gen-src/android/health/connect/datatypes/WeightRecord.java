@@ -3,20 +3,20 @@ package android.health.connect.datatypes;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class WeightRecord extends android.health.connect.datatypes.InstantRecord {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static android.health.connect.datatypes.AggregationType WEIGHT_AVG;
     public static android.health.connect.datatypes.AggregationType WEIGHT_MAX;
     public static android.health.connect.datatypes.AggregationType WEIGHT_MIN;
-    public android.health.connect.datatypes.units.Mass getWeight() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Weight"); }
+    public android.health.connect.datatypes.units.Mass getWeight() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Weight"); }
     public android.health.connect.internal.datatypes.WeightRecordInternal toRecordInternal() { return null; }
     protected WeightRecord() { super(); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.health.connect.datatypes.Metadata p0, java.time.Instant p1, android.health.connect.datatypes.units.Mass p2) {}
-        public android.health.connect.datatypes.WeightRecord build() { android.health.connect.datatypes.WeightRecord x = new android.health.connect.datatypes.WeightRecord(); x.huskProps.putAll(huskProps); return x; }
+        public android.health.connect.datatypes.WeightRecord build() { android.health.connect.datatypes.WeightRecord x = new android.health.connect.datatypes.WeightRecord(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.health.connect.datatypes.WeightRecord buildWithoutValidation() { return null; }
         public android.health.connect.datatypes.WeightRecord.Builder clearZoneOffset() { return this; }
-        public android.health.connect.datatypes.WeightRecord.Builder setZoneOffset(java.time.ZoneOffset p0) { huskProps.put("ZoneOffset", p0); return this; }
+        public android.health.connect.datatypes.WeightRecord.Builder setZoneOffset(java.time.ZoneOffset p0) { appleDroidProps.put("ZoneOffset", p0); return this; }
         Builder() { this((android.health.connect.datatypes.Metadata) null, (java.time.Instant) null, (android.health.connect.datatypes.units.Mass) null); }
     }
 }

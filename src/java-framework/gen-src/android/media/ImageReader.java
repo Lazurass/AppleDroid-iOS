@@ -3,7 +3,7 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class ImageReader implements java.lang.AutoCloseable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static android.media.ImageReader.ImagePlane[] initializeImagePlanes(int p0, android.graphics.GraphicBuffer p1, int p2, int p3, long p4, int p5, int p6, android.graphics.Rect p7) { return null; }
     public static android.media.ImageReader newInstance(int p0, int p1, int p2, int p3) { return new ImageReader(); }
     public static android.media.ImageReader newInstance(int p0, int p1, int p2, int p3, long p4) { return new ImageReader(); }
@@ -16,33 +16,33 @@ public class ImageReader implements java.lang.AutoCloseable {
     public void detachImage(android.media.Image p0) {}
     public void discardFreeBuffers() {}
     protected void finalize() {}
-    public int getDataSpace() { return (huskProps.get("DataSpace") instanceof Integer ? (Integer) huskProps.get("DataSpace") : 0); }
-    public int getHardwareBufferFormat() { return (huskProps.get("HardwareBufferFormat") instanceof Integer ? (Integer) huskProps.get("HardwareBufferFormat") : 0); }
-    public int getHeight() { return (huskProps.get("Height") instanceof Integer ? (Integer) huskProps.get("Height") : 0); }
-    public int getImageFormat() { return (huskProps.get("ImageFormat") instanceof Integer ? (Integer) huskProps.get("ImageFormat") : 0); }
-    public int getMaxImages() { return (huskProps.get("MaxImages") instanceof Integer ? (Integer) huskProps.get("MaxImages") : 0); }
-    public android.view.Surface getSurface() { return (android.view.Surface) huskProps.get("Surface"); }
-    public long getUsage() { return (huskProps.get("Usage") instanceof Long ? (Long) huskProps.get("Usage") : 0L); }
-    public int getWidth() { return (huskProps.get("Width") instanceof Integer ? (Integer) huskProps.get("Width") : 0); }
+    public int getDataSpace() { return (appleDroidProps.get("DataSpace") instanceof Integer ? (Integer) appleDroidProps.get("DataSpace") : 0); }
+    public int getHardwareBufferFormat() { return (appleDroidProps.get("HardwareBufferFormat") instanceof Integer ? (Integer) appleDroidProps.get("HardwareBufferFormat") : 0); }
+    public int getHeight() { return (appleDroidProps.get("Height") instanceof Integer ? (Integer) appleDroidProps.get("Height") : 0); }
+    public int getImageFormat() { return (appleDroidProps.get("ImageFormat") instanceof Integer ? (Integer) appleDroidProps.get("ImageFormat") : 0); }
+    public int getMaxImages() { return (appleDroidProps.get("MaxImages") instanceof Integer ? (Integer) appleDroidProps.get("MaxImages") : 0); }
+    public android.view.Surface getSurface() { return (android.view.Surface) appleDroidProps.get("Surface"); }
+    public long getUsage() { return (appleDroidProps.get("Usage") instanceof Long ? (Long) appleDroidProps.get("Usage") : 0L); }
+    public int getWidth() { return (appleDroidProps.get("Width") instanceof Integer ? (Integer) appleDroidProps.get("Width") : 0); }
     public void setOnImageAvailableListener(android.media.ImageReader.OnImageAvailableListener p0, android.os.Handler p1) {}
     public void setOnImageAvailableListenerWithExecutor(android.media.ImageReader.OnImageAvailableListener p0, java.util.concurrent.Executor p1) {}
     protected ImageReader() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(int p0, int p1) {}
-        public android.media.ImageReader build() { android.media.ImageReader x = new android.media.ImageReader(); x.huskProps.putAll(huskProps); return x; }
-        public android.media.ImageReader.Builder setDefaultDataSpace(int p0) { huskProps.put("DefaultDataSpace", Integer.valueOf(p0)); huskProps.put("DataSpace", Integer.valueOf(p0)); return this; }
-        public android.media.ImageReader.Builder setDefaultHardwareBufferFormat(int p0) { huskProps.put("DefaultHardwareBufferFormat", Integer.valueOf(p0)); huskProps.put("HardwareBufferFormat", Integer.valueOf(p0)); return this; }
-        public android.media.ImageReader.Builder setImageFormat(int p0) { huskProps.put("ImageFormat", Integer.valueOf(p0)); return this; }
-        public android.media.ImageReader.Builder setMaxImages(int p0) { huskProps.put("MaxImages", Integer.valueOf(p0)); return this; }
-        public android.media.ImageReader.Builder setUsage(long p0) { huskProps.put("Usage", Long.valueOf(p0)); return this; }
+        public android.media.ImageReader build() { android.media.ImageReader x = new android.media.ImageReader(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.media.ImageReader.Builder setDefaultDataSpace(int p0) { appleDroidProps.put("DefaultDataSpace", Integer.valueOf(p0)); appleDroidProps.put("DataSpace", Integer.valueOf(p0)); return this; }
+        public android.media.ImageReader.Builder setDefaultHardwareBufferFormat(int p0) { appleDroidProps.put("DefaultHardwareBufferFormat", Integer.valueOf(p0)); appleDroidProps.put("HardwareBufferFormat", Integer.valueOf(p0)); return this; }
+        public android.media.ImageReader.Builder setImageFormat(int p0) { appleDroidProps.put("ImageFormat", Integer.valueOf(p0)); return this; }
+        public android.media.ImageReader.Builder setMaxImages(int p0) { appleDroidProps.put("MaxImages", Integer.valueOf(p0)); return this; }
+        public android.media.ImageReader.Builder setUsage(long p0) { appleDroidProps.put("Usage", Long.valueOf(p0)); return this; }
         Builder() { this((int) 0, (int) 0); }
     }
     public static class ImagePlane extends android.media.Image.Plane {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public java.nio.ByteBuffer getBuffer() { return (java.nio.ByteBuffer) huskProps.get("Buffer"); }
-        public int getPixelStride() { return (huskProps.get("PixelStride") instanceof Integer ? (Integer) huskProps.get("PixelStride") : 0); }
-        public int getRowStride() { return (huskProps.get("RowStride") instanceof Integer ? (Integer) huskProps.get("RowStride") : 0); }
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public java.nio.ByteBuffer getBuffer() { return (java.nio.ByteBuffer) appleDroidProps.get("Buffer"); }
+        public int getPixelStride() { return (appleDroidProps.get("PixelStride") instanceof Integer ? (Integer) appleDroidProps.get("PixelStride") : 0); }
+        public int getRowStride() { return (appleDroidProps.get("RowStride") instanceof Integer ? (Integer) appleDroidProps.get("RowStride") : 0); }
         protected ImagePlane() { super(); }
     }
     public interface OnImageAvailableListener {

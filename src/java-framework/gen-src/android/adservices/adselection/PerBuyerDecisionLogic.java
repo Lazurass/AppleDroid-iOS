@@ -3,12 +3,12 @@ package android.adservices.adselection;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PerBuyerDecisionLogic implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(PerBuyerDecisionLogic.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(PerBuyerDecisionLogic.class);
     public static android.adservices.adselection.PerBuyerDecisionLogic EMPTY;
     public PerBuyerDecisionLogic(java.util.Map p0) {}
     public int describeContents() { return 0; }
-    public java.util.Map getPerBuyerLogicMap() { return (huskProps.get("PerBuyerLogicMap") != null ? (java.util.Map) huskProps.get("PerBuyerLogicMap") : new java.util.HashMap()); }
+    public java.util.Map getPerBuyerLogicMap() { return (appleDroidProps.get("PerBuyerLogicMap") != null ? (java.util.Map) appleDroidProps.get("PerBuyerLogicMap") : new java.util.HashMap()); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     PerBuyerDecisionLogic() { this((java.util.Map) null); }
 }

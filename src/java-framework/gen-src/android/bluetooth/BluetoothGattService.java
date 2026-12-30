@@ -3,8 +3,8 @@ package android.bluetooth;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class BluetoothGattService implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(BluetoothGattService.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(BluetoothGattService.class);
     public static final int SERVICE_TYPE_PRIMARY = 0;
     public static final int SERVICE_TYPE_SECONDARY = 1;
     protected java.util.List mCharacteristics;
@@ -21,15 +21,15 @@ public class BluetoothGattService implements android.os.Parcelable {
     public boolean addService(android.bluetooth.BluetoothGattService p0) { return false; }
     public int describeContents() { return 0; }
     public android.bluetooth.BluetoothGattCharacteristic getCharacteristic(java.util.UUID p0) { return null; }
-    public java.util.List getCharacteristics() { return (huskProps.get("Characteristics") != null ? (java.util.List) huskProps.get("Characteristics") : new java.util.ArrayList()); }
-    public java.util.List getIncludedServices() { return (huskProps.get("IncludedServices") != null ? (java.util.List) huskProps.get("IncludedServices") : new java.util.ArrayList()); }
-    public int getInstanceId() { return (huskProps.get("InstanceId") instanceof Integer ? (Integer) huskProps.get("InstanceId") : 0); }
-    public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
-    public java.util.UUID getUuid() { return (java.util.UUID) huskProps.get("Uuid"); }
-    public boolean isAdvertisePreferred() { return (huskProps.get("AdvertisePreferred") instanceof Boolean ? (Boolean) huskProps.get("AdvertisePreferred") : false); }
-    public void setAdvertisePreferred(boolean p0) { huskProps.put("AdvertisePreferred", Boolean.valueOf(p0)); }
-    public void setHandles(int p0) { huskProps.put("Handles", Integer.valueOf(p0)); }
-    public void setInstanceId(int p0) { huskProps.put("InstanceId", Integer.valueOf(p0)); }
+    public java.util.List getCharacteristics() { return (appleDroidProps.get("Characteristics") != null ? (java.util.List) appleDroidProps.get("Characteristics") : new java.util.ArrayList()); }
+    public java.util.List getIncludedServices() { return (appleDroidProps.get("IncludedServices") != null ? (java.util.List) appleDroidProps.get("IncludedServices") : new java.util.ArrayList()); }
+    public int getInstanceId() { return (appleDroidProps.get("InstanceId") instanceof Integer ? (Integer) appleDroidProps.get("InstanceId") : 0); }
+    public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
+    public java.util.UUID getUuid() { return (java.util.UUID) appleDroidProps.get("Uuid"); }
+    public boolean isAdvertisePreferred() { return (appleDroidProps.get("AdvertisePreferred") instanceof Boolean ? (Boolean) appleDroidProps.get("AdvertisePreferred") : false); }
+    public void setAdvertisePreferred(boolean p0) { appleDroidProps.put("AdvertisePreferred", Boolean.valueOf(p0)); }
+    public void setHandles(int p0) { appleDroidProps.put("Handles", Integer.valueOf(p0)); }
+    public void setInstanceId(int p0) { appleDroidProps.put("InstanceId", Integer.valueOf(p0)); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     BluetoothGattService() { this((java.util.UUID) null, (int) 0); }
 }

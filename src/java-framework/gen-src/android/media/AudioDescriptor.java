@@ -3,17 +3,17 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class AudioDescriptor implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AudioDescriptor.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AudioDescriptor.class);
     public static final int STANDARD_EDID = 1;
     public static final int STANDARD_NONE = 0;
     public static final int STANDARD_SADB = 2;
     public static final int STANDARD_VSADB = 3;
     public AudioDescriptor(int p0, int p1, byte[] p2) {}
     public int describeContents() { return 0; }
-    public byte[] getDescriptor() { return (byte[]) huskProps.get("Descriptor"); }
-    public int getEncapsulationType() { return (huskProps.get("EncapsulationType") instanceof Integer ? (Integer) huskProps.get("EncapsulationType") : 0); }
-    public int getStandard() { return (huskProps.get("Standard") instanceof Integer ? (Integer) huskProps.get("Standard") : 0); }
+    public byte[] getDescriptor() { return (byte[]) appleDroidProps.get("Descriptor"); }
+    public int getEncapsulationType() { return (appleDroidProps.get("EncapsulationType") instanceof Integer ? (Integer) appleDroidProps.get("EncapsulationType") : 0); }
+    public int getStandard() { return (appleDroidProps.get("Standard") instanceof Integer ? (Integer) appleDroidProps.get("Standard") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     AudioDescriptor() { this((int) 0, (int) 0, (byte[]) null); }
 }

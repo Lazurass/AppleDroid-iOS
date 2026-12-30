@@ -3,8 +3,8 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AudioPlaybackConfiguration implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AudioPlaybackConfiguration.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AudioPlaybackConfiguration.class);
     public static final java.lang.String EXTRA_PLAYER_EVENT_CHANNEL_MASK = "android.media.extra.PLAYER_EVENT_CHANNEL_MASK";
     public static final java.lang.String EXTRA_PLAYER_EVENT_MUTE = "android.media.extra.PLAYER_EVENT_MUTE";
     public static final java.lang.String EXTRA_PLAYER_EVENT_SAMPLE_RATE = "android.media.extra.PLAYER_EVENT_SAMPLE_RATE";
@@ -49,33 +49,33 @@ public final class AudioPlaybackConfiguration implements android.os.Parcelable {
     public static java.lang.String toLogFriendlyPlayerType(int p0) { return null; }
     public int describeContents() { return 0; }
     public void dump(java.io.PrintWriter p0) {}
-    public android.media.AudioAttributes getAudioAttributes() { return (android.media.AudioAttributes) huskProps.get("AudioAttributes"); }
-    public android.media.AudioDeviceInfo getAudioDeviceInfo() { return (android.media.AudioDeviceInfo) huskProps.get("AudioDeviceInfo"); }
-    public java.util.List getAudioDeviceInfos() { return (huskProps.get("AudioDeviceInfos") != null ? (java.util.List) huskProps.get("AudioDeviceInfos") : new java.util.ArrayList()); }
-    public int getChannelMask() { return (huskProps.get("ChannelMask") instanceof Integer ? (Integer) huskProps.get("ChannelMask") : 0); }
-    public int getClientPid() { return (huskProps.get("ClientPid") instanceof Integer ? (Integer) huskProps.get("ClientPid") : 0); }
-    public int getClientUid() { return (huskProps.get("ClientUid") instanceof Integer ? (Integer) huskProps.get("ClientUid") : 0); }
-    public int getMutedBy() { return (huskProps.get("MutedBy") instanceof Integer ? (Integer) huskProps.get("MutedBy") : 0); }
-    public int getPlayerInterfaceId() { return (huskProps.get("PlayerInterfaceId") instanceof Integer ? (Integer) huskProps.get("PlayerInterfaceId") : 0); }
-    public android.media.PlayerProxy getPlayerProxy() { return (android.media.PlayerProxy) huskProps.get("PlayerProxy"); }
-    public int getPlayerState() { return (huskProps.get("PlayerState") instanceof Integer ? (Integer) huskProps.get("PlayerState") : 0); }
-    public int getPlayerType() { return (huskProps.get("PlayerType") instanceof Integer ? (Integer) huskProps.get("PlayerType") : 0); }
-    public int getSampleRate() { return (huskProps.get("SampleRate") instanceof Integer ? (Integer) huskProps.get("SampleRate") : 0); }
-    public int getSessionId() { return (huskProps.get("SessionId") instanceof Integer ? (Integer) huskProps.get("SessionId") : 0); }
+    public android.media.AudioAttributes getAudioAttributes() { return (android.media.AudioAttributes) appleDroidProps.get("AudioAttributes"); }
+    public android.media.AudioDeviceInfo getAudioDeviceInfo() { return (android.media.AudioDeviceInfo) appleDroidProps.get("AudioDeviceInfo"); }
+    public java.util.List getAudioDeviceInfos() { return (appleDroidProps.get("AudioDeviceInfos") != null ? (java.util.List) appleDroidProps.get("AudioDeviceInfos") : new java.util.ArrayList()); }
+    public int getChannelMask() { return (appleDroidProps.get("ChannelMask") instanceof Integer ? (Integer) appleDroidProps.get("ChannelMask") : 0); }
+    public int getClientPid() { return (appleDroidProps.get("ClientPid") instanceof Integer ? (Integer) appleDroidProps.get("ClientPid") : 0); }
+    public int getClientUid() { return (appleDroidProps.get("ClientUid") instanceof Integer ? (Integer) appleDroidProps.get("ClientUid") : 0); }
+    public int getMutedBy() { return (appleDroidProps.get("MutedBy") instanceof Integer ? (Integer) appleDroidProps.get("MutedBy") : 0); }
+    public int getPlayerInterfaceId() { return (appleDroidProps.get("PlayerInterfaceId") instanceof Integer ? (Integer) appleDroidProps.get("PlayerInterfaceId") : 0); }
+    public android.media.PlayerProxy getPlayerProxy() { return (android.media.PlayerProxy) appleDroidProps.get("PlayerProxy"); }
+    public int getPlayerState() { return (appleDroidProps.get("PlayerState") instanceof Integer ? (Integer) appleDroidProps.get("PlayerState") : 0); }
+    public int getPlayerType() { return (appleDroidProps.get("PlayerType") instanceof Integer ? (Integer) appleDroidProps.get("PlayerType") : 0); }
+    public int getSampleRate() { return (appleDroidProps.get("SampleRate") instanceof Integer ? (Integer) appleDroidProps.get("SampleRate") : 0); }
+    public int getSessionId() { return (appleDroidProps.get("SessionId") instanceof Integer ? (Integer) appleDroidProps.get("SessionId") : 0); }
     public boolean handleAudioAttributesEvent(android.media.AudioAttributes p0) { return false; }
     public boolean handleFormatEvent(android.media.AudioPlaybackConfiguration.FormatInfo p0) { return false; }
     public boolean handleMutedEvent(int p0) { return false; }
     public boolean handleSessionIdEvent(int p0) { return false; }
     public boolean handleStateEvent(int p0, int[] p1) { return false; }
     public void init() {}
-    public boolean isActive() { return (huskProps.get("Active") instanceof Boolean ? (Boolean) huskProps.get("Active") : false); }
-    public boolean isMuted() { return (huskProps.get("Muted") instanceof Boolean ? (Boolean) huskProps.get("Muted") : false); }
-    public boolean isSpatialized() { return (huskProps.get("Spatialized") instanceof Boolean ? (Boolean) huskProps.get("Spatialized") : false); }
+    public boolean isActive() { return (appleDroidProps.get("Active") instanceof Boolean ? (Boolean) appleDroidProps.get("Active") : false); }
+    public boolean isMuted() { return (appleDroidProps.get("Muted") instanceof Boolean ? (Boolean) appleDroidProps.get("Muted") : false); }
+    public boolean isSpatialized() { return (appleDroidProps.get("Spatialized") instanceof Boolean ? (Boolean) appleDroidProps.get("Spatialized") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     AudioPlaybackConfiguration() { this((android.media.PlayerBase.PlayerIdCard) null, (int) 0, (int) 0, (int) 0); }
     public static final class FormatInfo implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(FormatInfo.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(FormatInfo.class);
         public FormatInfo(boolean p0, int p1, int p2) {}
         public int describeContents() { return 0; }
         public void writeToParcel(android.os.Parcel p0, int p1) {}

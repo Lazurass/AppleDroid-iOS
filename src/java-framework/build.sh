@@ -1,12 +1,12 @@
 #!/bin/bash
-# build.sh <out.dex> -- Husk's Java framework (android.* for apps run on Husk's Dalvik runtime): javac, then d8.
+# build.sh <out.dex> -- AppleDroid's Java framework (android.* for apps run on AppleDroid's Dalvik runtime): javac, then d8.
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
-JDK="${HUSK_JDK:-/Volumes/GTAV/husk2/tools-dl/jdk/Contents/Home}"
-D8="${HUSK_D8:-/Volumes/GTAV/husk2/tools-dl/r8.jar}"   # R8 8.5+: the d8 in build-tools 34 crashes on these classes
-OUT="${1:-$HERE/../../build/husk-framework.dex}"
+JDK="${APPLEDROID_JDK:-/Volumes/GTAV/appledroid2/tools-dl/jdk/Contents/Home}"
+D8="${APPLEDROID_D8:-/Volumes/GTAV/appledroid2/tools-dl/r8.jar}"   # R8 8.5+: the d8 in build-tools 34 crashes on these classes
+OUT="${1:-$HERE/../../build/appledroid-framework.dex}"
 TMP="$(mktemp -d)"
-python3 "$HERE/gen/gles20.py" "$HERE/src/android/opengl" "$HERE/../translation-layer-next/husk-tl-dvm-gles20.c" >/dev/null
+python3 "$HERE/gen/gles20.py" "$HERE/src/android/opengl" "$HERE/../translation-layer-next/appledroid-tl-dvm-gles20.c" >/dev/null
 # libcore's own classes that javac's JDK does not have (org.xmlpull): compiled to build against, not put in the dex
 "$JDK/bin/javac" -nowarn --release 8 -encoding UTF-8 -d "$TMP/stubs" $(find "$HERE/stubs" -name '*.java')
 if ! "$JDK/bin/javac" -nowarn --release 8 -encoding UTF-8 -Xmaxerrs 100000 -cp "$TMP/stubs" -d "$TMP/classes" $(find "$HERE/src" "$HERE/gen-src" -name '*.java') 2> "$TMP/javac.log"; then
@@ -20,7 +20,7 @@ mv "$TMP/classes.dex" "$OUT"
 # Core dex: handwritten src/ only (and nested types of those classes). Generated
 # gen-src stubs stay out so AOSP framework.jar can define them when it is on the
 # boot path. Nested stubs of a handwritten outer class stay here so Activity$Foo
-# still matches Husk's Activity.
+# still matches AppleDroid's Activity.
 CORE="${OUT%.dex}-core.dex"
 # core_dex <keep-list or ""> <out.dex>: the handwritten classes, plus every generated one not on the list of classes AOSP replaces
 core_dex() {
@@ -50,10 +50,10 @@ mkdir -p "$TMP/core-out"
 mv "$TMP/core-out/classes.dex" "$2"
 }
 core_dex "" "$CORE"
-# HUSK_AOSP_JARS (framework.jar and friends, space-separated): the core dex keeps the generated stand-ins AOSP can not replace
-# (tools/compat/aosppure.py), so on the AOSP boot path a class comes from AOSP's bytecode wherever that works without Husk
-if [ -n "${HUSK_AOSP_JARS:-}" ]; then
-    python3 "$HERE/../../tools/compat/aosppure.py" "$OUT" "$CORE" $HUSK_AOSP_JARS --out="$TMP/aosp-replaced.txt"
+# APPLEDROID_AOSP_JARS (framework.jar and friends, space-separated): the core dex keeps the generated stand-ins AOSP can not replace
+# (tools/compat/aosppure.py), so on the AOSP boot path a class comes from AOSP's bytecode wherever that works without AppleDroid
+if [ -n "${APPLEDROID_AOSP_JARS:-}" ]; then
+    python3 "$HERE/../../tools/compat/aosppure.py" "$OUT" "$CORE" $APPLEDROID_AOSP_JARS --out="$TMP/aosp-replaced.txt"
     core_dex "$TMP/aosp-replaced.txt" "$CORE"
 fi
 rm -rf "$TMP"

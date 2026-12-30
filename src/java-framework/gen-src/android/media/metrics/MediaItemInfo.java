@@ -3,8 +3,8 @@ package android.media.metrics;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class MediaItemInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(MediaItemInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(MediaItemInfo.class);
     public static final long DATA_TYPE_AUDIO = 4L;
     public static final long DATA_TYPE_DEPTH = 16L;
     public static final long DATA_TYPE_GAIN_MAP = 32L;
@@ -26,39 +26,39 @@ public final class MediaItemInfo implements android.os.Parcelable {
     public static final int SOURCE_TYPE_UNSPECIFIED = 0;
     public static final int VALUE_UNSPECIFIED = -1;
     public int describeContents() { return 0; }
-    public int getAudioChannelCount() { return (huskProps.get("AudioChannelCount") instanceof Integer ? (Integer) huskProps.get("AudioChannelCount") : 0); }
-    public long getAudioSampleCount() { return (huskProps.get("AudioSampleCount") instanceof Long ? (Long) huskProps.get("AudioSampleCount") : 0L); }
-    public int getAudioSampleRateHz() { return (huskProps.get("AudioSampleRateHz") instanceof Integer ? (Integer) huskProps.get("AudioSampleRateHz") : 0); }
-    public long getClipDurationMillis() { return (huskProps.get("ClipDurationMillis") instanceof Long ? (Long) huskProps.get("ClipDurationMillis") : 0L); }
-    public java.util.List getCodecNames() { return (huskProps.get("CodecNames") != null ? (java.util.List) huskProps.get("CodecNames") : new java.util.ArrayList()); }
-    public java.lang.String getContainerMimeType() { return (java.lang.String) huskProps.get("ContainerMimeType"); }
-    public long getDataTypes() { return (huskProps.get("DataTypes") instanceof Long ? (Long) huskProps.get("DataTypes") : 0L); }
-    public long getDurationMillis() { return (huskProps.get("DurationMillis") instanceof Long ? (Long) huskProps.get("DurationMillis") : 0L); }
-    public java.util.List getSampleMimeTypes() { return (huskProps.get("SampleMimeTypes") != null ? (java.util.List) huskProps.get("SampleMimeTypes") : new java.util.ArrayList()); }
-    public int getSourceType() { return (huskProps.get("SourceType") instanceof Integer ? (Integer) huskProps.get("SourceType") : 0); }
-    public int getVideoDataSpace() { return (huskProps.get("VideoDataSpace") instanceof Integer ? (Integer) huskProps.get("VideoDataSpace") : 0); }
-    public float getVideoFrameRate() { return (huskProps.get("VideoFrameRate") instanceof Float ? (Float) huskProps.get("VideoFrameRate") : 0f); }
-    public long getVideoSampleCount() { return (huskProps.get("VideoSampleCount") instanceof Long ? (Long) huskProps.get("VideoSampleCount") : 0L); }
-    public android.util.Size getVideoSize() { return (android.util.Size) huskProps.get("VideoSize"); }
+    public int getAudioChannelCount() { return (appleDroidProps.get("AudioChannelCount") instanceof Integer ? (Integer) appleDroidProps.get("AudioChannelCount") : 0); }
+    public long getAudioSampleCount() { return (appleDroidProps.get("AudioSampleCount") instanceof Long ? (Long) appleDroidProps.get("AudioSampleCount") : 0L); }
+    public int getAudioSampleRateHz() { return (appleDroidProps.get("AudioSampleRateHz") instanceof Integer ? (Integer) appleDroidProps.get("AudioSampleRateHz") : 0); }
+    public long getClipDurationMillis() { return (appleDroidProps.get("ClipDurationMillis") instanceof Long ? (Long) appleDroidProps.get("ClipDurationMillis") : 0L); }
+    public java.util.List getCodecNames() { return (appleDroidProps.get("CodecNames") != null ? (java.util.List) appleDroidProps.get("CodecNames") : new java.util.ArrayList()); }
+    public java.lang.String getContainerMimeType() { return (java.lang.String) appleDroidProps.get("ContainerMimeType"); }
+    public long getDataTypes() { return (appleDroidProps.get("DataTypes") instanceof Long ? (Long) appleDroidProps.get("DataTypes") : 0L); }
+    public long getDurationMillis() { return (appleDroidProps.get("DurationMillis") instanceof Long ? (Long) appleDroidProps.get("DurationMillis") : 0L); }
+    public java.util.List getSampleMimeTypes() { return (appleDroidProps.get("SampleMimeTypes") != null ? (java.util.List) appleDroidProps.get("SampleMimeTypes") : new java.util.ArrayList()); }
+    public int getSourceType() { return (appleDroidProps.get("SourceType") instanceof Integer ? (Integer) appleDroidProps.get("SourceType") : 0); }
+    public int getVideoDataSpace() { return (appleDroidProps.get("VideoDataSpace") instanceof Integer ? (Integer) appleDroidProps.get("VideoDataSpace") : 0); }
+    public float getVideoFrameRate() { return (appleDroidProps.get("VideoFrameRate") instanceof Float ? (Float) appleDroidProps.get("VideoFrameRate") : 0f); }
+    public long getVideoSampleCount() { return (appleDroidProps.get("VideoSampleCount") instanceof Long ? (Long) appleDroidProps.get("VideoSampleCount") : 0L); }
+    public android.util.Size getVideoSize() { return (android.util.Size) appleDroidProps.get("VideoSize"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected MediaItemInfo() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public android.media.metrics.MediaItemInfo.Builder addCodecName(java.lang.String p0) { return this; }
         public android.media.metrics.MediaItemInfo.Builder addDataType(long p0) { return this; }
         public android.media.metrics.MediaItemInfo.Builder addSampleMimeType(java.lang.String p0) { return this; }
-        public android.media.metrics.MediaItemInfo build() { android.media.metrics.MediaItemInfo x = new android.media.metrics.MediaItemInfo(); x.huskProps.putAll(huskProps); return x; }
-        public android.media.metrics.MediaItemInfo.Builder setAudioChannelCount(int p0) { huskProps.put("AudioChannelCount", Integer.valueOf(p0)); return this; }
-        public android.media.metrics.MediaItemInfo.Builder setAudioSampleCount(long p0) { huskProps.put("AudioSampleCount", Long.valueOf(p0)); return this; }
-        public android.media.metrics.MediaItemInfo.Builder setAudioSampleRateHz(int p0) { huskProps.put("AudioSampleRateHz", Integer.valueOf(p0)); return this; }
-        public android.media.metrics.MediaItemInfo.Builder setClipDurationMillis(long p0) { huskProps.put("ClipDurationMillis", Long.valueOf(p0)); return this; }
-        public android.media.metrics.MediaItemInfo.Builder setContainerMimeType(java.lang.String p0) { huskProps.put("ContainerMimeType", p0); return this; }
-        public android.media.metrics.MediaItemInfo.Builder setDurationMillis(long p0) { huskProps.put("DurationMillis", Long.valueOf(p0)); return this; }
-        public android.media.metrics.MediaItemInfo.Builder setSourceType(int p0) { huskProps.put("SourceType", Integer.valueOf(p0)); return this; }
-        public android.media.metrics.MediaItemInfo.Builder setVideoDataSpace(int p0) { huskProps.put("VideoDataSpace", Integer.valueOf(p0)); return this; }
-        public android.media.metrics.MediaItemInfo.Builder setVideoFrameRate(float p0) { huskProps.put("VideoFrameRate", Float.valueOf(p0)); return this; }
-        public android.media.metrics.MediaItemInfo.Builder setVideoSampleCount(long p0) { huskProps.put("VideoSampleCount", Long.valueOf(p0)); return this; }
-        public android.media.metrics.MediaItemInfo.Builder setVideoSize(android.util.Size p0) { huskProps.put("VideoSize", p0); return this; }
+        public android.media.metrics.MediaItemInfo build() { android.media.metrics.MediaItemInfo x = new android.media.metrics.MediaItemInfo(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.media.metrics.MediaItemInfo.Builder setAudioChannelCount(int p0) { appleDroidProps.put("AudioChannelCount", Integer.valueOf(p0)); return this; }
+        public android.media.metrics.MediaItemInfo.Builder setAudioSampleCount(long p0) { appleDroidProps.put("AudioSampleCount", Long.valueOf(p0)); return this; }
+        public android.media.metrics.MediaItemInfo.Builder setAudioSampleRateHz(int p0) { appleDroidProps.put("AudioSampleRateHz", Integer.valueOf(p0)); return this; }
+        public android.media.metrics.MediaItemInfo.Builder setClipDurationMillis(long p0) { appleDroidProps.put("ClipDurationMillis", Long.valueOf(p0)); return this; }
+        public android.media.metrics.MediaItemInfo.Builder setContainerMimeType(java.lang.String p0) { appleDroidProps.put("ContainerMimeType", p0); return this; }
+        public android.media.metrics.MediaItemInfo.Builder setDurationMillis(long p0) { appleDroidProps.put("DurationMillis", Long.valueOf(p0)); return this; }
+        public android.media.metrics.MediaItemInfo.Builder setSourceType(int p0) { appleDroidProps.put("SourceType", Integer.valueOf(p0)); return this; }
+        public android.media.metrics.MediaItemInfo.Builder setVideoDataSpace(int p0) { appleDroidProps.put("VideoDataSpace", Integer.valueOf(p0)); return this; }
+        public android.media.metrics.MediaItemInfo.Builder setVideoFrameRate(float p0) { appleDroidProps.put("VideoFrameRate", Float.valueOf(p0)); return this; }
+        public android.media.metrics.MediaItemInfo.Builder setVideoSampleCount(long p0) { appleDroidProps.put("VideoSampleCount", Long.valueOf(p0)); return this; }
+        public android.media.metrics.MediaItemInfo.Builder setVideoSize(android.util.Size p0) { appleDroidProps.put("VideoSize", p0); return this; }
     }
 }

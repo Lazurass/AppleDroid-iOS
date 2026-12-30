@@ -3,7 +3,7 @@ package android.adservices.common;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class FrequencyCapFilters implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int AD_EVENT_TYPE_CLICK = 3;
     public static final int AD_EVENT_TYPE_IMPRESSION = 1;
     public static final int AD_EVENT_TYPE_INVALID = -1;
@@ -12,7 +12,7 @@ public final class FrequencyCapFilters implements android.os.Parcelable {
     public static final int AD_EVENT_TYPE_VIEW = 2;
     public static final int AD_EVENT_TYPE_WIN = 0;
     public static final java.lang.String CLICK_EVENTS_FIELD_NAME = "click";
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(FrequencyCapFilters.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(FrequencyCapFilters.class);
     public static final java.lang.String FREQUENCY_CAP_FILTERS_NULL_ELEMENT_ERROR_MESSAGE = "FrequencyCapFilters should not contain null KeyedFrequencyCaps";
     public static final java.lang.String FREQUENCY_CAP_FILTERS_NULL_LIST_ERROR_MESSAGE = "FrequencyCapFilters should not set null list of KeyedFrequencyCaps";
     public static final java.lang.String IMPRESSION_EVENTS_FIELD_NAME = "impression";
@@ -22,21 +22,21 @@ public final class FrequencyCapFilters implements android.os.Parcelable {
     public static final java.lang.String WIN_EVENTS_FIELD_NAME = "win";
     public static android.adservices.common.FrequencyCapFilters fromJson(org.json.JSONObject p0) { return new FrequencyCapFilters(); }
     public int describeContents() { return 0; }
-    public java.util.List getKeyedFrequencyCapsForClickEvents() { return (huskProps.get("KeyedFrequencyCapsForClickEvents") != null ? (java.util.List) huskProps.get("KeyedFrequencyCapsForClickEvents") : new java.util.ArrayList()); }
-    public java.util.List getKeyedFrequencyCapsForImpressionEvents() { return (huskProps.get("KeyedFrequencyCapsForImpressionEvents") != null ? (java.util.List) huskProps.get("KeyedFrequencyCapsForImpressionEvents") : new java.util.ArrayList()); }
-    public java.util.List getKeyedFrequencyCapsForViewEvents() { return (huskProps.get("KeyedFrequencyCapsForViewEvents") != null ? (java.util.List) huskProps.get("KeyedFrequencyCapsForViewEvents") : new java.util.ArrayList()); }
-    public java.util.List getKeyedFrequencyCapsForWinEvents() { return (huskProps.get("KeyedFrequencyCapsForWinEvents") != null ? (java.util.List) huskProps.get("KeyedFrequencyCapsForWinEvents") : new java.util.ArrayList()); }
-    public int getSizeInBytes() { return (huskProps.get("SizeInBytes") instanceof Integer ? (Integer) huskProps.get("SizeInBytes") : 0); }
+    public java.util.List getKeyedFrequencyCapsForClickEvents() { return (appleDroidProps.get("KeyedFrequencyCapsForClickEvents") != null ? (java.util.List) appleDroidProps.get("KeyedFrequencyCapsForClickEvents") : new java.util.ArrayList()); }
+    public java.util.List getKeyedFrequencyCapsForImpressionEvents() { return (appleDroidProps.get("KeyedFrequencyCapsForImpressionEvents") != null ? (java.util.List) appleDroidProps.get("KeyedFrequencyCapsForImpressionEvents") : new java.util.ArrayList()); }
+    public java.util.List getKeyedFrequencyCapsForViewEvents() { return (appleDroidProps.get("KeyedFrequencyCapsForViewEvents") != null ? (java.util.List) appleDroidProps.get("KeyedFrequencyCapsForViewEvents") : new java.util.ArrayList()); }
+    public java.util.List getKeyedFrequencyCapsForWinEvents() { return (appleDroidProps.get("KeyedFrequencyCapsForWinEvents") != null ? (java.util.List) appleDroidProps.get("KeyedFrequencyCapsForWinEvents") : new java.util.ArrayList()); }
+    public int getSizeInBytes() { return (appleDroidProps.get("SizeInBytes") instanceof Integer ? (Integer) appleDroidProps.get("SizeInBytes") : 0); }
     public org.json.JSONObject toJson() { return null; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected FrequencyCapFilters() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.adservices.common.FrequencyCapFilters build() { android.adservices.common.FrequencyCapFilters x = new android.adservices.common.FrequencyCapFilters(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.common.FrequencyCapFilters.Builder setKeyedFrequencyCapsForClickEvents(java.util.List p0) { huskProps.put("KeyedFrequencyCapsForClickEvents", p0); return this; }
-        public android.adservices.common.FrequencyCapFilters.Builder setKeyedFrequencyCapsForImpressionEvents(java.util.List p0) { huskProps.put("KeyedFrequencyCapsForImpressionEvents", p0); return this; }
-        public android.adservices.common.FrequencyCapFilters.Builder setKeyedFrequencyCapsForViewEvents(java.util.List p0) { huskProps.put("KeyedFrequencyCapsForViewEvents", p0); return this; }
-        public android.adservices.common.FrequencyCapFilters.Builder setKeyedFrequencyCapsForWinEvents(java.util.List p0) { huskProps.put("KeyedFrequencyCapsForWinEvents", p0); return this; }
+        public android.adservices.common.FrequencyCapFilters build() { android.adservices.common.FrequencyCapFilters x = new android.adservices.common.FrequencyCapFilters(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.common.FrequencyCapFilters.Builder setKeyedFrequencyCapsForClickEvents(java.util.List p0) { appleDroidProps.put("KeyedFrequencyCapsForClickEvents", p0); return this; }
+        public android.adservices.common.FrequencyCapFilters.Builder setKeyedFrequencyCapsForImpressionEvents(java.util.List p0) { appleDroidProps.put("KeyedFrequencyCapsForImpressionEvents", p0); return this; }
+        public android.adservices.common.FrequencyCapFilters.Builder setKeyedFrequencyCapsForViewEvents(java.util.List p0) { appleDroidProps.put("KeyedFrequencyCapsForViewEvents", p0); return this; }
+        public android.adservices.common.FrequencyCapFilters.Builder setKeyedFrequencyCapsForWinEvents(java.util.List p0) { appleDroidProps.put("KeyedFrequencyCapsForWinEvents", p0); return this; }
     }
 }

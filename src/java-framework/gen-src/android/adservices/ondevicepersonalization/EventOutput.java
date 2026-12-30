@@ -3,13 +3,13 @@ package android.adservices.ondevicepersonalization;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class EventOutput {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public android.adservices.ondevicepersonalization.EventLogRecord getEventLogRecord() { return (android.adservices.ondevicepersonalization.EventLogRecord) huskProps.get("EventLogRecord"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public android.adservices.ondevicepersonalization.EventLogRecord getEventLogRecord() { return (android.adservices.ondevicepersonalization.EventLogRecord) appleDroidProps.get("EventLogRecord"); }
     protected EventOutput() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.adservices.ondevicepersonalization.EventOutput build() { android.adservices.ondevicepersonalization.EventOutput x = new android.adservices.ondevicepersonalization.EventOutput(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.ondevicepersonalization.EventOutput.Builder setEventLogRecord(android.adservices.ondevicepersonalization.EventLogRecord p0) { huskProps.put("EventLogRecord", p0); return this; }
+        public android.adservices.ondevicepersonalization.EventOutput build() { android.adservices.ondevicepersonalization.EventOutput x = new android.adservices.ondevicepersonalization.EventOutput(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.ondevicepersonalization.EventOutput.Builder setEventLogRecord(android.adservices.ondevicepersonalization.EventLogRecord p0) { appleDroidProps.put("EventLogRecord", p0); return this; }
     }
 }

@@ -3,8 +3,8 @@ package android.app;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class GameState implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(GameState.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(GameState.class);
     public static final int MODE_CONTENT = 4;
     public static final int MODE_GAMEPLAY_INTERRUPTIBLE = 2;
     public static final int MODE_GAMEPLAY_UNINTERRUPTIBLE = 3;
@@ -13,10 +13,10 @@ public final class GameState implements android.os.Parcelable {
     public GameState(boolean p0, int p1) {}
     public GameState(boolean p0, int p1, int p2, int p3) {}
     public int describeContents() { return 0; }
-    public int getLabel() { return (huskProps.get("Label") instanceof Integer ? (Integer) huskProps.get("Label") : 0); }
-    public int getMode() { return (huskProps.get("Mode") instanceof Integer ? (Integer) huskProps.get("Mode") : 0); }
-    public int getQuality() { return (huskProps.get("Quality") instanceof Integer ? (Integer) huskProps.get("Quality") : 0); }
-    public boolean isLoading() { return (huskProps.get("Loading") instanceof Boolean ? (Boolean) huskProps.get("Loading") : false); }
+    public int getLabel() { return (appleDroidProps.get("Label") instanceof Integer ? (Integer) appleDroidProps.get("Label") : 0); }
+    public int getMode() { return (appleDroidProps.get("Mode") instanceof Integer ? (Integer) appleDroidProps.get("Mode") : 0); }
+    public int getQuality() { return (appleDroidProps.get("Quality") instanceof Integer ? (Integer) appleDroidProps.get("Quality") : 0); }
+    public boolean isLoading() { return (appleDroidProps.get("Loading") instanceof Boolean ? (Boolean) appleDroidProps.get("Loading") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     GameState() { this((boolean) false, (int) 0); }
 }

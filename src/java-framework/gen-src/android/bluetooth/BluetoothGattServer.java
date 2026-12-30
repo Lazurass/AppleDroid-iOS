@@ -3,19 +3,19 @@ package android.bluetooth;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class BluetoothGattServer implements android.bluetooth.BluetoothProfile {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public boolean addService(android.bluetooth.BluetoothGattService p0) { return false; }
     public void cancelConnection(android.bluetooth.BluetoothDevice p0) {}
     public void clearServices() {}
     public void close() {}
     public boolean connect(android.bluetooth.BluetoothDevice p0, boolean p1) { return false; }
-    public android.bluetooth.BluetoothAdapter getAdapter() { return (android.bluetooth.BluetoothAdapter) huskProps.get("Adapter"); }
-    public android.bluetooth.IBluetoothGattServerCallback getCallbackId() { return (android.bluetooth.IBluetoothGattServerCallback) huskProps.get("CallbackId"); }
-    public java.util.List getConnectedDevices() { return (huskProps.get("ConnectedDevices") != null ? (java.util.List) huskProps.get("ConnectedDevices") : new java.util.ArrayList()); }
+    public android.bluetooth.BluetoothAdapter getAdapter() { return (android.bluetooth.BluetoothAdapter) appleDroidProps.get("Adapter"); }
+    public android.bluetooth.IBluetoothGattServerCallback getCallbackId() { return (android.bluetooth.IBluetoothGattServerCallback) appleDroidProps.get("CallbackId"); }
+    public java.util.List getConnectedDevices() { return (appleDroidProps.get("ConnectedDevices") != null ? (java.util.List) appleDroidProps.get("ConnectedDevices") : new java.util.ArrayList()); }
     public int getConnectionState(android.bluetooth.BluetoothDevice p0) { return 0; }
     public java.util.List getDevicesMatchingConnectionStates(int[] p0) { return new java.util.ArrayList(); }
     public android.bluetooth.BluetoothGattService getService(java.util.UUID p0) { return null; }
-    public java.util.List getServices() { return (huskProps.get("Services") != null ? (java.util.List) huskProps.get("Services") : new java.util.ArrayList()); }
+    public java.util.List getServices() { return (appleDroidProps.get("Services") != null ? (java.util.List) appleDroidProps.get("Services") : new java.util.ArrayList()); }
     public int notifyCharacteristicChanged(android.bluetooth.BluetoothDevice p0, android.bluetooth.BluetoothGattCharacteristic p1, boolean p2, byte[] p3) { return 0; }
     public boolean notifyCharacteristicChanged(android.bluetooth.BluetoothDevice p0, android.bluetooth.BluetoothGattCharacteristic p1, boolean p2) { return false; }
     public void onServiceConnected(android.os.IBinder p0) {}

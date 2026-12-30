@@ -3,8 +3,8 @@ package android.app;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class LocaleConfig implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(LocaleConfig.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(LocaleConfig.class);
     public static final int STATUS_NOT_SPECIFIED = 1;
     public static final int STATUS_PARSING_FAILED = 2;
     public static final int STATUS_SUCCESS = 0;
@@ -16,9 +16,9 @@ public class LocaleConfig implements android.os.Parcelable {
     public static android.app.LocaleConfig fromContextIgnoringOverride(android.content.Context p0) { return new LocaleConfig(); }
     public boolean containsLocale(java.util.Locale p0) { return false; }
     public int describeContents() { return 0; }
-    public java.util.Locale getDefaultLocale() { return (java.util.Locale) huskProps.get("DefaultLocale"); }
-    public int getStatus() { return (huskProps.get("Status") instanceof Integer ? (Integer) huskProps.get("Status") : 0); }
-    public android.os.LocaleList getSupportedLocales() { return (android.os.LocaleList) huskProps.get("SupportedLocales"); }
+    public java.util.Locale getDefaultLocale() { return (java.util.Locale) appleDroidProps.get("DefaultLocale"); }
+    public int getStatus() { return (appleDroidProps.get("Status") instanceof Integer ? (Integer) appleDroidProps.get("Status") : 0); }
+    public android.os.LocaleList getSupportedLocales() { return (android.os.LocaleList) appleDroidProps.get("SupportedLocales"); }
     public boolean isSameLocaleConfig(android.app.LocaleConfig p0) { return false; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     LocaleConfig() { this((android.content.Context) null); }

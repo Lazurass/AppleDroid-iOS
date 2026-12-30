@@ -3,8 +3,8 @@ package android.app.usage;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ConfigurationStats implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ConfigurationStats.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ConfigurationStats.class);
     public int mActivationCount;
     public long mBeginTimeStamp;
     public android.content.res.Configuration mConfiguration;
@@ -14,11 +14,11 @@ public final class ConfigurationStats implements android.os.Parcelable {
     public ConfigurationStats() {}
     public ConfigurationStats(android.app.usage.ConfigurationStats p0) {}
     public int describeContents() { return 0; }
-    public int getActivationCount() { return (huskProps.get("ActivationCount") instanceof Integer ? (Integer) huskProps.get("ActivationCount") : 0); }
-    public android.content.res.Configuration getConfiguration() { return (android.content.res.Configuration) huskProps.get("Configuration"); }
-    public long getFirstTimeStamp() { return (huskProps.get("FirstTimeStamp") instanceof Long ? (Long) huskProps.get("FirstTimeStamp") : 0L); }
-    public long getLastTimeActive() { return (huskProps.get("LastTimeActive") instanceof Long ? (Long) huskProps.get("LastTimeActive") : 0L); }
-    public long getLastTimeStamp() { return (huskProps.get("LastTimeStamp") instanceof Long ? (Long) huskProps.get("LastTimeStamp") : 0L); }
-    public long getTotalTimeActive() { return (huskProps.get("TotalTimeActive") instanceof Long ? (Long) huskProps.get("TotalTimeActive") : 0L); }
+    public int getActivationCount() { return (appleDroidProps.get("ActivationCount") instanceof Integer ? (Integer) appleDroidProps.get("ActivationCount") : 0); }
+    public android.content.res.Configuration getConfiguration() { return (android.content.res.Configuration) appleDroidProps.get("Configuration"); }
+    public long getFirstTimeStamp() { return (appleDroidProps.get("FirstTimeStamp") instanceof Long ? (Long) appleDroidProps.get("FirstTimeStamp") : 0L); }
+    public long getLastTimeActive() { return (appleDroidProps.get("LastTimeActive") instanceof Long ? (Long) appleDroidProps.get("LastTimeActive") : 0L); }
+    public long getLastTimeStamp() { return (appleDroidProps.get("LastTimeStamp") instanceof Long ? (Long) appleDroidProps.get("LastTimeStamp") : 0L); }
+    public long getTotalTimeActive() { return (appleDroidProps.get("TotalTimeActive") instanceof Long ? (Long) appleDroidProps.get("TotalTimeActive") : 0L); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
 }

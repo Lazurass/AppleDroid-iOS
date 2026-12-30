@@ -3,10 +3,10 @@ package android.media.projection;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class MediaProjectionConfig implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int CAPTURE_REGION_FIXED_DISPLAY = 1;
     public static final int CAPTURE_REGION_USER_CHOICE = 0;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(MediaProjectionConfig.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(MediaProjectionConfig.class);
     public static final int DEFAULT_PROJECTION_SOURCES = 10;
     public static final int PROJECTION_SOURCE_APP = 8;
     public static final int PROJECTION_SOURCE_APP_CONTENT = 16;
@@ -15,22 +15,22 @@ public final class MediaProjectionConfig implements android.os.Parcelable {
     public static android.media.projection.MediaProjectionConfig createConfigForDefaultDisplay() { return new MediaProjectionConfig(); }
     public static android.media.projection.MediaProjectionConfig createConfigForUserChoice() { return new MediaProjectionConfig(); }
     public int describeContents() { return 0; }
-    public int getDisplayToCapture() { return (huskProps.get("DisplayToCapture") instanceof Integer ? (Integer) huskProps.get("DisplayToCapture") : 0); }
-    public int getInitiallySelectedSource() { return (huskProps.get("InitiallySelectedSource") instanceof Integer ? (Integer) huskProps.get("InitiallySelectedSource") : 0); }
-    public int getProjectionSources() { return (huskProps.get("ProjectionSources") instanceof Integer ? (Integer) huskProps.get("ProjectionSources") : 0); }
-    public int getRegionToCapture() { return (huskProps.get("RegionToCapture") instanceof Integer ? (Integer) huskProps.get("RegionToCapture") : 0); }
-    public java.lang.CharSequence getRequesterHint() { return (java.lang.CharSequence) huskProps.get("RequesterHint"); }
-    public boolean isOwnAppContentProvided() { return (huskProps.get("OwnAppContentProvided") instanceof Boolean ? (Boolean) huskProps.get("OwnAppContentProvided") : false); }
+    public int getDisplayToCapture() { return (appleDroidProps.get("DisplayToCapture") instanceof Integer ? (Integer) appleDroidProps.get("DisplayToCapture") : 0); }
+    public int getInitiallySelectedSource() { return (appleDroidProps.get("InitiallySelectedSource") instanceof Integer ? (Integer) appleDroidProps.get("InitiallySelectedSource") : 0); }
+    public int getProjectionSources() { return (appleDroidProps.get("ProjectionSources") instanceof Integer ? (Integer) appleDroidProps.get("ProjectionSources") : 0); }
+    public int getRegionToCapture() { return (appleDroidProps.get("RegionToCapture") instanceof Integer ? (Integer) appleDroidProps.get("RegionToCapture") : 0); }
+    public java.lang.CharSequence getRequesterHint() { return (java.lang.CharSequence) appleDroidProps.get("RequesterHint"); }
+    public boolean isOwnAppContentProvided() { return (appleDroidProps.get("OwnAppContentProvided") instanceof Boolean ? (Boolean) appleDroidProps.get("OwnAppContentProvided") : false); }
     public boolean isSourceEnabled(int p0) { return false; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected MediaProjectionConfig() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.media.projection.MediaProjectionConfig build() { android.media.projection.MediaProjectionConfig x = new android.media.projection.MediaProjectionConfig(); x.huskProps.putAll(huskProps); return x; }
-        public android.media.projection.MediaProjectionConfig.Builder setInitiallySelectedSource(int p0) { huskProps.put("InitiallySelectedSource", Integer.valueOf(p0)); return this; }
+        public android.media.projection.MediaProjectionConfig build() { android.media.projection.MediaProjectionConfig x = new android.media.projection.MediaProjectionConfig(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.media.projection.MediaProjectionConfig.Builder setInitiallySelectedSource(int p0) { appleDroidProps.put("InitiallySelectedSource", Integer.valueOf(p0)); return this; }
         public android.media.projection.MediaProjectionConfig.Builder setOwnAppContentProvided(android.content.Context p0, boolean p1) { return this; }
-        public android.media.projection.MediaProjectionConfig.Builder setRequesterHint(java.lang.String p0) { huskProps.put("RequesterHint", p0); return this; }
+        public android.media.projection.MediaProjectionConfig.Builder setRequesterHint(java.lang.String p0) { appleDroidProps.put("RequesterHint", p0); return this; }
         public android.media.projection.MediaProjectionConfig.Builder setSourceEnabled(int p0, boolean p1) { return this; }
     }
 }

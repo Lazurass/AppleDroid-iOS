@@ -3,33 +3,33 @@ package android.content;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class SyncRequest implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SyncRequest.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SyncRequest.class);
     protected SyncRequest(android.content.SyncRequest.Builder p0) {}
     public int describeContents() { return 0; }
-    public android.accounts.Account getAccount() { return (android.accounts.Account) huskProps.get("Account"); }
-    public android.os.Bundle getBundle() { return (android.os.Bundle) huskProps.get("Bundle"); }
-    public java.lang.String getProvider() { return (java.lang.String) huskProps.get("Provider"); }
-    public long getSyncFlexTime() { return (huskProps.get("SyncFlexTime") instanceof Long ? (Long) huskProps.get("SyncFlexTime") : 0L); }
-    public long getSyncRunTime() { return (huskProps.get("SyncRunTime") instanceof Long ? (Long) huskProps.get("SyncRunTime") : 0L); }
-    public boolean isExpedited() { return (huskProps.get("Expedited") instanceof Boolean ? (Boolean) huskProps.get("Expedited") : false); }
-    public boolean isPeriodic() { return (huskProps.get("Periodic") instanceof Boolean ? (Boolean) huskProps.get("Periodic") : false); }
-    public boolean isScheduledAsExpeditedJob() { return (huskProps.get("ScheduledAsExpeditedJob") instanceof Boolean ? (Boolean) huskProps.get("ScheduledAsExpeditedJob") : false); }
+    public android.accounts.Account getAccount() { return (android.accounts.Account) appleDroidProps.get("Account"); }
+    public android.os.Bundle getBundle() { return (android.os.Bundle) appleDroidProps.get("Bundle"); }
+    public java.lang.String getProvider() { return (java.lang.String) appleDroidProps.get("Provider"); }
+    public long getSyncFlexTime() { return (appleDroidProps.get("SyncFlexTime") instanceof Long ? (Long) appleDroidProps.get("SyncFlexTime") : 0L); }
+    public long getSyncRunTime() { return (appleDroidProps.get("SyncRunTime") instanceof Long ? (Long) appleDroidProps.get("SyncRunTime") : 0L); }
+    public boolean isExpedited() { return (appleDroidProps.get("Expedited") instanceof Boolean ? (Boolean) appleDroidProps.get("Expedited") : false); }
+    public boolean isPeriodic() { return (appleDroidProps.get("Periodic") instanceof Boolean ? (Boolean) appleDroidProps.get("Periodic") : false); }
+    public boolean isScheduledAsExpeditedJob() { return (appleDroidProps.get("ScheduledAsExpeditedJob") instanceof Boolean ? (Boolean) appleDroidProps.get("ScheduledAsExpeditedJob") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     SyncRequest() { this((android.content.SyncRequest.Builder) null); }
     public static class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.content.SyncRequest build() { android.content.SyncRequest x = new android.content.SyncRequest(); x.huskProps.putAll(huskProps); return x; }
-        public android.content.SyncRequest.Builder setDisallowMetered(boolean p0) { huskProps.put("DisallowMetered", Boolean.valueOf(p0)); return this; }
-        public android.content.SyncRequest.Builder setExpedited(boolean p0) { huskProps.put("Expedited", Boolean.valueOf(p0)); return this; }
-        public android.content.SyncRequest.Builder setExtras(android.os.Bundle p0) { huskProps.put("Extras", p0); return this; }
-        public android.content.SyncRequest.Builder setIgnoreBackoff(boolean p0) { huskProps.put("IgnoreBackoff", Boolean.valueOf(p0)); return this; }
-        public android.content.SyncRequest.Builder setIgnoreSettings(boolean p0) { huskProps.put("IgnoreSettings", Boolean.valueOf(p0)); return this; }
-        public android.content.SyncRequest.Builder setManual(boolean p0) { huskProps.put("Manual", Boolean.valueOf(p0)); return this; }
-        public android.content.SyncRequest.Builder setNoRetry(boolean p0) { huskProps.put("NoRetry", Boolean.valueOf(p0)); return this; }
-        public android.content.SyncRequest.Builder setRequiresCharging(boolean p0) { huskProps.put("RequiresCharging", Boolean.valueOf(p0)); return this; }
-        public android.content.SyncRequest.Builder setScheduleAsExpeditedJob(boolean p0) { huskProps.put("ScheduleAsExpeditedJob", Boolean.valueOf(p0)); return this; }
+        public android.content.SyncRequest build() { android.content.SyncRequest x = new android.content.SyncRequest(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.content.SyncRequest.Builder setDisallowMetered(boolean p0) { appleDroidProps.put("DisallowMetered", Boolean.valueOf(p0)); return this; }
+        public android.content.SyncRequest.Builder setExpedited(boolean p0) { appleDroidProps.put("Expedited", Boolean.valueOf(p0)); return this; }
+        public android.content.SyncRequest.Builder setExtras(android.os.Bundle p0) { appleDroidProps.put("Extras", p0); return this; }
+        public android.content.SyncRequest.Builder setIgnoreBackoff(boolean p0) { appleDroidProps.put("IgnoreBackoff", Boolean.valueOf(p0)); return this; }
+        public android.content.SyncRequest.Builder setIgnoreSettings(boolean p0) { appleDroidProps.put("IgnoreSettings", Boolean.valueOf(p0)); return this; }
+        public android.content.SyncRequest.Builder setManual(boolean p0) { appleDroidProps.put("Manual", Boolean.valueOf(p0)); return this; }
+        public android.content.SyncRequest.Builder setNoRetry(boolean p0) { appleDroidProps.put("NoRetry", Boolean.valueOf(p0)); return this; }
+        public android.content.SyncRequest.Builder setRequiresCharging(boolean p0) { appleDroidProps.put("RequiresCharging", Boolean.valueOf(p0)); return this; }
+        public android.content.SyncRequest.Builder setScheduleAsExpeditedJob(boolean p0) { appleDroidProps.put("ScheduleAsExpeditedJob", Boolean.valueOf(p0)); return this; }
         public android.content.SyncRequest.Builder setSyncAdapter(android.accounts.Account p0, java.lang.String p1) { return this; }
         public android.content.SyncRequest.Builder syncOnce() { return this; }
         public android.content.SyncRequest.Builder syncPeriodic(long p0, long p1) { return this; }

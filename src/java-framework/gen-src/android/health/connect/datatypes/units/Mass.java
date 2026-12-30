@@ -3,10 +3,10 @@ package android.health.connect.datatypes.units;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Mass implements java.lang.Comparable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static android.health.connect.datatypes.units.Mass fromGrams(double p0) { return new Mass(); }
     public int compareTo(android.health.connect.datatypes.units.Mass p0) { return 0; }
     public int compareTo(java.lang.Object p0) { return 0; }
-    public double getInGrams() { return (huskProps.get("InGrams") instanceof Double ? (Double) huskProps.get("InGrams") : 0d); }
+    public double getInGrams() { return (appleDroidProps.get("InGrams") instanceof Double ? (Double) appleDroidProps.get("InGrams") : 0d); }
     protected Mass() {}
 }

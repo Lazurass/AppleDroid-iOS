@@ -3,14 +3,14 @@ package android.hardware;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class GeomagneticField {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public GeomagneticField(float p0, float p1, float p2, long p3) {}
-    public float getDeclination() { return (huskProps.get("Declination") instanceof Float ? (Float) huskProps.get("Declination") : 0f); }
-    public float getFieldStrength() { return (huskProps.get("FieldStrength") instanceof Float ? (Float) huskProps.get("FieldStrength") : 0f); }
-    public float getHorizontalStrength() { return (huskProps.get("HorizontalStrength") instanceof Float ? (Float) huskProps.get("HorizontalStrength") : 0f); }
-    public float getInclination() { return (huskProps.get("Inclination") instanceof Float ? (Float) huskProps.get("Inclination") : 0f); }
-    public float getX() { return (huskProps.get("X") instanceof Float ? (Float) huskProps.get("X") : 0f); }
-    public float getY() { return (huskProps.get("Y") instanceof Float ? (Float) huskProps.get("Y") : 0f); }
-    public float getZ() { return (huskProps.get("Z") instanceof Float ? (Float) huskProps.get("Z") : 0f); }
+    public float getDeclination() { return (appleDroidProps.get("Declination") instanceof Float ? (Float) appleDroidProps.get("Declination") : 0f); }
+    public float getFieldStrength() { return (appleDroidProps.get("FieldStrength") instanceof Float ? (Float) appleDroidProps.get("FieldStrength") : 0f); }
+    public float getHorizontalStrength() { return (appleDroidProps.get("HorizontalStrength") instanceof Float ? (Float) appleDroidProps.get("HorizontalStrength") : 0f); }
+    public float getInclination() { return (appleDroidProps.get("Inclination") instanceof Float ? (Float) appleDroidProps.get("Inclination") : 0f); }
+    public float getX() { return (appleDroidProps.get("X") instanceof Float ? (Float) appleDroidProps.get("X") : 0f); }
+    public float getY() { return (appleDroidProps.get("Y") instanceof Float ? (Float) appleDroidProps.get("Y") : 0f); }
+    public float getZ() { return (appleDroidProps.get("Z") instanceof Float ? (Float) appleDroidProps.get("Z") : 0f); }
     GeomagneticField() { this((float) 0f, (float) 0f, (float) 0f, (long) 0L); }
 }

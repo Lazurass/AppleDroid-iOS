@@ -3,7 +3,7 @@ package android.location;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class LocationManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String ACTION_ADAS_GNSS_ENABLED_CHANGED = "android.location.action.ADAS_GNSS_ENABLED_CHANGED";
     public static final java.lang.String ACTION_GNSS_CAPABILITIES_CHANGED = "android.location.action.GNSS_CAPABILITIES_CHANGED";
     public static final long BLOCK_GPS_STATUS_USAGE = 144027538L;
@@ -54,29 +54,29 @@ public class LocationManager {
     public void clearTestProviderLocation(java.lang.String p0) {}
     public void clearTestProviderStatus(java.lang.String p0) {}
     public void flushGnssBatch() {}
-    public android.os.PackageTagsList getAdasAllowlist() { return (android.os.PackageTagsList) huskProps.get("AdasAllowlist"); }
+    public android.os.PackageTagsList getAdasAllowlist() { return (android.os.PackageTagsList) appleDroidProps.get("AdasAllowlist"); }
     public java.util.List getAllProviders() {
         java.util.ArrayList l = new java.util.ArrayList();
         l.add(GPS_PROVIDER); l.add(NETWORK_PROVIDER); l.add(PASSIVE_PROVIDER); l.add(FUSED_PROVIDER);
         return l;
     }
-    public java.lang.String[] getBackgroundThrottlingWhitelist() { return (java.lang.String[]) huskProps.get("BackgroundThrottlingWhitelist"); }
+    public java.lang.String[] getBackgroundThrottlingWhitelist() { return (java.lang.String[]) appleDroidProps.get("BackgroundThrottlingWhitelist"); }
     public java.lang.String getBestProvider(android.location.Criteria p0, boolean p1) { return GPS_PROVIDER; }
     public void getCurrentLocation(android.location.LocationRequest p0, android.os.CancellationSignal p1, java.util.concurrent.Executor p2, java.util.function.Consumer p3) {}
     public void getCurrentLocation(java.lang.String p0, android.location.LocationRequest p1, android.os.CancellationSignal p2, java.util.concurrent.Executor p3, java.util.function.Consumer p4) {}
     public void getCurrentLocation(java.lang.String p0, android.os.CancellationSignal p1, java.util.concurrent.Executor p2, java.util.function.Consumer p3) {}
-    public java.lang.String getExtraLocationControllerPackage() { return (java.lang.String) huskProps.get("ExtraLocationControllerPackage"); }
-    public java.util.List getGnssAntennaInfos() { return (huskProps.get("GnssAntennaInfos") != null ? (java.util.List) huskProps.get("GnssAntennaInfos") : new java.util.ArrayList()); }
-    public int getGnssBatchSize() { return (huskProps.get("GnssBatchSize") instanceof Integer ? (Integer) huskProps.get("GnssBatchSize") : 0); }
-    public android.location.GnssCapabilities getGnssCapabilities() { return (android.location.GnssCapabilities) huskProps.get("GnssCapabilities"); }
-    public java.lang.String getGnssHardwareModelName() { return (java.lang.String) huskProps.get("GnssHardwareModelName"); }
-    public int getGnssYearOfHardware() { return (huskProps.get("GnssYearOfHardware") instanceof Integer ? (Integer) huskProps.get("GnssYearOfHardware") : 0); }
+    public java.lang.String getExtraLocationControllerPackage() { return (java.lang.String) appleDroidProps.get("ExtraLocationControllerPackage"); }
+    public java.util.List getGnssAntennaInfos() { return (appleDroidProps.get("GnssAntennaInfos") != null ? (java.util.List) appleDroidProps.get("GnssAntennaInfos") : new java.util.ArrayList()); }
+    public int getGnssBatchSize() { return (appleDroidProps.get("GnssBatchSize") instanceof Integer ? (Integer) appleDroidProps.get("GnssBatchSize") : 0); }
+    public android.location.GnssCapabilities getGnssCapabilities() { return (android.location.GnssCapabilities) appleDroidProps.get("GnssCapabilities"); }
+    public java.lang.String getGnssHardwareModelName() { return (java.lang.String) appleDroidProps.get("GnssHardwareModelName"); }
+    public int getGnssYearOfHardware() { return (appleDroidProps.get("GnssYearOfHardware") instanceof Integer ? (Integer) appleDroidProps.get("GnssYearOfHardware") : 0); }
     public android.location.GpsStatus getGpsStatus(android.location.GpsStatus p0) { return null; }
-    public android.os.PackageTagsList getIgnoreSettingsAllowlist() { return (android.os.PackageTagsList) huskProps.get("IgnoreSettingsAllowlist"); }
-    public java.lang.String[] getIgnoreSettingsWhitelist() { return (java.lang.String[]) huskProps.get("IgnoreSettingsWhitelist"); }
+    public android.os.PackageTagsList getIgnoreSettingsAllowlist() { return (android.os.PackageTagsList) appleDroidProps.get("IgnoreSettingsAllowlist"); }
+    public java.lang.String[] getIgnoreSettingsWhitelist() { return (java.lang.String[]) appleDroidProps.get("IgnoreSettingsWhitelist"); }
     public android.location.Location getLastKnownLocation(java.lang.String p0) { return null; }
     public android.location.Location getLastKnownLocation(java.lang.String p0, android.location.LastLocationRequest p1) { return null; }
-    public android.location.Location getLastLocation() { return (android.location.Location) huskProps.get("LastLocation"); }
+    public android.location.Location getLastLocation() { return (android.location.Location) appleDroidProps.get("LastLocation"); }
     public android.location.LocationProvider getProvider(java.lang.String p0) { return null; }
     public java.util.List getProviderPackages(java.lang.String p0) { return new java.util.ArrayList(); }
     public android.location.provider.ProviderProperties getProviderProperties(java.lang.String p0) { return null; }
@@ -85,9 +85,9 @@ public class LocationManager {
     public boolean hasProvider(java.lang.String p0) { return p0 != null && getAllProviders().contains(p0); }
     public void injectGnssMeasurementCorrections(android.location.GnssMeasurementCorrections p0) {}
     public boolean injectLocation(android.location.Location p0) { return false; }
-    public boolean isAdasGnssLocationEnabled() { return (huskProps.get("AdasGnssLocationEnabled") instanceof Boolean ? (Boolean) huskProps.get("AdasGnssLocationEnabled") : false); }
-    public boolean isAutomotiveGnssSuspended() { return (huskProps.get("AutomotiveGnssSuspended") instanceof Boolean ? (Boolean) huskProps.get("AutomotiveGnssSuspended") : false); }
-    public boolean isExtraLocationControllerPackageEnabled() { return (huskProps.get("ExtraLocationControllerPackageEnabled") instanceof Boolean ? (Boolean) huskProps.get("ExtraLocationControllerPackageEnabled") : false); }
+    public boolean isAdasGnssLocationEnabled() { return (appleDroidProps.get("AdasGnssLocationEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("AdasGnssLocationEnabled") : false); }
+    public boolean isAutomotiveGnssSuspended() { return (appleDroidProps.get("AutomotiveGnssSuspended") instanceof Boolean ? (Boolean) appleDroidProps.get("AutomotiveGnssSuspended") : false); }
+    public boolean isExtraLocationControllerPackageEnabled() { return (appleDroidProps.get("ExtraLocationControllerPackageEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("ExtraLocationControllerPackageEnabled") : false); }
     public boolean isLocationEnabled() { return true; }
     public boolean isLocationEnabledForUser(android.os.UserHandle p0) { return true; }
     public boolean isProviderEnabled(java.lang.String p0) { return p0 != null && getAllProviders().contains(p0); }
@@ -137,12 +137,12 @@ public class LocationManager {
     public void requestSingleUpdate(java.lang.String p0, android.app.PendingIntent p1) {}
     public void requestSingleUpdate(java.lang.String p0, android.location.LocationListener p1, android.os.Looper p2) {}
     public boolean sendExtraCommand(java.lang.String p0, java.lang.String p1, android.os.Bundle p2) { return false; }
-    public void setAdasGnssLocationEnabled(boolean p0) { huskProps.put("AdasGnssLocationEnabled", Boolean.valueOf(p0)); }
-    public void setAutomotiveGnssSuspended(boolean p0) { huskProps.put("AutomotiveGnssSuspended", Boolean.valueOf(p0)); }
-    public void setExtraLocationControllerPackage(java.lang.String p0) { huskProps.put("ExtraLocationControllerPackage", p0); }
-    public void setExtraLocationControllerPackageEnabled(boolean p0) { huskProps.put("ExtraLocationControllerPackageEnabled", Boolean.valueOf(p0)); }
-    public void setLocationControllerExtraPackage(java.lang.String p0) { huskProps.put("LocationControllerExtraPackage", p0); }
-    public void setLocationControllerExtraPackageEnabled(boolean p0) { huskProps.put("LocationControllerExtraPackageEnabled", Boolean.valueOf(p0)); }
+    public void setAdasGnssLocationEnabled(boolean p0) { appleDroidProps.put("AdasGnssLocationEnabled", Boolean.valueOf(p0)); }
+    public void setAutomotiveGnssSuspended(boolean p0) { appleDroidProps.put("AutomotiveGnssSuspended", Boolean.valueOf(p0)); }
+    public void setExtraLocationControllerPackage(java.lang.String p0) { appleDroidProps.put("ExtraLocationControllerPackage", p0); }
+    public void setExtraLocationControllerPackageEnabled(boolean p0) { appleDroidProps.put("ExtraLocationControllerPackageEnabled", Boolean.valueOf(p0)); }
+    public void setLocationControllerExtraPackage(java.lang.String p0) { appleDroidProps.put("LocationControllerExtraPackage", p0); }
+    public void setLocationControllerExtraPackageEnabled(boolean p0) { appleDroidProps.put("LocationControllerExtraPackageEnabled", Boolean.valueOf(p0)); }
     public void setLocationEnabledForUser(boolean p0, android.os.UserHandle p1) {}
     public boolean setProviderEnabledForUser(java.lang.String p0, boolean p1, android.os.UserHandle p2) { return false; }
     public void setTestProviderEnabled(java.lang.String p0, boolean p1) {}

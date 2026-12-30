@@ -3,7 +3,7 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class Spatializer {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int HEAD_TRACKING_MODE_DISABLED = -1;
     public static final int HEAD_TRACKING_MODE_OTHER = 0;
     public static final int HEAD_TRACKING_MODE_RELATIVE_DEVICE = 2;
@@ -22,29 +22,29 @@ public class Spatializer {
     public boolean canBeSpatialized(android.media.AudioAttributes p0, android.media.AudioFormat p1) { return false; }
     public void clearOnHeadToSoundstagePoseUpdatedListener() {}
     public void clearOnSpatializerOutputChangedListener() {}
-    public java.util.List getCompatibleAudioDevices() { return (huskProps.get("CompatibleAudioDevices") != null ? (java.util.List) huskProps.get("CompatibleAudioDevices") : new java.util.ArrayList()); }
-    public int getDesiredHeadTrackingMode() { return (huskProps.get("DesiredHeadTrackingMode") instanceof Integer ? (Integer) huskProps.get("DesiredHeadTrackingMode") : 0); }
+    public java.util.List getCompatibleAudioDevices() { return (appleDroidProps.get("CompatibleAudioDevices") != null ? (java.util.List) appleDroidProps.get("CompatibleAudioDevices") : new java.util.ArrayList()); }
+    public int getDesiredHeadTrackingMode() { return (appleDroidProps.get("DesiredHeadTrackingMode") instanceof Integer ? (Integer) appleDroidProps.get("DesiredHeadTrackingMode") : 0); }
     public void getEffectParameter(int p0, byte[] p1) {}
-    public int getHeadTrackingMode() { return (huskProps.get("HeadTrackingMode") instanceof Integer ? (Integer) huskProps.get("HeadTrackingMode") : 0); }
-    public int getImmersiveAudioLevel() { return (huskProps.get("ImmersiveAudioLevel") instanceof Integer ? (Integer) huskProps.get("ImmersiveAudioLevel") : 0); }
-    public int getOutput() { return (huskProps.get("Output") instanceof Integer ? (Integer) huskProps.get("Output") : 0); }
-    public java.util.List getSpatializedChannelMasks() { return (huskProps.get("SpatializedChannelMasks") != null ? (java.util.List) huskProps.get("SpatializedChannelMasks") : new java.util.ArrayList()); }
-    public java.util.List getSupportedHeadTrackingModes() { return (huskProps.get("SupportedHeadTrackingModes") != null ? (java.util.List) huskProps.get("SupportedHeadTrackingModes") : new java.util.ArrayList()); }
+    public int getHeadTrackingMode() { return (appleDroidProps.get("HeadTrackingMode") instanceof Integer ? (Integer) appleDroidProps.get("HeadTrackingMode") : 0); }
+    public int getImmersiveAudioLevel() { return (appleDroidProps.get("ImmersiveAudioLevel") instanceof Integer ? (Integer) appleDroidProps.get("ImmersiveAudioLevel") : 0); }
+    public int getOutput() { return (appleDroidProps.get("Output") instanceof Integer ? (Integer) appleDroidProps.get("Output") : 0); }
+    public java.util.List getSpatializedChannelMasks() { return (appleDroidProps.get("SpatializedChannelMasks") != null ? (java.util.List) appleDroidProps.get("SpatializedChannelMasks") : new java.util.ArrayList()); }
+    public java.util.List getSupportedHeadTrackingModes() { return (appleDroidProps.get("SupportedHeadTrackingModes") != null ? (java.util.List) appleDroidProps.get("SupportedHeadTrackingModes") : new java.util.ArrayList()); }
     public boolean hasHeadTracker(android.media.AudioDeviceAttributes p0) { return false; }
-    public boolean isAvailable() { return (huskProps.get("Available") instanceof Boolean ? (Boolean) huskProps.get("Available") : false); }
+    public boolean isAvailable() { return (appleDroidProps.get("Available") instanceof Boolean ? (Boolean) appleDroidProps.get("Available") : false); }
     public boolean isAvailableForDevice(android.media.AudioDeviceAttributes p0) { return false; }
-    public boolean isEnabled() { return (huskProps.get("Enabled") instanceof Boolean ? (Boolean) huskProps.get("Enabled") : false); }
-    public boolean isHeadTrackerAvailable() { return (huskProps.get("HeadTrackerAvailable") instanceof Boolean ? (Boolean) huskProps.get("HeadTrackerAvailable") : false); }
+    public boolean isEnabled() { return (appleDroidProps.get("Enabled") instanceof Boolean ? (Boolean) appleDroidProps.get("Enabled") : false); }
+    public boolean isHeadTrackerAvailable() { return (appleDroidProps.get("HeadTrackerAvailable") instanceof Boolean ? (Boolean) appleDroidProps.get("HeadTrackerAvailable") : false); }
     public boolean isHeadTrackerEnabled(android.media.AudioDeviceAttributes p0) { return false; }
     public void recenterHeadTracker() {}
     public void removeCompatibleAudioDevice(android.media.AudioDeviceAttributes p0) {}
     public void removeOnHeadTrackerAvailableListener(android.media.Spatializer.OnHeadTrackerAvailableListener p0) {}
     public void removeOnHeadTrackingModeChangedListener(android.media.Spatializer.OnHeadTrackingModeChangedListener p0) {}
     public void removeOnSpatializerStateChangedListener(android.media.Spatializer.OnSpatializerStateChangedListener p0) {}
-    public void setDesiredHeadTrackingMode(int p0) { huskProps.put("DesiredHeadTrackingMode", Integer.valueOf(p0)); }
+    public void setDesiredHeadTrackingMode(int p0) { appleDroidProps.put("DesiredHeadTrackingMode", Integer.valueOf(p0)); }
     public void setEffectParameter(int p0, byte[] p1) {}
-    public void setEnabled(boolean p0) { huskProps.put("Enabled", Boolean.valueOf(p0)); }
-    public void setGlobalTransform(float[] p0) { huskProps.put("GlobalTransform", p0); }
+    public void setEnabled(boolean p0) { appleDroidProps.put("Enabled", Boolean.valueOf(p0)); }
+    public void setGlobalTransform(float[] p0) { appleDroidProps.put("GlobalTransform", p0); }
     public void setHeadTrackerEnabled(boolean p0, android.media.AudioDeviceAttributes p1) {}
     public void setOnHeadToSoundstagePoseUpdatedListener(java.util.concurrent.Executor p0, android.media.Spatializer.OnHeadToSoundstagePoseUpdatedListener p1) {}
     public void setOnSpatializerOutputChangedListener(java.util.concurrent.Executor p0, android.media.Spatializer.OnSpatializerOutputChangedListener p1) {}

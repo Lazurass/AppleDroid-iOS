@@ -3,10 +3,10 @@ package android.adservices.topics;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Topic {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public Topic(long p0, long p1, int p2) {}
-    public long getModelVersion() { return (huskProps.get("ModelVersion") instanceof Long ? (Long) huskProps.get("ModelVersion") : 0L); }
-    public long getTaxonomyVersion() { return (huskProps.get("TaxonomyVersion") instanceof Long ? (Long) huskProps.get("TaxonomyVersion") : 0L); }
-    public int getTopicId() { return (huskProps.get("TopicId") instanceof Integer ? (Integer) huskProps.get("TopicId") : 0); }
+    public long getModelVersion() { return (appleDroidProps.get("ModelVersion") instanceof Long ? (Long) appleDroidProps.get("ModelVersion") : 0L); }
+    public long getTaxonomyVersion() { return (appleDroidProps.get("TaxonomyVersion") instanceof Long ? (Long) appleDroidProps.get("TaxonomyVersion") : 0L); }
+    public int getTopicId() { return (appleDroidProps.get("TopicId") instanceof Integer ? (Integer) appleDroidProps.get("TopicId") : 0); }
     Topic() { this((long) 0L, (long) 0L, (int) 0); }
 }

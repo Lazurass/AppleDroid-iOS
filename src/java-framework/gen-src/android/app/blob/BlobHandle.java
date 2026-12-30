@@ -3,9 +3,9 @@ package android.app.blob;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class BlobHandle implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String ALGO_SHA_256 = "SHA-256";
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(BlobHandle.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(BlobHandle.class);
     public java.lang.String algorithm;
     public byte[] digest;
     public long expiryTimeMillis;
@@ -18,11 +18,11 @@ public final class BlobHandle implements android.os.Parcelable {
     public void assertIsValid() {}
     public int describeContents() { return 0; }
     public void dump(android.util.IndentingPrintWriter p0, boolean p1) {}
-    public long getExpiryTimeMillis() { return (huskProps.get("ExpiryTimeMillis") instanceof Long ? (Long) huskProps.get("ExpiryTimeMillis") : 0L); }
-    public java.lang.CharSequence getLabel() { return (java.lang.CharSequence) huskProps.get("Label"); }
-    public byte[] getSha256Digest() { return (byte[]) huskProps.get("Sha256Digest"); }
-    public java.lang.String getTag() { return (java.lang.String) huskProps.get("Tag"); }
-    public boolean isExpired() { return (huskProps.get("Expired") instanceof Boolean ? (Boolean) huskProps.get("Expired") : false); }
+    public long getExpiryTimeMillis() { return (appleDroidProps.get("ExpiryTimeMillis") instanceof Long ? (Long) appleDroidProps.get("ExpiryTimeMillis") : 0L); }
+    public java.lang.CharSequence getLabel() { return (java.lang.CharSequence) appleDroidProps.get("Label"); }
+    public byte[] getSha256Digest() { return (byte[]) appleDroidProps.get("Sha256Digest"); }
+    public java.lang.String getTag() { return (java.lang.String) appleDroidProps.get("Tag"); }
+    public boolean isExpired() { return (appleDroidProps.get("Expired") instanceof Boolean ? (Boolean) appleDroidProps.get("Expired") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     public void writeToXml(org.xmlpull.v1.XmlSerializer p0) {}
     protected BlobHandle() {}

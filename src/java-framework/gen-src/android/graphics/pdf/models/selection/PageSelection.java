@@ -3,14 +3,14 @@ package android.graphics.pdf.models.selection;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PageSelection implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(PageSelection.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(PageSelection.class);
     public PageSelection(int p0, android.graphics.pdf.models.selection.SelectionBoundary p1, android.graphics.pdf.models.selection.SelectionBoundary p2, java.util.List p3) {}
     public int describeContents() { return 0; }
-    public int getPage() { return (huskProps.get("Page") instanceof Integer ? (Integer) huskProps.get("Page") : 0); }
-    public java.util.List getSelectedTextContents() { return (huskProps.get("SelectedTextContents") != null ? (java.util.List) huskProps.get("SelectedTextContents") : new java.util.ArrayList()); }
-    public android.graphics.pdf.models.selection.SelectionBoundary getStart() { return (android.graphics.pdf.models.selection.SelectionBoundary) huskProps.get("Start"); }
-    public android.graphics.pdf.models.selection.SelectionBoundary getStop() { return (android.graphics.pdf.models.selection.SelectionBoundary) huskProps.get("Stop"); }
+    public int getPage() { return (appleDroidProps.get("Page") instanceof Integer ? (Integer) appleDroidProps.get("Page") : 0); }
+    public java.util.List getSelectedTextContents() { return (appleDroidProps.get("SelectedTextContents") != null ? (java.util.List) appleDroidProps.get("SelectedTextContents") : new java.util.ArrayList()); }
+    public android.graphics.pdf.models.selection.SelectionBoundary getStart() { return (android.graphics.pdf.models.selection.SelectionBoundary) appleDroidProps.get("Start"); }
+    public android.graphics.pdf.models.selection.SelectionBoundary getStop() { return (android.graphics.pdf.models.selection.SelectionBoundary) appleDroidProps.get("Stop"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     PageSelection() { this((int) 0, (android.graphics.pdf.models.selection.SelectionBoundary) null, (android.graphics.pdf.models.selection.SelectionBoundary) null, (java.util.List) null); }
 }

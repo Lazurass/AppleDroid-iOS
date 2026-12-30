@@ -3,32 +3,32 @@ package android.adservices.adselection;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AdSelectionConfig implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AdSelectionConfig.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AdSelectionConfig.class);
     public static android.adservices.adselection.AdSelectionConfig EMPTY;
     public android.adservices.adselection.AdSelectionConfig.Builder cloneToBuilder() { return null; }
     public int describeContents() { return 0; }
-    public android.adservices.common.AdSelectionSignals getAdSelectionSignals() { return (android.adservices.common.AdSelectionSignals) huskProps.get("AdSelectionSignals"); }
-    public java.util.List getCustomAudienceBuyers() { return (huskProps.get("CustomAudienceBuyers") != null ? (java.util.List) huskProps.get("CustomAudienceBuyers") : new java.util.ArrayList()); }
-    public android.net.Uri getDecisionLogicUri() { return (android.net.Uri) huskProps.get("DecisionLogicUri"); }
-    public java.util.Map getPerBuyerSignals() { return (huskProps.get("PerBuyerSignals") != null ? (java.util.Map) huskProps.get("PerBuyerSignals") : new java.util.HashMap()); }
-    public java.util.Map getPerBuyerSignedContextualAds() { return (huskProps.get("PerBuyerSignedContextualAds") != null ? (java.util.Map) huskProps.get("PerBuyerSignedContextualAds") : new java.util.HashMap()); }
-    public android.adservices.common.AdTechIdentifier getSeller() { return (android.adservices.common.AdTechIdentifier) huskProps.get("Seller"); }
-    public android.adservices.common.AdSelectionSignals getSellerSignals() { return (android.adservices.common.AdSelectionSignals) huskProps.get("SellerSignals"); }
-    public android.net.Uri getTrustedScoringSignalsUri() { return (android.net.Uri) huskProps.get("TrustedScoringSignalsUri"); }
+    public android.adservices.common.AdSelectionSignals getAdSelectionSignals() { return (android.adservices.common.AdSelectionSignals) appleDroidProps.get("AdSelectionSignals"); }
+    public java.util.List getCustomAudienceBuyers() { return (appleDroidProps.get("CustomAudienceBuyers") != null ? (java.util.List) appleDroidProps.get("CustomAudienceBuyers") : new java.util.ArrayList()); }
+    public android.net.Uri getDecisionLogicUri() { return (android.net.Uri) appleDroidProps.get("DecisionLogicUri"); }
+    public java.util.Map getPerBuyerSignals() { return (appleDroidProps.get("PerBuyerSignals") != null ? (java.util.Map) appleDroidProps.get("PerBuyerSignals") : new java.util.HashMap()); }
+    public java.util.Map getPerBuyerSignedContextualAds() { return (appleDroidProps.get("PerBuyerSignedContextualAds") != null ? (java.util.Map) appleDroidProps.get("PerBuyerSignedContextualAds") : new java.util.HashMap()); }
+    public android.adservices.common.AdTechIdentifier getSeller() { return (android.adservices.common.AdTechIdentifier) appleDroidProps.get("Seller"); }
+    public android.adservices.common.AdSelectionSignals getSellerSignals() { return (android.adservices.common.AdSelectionSignals) appleDroidProps.get("SellerSignals"); }
+    public android.net.Uri getTrustedScoringSignalsUri() { return (android.net.Uri) appleDroidProps.get("TrustedScoringSignalsUri"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected AdSelectionConfig() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.adservices.adselection.AdSelectionConfig build() { android.adservices.adselection.AdSelectionConfig x = new android.adservices.adselection.AdSelectionConfig(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.adselection.AdSelectionConfig.Builder setAdSelectionSignals(android.adservices.common.AdSelectionSignals p0) { huskProps.put("AdSelectionSignals", p0); return this; }
-        public android.adservices.adselection.AdSelectionConfig.Builder setCustomAudienceBuyers(java.util.List p0) { huskProps.put("CustomAudienceBuyers", p0); return this; }
-        public android.adservices.adselection.AdSelectionConfig.Builder setDecisionLogicUri(android.net.Uri p0) { huskProps.put("DecisionLogicUri", p0); return this; }
-        public android.adservices.adselection.AdSelectionConfig.Builder setPerBuyerSignals(java.util.Map p0) { huskProps.put("PerBuyerSignals", p0); return this; }
-        public android.adservices.adselection.AdSelectionConfig.Builder setPerBuyerSignedContextualAds(java.util.Map p0) { huskProps.put("PerBuyerSignedContextualAds", p0); return this; }
-        public android.adservices.adselection.AdSelectionConfig.Builder setSeller(android.adservices.common.AdTechIdentifier p0) { huskProps.put("Seller", p0); return this; }
-        public android.adservices.adselection.AdSelectionConfig.Builder setSellerSignals(android.adservices.common.AdSelectionSignals p0) { huskProps.put("SellerSignals", p0); return this; }
-        public android.adservices.adselection.AdSelectionConfig.Builder setTrustedScoringSignalsUri(android.net.Uri p0) { huskProps.put("TrustedScoringSignalsUri", p0); return this; }
+        public android.adservices.adselection.AdSelectionConfig build() { android.adservices.adselection.AdSelectionConfig x = new android.adservices.adselection.AdSelectionConfig(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.adselection.AdSelectionConfig.Builder setAdSelectionSignals(android.adservices.common.AdSelectionSignals p0) { appleDroidProps.put("AdSelectionSignals", p0); return this; }
+        public android.adservices.adselection.AdSelectionConfig.Builder setCustomAudienceBuyers(java.util.List p0) { appleDroidProps.put("CustomAudienceBuyers", p0); return this; }
+        public android.adservices.adselection.AdSelectionConfig.Builder setDecisionLogicUri(android.net.Uri p0) { appleDroidProps.put("DecisionLogicUri", p0); return this; }
+        public android.adservices.adselection.AdSelectionConfig.Builder setPerBuyerSignals(java.util.Map p0) { appleDroidProps.put("PerBuyerSignals", p0); return this; }
+        public android.adservices.adselection.AdSelectionConfig.Builder setPerBuyerSignedContextualAds(java.util.Map p0) { appleDroidProps.put("PerBuyerSignedContextualAds", p0); return this; }
+        public android.adservices.adselection.AdSelectionConfig.Builder setSeller(android.adservices.common.AdTechIdentifier p0) { appleDroidProps.put("Seller", p0); return this; }
+        public android.adservices.adselection.AdSelectionConfig.Builder setSellerSignals(android.adservices.common.AdSelectionSignals p0) { appleDroidProps.put("SellerSignals", p0); return this; }
+        public android.adservices.adselection.AdSelectionConfig.Builder setTrustedScoringSignalsUri(android.net.Uri p0) { appleDroidProps.put("TrustedScoringSignalsUri", p0); return this; }
     }
 }

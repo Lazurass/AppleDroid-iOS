@@ -3,11 +3,11 @@ package android.hardware;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class HardwareBuffer implements android.os.Parcelable, java.lang.AutoCloseable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int BGRA_1010102 = 67;
     public static final int BGRX_1010102 = 68;
     public static final int BLOB = 33;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(HardwareBuffer.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(HardwareBuffer.class);
     public static final int DS_24UI8 = 50;
     public static final int DS_FP32UI8 = 52;
     public static final int D_16 = 48;
@@ -53,13 +53,13 @@ public final class HardwareBuffer implements android.os.Parcelable, java.lang.Au
     public void close() {}
     public int describeContents() { return 0; }
     protected void finalize() {}
-    public int getFormat() { return (huskProps.get("Format") instanceof Integer ? (Integer) huskProps.get("Format") : 0); }
-    public int getHeight() { return (huskProps.get("Height") instanceof Integer ? (Integer) huskProps.get("Height") : 0); }
-    public long getId() { return (huskProps.get("Id") instanceof Long ? (Long) huskProps.get("Id") : 0L); }
-    public int getLayers() { return (huskProps.get("Layers") instanceof Integer ? (Integer) huskProps.get("Layers") : 0); }
-    public long getUsage() { return (huskProps.get("Usage") instanceof Long ? (Long) huskProps.get("Usage") : 0L); }
-    public int getWidth() { return (huskProps.get("Width") instanceof Integer ? (Integer) huskProps.get("Width") : 0); }
-    public boolean isClosed() { return (huskProps.get("Closed") instanceof Boolean ? (Boolean) huskProps.get("Closed") : false); }
+    public int getFormat() { return (appleDroidProps.get("Format") instanceof Integer ? (Integer) appleDroidProps.get("Format") : 0); }
+    public int getHeight() { return (appleDroidProps.get("Height") instanceof Integer ? (Integer) appleDroidProps.get("Height") : 0); }
+    public long getId() { return (appleDroidProps.get("Id") instanceof Long ? (Long) appleDroidProps.get("Id") : 0L); }
+    public int getLayers() { return (appleDroidProps.get("Layers") instanceof Integer ? (Integer) appleDroidProps.get("Layers") : 0); }
+    public long getUsage() { return (appleDroidProps.get("Usage") instanceof Long ? (Long) appleDroidProps.get("Usage") : 0L); }
+    public int getWidth() { return (appleDroidProps.get("Width") instanceof Integer ? (Integer) appleDroidProps.get("Width") : 0); }
+    public boolean isClosed() { return (appleDroidProps.get("Closed") instanceof Boolean ? (Boolean) appleDroidProps.get("Closed") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected HardwareBuffer() {}
 }

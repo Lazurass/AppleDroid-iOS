@@ -3,17 +3,17 @@ package android.app.appsearch;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class GetByDocumentIdRequest extends android.app.appsearch.safeparcel.AbstractSafeParcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(GetByDocumentIdRequest.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(GetByDocumentIdRequest.class);
     public static final java.lang.String PROJECTION_SCHEMA_TYPE_WILDCARD = "*";
-    public java.util.Set getIds() { return (huskProps.get("Ids") != null ? (java.util.Set) huskProps.get("Ids") : new java.util.HashSet()); }
-    public java.lang.String getNamespace() { return (java.lang.String) huskProps.get("Namespace"); }
-    public java.util.Map getProjectionPaths() { return (huskProps.get("ProjectionPaths") != null ? (java.util.Map) huskProps.get("ProjectionPaths") : new java.util.HashMap()); }
-    public java.util.Map getProjections() { return (huskProps.get("Projections") != null ? (java.util.Map) huskProps.get("Projections") : new java.util.HashMap()); }
+    public java.util.Set getIds() { return (appleDroidProps.get("Ids") != null ? (java.util.Set) appleDroidProps.get("Ids") : new java.util.HashSet()); }
+    public java.lang.String getNamespace() { return (java.lang.String) appleDroidProps.get("Namespace"); }
+    public java.util.Map getProjectionPaths() { return (appleDroidProps.get("ProjectionPaths") != null ? (java.util.Map) appleDroidProps.get("ProjectionPaths") : new java.util.HashMap()); }
+    public java.util.Map getProjections() { return (appleDroidProps.get("Projections") != null ? (java.util.Map) appleDroidProps.get("Projections") : new java.util.HashMap()); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected GetByDocumentIdRequest() { super(); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(java.lang.String p0) {}
         public android.app.appsearch.GetByDocumentIdRequest.Builder addIds(java.util.Collection p0) { return this; }
         public android.app.appsearch.GetByDocumentIdRequest.Builder addIds(java.lang.String[] p0) { return this; }

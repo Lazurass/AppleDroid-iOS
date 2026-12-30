@@ -3,7 +3,7 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class MediaDescription implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final long BT_FOLDER_TYPE_ALBUMS = 2L;
     public static final long BT_FOLDER_TYPE_ARTISTS = 3L;
     public static final long BT_FOLDER_TYPE_GENRES = 4L;
@@ -11,30 +11,30 @@ public class MediaDescription implements android.os.Parcelable {
     public static final long BT_FOLDER_TYPE_PLAYLISTS = 5L;
     public static final long BT_FOLDER_TYPE_TITLES = 1L;
     public static final long BT_FOLDER_TYPE_YEARS = 6L;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(MediaDescription.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(MediaDescription.class);
     public static final java.lang.String EXTRA_BT_FOLDER_TYPE = "android.media.extra.BT_FOLDER_TYPE";
     public int describeContents() { return 0; }
-    public java.lang.CharSequence getDescription() { return (java.lang.CharSequence) huskProps.get("Description"); }
-    public android.os.Bundle getExtras() { return (android.os.Bundle) huskProps.get("Extras"); }
-    public android.graphics.Bitmap getIconBitmap() { return (android.graphics.Bitmap) huskProps.get("IconBitmap"); }
-    public android.net.Uri getIconUri() { return (android.net.Uri) huskProps.get("IconUri"); }
-    public java.lang.String getMediaId() { return (java.lang.String) huskProps.get("MediaId"); }
-    public android.net.Uri getMediaUri() { return (android.net.Uri) huskProps.get("MediaUri"); }
-    public java.lang.CharSequence getSubtitle() { return (java.lang.CharSequence) huskProps.get("Subtitle"); }
-    public java.lang.CharSequence getTitle() { return (java.lang.CharSequence) huskProps.get("Title"); }
+    public java.lang.CharSequence getDescription() { return (java.lang.CharSequence) appleDroidProps.get("Description"); }
+    public android.os.Bundle getExtras() { return (android.os.Bundle) appleDroidProps.get("Extras"); }
+    public android.graphics.Bitmap getIconBitmap() { return (android.graphics.Bitmap) appleDroidProps.get("IconBitmap"); }
+    public android.net.Uri getIconUri() { return (android.net.Uri) appleDroidProps.get("IconUri"); }
+    public java.lang.String getMediaId() { return (java.lang.String) appleDroidProps.get("MediaId"); }
+    public android.net.Uri getMediaUri() { return (android.net.Uri) appleDroidProps.get("MediaUri"); }
+    public java.lang.CharSequence getSubtitle() { return (java.lang.CharSequence) appleDroidProps.get("Subtitle"); }
+    public java.lang.CharSequence getTitle() { return (java.lang.CharSequence) appleDroidProps.get("Title"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected MediaDescription() {}
     public static class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.media.MediaDescription build() { android.media.MediaDescription x = new android.media.MediaDescription(); x.huskProps.putAll(huskProps); return x; }
-        public android.media.MediaDescription.Builder setDescription(java.lang.CharSequence p0) { huskProps.put("Description", p0); return this; }
-        public android.media.MediaDescription.Builder setExtras(android.os.Bundle p0) { huskProps.put("Extras", p0); return this; }
-        public android.media.MediaDescription.Builder setIconBitmap(android.graphics.Bitmap p0) { huskProps.put("IconBitmap", p0); return this; }
-        public android.media.MediaDescription.Builder setIconUri(android.net.Uri p0) { huskProps.put("IconUri", p0); return this; }
-        public android.media.MediaDescription.Builder setMediaId(java.lang.String p0) { huskProps.put("MediaId", p0); return this; }
-        public android.media.MediaDescription.Builder setMediaUri(android.net.Uri p0) { huskProps.put("MediaUri", p0); return this; }
-        public android.media.MediaDescription.Builder setSubtitle(java.lang.CharSequence p0) { huskProps.put("Subtitle", p0); return this; }
-        public android.media.MediaDescription.Builder setTitle(java.lang.CharSequence p0) { huskProps.put("Title", p0); return this; }
+        public android.media.MediaDescription build() { android.media.MediaDescription x = new android.media.MediaDescription(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.media.MediaDescription.Builder setDescription(java.lang.CharSequence p0) { appleDroidProps.put("Description", p0); return this; }
+        public android.media.MediaDescription.Builder setExtras(android.os.Bundle p0) { appleDroidProps.put("Extras", p0); return this; }
+        public android.media.MediaDescription.Builder setIconBitmap(android.graphics.Bitmap p0) { appleDroidProps.put("IconBitmap", p0); return this; }
+        public android.media.MediaDescription.Builder setIconUri(android.net.Uri p0) { appleDroidProps.put("IconUri", p0); return this; }
+        public android.media.MediaDescription.Builder setMediaId(java.lang.String p0) { appleDroidProps.put("MediaId", p0); return this; }
+        public android.media.MediaDescription.Builder setMediaUri(android.net.Uri p0) { appleDroidProps.put("MediaUri", p0); return this; }
+        public android.media.MediaDescription.Builder setSubtitle(java.lang.CharSequence p0) { appleDroidProps.put("Subtitle", p0); return this; }
+        public android.media.MediaDescription.Builder setTitle(java.lang.CharSequence p0) { appleDroidProps.put("Title", p0); return this; }
     }
 }

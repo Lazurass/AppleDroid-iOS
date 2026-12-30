@@ -3,7 +3,7 @@ package android.app.admin;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class DevicePolicyManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String ACCOUNT_FEATURE_DEVICE_OR_PROFILE_OWNER_ALLOWED = "android.account.DEVICE_OR_PROFILE_OWNER_ALLOWED";
     public static final java.lang.String ACCOUNT_FEATURE_DEVICE_OR_PROFILE_OWNER_DISALLOWED = "android.account.DEVICE_OR_PROFILE_OWNER_DISALLOWED";
     public static final java.lang.String ACTION_ADD_DEVICE_ADMIN = "android.app.action.ADD_DEVICE_ADMIN";
@@ -416,28 +416,28 @@ public class DevicePolicyManager {
     public void forceSetMaxPolicyStorageLimit(int p0) {}
     public void forceUpdateUserSetupComplete(int p0) {}
     public android.security.AttestedKeyPair generateKeyPair(android.content.ComponentName p0, java.lang.String p1, android.security.keystore.KeyGenParameterSpec p2, int p3) { return null; }
-    public java.lang.String[] getAccountTypesWithManagementDisabled() { return (java.lang.String[]) huskProps.get("AccountTypesWithManagementDisabled"); }
+    public java.lang.String[] getAccountTypesWithManagementDisabled() { return (java.lang.String[]) appleDroidProps.get("AccountTypesWithManagementDisabled"); }
     public java.lang.String[] getAccountTypesWithManagementDisabledAsUser(int p0) { return null; }
     public java.lang.String[] getAccountTypesWithManagementDisabledAsUser(int p0, boolean p1) { return null; }
-    public java.util.List getActiveAdmins() { return (huskProps.get("ActiveAdmins") != null ? (java.util.List) huskProps.get("ActiveAdmins") : new java.util.ArrayList()); }
+    public java.util.List getActiveAdmins() { return (appleDroidProps.get("ActiveAdmins") != null ? (java.util.List) appleDroidProps.get("ActiveAdmins") : new java.util.ArrayList()); }
     public java.util.List getActiveAdminsAsUser(int p0) { return new java.util.ArrayList(); }
     public java.util.Set getAffiliationIds(android.content.ComponentName p0) { return new java.util.HashSet(); }
     public int getAggregatedPasswordComplexityForUser(int p0) { return 0; }
     public int getAggregatedPasswordComplexityForUser(int p0, boolean p1) { return 0; }
-    public java.util.Set getAllCrossProfilePackages() { return (huskProps.get("AllCrossProfilePackages") != null ? (java.util.Set) huskProps.get("AllCrossProfilePackages") : new java.util.HashSet()); }
+    public java.util.Set getAllCrossProfilePackages() { return (appleDroidProps.get("AllCrossProfilePackages") != null ? (java.util.Set) appleDroidProps.get("AllCrossProfilePackages") : new java.util.HashSet()); }
     public java.util.Set getAlwaysOnVpnLockdownWhitelist(android.content.ComponentName p0) { return new java.util.HashSet(); }
-    public java.lang.String getAlwaysOnVpnPackage() { return (java.lang.String) huskProps.get("AlwaysOnVpnPackage"); }
+    public java.lang.String getAlwaysOnVpnPackage() { return (java.lang.String) appleDroidProps.get("AlwaysOnVpnPackage"); }
     public java.lang.String getAlwaysOnVpnPackage(android.content.ComponentName p0) { return null; }
-    public int getAppFunctionsPolicy() { return (huskProps.get("AppFunctionsPolicy") instanceof Integer ? (Integer) huskProps.get("AppFunctionsPolicy") : 0); }
+    public int getAppFunctionsPolicy() { return (appleDroidProps.get("AppFunctionsPolicy") instanceof Integer ? (Integer) appleDroidProps.get("AppFunctionsPolicy") : 0); }
     public java.util.Set getApplicationExemptions(java.lang.String p0) { return new java.util.HashSet(); }
     public android.os.Bundle getApplicationRestrictions(android.content.ComponentName p0, java.lang.String p1) { return null; }
     public android.os.Bundle getApplicationRestrictionsBySystem(java.lang.String p0, java.lang.String p1) { return null; }
     public java.lang.String getApplicationRestrictionsManagingPackage(android.content.ComponentName p0) { return null; }
     public boolean getAutoTimeEnabled(android.content.ComponentName p0) { return false; }
-    public int getAutoTimePolicy() { return (huskProps.get("AutoTimePolicy") instanceof Integer ? (Integer) huskProps.get("AutoTimePolicy") : 0); }
-    public boolean getAutoTimeRequired() { return (huskProps.get("AutoTimeRequired") instanceof Boolean ? (Boolean) huskProps.get("AutoTimeRequired") : false); }
+    public int getAutoTimePolicy() { return (appleDroidProps.get("AutoTimePolicy") instanceof Integer ? (Integer) appleDroidProps.get("AutoTimePolicy") : 0); }
+    public boolean getAutoTimeRequired() { return (appleDroidProps.get("AutoTimeRequired") instanceof Boolean ? (Boolean) appleDroidProps.get("AutoTimeRequired") : false); }
     public boolean getAutoTimeZoneEnabled(android.content.ComponentName p0) { return false; }
-    public int getAutoTimeZonePolicy() { return (huskProps.get("AutoTimeZonePolicy") instanceof Integer ? (Integer) huskProps.get("AutoTimeZonePolicy") : 0); }
+    public int getAutoTimeZonePolicy() { return (appleDroidProps.get("AutoTimeZonePolicy") instanceof Integer ? (Integer) appleDroidProps.get("AutoTimeZonePolicy") : 0); }
     public java.util.List getBindDeviceAdminTargetUsers(android.content.ComponentName p0) { return new java.util.ArrayList(); }
     public boolean getBluetoothContactSharingDisabled(android.content.ComponentName p0) { return false; }
     public boolean getBluetoothContactSharingDisabled(android.os.UserHandle p0) { return false; }
@@ -445,8 +445,8 @@ public class DevicePolicyManager {
     public boolean getCameraDisabled(android.content.ComponentName p0, int p1) { return false; }
     public java.lang.String getCertInstallerPackage(android.content.ComponentName p0) { return null; }
     public int getContentProtectionPolicy(android.content.ComponentName p0) { return 0; }
-    public android.app.admin.PackagePolicy getCredentialManagerPolicy() { return (android.app.admin.PackagePolicy) huskProps.get("CredentialManagerPolicy"); }
-    public java.util.Set getCrossProfileCalendarPackages() { return (huskProps.get("CrossProfileCalendarPackages") != null ? (java.util.Set) huskProps.get("CrossProfileCalendarPackages") : new java.util.HashSet()); }
+    public android.app.admin.PackagePolicy getCredentialManagerPolicy() { return (android.app.admin.PackagePolicy) appleDroidProps.get("CredentialManagerPolicy"); }
+    public java.util.Set getCrossProfileCalendarPackages() { return (appleDroidProps.get("CrossProfileCalendarPackages") != null ? (java.util.Set) appleDroidProps.get("CrossProfileCalendarPackages") : new java.util.HashSet()); }
     public java.util.Set getCrossProfileCalendarPackages(android.content.ComponentName p0) { return new java.util.HashSet(); }
     public boolean getCrossProfileCallerIdDisabled(android.content.ComponentName p0) { return false; }
     public boolean getCrossProfileCallerIdDisabled(android.os.UserHandle p0) { return false; }
@@ -454,65 +454,65 @@ public class DevicePolicyManager {
     public boolean getCrossProfileContactsSearchDisabled(android.os.UserHandle p0) { return false; }
     public java.util.Set getCrossProfilePackages(android.content.ComponentName p0) { return new java.util.HashSet(); }
     public java.util.List getCrossProfileWidgetProviders(android.content.ComponentName p0) { return new java.util.ArrayList(); }
-    public int getCurrentFailedPasswordAttempts() { return (huskProps.get("CurrentFailedPasswordAttempts") instanceof Integer ? (Integer) huskProps.get("CurrentFailedPasswordAttempts") : 0); }
+    public int getCurrentFailedPasswordAttempts() { return (appleDroidProps.get("CurrentFailedPasswordAttempts") instanceof Integer ? (Integer) appleDroidProps.get("CurrentFailedPasswordAttempts") : 0); }
     public int getCurrentFailedPasswordAttempts(int p0) { return 0; }
-    public java.util.Set getDefaultCrossProfilePackages() { return (huskProps.get("DefaultCrossProfilePackages") != null ? (java.util.Set) huskProps.get("DefaultCrossProfilePackages") : new java.util.HashSet()); }
+    public java.util.Set getDefaultCrossProfilePackages() { return (appleDroidProps.get("DefaultCrossProfilePackages") != null ? (java.util.Set) appleDroidProps.get("DefaultCrossProfilePackages") : new java.util.HashSet()); }
     public java.util.List getDelegatePackages(android.content.ComponentName p0, java.lang.String p1) { return new java.util.ArrayList(); }
     public java.util.List getDelegatedScopes(android.content.ComponentName p0, java.lang.String p1) { return new java.util.ArrayList(); }
-    public java.lang.String getDeviceOwner() { return (java.lang.String) huskProps.get("DeviceOwner"); }
-    public android.content.ComponentName getDeviceOwnerComponentOnAnyUser() { return (android.content.ComponentName) huskProps.get("DeviceOwnerComponentOnAnyUser"); }
-    public android.content.ComponentName getDeviceOwnerComponentOnCallingUser() { return (android.content.ComponentName) huskProps.get("DeviceOwnerComponentOnCallingUser"); }
-    public java.lang.CharSequence getDeviceOwnerLockScreenInfo() { return (java.lang.CharSequence) huskProps.get("DeviceOwnerLockScreenInfo"); }
-    public java.lang.String getDeviceOwnerNameOnAnyUser() { return (java.lang.String) huskProps.get("DeviceOwnerNameOnAnyUser"); }
-    public java.lang.CharSequence getDeviceOwnerOrganizationName() { return (java.lang.CharSequence) huskProps.get("DeviceOwnerOrganizationName"); }
+    public java.lang.String getDeviceOwner() { return (java.lang.String) appleDroidProps.get("DeviceOwner"); }
+    public android.content.ComponentName getDeviceOwnerComponentOnAnyUser() { return (android.content.ComponentName) appleDroidProps.get("DeviceOwnerComponentOnAnyUser"); }
+    public android.content.ComponentName getDeviceOwnerComponentOnCallingUser() { return (android.content.ComponentName) appleDroidProps.get("DeviceOwnerComponentOnCallingUser"); }
+    public java.lang.CharSequence getDeviceOwnerLockScreenInfo() { return (java.lang.CharSequence) appleDroidProps.get("DeviceOwnerLockScreenInfo"); }
+    public java.lang.String getDeviceOwnerNameOnAnyUser() { return (java.lang.String) appleDroidProps.get("DeviceOwnerNameOnAnyUser"); }
+    public java.lang.CharSequence getDeviceOwnerOrganizationName() { return (java.lang.CharSequence) appleDroidProps.get("DeviceOwnerOrganizationName"); }
     public int getDeviceOwnerType(android.content.ComponentName p0) { return 0; }
-    public android.os.UserHandle getDeviceOwnerUser() { return (android.os.UserHandle) huskProps.get("DeviceOwnerUser"); }
-    public int getDeviceOwnerUserId() { return (huskProps.get("DeviceOwnerUserId") instanceof Integer ? (Integer) huskProps.get("DeviceOwnerUserId") : 0); }
-    public java.lang.String getDevicePolicyManagementRoleHolderPackage() { return (java.lang.String) huskProps.get("DevicePolicyManagementRoleHolderPackage"); }
-    public java.lang.String getDevicePolicyManagementRoleHolderUpdaterPackage() { return (java.lang.String) huskProps.get("DevicePolicyManagementRoleHolderUpdaterPackage"); }
-    public android.app.admin.DevicePolicyState getDevicePolicyState() { return (android.app.admin.DevicePolicyState) huskProps.get("DevicePolicyState"); }
+    public android.os.UserHandle getDeviceOwnerUser() { return (android.os.UserHandle) appleDroidProps.get("DeviceOwnerUser"); }
+    public int getDeviceOwnerUserId() { return (appleDroidProps.get("DeviceOwnerUserId") instanceof Integer ? (Integer) appleDroidProps.get("DeviceOwnerUserId") : 0); }
+    public java.lang.String getDevicePolicyManagementRoleHolderPackage() { return (java.lang.String) appleDroidProps.get("DevicePolicyManagementRoleHolderPackage"); }
+    public java.lang.String getDevicePolicyManagementRoleHolderUpdaterPackage() { return (java.lang.String) appleDroidProps.get("DevicePolicyManagementRoleHolderUpdaterPackage"); }
+    public android.app.admin.DevicePolicyState getDevicePolicyState() { return (android.app.admin.DevicePolicyState) appleDroidProps.get("DevicePolicyState"); }
     public java.util.Set getDisallowedSystemApps(android.content.ComponentName p0, int p1, java.lang.String p2) { return new java.util.HashSet(); }
-    public boolean getDoNotAskCredentialsOnBoot() { return (huskProps.get("DoNotAskCredentialsOnBoot") instanceof Boolean ? (Boolean) huskProps.get("DoNotAskCredentialsOnBoot") : false); }
+    public boolean getDoNotAskCredentialsOnBoot() { return (appleDroidProps.get("DoNotAskCredentialsOnBoot") instanceof Boolean ? (Boolean) appleDroidProps.get("DoNotAskCredentialsOnBoot") : false); }
     public java.lang.CharSequence getEndUserSessionMessage(android.content.ComponentName p0) { return null; }
     public android.app.admin.EnforcingAdmin getEnforcingAdmin(int p0, java.lang.String p1) { return null; }
     public android.os.Bundle getEnforcingAdminAndUserDetails(int p0, java.lang.String p1) { return null; }
     public android.app.admin.PolicyEnforcementInfo getEnforcingAdminsForPolicy(java.lang.String p0, int p1) { return null; }
-    public java.lang.String getEnrollmentSpecificId() { return (java.lang.String) huskProps.get("EnrollmentSpecificId"); }
+    public java.lang.String getEnrollmentSpecificId() { return (java.lang.String) appleDroidProps.get("EnrollmentSpecificId"); }
     public android.app.admin.FactoryResetProtectionPolicy getFactoryResetProtectionPolicy(android.content.ComponentName p0) { return null; }
-    public java.lang.String getFinancedDeviceKioskRoleHolder() { return (java.lang.String) huskProps.get("FinancedDeviceKioskRoleHolder"); }
+    public java.lang.String getFinancedDeviceKioskRoleHolder() { return (java.lang.String) appleDroidProps.get("FinancedDeviceKioskRoleHolder"); }
     public boolean getForceEphemeralUsers(android.content.ComponentName p0) { return false; }
     public java.lang.String getGlobalPrivateDnsHost(android.content.ComponentName p0) { return null; }
     public int getGlobalPrivateDnsMode(android.content.ComponentName p0) { return 0; }
-    public android.content.ComponentName getGlobalProxyAdmin() { return (android.content.ComponentName) huskProps.get("GlobalProxyAdmin"); }
-    public int getHeadlessDeviceOwnerMode() { return (huskProps.get("HeadlessDeviceOwnerMode") instanceof Integer ? (Integer) huskProps.get("HeadlessDeviceOwnerMode") : 0); }
+    public android.content.ComponentName getGlobalProxyAdmin() { return (android.content.ComponentName) appleDroidProps.get("GlobalProxyAdmin"); }
+    public int getHeadlessDeviceOwnerMode() { return (appleDroidProps.get("HeadlessDeviceOwnerMode") instanceof Integer ? (Integer) appleDroidProps.get("HeadlessDeviceOwnerMode") : 0); }
     public java.util.List getInstalledCaCerts(android.content.ComponentName p0) { return new java.util.ArrayList(); }
     public java.util.List getKeepUninstalledPackages(android.content.ComponentName p0) { return new java.util.ArrayList(); }
     public java.util.Map getKeyPairGrants(java.lang.String p0) { return new java.util.HashMap(); }
     public int getKeyguardDisabledFeatures(android.content.ComponentName p0) { return 0; }
     public int getKeyguardDisabledFeatures(android.content.ComponentName p0, int p1) { return 0; }
-    public long getLastBugReportRequestTime() { return (huskProps.get("LastBugReportRequestTime") instanceof Long ? (Long) huskProps.get("LastBugReportRequestTime") : 0L); }
-    public long getLastNetworkLogRetrievalTime() { return (huskProps.get("LastNetworkLogRetrievalTime") instanceof Long ? (Long) huskProps.get("LastNetworkLogRetrievalTime") : 0L); }
-    public long getLastSecurityLogRetrievalTime() { return (huskProps.get("LastSecurityLogRetrievalTime") instanceof Long ? (Long) huskProps.get("LastSecurityLogRetrievalTime") : 0L); }
+    public long getLastBugReportRequestTime() { return (appleDroidProps.get("LastBugReportRequestTime") instanceof Long ? (Long) appleDroidProps.get("LastBugReportRequestTime") : 0L); }
+    public long getLastNetworkLogRetrievalTime() { return (appleDroidProps.get("LastNetworkLogRetrievalTime") instanceof Long ? (Long) appleDroidProps.get("LastNetworkLogRetrievalTime") : 0L); }
+    public long getLastSecurityLogRetrievalTime() { return (appleDroidProps.get("LastSecurityLogRetrievalTime") instanceof Long ? (Long) appleDroidProps.get("LastSecurityLogRetrievalTime") : 0L); }
     public int getLockTaskFeatures(android.content.ComponentName p0) { return 0; }
     public java.lang.String[] getLockTaskPackages(android.content.ComponentName p0) { return null; }
-    public android.os.UserHandle getLogoutUser() { return (android.os.UserHandle) huskProps.get("LogoutUser"); }
+    public android.os.UserHandle getLogoutUser() { return (android.os.UserHandle) appleDroidProps.get("LogoutUser"); }
     public java.lang.CharSequence getLongSupportMessage(android.content.ComponentName p0) { return null; }
     public java.lang.CharSequence getLongSupportMessageForUser(android.content.ComponentName p0, int p1) { return null; }
-    public android.app.admin.PackagePolicy getManagedProfileCallerIdAccessPolicy() { return (android.app.admin.PackagePolicy) huskProps.get("ManagedProfileCallerIdAccessPolicy"); }
-    public android.app.admin.PackagePolicy getManagedProfileContactsAccessPolicy() { return (android.app.admin.PackagePolicy) huskProps.get("ManagedProfileContactsAccessPolicy"); }
+    public android.app.admin.PackagePolicy getManagedProfileCallerIdAccessPolicy() { return (android.app.admin.PackagePolicy) appleDroidProps.get("ManagedProfileCallerIdAccessPolicy"); }
+    public android.app.admin.PackagePolicy getManagedProfileContactsAccessPolicy() { return (android.app.admin.PackagePolicy) appleDroidProps.get("ManagedProfileContactsAccessPolicy"); }
     public long getManagedProfileMaximumTimeOff(android.content.ComponentName p0) { return 0L; }
-    public android.app.admin.ManagedSubscriptionsPolicy getManagedSubscriptionsPolicy() { return (android.app.admin.ManagedSubscriptionsPolicy) huskProps.get("ManagedSubscriptionsPolicy"); }
-    public int getMaxPolicyStorageLimit() { return (huskProps.get("MaxPolicyStorageLimit") instanceof Integer ? (Integer) huskProps.get("MaxPolicyStorageLimit") : 0); }
+    public android.app.admin.ManagedSubscriptionsPolicy getManagedSubscriptionsPolicy() { return (android.app.admin.ManagedSubscriptionsPolicy) appleDroidProps.get("ManagedSubscriptionsPolicy"); }
+    public int getMaxPolicyStorageLimit() { return (appleDroidProps.get("MaxPolicyStorageLimit") instanceof Integer ? (Integer) appleDroidProps.get("MaxPolicyStorageLimit") : 0); }
     public int getMaximumFailedPasswordsForWipe(android.content.ComponentName p0) { return 0; }
     public int getMaximumFailedPasswordsForWipe(android.content.ComponentName p0, int p1) { return 0; }
     public long getMaximumTimeToLock(android.content.ComponentName p0) { return 0L; }
     public long getMaximumTimeToLock(android.content.ComponentName p0, int p1) { return 0L; }
     public java.util.List getMeteredDataDisabledPackages(android.content.ComponentName p0) { return new java.util.ArrayList(); }
-    public int getMinimumRequiredWifiSecurityLevel() { return (huskProps.get("MinimumRequiredWifiSecurityLevel") instanceof Integer ? (Integer) huskProps.get("MinimumRequiredWifiSecurityLevel") : 0); }
-    public int getMtePolicy() { return (huskProps.get("MtePolicy") instanceof Integer ? (Integer) huskProps.get("MtePolicy") : 0); }
-    public int getNearbyAppStreamingPolicy() { return (huskProps.get("NearbyAppStreamingPolicy") instanceof Integer ? (Integer) huskProps.get("NearbyAppStreamingPolicy") : 0); }
+    public int getMinimumRequiredWifiSecurityLevel() { return (appleDroidProps.get("MinimumRequiredWifiSecurityLevel") instanceof Integer ? (Integer) appleDroidProps.get("MinimumRequiredWifiSecurityLevel") : 0); }
+    public int getMtePolicy() { return (appleDroidProps.get("MtePolicy") instanceof Integer ? (Integer) appleDroidProps.get("MtePolicy") : 0); }
+    public int getNearbyAppStreamingPolicy() { return (appleDroidProps.get("NearbyAppStreamingPolicy") instanceof Integer ? (Integer) appleDroidProps.get("NearbyAppStreamingPolicy") : 0); }
     public int getNearbyAppStreamingPolicy(int p0) { return 0; }
-    public int getNearbyNotificationStreamingPolicy() { return (huskProps.get("NearbyNotificationStreamingPolicy") instanceof Integer ? (Integer) huskProps.get("NearbyNotificationStreamingPolicy") : 0); }
+    public int getNearbyNotificationStreamingPolicy() { return (appleDroidProps.get("NearbyNotificationStreamingPolicy") instanceof Integer ? (Integer) appleDroidProps.get("NearbyNotificationStreamingPolicy") : 0); }
     public int getNearbyNotificationStreamingPolicy(int p0) { return 0; }
     public int getOrganizationColor(android.content.ComponentName p0) { return 0; }
     public int getOrganizationColorForUser(int p0) { return 0; }
@@ -522,7 +522,7 @@ public class DevicePolicyManager {
     public java.util.List getOwnerInstalledCaCerts(android.os.UserHandle p0) { return new java.util.ArrayList(); }
     public android.app.admin.DevicePolicyManager getParentProfileInstance(android.content.ComponentName p0) { return this; }
     public android.app.admin.DevicePolicyManager getParentProfileInstance(android.content.pm.UserInfo p0) { return this; }
-    public int getPasswordComplexity() { return (huskProps.get("PasswordComplexity") instanceof Integer ? (Integer) huskProps.get("PasswordComplexity") : 0); }
+    public int getPasswordComplexity() { return (appleDroidProps.get("PasswordComplexity") instanceof Integer ? (Integer) appleDroidProps.get("PasswordComplexity") : 0); }
     public long getPasswordExpiration(android.content.ComponentName p0) { return 0L; }
     public long getPasswordExpirationTimeout(android.content.ComponentName p0) { return 0L; }
     public int getPasswordHistoryLength(android.content.ComponentName p0) { return 0; }
@@ -552,27 +552,27 @@ public class DevicePolicyManager {
     public java.util.List getPermittedAccessibilityServices(int p0) { return new java.util.ArrayList(); }
     public java.util.List getPermittedAccessibilityServices(android.content.ComponentName p0) { return new java.util.ArrayList(); }
     public java.util.List getPermittedCrossProfileNotificationListeners(android.content.ComponentName p0) { return new java.util.ArrayList(); }
-    public java.util.List getPermittedInputMethods() { return (huskProps.get("PermittedInputMethods") != null ? (java.util.List) huskProps.get("PermittedInputMethods") : new java.util.ArrayList()); }
+    public java.util.List getPermittedInputMethods() { return (appleDroidProps.get("PermittedInputMethods") != null ? (java.util.List) appleDroidProps.get("PermittedInputMethods") : new java.util.ArrayList()); }
     public java.util.List getPermittedInputMethods(android.content.ComponentName p0) { return new java.util.ArrayList(); }
-    public java.util.List getPermittedInputMethodsForCurrentUser() { return (huskProps.get("PermittedInputMethodsForCurrentUser") != null ? (java.util.List) huskProps.get("PermittedInputMethodsForCurrentUser") : new java.util.ArrayList()); }
+    public java.util.List getPermittedInputMethodsForCurrentUser() { return (appleDroidProps.get("PermittedInputMethodsForCurrentUser") != null ? (java.util.List) appleDroidProps.get("PermittedInputMethodsForCurrentUser") : new java.util.ArrayList()); }
     public int getPersonalAppsSuspendedReasons(android.content.ComponentName p0) { return 0; }
-    public java.util.Set getPolicyExemptApps() { return (huskProps.get("PolicyExemptApps") != null ? (java.util.Set) huskProps.get("PolicyExemptApps") : new java.util.HashSet()); }
+    public java.util.Set getPolicyExemptApps() { return (appleDroidProps.get("PolicyExemptApps") != null ? (java.util.Set) appleDroidProps.get("PolicyExemptApps") : new java.util.HashSet()); }
     public java.util.List getPolicyManagedProfiles(android.os.UserHandle p0) { return new java.util.ArrayList(); }
     public int getPolicySizeForAdmin(android.app.admin.EnforcingAdmin p0) { return 0; }
-    public java.util.List getPreferentialNetworkServiceConfigs() { return (huskProps.get("PreferentialNetworkServiceConfigs") != null ? (java.util.List) huskProps.get("PreferentialNetworkServiceConfigs") : new java.util.ArrayList()); }
-    public android.content.ComponentName getProfileOwner() { return (android.content.ComponentName) huskProps.get("ProfileOwner"); }
+    public java.util.List getPreferentialNetworkServiceConfigs() { return (appleDroidProps.get("PreferentialNetworkServiceConfigs") != null ? (java.util.List) appleDroidProps.get("PreferentialNetworkServiceConfigs") : new java.util.ArrayList()); }
+    public android.content.ComponentName getProfileOwner() { return (android.content.ComponentName) appleDroidProps.get("ProfileOwner"); }
     public android.content.ComponentName getProfileOwnerAsUser(int p0) { return null; }
     public android.content.ComponentName getProfileOwnerAsUser(android.os.UserHandle p0) { return null; }
-    public java.lang.String getProfileOwnerName() { return (java.lang.String) huskProps.get("ProfileOwnerName"); }
+    public java.lang.String getProfileOwnerName() { return (java.lang.String) appleDroidProps.get("ProfileOwnerName"); }
     public java.lang.String getProfileOwnerNameAsUser(int p0) { return null; }
     public android.content.ComponentName getProfileOwnerOrDeviceOwnerSupervisionComponent(android.os.UserHandle p0) { return null; }
     public int getProfileWithMinimumFailedPasswordsForWipe(int p0) { return 0; }
     public android.util.Pair getProxyParameters(java.net.Proxy p0, java.util.List p1) { return null; }
     public void getRemoveWarning(android.content.ComponentName p0, android.os.RemoteCallback p1) {}
-    public int getRequiredPasswordComplexity() { return (huskProps.get("RequiredPasswordComplexity") instanceof Integer ? (Integer) huskProps.get("RequiredPasswordComplexity") : 0); }
+    public int getRequiredPasswordComplexity() { return (appleDroidProps.get("RequiredPasswordComplexity") instanceof Integer ? (Integer) appleDroidProps.get("RequiredPasswordComplexity") : 0); }
     public long getRequiredStrongAuthTimeout(android.content.ComponentName p0) { return 0L; }
     public long getRequiredStrongAuthTimeout(android.content.ComponentName p0, int p1) { return 0L; }
-    public android.app.admin.DevicePolicyResourcesManager getResources() { return (android.app.admin.DevicePolicyResourcesManager) huskProps.get("Resources"); }
+    public android.app.admin.DevicePolicyResourcesManager getResources() { return (android.app.admin.DevicePolicyResourcesManager) appleDroidProps.get("Resources"); }
     public boolean getScreenCaptureDisabled(android.content.ComponentName p0) { return false; }
     public boolean getScreenCaptureDisabled(android.content.ComponentName p0, int p1) { return false; }
     public java.util.List getSecondaryUsers(android.content.ComponentName p0) { return new java.util.ArrayList(); }
@@ -580,19 +580,19 @@ public class DevicePolicyManager {
     public java.lang.CharSequence getShortSupportMessageForUser(android.content.ComponentName p0, int p1) { return null; }
     public java.lang.CharSequence getStartUserSessionMessage(android.content.ComponentName p0) { return null; }
     public boolean getStorageEncryption(android.content.ComponentName p0) { return false; }
-    public int getStorageEncryptionStatus() { return (huskProps.get("StorageEncryptionStatus") instanceof Integer ? (Integer) huskProps.get("StorageEncryptionStatus") : 0); }
+    public int getStorageEncryptionStatus() { return (appleDroidProps.get("StorageEncryptionStatus") instanceof Integer ? (Integer) appleDroidProps.get("StorageEncryptionStatus") : 0); }
     public int getStorageEncryptionStatus(int p0) { return 0; }
-    public java.util.Set getSubscriptionIds() { return (huskProps.get("SubscriptionIds") != null ? (java.util.Set) huskProps.get("SubscriptionIds") : new java.util.HashSet()); }
-    public android.app.admin.SystemUpdatePolicy getSystemUpdatePolicy() { return (android.app.admin.SystemUpdatePolicy) huskProps.get("SystemUpdatePolicy"); }
-    public android.os.PersistableBundle getTransferOwnershipBundle() { return (android.os.PersistableBundle) huskProps.get("TransferOwnershipBundle"); }
+    public java.util.Set getSubscriptionIds() { return (appleDroidProps.get("SubscriptionIds") != null ? (java.util.Set) appleDroidProps.get("SubscriptionIds") : new java.util.HashSet()); }
+    public android.app.admin.SystemUpdatePolicy getSystemUpdatePolicy() { return (android.app.admin.SystemUpdatePolicy) appleDroidProps.get("SystemUpdatePolicy"); }
+    public android.os.PersistableBundle getTransferOwnershipBundle() { return (android.os.PersistableBundle) appleDroidProps.get("TransferOwnershipBundle"); }
     public java.util.List getTrustAgentConfiguration(android.content.ComponentName p0, android.content.ComponentName p1) { return new java.util.ArrayList(); }
     public java.util.List getTrustAgentConfiguration(android.content.ComponentName p0, android.content.ComponentName p1, int p2) { return new java.util.ArrayList(); }
     public java.util.List getUserControlDisabledPackages(android.content.ComponentName p0) { return new java.util.ArrayList(); }
-    public int getUserProvisioningState() { return (huskProps.get("UserProvisioningState") instanceof Integer ? (Integer) huskProps.get("UserProvisioningState") : 0); }
+    public int getUserProvisioningState() { return (appleDroidProps.get("UserProvisioningState") instanceof Integer ? (Integer) appleDroidProps.get("UserProvisioningState") : 0); }
     public android.os.Bundle getUserRestrictions(android.content.ComponentName p0) { return null; }
-    public android.os.Bundle getUserRestrictionsGlobally() { return (android.os.Bundle) huskProps.get("UserRestrictionsGlobally"); }
+    public android.os.Bundle getUserRestrictionsGlobally() { return (android.os.Bundle) appleDroidProps.get("UserRestrictionsGlobally"); }
     public java.lang.String getWifiMacAddress(android.content.ComponentName p0) { return null; }
-    public android.app.admin.WifiSsidPolicy getWifiSsidPolicy() { return (android.app.admin.WifiSsidPolicy) huskProps.get("WifiSsidPolicy"); }
+    public android.app.admin.WifiSsidPolicy getWifiSsidPolicy() { return (android.app.admin.WifiSsidPolicy) appleDroidProps.get("WifiSsidPolicy"); }
     public boolean grantKeyPairToApp(android.content.ComponentName p0, java.lang.String p1, java.lang.String p2) { return false; }
     public boolean grantKeyPairToWifiAuth(java.lang.String p0) { return false; }
     public boolean hasCaCertInstalled(android.content.ComponentName p0, byte[] p1) { return false; }
@@ -610,54 +610,54 @@ public class DevicePolicyManager {
     public boolean installKeyPair(android.content.ComponentName p0, java.security.PrivateKey p1, java.security.cert.Certificate[] p2, java.lang.String p3, boolean p4) { return false; }
     public void installSystemUpdate(android.content.ComponentName p0, android.net.Uri p1, java.util.concurrent.Executor p2, android.app.admin.DevicePolicyManager.InstallSystemUpdateCallback p3) {}
     public boolean isAccessibilityServicePermittedByAdmin(android.content.ComponentName p0, java.lang.String p1, int p2) { return false; }
-    public boolean isActivePasswordSufficient() { return (huskProps.get("ActivePasswordSufficient") instanceof Boolean ? (Boolean) huskProps.get("ActivePasswordSufficient") : false); }
-    public boolean isActivePasswordSufficientForDeviceRequirement() { return (huskProps.get("ActivePasswordSufficientForDeviceRequirement") instanceof Boolean ? (Boolean) huskProps.get("ActivePasswordSufficientForDeviceRequirement") : false); }
+    public boolean isActivePasswordSufficient() { return (appleDroidProps.get("ActivePasswordSufficient") instanceof Boolean ? (Boolean) appleDroidProps.get("ActivePasswordSufficient") : false); }
+    public boolean isActivePasswordSufficientForDeviceRequirement() { return (appleDroidProps.get("ActivePasswordSufficientForDeviceRequirement") instanceof Boolean ? (Boolean) appleDroidProps.get("ActivePasswordSufficientForDeviceRequirement") : false); }
     public boolean isAdminActive(android.content.ComponentName p0) { return false; }
     public boolean isAdminActiveAsUser(android.content.ComponentName p0, int p1) { return false; }
-    public boolean isAffiliatedUser() { return (huskProps.get("AffiliatedUser") instanceof Boolean ? (Boolean) huskProps.get("AffiliatedUser") : false); }
+    public boolean isAffiliatedUser() { return (appleDroidProps.get("AffiliatedUser") instanceof Boolean ? (Boolean) appleDroidProps.get("AffiliatedUser") : false); }
     public boolean isAffiliatedUser(int p0) { return false; }
-    public boolean isAlwaysOnVpnLockdownEnabled() { return (huskProps.get("AlwaysOnVpnLockdownEnabled") instanceof Boolean ? (Boolean) huskProps.get("AlwaysOnVpnLockdownEnabled") : false); }
+    public boolean isAlwaysOnVpnLockdownEnabled() { return (appleDroidProps.get("AlwaysOnVpnLockdownEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("AlwaysOnVpnLockdownEnabled") : false); }
     public boolean isAlwaysOnVpnLockdownEnabled(android.content.ComponentName p0) { return false; }
     public boolean isApplicationHidden(android.content.ComponentName p0, java.lang.String p1) { return false; }
-    public boolean isAuditLogEnabled() { return (huskProps.get("AuditLogEnabled") instanceof Boolean ? (Boolean) huskProps.get("AuditLogEnabled") : false); }
+    public boolean isAuditLogEnabled() { return (appleDroidProps.get("AuditLogEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("AuditLogEnabled") : false); }
     public boolean isBackupServiceEnabled(android.content.ComponentName p0) { return false; }
     public boolean isCaCertApproved(java.lang.String p0, int p1) { return false; }
-    public boolean isCallerApplicationRestrictionsManagingPackage() { return (huskProps.get("CallerApplicationRestrictionsManagingPackage") instanceof Boolean ? (Boolean) huskProps.get("CallerApplicationRestrictionsManagingPackage") : false); }
+    public boolean isCallerApplicationRestrictionsManagingPackage() { return (appleDroidProps.get("CallerApplicationRestrictionsManagingPackage") instanceof Boolean ? (Boolean) appleDroidProps.get("CallerApplicationRestrictionsManagingPackage") : false); }
     public boolean isCommonCriteriaModeEnabled(android.content.ComponentName p0) { return false; }
-    public boolean isComplianceAcknowledgementRequired() { return (huskProps.get("ComplianceAcknowledgementRequired") instanceof Boolean ? (Boolean) huskProps.get("ComplianceAcknowledgementRequired") : false); }
-    public boolean isCurrentInputMethodSetByOwner() { return (huskProps.get("CurrentInputMethodSetByOwner") instanceof Boolean ? (Boolean) huskProps.get("CurrentInputMethodSetByOwner") : false); }
-    public boolean isDeviceFinanced() { return (huskProps.get("DeviceFinanced") instanceof Boolean ? (Boolean) huskProps.get("DeviceFinanced") : false); }
-    public boolean isDeviceIdAttestationSupported() { return (huskProps.get("DeviceIdAttestationSupported") instanceof Boolean ? (Boolean) huskProps.get("DeviceIdAttestationSupported") : false); }
-    public boolean isDeviceManaged() { return (huskProps.get("DeviceManaged") instanceof Boolean ? (Boolean) huskProps.get("DeviceManaged") : false); }
+    public boolean isComplianceAcknowledgementRequired() { return (appleDroidProps.get("ComplianceAcknowledgementRequired") instanceof Boolean ? (Boolean) appleDroidProps.get("ComplianceAcknowledgementRequired") : false); }
+    public boolean isCurrentInputMethodSetByOwner() { return (appleDroidProps.get("CurrentInputMethodSetByOwner") instanceof Boolean ? (Boolean) appleDroidProps.get("CurrentInputMethodSetByOwner") : false); }
+    public boolean isDeviceFinanced() { return (appleDroidProps.get("DeviceFinanced") instanceof Boolean ? (Boolean) appleDroidProps.get("DeviceFinanced") : false); }
+    public boolean isDeviceIdAttestationSupported() { return (appleDroidProps.get("DeviceIdAttestationSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("DeviceIdAttestationSupported") : false); }
+    public boolean isDeviceManaged() { return (appleDroidProps.get("DeviceManaged") instanceof Boolean ? (Boolean) appleDroidProps.get("DeviceManaged") : false); }
     public boolean isDeviceOwnerApp(java.lang.String p0) { return false; }
     public boolean isDeviceOwnerAppOnAnyUser(java.lang.String p0) { return false; }
     public boolean isDeviceOwnerAppOnCallingUser(java.lang.String p0) { return false; }
-    public boolean isDevicePotentiallyStolen() { return (huskProps.get("DevicePotentiallyStolen") instanceof Boolean ? (Boolean) huskProps.get("DevicePotentiallyStolen") : false); }
-    public boolean isDeviceProvisioned() { return (huskProps.get("DeviceProvisioned") instanceof Boolean ? (Boolean) huskProps.get("DeviceProvisioned") : false); }
-    public boolean isDeviceProvisioningConfigApplied() { return (huskProps.get("DeviceProvisioningConfigApplied") instanceof Boolean ? (Boolean) huskProps.get("DeviceProvisioningConfigApplied") : false); }
-    public boolean isDpcDownloaded() { return (huskProps.get("DpcDownloaded") instanceof Boolean ? (Boolean) huskProps.get("DpcDownloaded") : false); }
+    public boolean isDevicePotentiallyStolen() { return (appleDroidProps.get("DevicePotentiallyStolen") instanceof Boolean ? (Boolean) appleDroidProps.get("DevicePotentiallyStolen") : false); }
+    public boolean isDeviceProvisioned() { return (appleDroidProps.get("DeviceProvisioned") instanceof Boolean ? (Boolean) appleDroidProps.get("DeviceProvisioned") : false); }
+    public boolean isDeviceProvisioningConfigApplied() { return (appleDroidProps.get("DeviceProvisioningConfigApplied") instanceof Boolean ? (Boolean) appleDroidProps.get("DeviceProvisioningConfigApplied") : false); }
+    public boolean isDpcDownloaded() { return (appleDroidProps.get("DpcDownloaded") instanceof Boolean ? (Boolean) appleDroidProps.get("DpcDownloaded") : false); }
     public boolean isEphemeralUser(android.content.ComponentName p0) { return false; }
-    public boolean isFactoryResetProtectionPolicySupported() { return (huskProps.get("FactoryResetProtectionPolicySupported") instanceof Boolean ? (Boolean) huskProps.get("FactoryResetProtectionPolicySupported") : false); }
-    public boolean isFinancedDevice() { return (huskProps.get("FinancedDevice") instanceof Boolean ? (Boolean) huskProps.get("FinancedDevice") : false); }
+    public boolean isFactoryResetProtectionPolicySupported() { return (appleDroidProps.get("FactoryResetProtectionPolicySupported") instanceof Boolean ? (Boolean) appleDroidProps.get("FactoryResetProtectionPolicySupported") : false); }
+    public boolean isFinancedDevice() { return (appleDroidProps.get("FinancedDevice") instanceof Boolean ? (Boolean) appleDroidProps.get("FinancedDevice") : false); }
     public boolean isInputMethodPermittedByAdmin(android.content.ComponentName p0, java.lang.String p1, int p2) { return false; }
     public boolean isKeyPairGrantedToWifiAuth(java.lang.String p0) { return false; }
     public boolean isLockTaskPermitted(java.lang.String p0) { return false; }
-    public boolean isLogoutEnabled() { return (huskProps.get("LogoutEnabled") instanceof Boolean ? (Boolean) huskProps.get("LogoutEnabled") : false); }
-    public boolean isManagedKiosk() { return (huskProps.get("ManagedKiosk") instanceof Boolean ? (Boolean) huskProps.get("ManagedKiosk") : false); }
+    public boolean isLogoutEnabled() { return (appleDroidProps.get("LogoutEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("LogoutEnabled") : false); }
+    public boolean isManagedKiosk() { return (appleDroidProps.get("ManagedKiosk") instanceof Boolean ? (Boolean) appleDroidProps.get("ManagedKiosk") : false); }
     public boolean isManagedProfile(android.content.ComponentName p0) { return false; }
     public boolean isMasterVolumeMuted(android.content.ComponentName p0) { return false; }
     public boolean isMeteredDataDisabledPackageForUser(android.content.ComponentName p0, java.lang.String p1, int p2) { return false; }
     public boolean isNetworkLoggingEnabled(android.content.ComponentName p0) { return false; }
-    public boolean isNewUserDisclaimerAcknowledged() { return (huskProps.get("NewUserDisclaimerAcknowledged") instanceof Boolean ? (Boolean) huskProps.get("NewUserDisclaimerAcknowledged") : false); }
+    public boolean isNewUserDisclaimerAcknowledged() { return (appleDroidProps.get("NewUserDisclaimerAcknowledged") instanceof Boolean ? (Boolean) appleDroidProps.get("NewUserDisclaimerAcknowledged") : false); }
     public boolean isNotificationListenerServicePermitted(java.lang.String p0, int p1) { return false; }
-    public boolean isOnboardingBugreportV2FlagEnabled() { return (huskProps.get("OnboardingBugreportV2FlagEnabled") instanceof Boolean ? (Boolean) huskProps.get("OnboardingBugreportV2FlagEnabled") : false); }
-    public boolean isOnboardingConsentlessBugreportFlagEnabled() { return (huskProps.get("OnboardingConsentlessBugreportFlagEnabled") instanceof Boolean ? (Boolean) huskProps.get("OnboardingConsentlessBugreportFlagEnabled") : false); }
-    public boolean isOrganizationOwnedDeviceWithManagedProfile() { return (huskProps.get("OrganizationOwnedDeviceWithManagedProfile") instanceof Boolean ? (Boolean) huskProps.get("OrganizationOwnedDeviceWithManagedProfile") : false); }
+    public boolean isOnboardingBugreportV2FlagEnabled() { return (appleDroidProps.get("OnboardingBugreportV2FlagEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("OnboardingBugreportV2FlagEnabled") : false); }
+    public boolean isOnboardingConsentlessBugreportFlagEnabled() { return (appleDroidProps.get("OnboardingConsentlessBugreportFlagEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("OnboardingConsentlessBugreportFlagEnabled") : false); }
+    public boolean isOrganizationOwnedDeviceWithManagedProfile() { return (appleDroidProps.get("OrganizationOwnedDeviceWithManagedProfile") instanceof Boolean ? (Boolean) appleDroidProps.get("OrganizationOwnedDeviceWithManagedProfile") : false); }
     public boolean isOverrideApnEnabled(android.content.ComponentName p0) { return false; }
     public boolean isPackageAllowedToAccessCalendar(java.lang.String p0) { return false; }
     public boolean isPackageSuspended(android.content.ComponentName p0, java.lang.String p1) { return false; }
     public boolean isPasswordSufficientAfterProfileUnification(int p0, int p1) { return false; }
-    public boolean isPreferentialNetworkServiceEnabled() { return (huskProps.get("PreferentialNetworkServiceEnabled") instanceof Boolean ? (Boolean) huskProps.get("PreferentialNetworkServiceEnabled") : false); }
+    public boolean isPreferentialNetworkServiceEnabled() { return (appleDroidProps.get("PreferentialNetworkServiceEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("PreferentialNetworkServiceEnabled") : false); }
     public boolean isProfileOwnerApp(java.lang.String p0) { return false; }
     public boolean isProvisioningAllowed(java.lang.String p0) { return false; }
     public boolean isRemovingAdmin(android.content.ComponentName p0, int p1) { return false; }
@@ -665,14 +665,14 @@ public class DevicePolicyManager {
     public boolean isSafeOperation(int p0) { return false; }
     public boolean isSecondaryLockscreenEnabled(android.os.UserHandle p0) { return false; }
     public boolean isSecurityLoggingEnabled(android.content.ComponentName p0) { return false; }
-    public boolean isStatusBarDisabled() { return (huskProps.get("StatusBarDisabled") instanceof Boolean ? (Boolean) huskProps.get("StatusBarDisabled") : false); }
+    public boolean isStatusBarDisabled() { return (appleDroidProps.get("StatusBarDisabled") instanceof Boolean ? (Boolean) appleDroidProps.get("StatusBarDisabled") : false); }
     public boolean isSubscriptionEnterpriseManaged(android.telephony.SubscriptionInfo p0, java.lang.String p1) { return false; }
     public boolean isSupervisionComponent(android.content.ComponentName p0) { return false; }
-    public boolean isUnattendedManagedKiosk() { return (huskProps.get("UnattendedManagedKiosk") instanceof Boolean ? (Boolean) huskProps.get("UnattendedManagedKiosk") : false); }
+    public boolean isUnattendedManagedKiosk() { return (appleDroidProps.get("UnattendedManagedKiosk") instanceof Boolean ? (Boolean) appleDroidProps.get("UnattendedManagedKiosk") : false); }
     public boolean isUninstallBlocked(android.content.ComponentName p0, java.lang.String p1) { return false; }
     public boolean isUninstallInQueue(java.lang.String p0) { return false; }
-    public boolean isUniqueDeviceAttestationSupported() { return (huskProps.get("UniqueDeviceAttestationSupported") instanceof Boolean ? (Boolean) huskProps.get("UniqueDeviceAttestationSupported") : false); }
-    public boolean isUsbDataSignalingEnabled() { return (huskProps.get("UsbDataSignalingEnabled") instanceof Boolean ? (Boolean) huskProps.get("UsbDataSignalingEnabled") : false); }
+    public boolean isUniqueDeviceAttestationSupported() { return (appleDroidProps.get("UniqueDeviceAttestationSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("UniqueDeviceAttestationSupported") : false); }
+    public boolean isUsbDataSignalingEnabled() { return (appleDroidProps.get("UsbDataSignalingEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("UsbDataSignalingEnabled") : false); }
     public boolean isUsingUnifiedPassword(android.content.ComponentName p0) { return false; }
     public java.util.List listForegroundAffiliatedUsers() { return new java.util.ArrayList(); }
     public void lockNow() {}
@@ -721,19 +721,19 @@ public class DevicePolicyManager {
     public void setAffiliationIds(android.content.ComponentName p0, java.util.Set p1) {}
     public void setAlwaysOnVpnPackage(android.content.ComponentName p0, java.lang.String p1, boolean p2) {}
     public void setAlwaysOnVpnPackage(android.content.ComponentName p0, java.lang.String p1, boolean p2, java.util.Set p3) {}
-    public void setAppFunctionsPolicy(int p0) { huskProps.put("AppFunctionsPolicy", Integer.valueOf(p0)); }
+    public void setAppFunctionsPolicy(int p0) { appleDroidProps.put("AppFunctionsPolicy", Integer.valueOf(p0)); }
     public void setApplicationExemptions(java.lang.String p0, java.util.Set p1) {}
     public boolean setApplicationHidden(android.content.ComponentName p0, java.lang.String p1, boolean p2) { return false; }
     public void setApplicationRestrictions(android.content.ComponentName p0, java.lang.String p1, android.os.Bundle p2) {}
     public void setApplicationRestrictionsBySystem(java.lang.String p0, java.lang.String p1, android.os.Bundle p2) {}
     public void setApplicationRestrictionsManagingPackage(android.content.ComponentName p0, java.lang.String p1) {}
-    public void setAuditLogEnabled(boolean p0) { huskProps.put("AuditLogEnabled", Boolean.valueOf(p0)); }
+    public void setAuditLogEnabled(boolean p0) { appleDroidProps.put("AuditLogEnabled", Boolean.valueOf(p0)); }
     public void setAuditLogEventCallback(java.util.concurrent.Executor p0, java.util.function.Consumer p1) {}
     public void setAutoTimeEnabled(android.content.ComponentName p0, boolean p1) {}
-    public void setAutoTimePolicy(int p0) { huskProps.put("AutoTimePolicy", Integer.valueOf(p0)); }
+    public void setAutoTimePolicy(int p0) { appleDroidProps.put("AutoTimePolicy", Integer.valueOf(p0)); }
     public void setAutoTimeRequired(android.content.ComponentName p0, boolean p1) {}
     public void setAutoTimeZoneEnabled(android.content.ComponentName p0, boolean p1) {}
-    public void setAutoTimeZonePolicy(int p0) { huskProps.put("AutoTimeZonePolicy", Integer.valueOf(p0)); }
+    public void setAutoTimeZonePolicy(int p0) { appleDroidProps.put("AutoTimeZonePolicy", Integer.valueOf(p0)); }
     public void setBackupServiceEnabled(android.content.ComponentName p0, boolean p1) {}
     public void setBluetoothContactSharingDisabled(android.content.ComponentName p0, boolean p1) {}
     public void setBooleanPolicy(java.lang.String p0, int p1, boolean p2) {}
@@ -742,13 +742,13 @@ public class DevicePolicyManager {
     public void setCommonCriteriaModeEnabled(android.content.ComponentName p0, boolean p1) {}
     public void setConfiguredNetworksLockdownState(android.content.ComponentName p0, boolean p1) {}
     public void setContentProtectionPolicy(android.content.ComponentName p0, int p1) {}
-    public void setCredentialManagerPolicy(android.app.admin.PackagePolicy p0) { huskProps.put("CredentialManagerPolicy", p0); }
+    public void setCredentialManagerPolicy(android.app.admin.PackagePolicy p0) { appleDroidProps.put("CredentialManagerPolicy", p0); }
     public void setCrossProfileCalendarPackages(android.content.ComponentName p0, java.util.Set p1) {}
     public void setCrossProfileCallerIdDisabled(android.content.ComponentName p0, boolean p1) {}
     public void setCrossProfileContactsSearchDisabled(android.content.ComponentName p0, boolean p1) {}
     public void setCrossProfilePackages(android.content.ComponentName p0, java.util.Set p1) {}
-    public void setCrossProfileWidgetProviders(java.util.Set p0) { huskProps.put("CrossProfileWidgetProviders", p0); }
-    public void setDefaultDialerApplication(java.lang.String p0) { huskProps.put("DefaultDialerApplication", p0); }
+    public void setCrossProfileWidgetProviders(java.util.Set p0) { appleDroidProps.put("CrossProfileWidgetProviders", p0); }
+    public void setDefaultDialerApplication(java.lang.String p0) { appleDroidProps.put("DefaultDialerApplication", p0); }
     public void setDefaultSmsApplication(android.content.ComponentName p0, java.lang.String p1) {}
     public void setDelegatedScopes(android.content.ComponentName p0, java.lang.String p1, java.util.List p2) {}
     public boolean setDeviceOwner(android.content.ComponentName p0, int p1) { return false; }
@@ -756,7 +756,7 @@ public class DevicePolicyManager {
     public boolean setDeviceOwnerOnly(android.content.ComponentName p0, int p1) { return false; }
     public void setDeviceOwnerType(android.content.ComponentName p0, int p1) {}
     public void setDeviceProvisioningConfigApplied() {}
-    public void setDpcDownloaded(boolean p0) { huskProps.put("DpcDownloaded", Boolean.valueOf(p0)); }
+    public void setDpcDownloaded(boolean p0) { appleDroidProps.put("DpcDownloaded", Boolean.valueOf(p0)); }
     public void setEndUserSessionMessage(android.content.ComponentName p0, java.lang.CharSequence p1) {}
     public void setFactoryResetProtectionPolicy(android.content.ComponentName p0, android.app.admin.FactoryResetProtectionPolicy p1) {}
     public void setForceEphemeralUsers(android.content.ComponentName p0, boolean p1) {}
@@ -774,25 +774,25 @@ public class DevicePolicyManager {
     public void setLockTaskPackages(android.content.ComponentName p0, java.lang.String[] p1) {}
     public void setLogoutEnabled(android.content.ComponentName p0, boolean p1) {}
     public void setLongSupportMessage(android.content.ComponentName p0, java.lang.CharSequence p1) {}
-    public void setManagedProfileCallerIdAccessPolicy(android.app.admin.PackagePolicy p0) { huskProps.put("ManagedProfileCallerIdAccessPolicy", p0); }
-    public void setManagedProfileContactsAccessPolicy(android.app.admin.PackagePolicy p0) { huskProps.put("ManagedProfileContactsAccessPolicy", p0); }
+    public void setManagedProfileCallerIdAccessPolicy(android.app.admin.PackagePolicy p0) { appleDroidProps.put("ManagedProfileCallerIdAccessPolicy", p0); }
+    public void setManagedProfileContactsAccessPolicy(android.app.admin.PackagePolicy p0) { appleDroidProps.put("ManagedProfileContactsAccessPolicy", p0); }
     public void setManagedProfileMaximumTimeOff(android.content.ComponentName p0, long p1) {}
-    public void setManagedSubscriptionsPolicy(android.app.admin.ManagedSubscriptionsPolicy p0) { huskProps.put("ManagedSubscriptionsPolicy", p0); }
+    public void setManagedSubscriptionsPolicy(android.app.admin.ManagedSubscriptionsPolicy p0) { appleDroidProps.put("ManagedSubscriptionsPolicy", p0); }
     public void setMasterVolumeMuted(android.content.ComponentName p0, boolean p1) {}
-    public void setMaxPolicyStorageLimit(int p0) { huskProps.put("MaxPolicyStorageLimit", Integer.valueOf(p0)); }
+    public void setMaxPolicyStorageLimit(int p0) { appleDroidProps.put("MaxPolicyStorageLimit", Integer.valueOf(p0)); }
     public void setMaximumFailedPasswordsForWipe(android.content.ComponentName p0, int p1) {}
     public void setMaximumTimeToLock(android.content.ComponentName p0, long p1) {}
     public java.util.List setMeteredDataDisabledPackages(android.content.ComponentName p0, java.util.List p1) { return new java.util.ArrayList(); }
-    public void setMinimumRequiredWifiSecurityLevel(int p0) { huskProps.put("MinimumRequiredWifiSecurityLevel", Integer.valueOf(p0)); }
-    public void setMtePolicy(int p0) { huskProps.put("MtePolicy", Integer.valueOf(p0)); }
+    public void setMinimumRequiredWifiSecurityLevel(int p0) { appleDroidProps.put("MinimumRequiredWifiSecurityLevel", Integer.valueOf(p0)); }
+    public void setMtePolicy(int p0) { appleDroidProps.put("MtePolicy", Integer.valueOf(p0)); }
     public void setMtePolicy(java.lang.String p0, int p1) {}
-    public void setNearbyAppStreamingPolicy(int p0) { huskProps.put("NearbyAppStreamingPolicy", Integer.valueOf(p0)); }
-    public void setNearbyNotificationStreamingPolicy(int p0) { huskProps.put("NearbyNotificationStreamingPolicy", Integer.valueOf(p0)); }
+    public void setNearbyAppStreamingPolicy(int p0) { appleDroidProps.put("NearbyAppStreamingPolicy", Integer.valueOf(p0)); }
+    public void setNearbyNotificationStreamingPolicy(int p0) { appleDroidProps.put("NearbyNotificationStreamingPolicy", Integer.valueOf(p0)); }
     public void setNetworkLoggingEnabled(android.content.ComponentName p0, boolean p1) {}
     public void setNextOperationSafety(int p0, int p1) {}
     public void setOrganizationColor(android.content.ComponentName p0, int p1) {}
     public void setOrganizationColorForUser(int p0, int p1) {}
-    public void setOrganizationId(java.lang.String p0) { huskProps.put("OrganizationId", p0); }
+    public void setOrganizationId(java.lang.String p0) { appleDroidProps.put("OrganizationId", p0); }
     public void setOrganizationIdForUser(java.lang.String p0, java.lang.String p1, int p2) {}
     public void setOrganizationName(android.content.ComponentName p0, java.lang.CharSequence p1) {}
     public void setOverrideApnsEnabled(android.content.ComponentName p0, boolean p1) {}
@@ -814,15 +814,15 @@ public class DevicePolicyManager {
     public boolean setPermittedInputMethods(android.content.ComponentName p0, java.util.List p1) { return false; }
     public void setPersonalAppsSuspended(android.content.ComponentName p0, boolean p1) {}
     public void setPolicy(android.app.admin.PolicyIdentifier p0, int p1, java.lang.Object p2) {}
-    public void setPreferentialNetworkServiceConfigs(java.util.List p0) { huskProps.put("PreferentialNetworkServiceConfigs", p0); }
-    public void setPreferentialNetworkServiceEnabled(boolean p0) { huskProps.put("PreferentialNetworkServiceEnabled", Boolean.valueOf(p0)); }
-    public void setProfileEnabled(android.content.ComponentName p0) { huskProps.put("ProfileEnabled", p0); }
+    public void setPreferentialNetworkServiceConfigs(java.util.List p0) { appleDroidProps.put("PreferentialNetworkServiceConfigs", p0); }
+    public void setPreferentialNetworkServiceEnabled(boolean p0) { appleDroidProps.put("PreferentialNetworkServiceEnabled", Boolean.valueOf(p0)); }
+    public void setProfileEnabled(android.content.ComponentName p0) { appleDroidProps.put("ProfileEnabled", p0); }
     public void setProfileName(android.content.ComponentName p0, java.lang.String p1) {}
     public boolean setProfileOwner(android.content.ComponentName p0, int p1) { return false; }
-    public void setProfileOwnerCanAccessDeviceIds(android.content.ComponentName p0) { huskProps.put("ProfileOwnerCanAccessDeviceIds", p0); }
+    public void setProfileOwnerCanAccessDeviceIds(android.content.ComponentName p0) { appleDroidProps.put("ProfileOwnerCanAccessDeviceIds", p0); }
     public void setProfileOwnerOnOrganizationOwnedDevice(android.content.ComponentName p0, boolean p1) {}
     public void setRecommendedGlobalProxy(android.content.ComponentName p0, android.net.ProxyInfo p1) {}
-    public void setRequiredPasswordComplexity(int p0) { huskProps.put("RequiredPasswordComplexity", Integer.valueOf(p0)); }
+    public void setRequiredPasswordComplexity(int p0) { appleDroidProps.put("RequiredPasswordComplexity", Integer.valueOf(p0)); }
     public void setRequiredStrongAuthTimeout(android.content.ComponentName p0, long p1) {}
     public boolean setResetPasswordToken(android.content.ComponentName p0, byte[] p1) { return false; }
     public void setRestrictionsProvider(android.content.ComponentName p0, android.content.ComponentName p1) {}
@@ -841,12 +841,12 @@ public class DevicePolicyManager {
     public boolean setTimeZone(android.content.ComponentName p0, java.lang.String p1) { return false; }
     public void setTrustAgentConfiguration(android.content.ComponentName p0, android.content.ComponentName p1, android.os.PersistableBundle p2) {}
     public void setUninstallBlocked(android.content.ComponentName p0, java.lang.String p1, boolean p2) {}
-    public void setUsbDataSignalingEnabled(boolean p0) { huskProps.put("UsbDataSignalingEnabled", Boolean.valueOf(p0)); }
+    public void setUsbDataSignalingEnabled(boolean p0) { appleDroidProps.put("UsbDataSignalingEnabled", Boolean.valueOf(p0)); }
     public void setUserControlDisabledPackages(android.content.ComponentName p0, java.util.List p1) {}
     public void setUserIcon(android.content.ComponentName p0, android.graphics.Bitmap p1) {}
     public void setUserProvisioningState(int p0, int p1) {}
     public void setUserProvisioningState(int p0, android.os.UserHandle p1) {}
-    public void setWifiSsidPolicy(android.app.admin.WifiSsidPolicy p0) { huskProps.put("WifiSsidPolicy", p0); }
+    public void setWifiSsidPolicy(android.app.admin.WifiSsidPolicy p0) { appleDroidProps.put("WifiSsidPolicy", p0); }
     public boolean shouldAllowBypassingDevicePolicyManagementRoleQualification() { return false; }
     public void startManagedQuickContact(java.lang.String p0, long p1, android.content.Intent p2) {}
     public void startManagedQuickContact(java.lang.String p0, long p1, boolean p2, long p3, android.content.Intent p4) {}
@@ -865,7 +865,7 @@ public class DevicePolicyManager {
     public void wipeDevice(int p0) {}
     DevicePolicyManager() { this((android.content.Context) null, (android.app.admin.IDevicePolicyManager) null); }
     public static abstract class InstallSystemUpdateCallback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int UPDATE_ERROR_BATTERY_LOW = 5;
         public static final int UPDATE_ERROR_FILE_NOT_FOUND = 4;
         public static final int UPDATE_ERROR_INCORRECT_OS_VERSION = 2;

@@ -3,8 +3,8 @@ package android.app.usage;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class UsageEvents implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(UsageEvents.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(UsageEvents.class);
     public static final int HIDE_LOCUS_EVENTS = 8;
     public static final int HIDE_SHORTCUT_EVENTS = 2;
     public static final java.lang.String INSTANT_APP_CLASS_NAME = "android.instant_class";
@@ -23,7 +23,7 @@ public final class UsageEvents implements android.os.Parcelable {
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     UsageEvents() { this((android.os.Parcel) null); }
     public static final class Event {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int ACTIVITY_DESTROYED = 24;
         public static final int ACTIVITY_PAUSED = 2;
         public static final int ACTIVITY_RESUMED = 1;
@@ -90,25 +90,25 @@ public final class UsageEvents implements android.os.Parcelable {
         public Event() {}
         public Event(int p0, long p1) {}
         public Event(android.app.usage.UsageEvents.Event p0) {}
-        public int getAppStandbyBucket() { return (huskProps.get("AppStandbyBucket") instanceof Integer ? (Integer) huskProps.get("AppStandbyBucket") : 0); }
-        public java.lang.String getClassName() { return (java.lang.String) huskProps.get("ClassName"); }
-        public android.content.res.Configuration getConfiguration() { return (android.content.res.Configuration) huskProps.get("Configuration"); }
-        public int getEventType() { return (huskProps.get("EventType") instanceof Integer ? (Integer) huskProps.get("EventType") : 0); }
-        public android.os.PersistableBundle getExtras() { return (android.os.PersistableBundle) huskProps.get("Extras"); }
-        public int getInstanceId() { return (huskProps.get("InstanceId") instanceof Integer ? (Integer) huskProps.get("InstanceId") : 0); }
-        public java.lang.String getLocusId() { return (java.lang.String) huskProps.get("LocusId"); }
-        public java.lang.String getNotificationChannelId() { return (java.lang.String) huskProps.get("NotificationChannelId"); }
-        public android.app.usage.UsageEvents.Event getObfuscatedIfInstantApp() { return (android.app.usage.UsageEvents.Event) huskProps.get("ObfuscatedIfInstantApp"); }
-        public android.app.usage.UsageEvents.Event getObfuscatedNotificationEvent() { return (android.app.usage.UsageEvents.Event) huskProps.get("ObfuscatedNotificationEvent"); }
-        public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
-        public java.lang.String getShortcutId() { return (java.lang.String) huskProps.get("ShortcutId"); }
-        public int getStandbyReason() { return (huskProps.get("StandbyReason") instanceof Integer ? (Integer) huskProps.get("StandbyReason") : 0); }
-        public java.lang.String getTaskRootClassName() { return (java.lang.String) huskProps.get("TaskRootClassName"); }
-        public java.lang.String getTaskRootPackageName() { return (java.lang.String) huskProps.get("TaskRootPackageName"); }
-        public long getTimeStamp() { return (huskProps.get("TimeStamp") instanceof Long ? (Long) huskProps.get("TimeStamp") : 0L); }
-        public boolean isInstantApp() { return (huskProps.get("InstantApp") instanceof Boolean ? (Boolean) huskProps.get("InstantApp") : false); }
+        public int getAppStandbyBucket() { return (appleDroidProps.get("AppStandbyBucket") instanceof Integer ? (Integer) appleDroidProps.get("AppStandbyBucket") : 0); }
+        public java.lang.String getClassName() { return (java.lang.String) appleDroidProps.get("ClassName"); }
+        public android.content.res.Configuration getConfiguration() { return (android.content.res.Configuration) appleDroidProps.get("Configuration"); }
+        public int getEventType() { return (appleDroidProps.get("EventType") instanceof Integer ? (Integer) appleDroidProps.get("EventType") : 0); }
+        public android.os.PersistableBundle getExtras() { return (android.os.PersistableBundle) appleDroidProps.get("Extras"); }
+        public int getInstanceId() { return (appleDroidProps.get("InstanceId") instanceof Integer ? (Integer) appleDroidProps.get("InstanceId") : 0); }
+        public java.lang.String getLocusId() { return (java.lang.String) appleDroidProps.get("LocusId"); }
+        public java.lang.String getNotificationChannelId() { return (java.lang.String) appleDroidProps.get("NotificationChannelId"); }
+        public android.app.usage.UsageEvents.Event getObfuscatedIfInstantApp() { return (android.app.usage.UsageEvents.Event) appleDroidProps.get("ObfuscatedIfInstantApp"); }
+        public android.app.usage.UsageEvents.Event getObfuscatedNotificationEvent() { return (android.app.usage.UsageEvents.Event) appleDroidProps.get("ObfuscatedNotificationEvent"); }
+        public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
+        public java.lang.String getShortcutId() { return (java.lang.String) appleDroidProps.get("ShortcutId"); }
+        public int getStandbyReason() { return (appleDroidProps.get("StandbyReason") instanceof Integer ? (Integer) appleDroidProps.get("StandbyReason") : 0); }
+        public java.lang.String getTaskRootClassName() { return (java.lang.String) appleDroidProps.get("TaskRootClassName"); }
+        public java.lang.String getTaskRootPackageName() { return (java.lang.String) appleDroidProps.get("TaskRootPackageName"); }
+        public long getTimeStamp() { return (appleDroidProps.get("TimeStamp") instanceof Long ? (Long) appleDroidProps.get("TimeStamp") : 0L); }
+        public boolean isInstantApp() { return (appleDroidProps.get("InstantApp") instanceof Boolean ? (Boolean) appleDroidProps.get("InstantApp") : false); }
         public static class UserInteractionEventExtrasToken {
-            private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+            private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
             public int mActionToken;
             public int mCategoryToken;
             public byte[] mTokenizedExtras;

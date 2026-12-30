@@ -3,13 +3,13 @@ package android.hardware;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class OverlayProperties implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(OverlayProperties.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(OverlayProperties.class);
     public static android.hardware.OverlayProperties getDefault() { return new OverlayProperties(); }
     public int describeContents() { return 0; }
-    public android.hardware.LutProperties[] getLutProperties() { return (android.hardware.LutProperties[]) huskProps.get("LutProperties"); }
+    public android.hardware.LutProperties[] getLutProperties() { return (android.hardware.LutProperties[]) appleDroidProps.get("LutProperties"); }
     public boolean isCombinationSupported(int p0, int p1) { return false; }
-    public boolean isMixedColorSpacesSupported() { return (huskProps.get("MixedColorSpacesSupported") instanceof Boolean ? (Boolean) huskProps.get("MixedColorSpacesSupported") : false); }
+    public boolean isMixedColorSpacesSupported() { return (appleDroidProps.get("MixedColorSpacesSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("MixedColorSpacesSupported") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected OverlayProperties() {}
 }

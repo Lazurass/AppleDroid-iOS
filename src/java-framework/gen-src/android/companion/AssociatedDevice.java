@@ -3,13 +3,13 @@ package android.companion;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AssociatedDevice implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AssociatedDevice.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AssociatedDevice.class);
     public AssociatedDevice(android.os.Parcelable p0) {}
     public int describeContents() { return 0; }
-    public android.bluetooth.le.ScanResult getBleDevice() { return (android.bluetooth.le.ScanResult) huskProps.get("BleDevice"); }
-    public android.bluetooth.BluetoothDevice getBluetoothDevice() { return (android.bluetooth.BluetoothDevice) huskProps.get("BluetoothDevice"); }
-    public android.net.wifi.ScanResult getWifiDevice() { return (android.net.wifi.ScanResult) huskProps.get("WifiDevice"); }
+    public android.bluetooth.le.ScanResult getBleDevice() { return (android.bluetooth.le.ScanResult) appleDroidProps.get("BleDevice"); }
+    public android.bluetooth.BluetoothDevice getBluetoothDevice() { return (android.bluetooth.BluetoothDevice) appleDroidProps.get("BluetoothDevice"); }
+    public android.net.wifi.ScanResult getWifiDevice() { return (android.net.wifi.ScanResult) appleDroidProps.get("WifiDevice"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     AssociatedDevice() { this((android.os.Parcelable) null); }
 }

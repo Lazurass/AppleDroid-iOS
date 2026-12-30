@@ -3,31 +3,31 @@ package android.health.connect.datatypes;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Metadata {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int RECORDING_METHOD_ACTIVELY_RECORDED = 1;
     public static final int RECORDING_METHOD_AUTOMATICALLY_RECORDED = 2;
     public static final int RECORDING_METHOD_MANUAL_ENTRY = 3;
     public static int RECORDING_METHOD_UNKNOWN;
     public static java.util.Set VALID_TYPES;
-    public java.lang.String getClientRecordId() { return (java.lang.String) huskProps.get("ClientRecordId"); }
-    public long getClientRecordVersion() { return (huskProps.get("ClientRecordVersion") instanceof Long ? (Long) huskProps.get("ClientRecordVersion") : 0L); }
-    public android.health.connect.datatypes.DataOrigin getDataOrigin() { return (android.health.connect.datatypes.DataOrigin) huskProps.get("DataOrigin"); }
-    public android.health.connect.datatypes.Device getDevice() { return (android.health.connect.datatypes.Device) huskProps.get("Device"); }
-    public java.lang.String getId() { return (java.lang.String) huskProps.get("Id"); }
-    public java.time.Instant getLastModifiedTime() { return (java.time.Instant) huskProps.get("LastModifiedTime"); }
-    public int getRecordingMethod() { return (huskProps.get("RecordingMethod") instanceof Integer ? (Integer) huskProps.get("RecordingMethod") : 0); }
-    public void setId(java.lang.String p0) { huskProps.put("Id", p0); }
+    public java.lang.String getClientRecordId() { return (java.lang.String) appleDroidProps.get("ClientRecordId"); }
+    public long getClientRecordVersion() { return (appleDroidProps.get("ClientRecordVersion") instanceof Long ? (Long) appleDroidProps.get("ClientRecordVersion") : 0L); }
+    public android.health.connect.datatypes.DataOrigin getDataOrigin() { return (android.health.connect.datatypes.DataOrigin) appleDroidProps.get("DataOrigin"); }
+    public android.health.connect.datatypes.Device getDevice() { return (android.health.connect.datatypes.Device) appleDroidProps.get("Device"); }
+    public java.lang.String getId() { return (java.lang.String) appleDroidProps.get("Id"); }
+    public java.time.Instant getLastModifiedTime() { return (java.time.Instant) appleDroidProps.get("LastModifiedTime"); }
+    public int getRecordingMethod() { return (appleDroidProps.get("RecordingMethod") instanceof Integer ? (Integer) appleDroidProps.get("RecordingMethod") : 0); }
+    public void setId(java.lang.String p0) { appleDroidProps.put("Id", p0); }
     protected Metadata() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.health.connect.datatypes.Metadata build() { android.health.connect.datatypes.Metadata x = new android.health.connect.datatypes.Metadata(); x.huskProps.putAll(huskProps); return x; }
-        public android.health.connect.datatypes.Metadata.Builder setClientRecordId(java.lang.String p0) { huskProps.put("ClientRecordId", p0); return this; }
-        public android.health.connect.datatypes.Metadata.Builder setClientRecordVersion(long p0) { huskProps.put("ClientRecordVersion", Long.valueOf(p0)); return this; }
-        public android.health.connect.datatypes.Metadata.Builder setDataOrigin(android.health.connect.datatypes.DataOrigin p0) { huskProps.put("DataOrigin", p0); return this; }
-        public android.health.connect.datatypes.Metadata.Builder setDevice(android.health.connect.datatypes.Device p0) { huskProps.put("Device", p0); return this; }
-        public android.health.connect.datatypes.Metadata.Builder setId(java.lang.String p0) { huskProps.put("Id", p0); return this; }
-        public android.health.connect.datatypes.Metadata.Builder setLastModifiedTime(java.time.Instant p0) { huskProps.put("LastModifiedTime", p0); return this; }
-        public android.health.connect.datatypes.Metadata.Builder setRecordingMethod(int p0) { huskProps.put("RecordingMethod", Integer.valueOf(p0)); return this; }
+        public android.health.connect.datatypes.Metadata build() { android.health.connect.datatypes.Metadata x = new android.health.connect.datatypes.Metadata(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.health.connect.datatypes.Metadata.Builder setClientRecordId(java.lang.String p0) { appleDroidProps.put("ClientRecordId", p0); return this; }
+        public android.health.connect.datatypes.Metadata.Builder setClientRecordVersion(long p0) { appleDroidProps.put("ClientRecordVersion", Long.valueOf(p0)); return this; }
+        public android.health.connect.datatypes.Metadata.Builder setDataOrigin(android.health.connect.datatypes.DataOrigin p0) { appleDroidProps.put("DataOrigin", p0); return this; }
+        public android.health.connect.datatypes.Metadata.Builder setDevice(android.health.connect.datatypes.Device p0) { appleDroidProps.put("Device", p0); return this; }
+        public android.health.connect.datatypes.Metadata.Builder setId(java.lang.String p0) { appleDroidProps.put("Id", p0); return this; }
+        public android.health.connect.datatypes.Metadata.Builder setLastModifiedTime(java.time.Instant p0) { appleDroidProps.put("LastModifiedTime", p0); return this; }
+        public android.health.connect.datatypes.Metadata.Builder setRecordingMethod(int p0) { appleDroidProps.put("RecordingMethod", Integer.valueOf(p0)); return this; }
     }
 }

@@ -3,7 +3,7 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class MediaRecorder implements android.media.AudioRouting, android.media.AudioRecordingMonitor, android.media.AudioRecordingMonitorClient, android.media.MicrophoneDirection {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int MEDIA_ERROR_SERVER_DIED = 100;
     public static final int MEDIA_RECORDER_ERROR_UNKNOWN = 1;
     public static final int MEDIA_RECORDER_INFO_MAX_DURATION_REACHED = 800;
@@ -31,17 +31,17 @@ public class MediaRecorder implements android.media.AudioRouting, android.media.
     public static java.lang.String toLogFriendlyAudioSource(int p0) { return null; }
     public void addOnRoutingChangedListener(android.media.AudioRouting.OnRoutingChangedListener p0, android.os.Handler p1) {}
     protected void finalize() {}
-    public java.util.List getActiveMicrophones() { return (huskProps.get("ActiveMicrophones") != null ? (java.util.List) huskProps.get("ActiveMicrophones") : new java.util.ArrayList()); }
-    public android.media.AudioRecordingConfiguration getActiveRecordingConfiguration() { return (android.media.AudioRecordingConfiguration) huskProps.get("ActiveRecordingConfiguration"); }
-    public android.media.metrics.LogSessionId getLogSessionId() { return (android.media.metrics.LogSessionId) huskProps.get("LogSessionId"); }
-    public int getMaxAmplitude() { return (huskProps.get("MaxAmplitude") instanceof Integer ? (Integer) huskProps.get("MaxAmplitude") : 0); }
-    public android.os.PersistableBundle getMetrics() { return (android.os.PersistableBundle) huskProps.get("Metrics"); }
-    public int getPortId() { return (huskProps.get("PortId") instanceof Integer ? (Integer) huskProps.get("PortId") : 0); }
-    public android.media.AudioDeviceInfo getPreferredDevice() { return (android.media.AudioDeviceInfo) huskProps.get("PreferredDevice"); }
-    public android.media.AudioDeviceInfo getRoutedDevice() { return (android.media.AudioDeviceInfo) huskProps.get("RoutedDevice"); }
-    public java.util.List getRoutedDevices() { return (huskProps.get("RoutedDevices") != null ? (java.util.List) huskProps.get("RoutedDevices") : new java.util.ArrayList()); }
-    public android.view.Surface getSurface() { return (android.view.Surface) huskProps.get("Surface"); }
-    public boolean isPrivacySensitive() { return (huskProps.get("PrivacySensitive") instanceof Boolean ? (Boolean) huskProps.get("PrivacySensitive") : false); }
+    public java.util.List getActiveMicrophones() { return (appleDroidProps.get("ActiveMicrophones") != null ? (java.util.List) appleDroidProps.get("ActiveMicrophones") : new java.util.ArrayList()); }
+    public android.media.AudioRecordingConfiguration getActiveRecordingConfiguration() { return (android.media.AudioRecordingConfiguration) appleDroidProps.get("ActiveRecordingConfiguration"); }
+    public android.media.metrics.LogSessionId getLogSessionId() { return (android.media.metrics.LogSessionId) appleDroidProps.get("LogSessionId"); }
+    public int getMaxAmplitude() { return (appleDroidProps.get("MaxAmplitude") instanceof Integer ? (Integer) appleDroidProps.get("MaxAmplitude") : 0); }
+    public android.os.PersistableBundle getMetrics() { return (android.os.PersistableBundle) appleDroidProps.get("Metrics"); }
+    public int getPortId() { return (appleDroidProps.get("PortId") instanceof Integer ? (Integer) appleDroidProps.get("PortId") : 0); }
+    public android.media.AudioDeviceInfo getPreferredDevice() { return (android.media.AudioDeviceInfo) appleDroidProps.get("PreferredDevice"); }
+    public android.media.AudioDeviceInfo getRoutedDevice() { return (android.media.AudioDeviceInfo) appleDroidProps.get("RoutedDevice"); }
+    public java.util.List getRoutedDevices() { return (appleDroidProps.get("RoutedDevices") != null ? (java.util.List) appleDroidProps.get("RoutedDevices") : new java.util.ArrayList()); }
+    public android.view.Surface getSurface() { return (android.view.Surface) appleDroidProps.get("Surface"); }
+    public boolean isPrivacySensitive() { return (appleDroidProps.get("PrivacySensitive") instanceof Boolean ? (Boolean) appleDroidProps.get("PrivacySensitive") : false); }
     public void pause() {}
     public void prepare() {}
     public void registerAudioRecordingCallback(java.util.concurrent.Executor p0, android.media.AudioManager.AudioRecordingCallback p1) {}
@@ -49,48 +49,48 @@ public class MediaRecorder implements android.media.AudioRouting, android.media.
     public void removeOnRoutingChangedListener(android.media.AudioRouting.OnRoutingChangedListener p0) {}
     public void reset() {}
     public void resume() {}
-    public void setAudioChannels(int p0) { huskProps.put("AudioChannels", Integer.valueOf(p0)); }
-    public void setAudioEncoder(int p0) { huskProps.put("AudioEncoder", Integer.valueOf(p0)); }
-    public void setAudioEncodingBitRate(int p0) { huskProps.put("AudioEncodingBitRate", Integer.valueOf(p0)); }
-    public void setAudioProfile(android.media.EncoderProfiles.AudioProfile p0) { huskProps.put("AudioProfile", p0); }
-    public void setAudioSamplingRate(int p0) { huskProps.put("AudioSamplingRate", Integer.valueOf(p0)); }
-    public void setAudioSource(int p0) { huskProps.put("AudioSource", Integer.valueOf(p0)); }
-    public void setAuxiliaryOutputFile(java.io.FileDescriptor p0) { huskProps.put("AuxiliaryOutputFile", p0); }
-    public void setAuxiliaryOutputFile(java.lang.String p0) { huskProps.put("AuxiliaryOutputFile", p0); }
-    public void setCamera(android.hardware.Camera p0) { huskProps.put("Camera", p0); }
-    public void setCaptureRate(double p0) { huskProps.put("CaptureRate", Double.valueOf(p0)); }
-    public void setInputSurface(android.view.Surface p0) { huskProps.put("InputSurface", p0); }
+    public void setAudioChannels(int p0) { appleDroidProps.put("AudioChannels", Integer.valueOf(p0)); }
+    public void setAudioEncoder(int p0) { appleDroidProps.put("AudioEncoder", Integer.valueOf(p0)); }
+    public void setAudioEncodingBitRate(int p0) { appleDroidProps.put("AudioEncodingBitRate", Integer.valueOf(p0)); }
+    public void setAudioProfile(android.media.EncoderProfiles.AudioProfile p0) { appleDroidProps.put("AudioProfile", p0); }
+    public void setAudioSamplingRate(int p0) { appleDroidProps.put("AudioSamplingRate", Integer.valueOf(p0)); }
+    public void setAudioSource(int p0) { appleDroidProps.put("AudioSource", Integer.valueOf(p0)); }
+    public void setAuxiliaryOutputFile(java.io.FileDescriptor p0) { appleDroidProps.put("AuxiliaryOutputFile", p0); }
+    public void setAuxiliaryOutputFile(java.lang.String p0) { appleDroidProps.put("AuxiliaryOutputFile", p0); }
+    public void setCamera(android.hardware.Camera p0) { appleDroidProps.put("Camera", p0); }
+    public void setCaptureRate(double p0) { appleDroidProps.put("CaptureRate", Double.valueOf(p0)); }
+    public void setInputSurface(android.view.Surface p0) { appleDroidProps.put("InputSurface", p0); }
     public void setLocation(float p0, float p1) {}
-    public void setLogSessionId(android.media.metrics.LogSessionId p0) { huskProps.put("LogSessionId", p0); }
-    public void setMaxDuration(int p0) { huskProps.put("MaxDuration", Integer.valueOf(p0)); }
-    public void setMaxFileSize(long p0) { huskProps.put("MaxFileSize", Long.valueOf(p0)); }
-    public void setNextOutputFile(java.io.File p0) { huskProps.put("NextOutputFile", p0); }
-    public void setNextOutputFile(java.io.FileDescriptor p0) { huskProps.put("NextOutputFile", p0); }
-    public void setOnErrorListener(android.media.MediaRecorder.OnErrorListener p0) { huskProps.put("OnErrorListener", p0); }
-    public void setOnInfoListener(android.media.MediaRecorder.OnInfoListener p0) { huskProps.put("OnInfoListener", p0); }
-    public void setOrientationHint(int p0) { huskProps.put("OrientationHint", Integer.valueOf(p0)); }
-    public void setOutputFile(java.io.File p0) { huskProps.put("OutputFile", p0); }
-    public void setOutputFile(java.io.FileDescriptor p0) { huskProps.put("OutputFile", p0); }
-    public void setOutputFile(java.lang.String p0) { huskProps.put("OutputFile", p0); }
-    public void setOutputFormat(int p0) { huskProps.put("OutputFormat", Integer.valueOf(p0)); }
+    public void setLogSessionId(android.media.metrics.LogSessionId p0) { appleDroidProps.put("LogSessionId", p0); }
+    public void setMaxDuration(int p0) { appleDroidProps.put("MaxDuration", Integer.valueOf(p0)); }
+    public void setMaxFileSize(long p0) { appleDroidProps.put("MaxFileSize", Long.valueOf(p0)); }
+    public void setNextOutputFile(java.io.File p0) { appleDroidProps.put("NextOutputFile", p0); }
+    public void setNextOutputFile(java.io.FileDescriptor p0) { appleDroidProps.put("NextOutputFile", p0); }
+    public void setOnErrorListener(android.media.MediaRecorder.OnErrorListener p0) { appleDroidProps.put("OnErrorListener", p0); }
+    public void setOnInfoListener(android.media.MediaRecorder.OnInfoListener p0) { appleDroidProps.put("OnInfoListener", p0); }
+    public void setOrientationHint(int p0) { appleDroidProps.put("OrientationHint", Integer.valueOf(p0)); }
+    public void setOutputFile(java.io.File p0) { appleDroidProps.put("OutputFile", p0); }
+    public void setOutputFile(java.io.FileDescriptor p0) { appleDroidProps.put("OutputFile", p0); }
+    public void setOutputFile(java.lang.String p0) { appleDroidProps.put("OutputFile", p0); }
+    public void setOutputFormat(int p0) { appleDroidProps.put("OutputFormat", Integer.valueOf(p0)); }
     public boolean setPreferredDevice(android.media.AudioDeviceInfo p0) { return false; }
     public boolean setPreferredMicrophoneDirection(int p0) { return false; }
     public boolean setPreferredMicrophoneFieldDimension(float p0) { return false; }
-    public void setPreviewDisplay(android.view.Surface p0) { huskProps.put("PreviewDisplay", p0); }
-    public void setPrivacySensitive(boolean p0) { huskProps.put("PrivacySensitive", Boolean.valueOf(p0)); }
-    public void setProfile(android.media.CamcorderProfile p0) { huskProps.put("Profile", p0); }
-    public void setVideoEncoder(int p0) { huskProps.put("VideoEncoder", Integer.valueOf(p0)); }
-    public void setVideoEncodingBitRate(int p0) { huskProps.put("VideoEncodingBitRate", Integer.valueOf(p0)); }
+    public void setPreviewDisplay(android.view.Surface p0) { appleDroidProps.put("PreviewDisplay", p0); }
+    public void setPrivacySensitive(boolean p0) { appleDroidProps.put("PrivacySensitive", Boolean.valueOf(p0)); }
+    public void setProfile(android.media.CamcorderProfile p0) { appleDroidProps.put("Profile", p0); }
+    public void setVideoEncoder(int p0) { appleDroidProps.put("VideoEncoder", Integer.valueOf(p0)); }
+    public void setVideoEncodingBitRate(int p0) { appleDroidProps.put("VideoEncodingBitRate", Integer.valueOf(p0)); }
     public void setVideoEncodingProfileLevel(int p0, int p1) {}
-    public void setVideoFrameRate(int p0) { huskProps.put("VideoFrameRate", Integer.valueOf(p0)); }
-    public void setVideoProfile(android.media.EncoderProfiles.VideoProfile p0) { huskProps.put("VideoProfile", p0); }
+    public void setVideoFrameRate(int p0) { appleDroidProps.put("VideoFrameRate", Integer.valueOf(p0)); }
+    public void setVideoProfile(android.media.EncoderProfiles.VideoProfile p0) { appleDroidProps.put("VideoProfile", p0); }
     public void setVideoSize(int p0, int p1) {}
-    public void setVideoSource(int p0) { huskProps.put("VideoSource", Integer.valueOf(p0)); }
+    public void setVideoSource(int p0) { appleDroidProps.put("VideoSource", Integer.valueOf(p0)); }
     public void start() {}
     public void stop() {}
     public void unregisterAudioRecordingCallback(android.media.AudioManager.AudioRecordingCallback p0) {}
     public static final class AudioEncoder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int AAC = 3;
         public static final int AAC_ELD = 5;
         public static final int AMR_NB = 1;
@@ -102,7 +102,7 @@ public class MediaRecorder implements android.media.AudioRouting, android.media.
         protected AudioEncoder() {}
     }
     public static final class AudioSource {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int AUDIO_SOURCE_INVALID = -1;
         public static final int CAMCORDER = 5;
         public static final int DEFAULT = 0;
@@ -122,7 +122,7 @@ public class MediaRecorder implements android.media.AudioRouting, android.media.
         protected AudioSource() {}
     }
     public static final class MetricsConstants {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final java.lang.String AUDIO_BITRATE = "android.media.mediarecorder.audio-bitrate";
         public static final java.lang.String AUDIO_CHANNELS = "android.media.mediarecorder.audio-channels";
         public static final java.lang.String AUDIO_SAMPLERATE = "android.media.mediarecorder.audio-samplerate";
@@ -148,7 +148,7 @@ public class MediaRecorder implements android.media.AudioRouting, android.media.
         void onInfo(android.media.MediaRecorder p0, int p1, int p2);
     }
     public static final class OutputFormat {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int AAC_ADIF = 5;
         public static final int AAC_ADTS = 6;
         public static final int AMR_NB = 3;
@@ -165,7 +165,7 @@ public class MediaRecorder implements android.media.AudioRouting, android.media.
         protected OutputFormat() {}
     }
     public static final class VideoEncoder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int APV = 9;
         public static final int AV1 = 8;
         public static final int DEFAULT = 0;
@@ -179,7 +179,7 @@ public class MediaRecorder implements android.media.AudioRouting, android.media.
         protected VideoEncoder() {}
     }
     public static final class VideoSource {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int CAMERA = 1;
         public static final int DEFAULT = 0;
         public static final int SURFACE = 2;

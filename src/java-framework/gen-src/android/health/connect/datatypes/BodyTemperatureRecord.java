@@ -3,18 +3,18 @@ package android.health.connect.datatypes;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class BodyTemperatureRecord extends android.health.connect.datatypes.InstantRecord {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public int getMeasurementLocation() { return (huskProps.get("MeasurementLocation") instanceof Integer ? (Integer) huskProps.get("MeasurementLocation") : 0); }
-    public android.health.connect.datatypes.units.Temperature getTemperature() { return (android.health.connect.datatypes.units.Temperature) huskProps.get("Temperature"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public int getMeasurementLocation() { return (appleDroidProps.get("MeasurementLocation") instanceof Integer ? (Integer) appleDroidProps.get("MeasurementLocation") : 0); }
+    public android.health.connect.datatypes.units.Temperature getTemperature() { return (android.health.connect.datatypes.units.Temperature) appleDroidProps.get("Temperature"); }
     public android.health.connect.internal.datatypes.BodyTemperatureRecordInternal toRecordInternal() { return null; }
     protected BodyTemperatureRecord() { super(); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.health.connect.datatypes.Metadata p0, java.time.Instant p1, int p2, android.health.connect.datatypes.units.Temperature p3) {}
-        public android.health.connect.datatypes.BodyTemperatureRecord build() { android.health.connect.datatypes.BodyTemperatureRecord x = new android.health.connect.datatypes.BodyTemperatureRecord(); x.huskProps.putAll(huskProps); return x; }
+        public android.health.connect.datatypes.BodyTemperatureRecord build() { android.health.connect.datatypes.BodyTemperatureRecord x = new android.health.connect.datatypes.BodyTemperatureRecord(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.health.connect.datatypes.BodyTemperatureRecord buildWithoutValidation() { return null; }
         public android.health.connect.datatypes.BodyTemperatureRecord.Builder clearZoneOffset() { return this; }
-        public android.health.connect.datatypes.BodyTemperatureRecord.Builder setZoneOffset(java.time.ZoneOffset p0) { huskProps.put("ZoneOffset", p0); return this; }
+        public android.health.connect.datatypes.BodyTemperatureRecord.Builder setZoneOffset(java.time.ZoneOffset p0) { appleDroidProps.put("ZoneOffset", p0); return this; }
         Builder() { this((android.health.connect.datatypes.Metadata) null, (java.time.Instant) null, (int) 0, (android.health.connect.datatypes.units.Temperature) null); }
     }
 }
