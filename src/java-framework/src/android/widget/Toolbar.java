@@ -35,7 +35,7 @@ public class Toolbar extends ViewGroup {
     private boolean mTitleColorSet, mSubtitleColorSet;
     private final LinearLayout mMenuView;
     private ImageButton mOverflow;
-    private husk.MenuImpl mMenu;
+    private appledroid.MenuImpl mMenu;
     private OnMenuItemClickListener mOnMenuItemClickListener;
     private Drawable mOverflowIcon;
     private int mPopupTheme;
@@ -47,21 +47,21 @@ public class Toolbar extends ViewGroup {
     public Toolbar(Context c, AttributeSet attrs, int s, int r) {
         super(c, attrs, s, r);
         mD = c.getResources().getDisplayMetrics().density;
-        TypedArray a = c.obtainStyledAttributes(attrs, husk.S.Toolbar, s, r);
-        mTitleAppearance = a.getResourceId(husk.S.Toolbar_titleTextAppearance, 0);
-        mSubtitleAppearance = a.getResourceId(husk.S.Toolbar_subtitleTextAppearance, 0);
-        mContentInsetStart = a.getDimensionPixelOffset(husk.S.Toolbar_contentInsetStart, (int) (16 * mD));
-        mContentInsetEnd = a.getDimensionPixelOffset(husk.S.Toolbar_contentInsetEnd, 0);
-        mTitleMargin = a.getDimensionPixelOffset(husk.S.Toolbar_titleMargin, 0);
-        mPopupTheme = a.getResourceId(husk.S.Toolbar_popupTheme, 0);
-        CharSequence title = a.getText(husk.S.Toolbar_title);
-        CharSequence subtitle = a.getText(husk.S.Toolbar_subtitle);
-        if (a.hasValue(husk.S.Toolbar_titleTextColor)) { mTitleTextColor = a.getColor(husk.S.Toolbar_titleTextColor, 0xFFFFFFFF); mTitleColorSet = true; }
-        if (a.hasValue(husk.S.Toolbar_subtitleTextColor)) { mSubtitleTextColor = a.getColor(husk.S.Toolbar_subtitleTextColor, 0xFFFFFFFF); mSubtitleColorSet = true; }
+        TypedArray a = c.obtainStyledAttributes(attrs, appledroid.S.Toolbar, s, r);
+        mTitleAppearance = a.getResourceId(appledroid.S.Toolbar_titleTextAppearance, 0);
+        mSubtitleAppearance = a.getResourceId(appledroid.S.Toolbar_subtitleTextAppearance, 0);
+        mContentInsetStart = a.getDimensionPixelOffset(appledroid.S.Toolbar_contentInsetStart, (int) (16 * mD));
+        mContentInsetEnd = a.getDimensionPixelOffset(appledroid.S.Toolbar_contentInsetEnd, 0);
+        mTitleMargin = a.getDimensionPixelOffset(appledroid.S.Toolbar_titleMargin, 0);
+        mPopupTheme = a.getResourceId(appledroid.S.Toolbar_popupTheme, 0);
+        CharSequence title = a.getText(appledroid.S.Toolbar_title);
+        CharSequence subtitle = a.getText(appledroid.S.Toolbar_subtitle);
+        if (a.hasValue(appledroid.S.Toolbar_titleTextColor)) { mTitleTextColor = a.getColor(appledroid.S.Toolbar_titleTextColor, 0xFFFFFFFF); mTitleColorSet = true; }
+        if (a.hasValue(appledroid.S.Toolbar_subtitleTextColor)) { mSubtitleTextColor = a.getColor(appledroid.S.Toolbar_subtitleTextColor, 0xFFFFFFFF); mSubtitleColorSet = true; }
         Drawable nav = null, logo = null;
-        try { nav = a.getDrawable(husk.S.Toolbar_navigationIcon); } catch (RuntimeException e) {}
-        try { logo = a.getDrawable(husk.S.Toolbar_logo); } catch (RuntimeException e) {}
-        CharSequence navDesc = a.getText(husk.S.Toolbar_navigationContentDescription);
+        try { nav = a.getDrawable(appledroid.S.Toolbar_navigationIcon); } catch (RuntimeException e) {}
+        try { logo = a.getDrawable(appledroid.S.Toolbar_logo); } catch (RuntimeException e) {}
+        CharSequence navDesc = a.getText(appledroid.S.Toolbar_navigationContentDescription);
         a.recycle();
         mMenuView = new LinearLayout(c);
         mMenuView.setOrientation(LinearLayout.HORIZONTAL);
@@ -75,8 +75,8 @@ public class Toolbar extends ViewGroup {
         if (getMinimumHeight() == 0) setMinimumHeight(actionBarSize());
     }
     private int actionBarSize() { TypedValue v = new TypedValue(); return getContext().getTheme().resolveAttribute(android.R.attr.actionBarSize, v, true) ? TypedValue.complexToDimensionPixelSize(v.data, getResources().getDisplayMetrics()) : (int) (56 * mD); }
-    private void addSystemView(View v) { LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT); lp.gravity = Gravity.CENTER_VERTICAL; v.setTag(husk.IR.id.action_bar, "system"); addView(v, lp); }
-    private boolean isSystem(View v) { return "system".equals(v.getTag(husk.IR.id.action_bar)); }
+    private void addSystemView(View v) { LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT); lp.gravity = Gravity.CENTER_VERTICAL; v.setTag(appledroid.IR.id.action_bar, "system"); addView(v, lp); }
+    private boolean isSystem(View v) { return "system".equals(v.getTag(appledroid.IR.id.action_bar)); }
     private int foreground() {
         TypedValue v = new TypedValue();
         if (getContext().getTheme().resolveAttribute(android.R.attr.textColorPrimary, v, true)) {
@@ -135,8 +135,8 @@ public class Toolbar extends ViewGroup {
     public void setTitleTextAppearance(Context c, int r) { mTitleAppearance = r; if (mTitleTextView != null) mTitleTextView.setTextAppearance(r); }
     public void setSubtitleTextAppearance(Context c, int r) { mSubtitleAppearance = r; if (mSubtitleTextView != null) mSubtitleTextView.setTextAppearance(r); }
     public void setTitleTextColor(int c) { mTitleTextColor = c; mTitleColorSet = true; if (mTitleTextView != null) mTitleTextView.setTextColor(c); }
-    /** Husk: the title's color, for icons drawn to match it (the decor action bar's up arrow). */
-    public int getTitleTextColorHusk() { return mTitleColorSet ? mTitleTextColor : foreground(); }
+    /** AppleDroid: the title's color, for icons drawn to match it (the decor action bar's up arrow). */
+    public int getTitleTextColorAppleDroid() { return mTitleColorSet ? mTitleTextColor : foreground(); }
     public void setTitleTextColor(ColorStateList c) { setTitleTextColor(c.getDefaultColor()); }
     public void setSubtitleTextColor(int c) { mSubtitleTextColor = c; mSubtitleColorSet = true; if (mSubtitleTextView != null) mSubtitleTextView.setTextColor(c); }
     public void setSubtitleTextColor(ColorStateList c) { setSubtitleTextColor(c.getDefaultColor()); }
@@ -151,7 +151,7 @@ public class Toolbar extends ViewGroup {
     }
     public Drawable getNavigationIcon() { return mNavButton != null ? mNavButton.getDrawable() : null; }
     public void setNavigationOnClickListener(OnClickListener l) { ensureNavButton(); mNavButton.setOnClickListener(l); }
-    public View getNavigationViewHusk() { return mNavButton; }
+    public View getNavigationViewAppleDroid() { return mNavButton; }
     private ImageButton iconButton() {
         ImageButton b = new ImageButton(getContext(), null, 0);
         b.setScaleType(ImageView.ScaleType.CENTER);
@@ -163,10 +163,10 @@ public class Toolbar extends ViewGroup {
         return b;
     }
     private void ensureNavButton() { if (mNavButton == null) { mNavButton = iconButton(); mNavButton.clearColorFilter(); addSystemView(mNavButton); } }
-    public Menu getMenu() { if (mMenu == null) mMenu = new husk.MenuImpl(getContext()); return mMenu; }
+    public Menu getMenu() { if (mMenu == null) mMenu = new appledroid.MenuImpl(getContext()); return mMenu; }
     public void setOverflowIcon(Drawable d) { mOverflowIcon = d; if (mOverflow != null) mOverflow.setImageDrawable(d); }
     public Drawable getOverflowIcon() { return mOverflowIcon; }
-    public void inflateMenu(int r) { new MenuInflater(getContext()).inflate(r, getMenu()); huskMenuChanged(); }
+    public void inflateMenu(int r) { new MenuInflater(getContext()).inflate(r, getMenu()); appleDroidMenuChanged(); }
     public void setOnMenuItemClickListener(OnMenuItemClickListener l) { mOnMenuItemClickListener = l; }
     public boolean showOverflowMenu() { if (mMenu == null) return false; showOverflow(); return true; }
     public boolean isOverflowMenuShowing() { return mOverflowPopup != null && mOverflowPopup.isShowing(); }
@@ -187,17 +187,17 @@ public class Toolbar extends ViewGroup {
         if (mOnMenuItemClickListener != null && mOnMenuItemClickListener.onMenuItemClick(it)) return true;
         return false;
     }
-    /** Husk: the menu's items changed; rebuild the action buttons and the overflow. */
-    public void huskMenuChanged() {
+    /** AppleDroid: the menu's items changed; rebuild the action buttons and the overflow. */
+    public void appleDroidMenuChanged() {
         mMenuView.removeAllViews();
         mOverflow = null;
         if (mMenu == null) return;
         boolean overflow = false;
-        int actions = 0, maxActions = Math.max(2, (int) (husk.Native.screenWidth() / mD / 120));
+        int actions = 0, maxActions = Math.max(2, (int) (appledroid.Native.screenWidth() / mD / 120));
         for (int i = 0; i < mMenu.size(); i++) {
             final MenuItem it = mMenu.getItem(i);
             if (!it.isVisible()) continue;
-            int show = ((husk.MenuImpl.Item) it).huskShowAs();
+            int show = ((appledroid.MenuImpl.Item) it).appleDroidShowAs();
             boolean always = (show & MenuItem.SHOW_AS_ACTION_ALWAYS) != 0, ifRoom = (show & MenuItem.SHOW_AS_ACTION_IF_ROOM) != 0;
             if ((always || (ifRoom && actions < maxActions)) && (it.getActionView() != null || it.getIcon() != null || it.getTitle() != null)) {
                 actions++;
@@ -206,7 +206,7 @@ public class Toolbar extends ViewGroup {
                 else if (it.getIcon() != null && (show & MenuItem.SHOW_AS_ACTION_WITH_TEXT) == 0) { ImageButton b = iconButton(); b.setImageDrawable(it.getIcon()); if (it.getIconTintList() != null) b.setImageTintList(it.getIconTintList()); else b.clearColorFilter(); b.setContentDescription(it.getTitle()); v = b; }
                 else { Button b = new Button(getContext(), null, 0); b.setText(it.getTitle()); b.setBackground(null); b.setTextColor(foreground()); b.setAllCaps(true); b.setPadding((int) (12 * mD), 0, (int) (12 * mD), 0); b.setMinHeight((int) (48 * mD)); b.setMinimumHeight((int) (48 * mD)); b.setGravity(Gravity.CENTER); v = b; }
                 v.setEnabled(it.isEnabled());
-                if (it.getActionView() == null) v.setOnClickListener(x -> { if (!onItem(it)) ((husk.MenuImpl.Item) it).huskInvoke(); });
+                if (it.getActionView() == null) v.setOnClickListener(x -> { if (!onItem(it)) ((appledroid.MenuImpl.Item) it).appleDroidInvoke(); });
                 mMenuView.addView(v, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             } else overflow = true;
         }
@@ -221,18 +221,18 @@ public class Toolbar extends ViewGroup {
         requestLayout();
     }
     private void showOverflow() {
-        husk.MenuImpl rest = new husk.MenuImpl(getContext());
+        appledroid.MenuImpl rest = new appledroid.MenuImpl(getContext());
         final ArrayList<MenuItem> hidden = new ArrayList<>();
-        int actions = 0, maxActions = Math.max(2, (int) (husk.Native.screenWidth() / mD / 120));
+        int actions = 0, maxActions = Math.max(2, (int) (appledroid.Native.screenWidth() / mD / 120));
         for (int i = 0; i < mMenu.size(); i++) {
             MenuItem it = mMenu.getItem(i);
             if (!it.isVisible()) continue;
-            int show = ((husk.MenuImpl.Item) it).huskShowAs();
+            int show = ((appledroid.MenuImpl.Item) it).appleDroidShowAs();
             boolean always = (show & MenuItem.SHOW_AS_ACTION_ALWAYS) != 0, ifRoom = (show & MenuItem.SHOW_AS_ACTION_IF_ROOM) != 0;
             if (always || (ifRoom && actions < maxActions)) { actions++; continue; }
             hidden.add(it);
         }
-        husk.MenuImpl view = husk.MenuImpl.viewOf(getContext(), hidden);
+        appledroid.MenuImpl view = appledroid.MenuImpl.viewOf(getContext(), hidden);
         Context pc = mPopupTheme != 0 ? new ContextThemeWrapper(getContext(), mPopupTheme) : getContext();
         mOverflowPopup = PopupMenu.showMenu(pc, mOverflow != null ? mOverflow : this, view, Gravity.END, this::onItem, null);
     }
@@ -307,22 +307,22 @@ public class Toolbar extends ViewGroup {
     @Override public boolean onTouchEvent(MotionEvent e) { return true; }
     @Override public CharSequence getAccessibilityClassName() { return Toolbar.class.getName(); }
     // ---- generated by tools/compat/fillmembers.py: the platform's members this class does not write (signatures only)
-    private final java.util.HashMap<String, Object> huskFill = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidFill = new java.util.HashMap<>();
     public boolean canShowOverflowMenu() { return false; }
-    public java.lang.CharSequence getCollapseContentDescription() { return (java.lang.CharSequence) huskFill.get("CollapseContentDescription"); }
-    public android.graphics.drawable.Drawable getCollapseIcon() { return (android.graphics.drawable.Drawable) huskFill.get("CollapseIcon"); }
+    public java.lang.CharSequence getCollapseContentDescription() { return (java.lang.CharSequence) appleDroidFill.get("CollapseContentDescription"); }
+    public android.graphics.drawable.Drawable getCollapseIcon() { return (android.graphics.drawable.Drawable) appleDroidFill.get("CollapseIcon"); }
     public android.view.View getNavigationView() { return null; }
     public boolean isOverflowMenuShowPending() { return false; }
     public boolean isTitleTruncated() { return false; }
-    public void setCollapseContentDescription(int p0) { huskFill.put("CollapseContentDescription", Integer.valueOf(p0)); }
-    public void setCollapseContentDescription(java.lang.CharSequence p0) { huskFill.put("CollapseContentDescription", p0); }
-    public void setCollapseIcon(int p0) { huskFill.put("CollapseIcon", Integer.valueOf(p0)); }
-    public void setCollapseIcon(android.graphics.drawable.Drawable p0) { huskFill.put("CollapseIcon", p0); }
+    public void setCollapseContentDescription(int p0) { appleDroidFill.put("CollapseContentDescription", Integer.valueOf(p0)); }
+    public void setCollapseContentDescription(java.lang.CharSequence p0) { appleDroidFill.put("CollapseContentDescription", p0); }
+    public void setCollapseIcon(int p0) { appleDroidFill.put("CollapseIcon", Integer.valueOf(p0)); }
+    public void setCollapseIcon(android.graphics.drawable.Drawable p0) { appleDroidFill.put("CollapseIcon", p0); }
     public void setCollapsible(boolean p0) {}
     // ---- end of generated members
     // ---- generated by tools/compat/genstubs.py: the platform's nested classes this class does not write
     public static final class InspectionCompanion implements android.view.inspector.InspectionCompanion {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public InspectionCompanion() {}
         public void mapProperties(android.view.inspector.PropertyMapper p0) {}
         public void readProperties(android.widget.Toolbar p0, android.view.inspector.PropertyReader p1) {}

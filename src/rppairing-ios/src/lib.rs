@@ -2,11 +2,11 @@
 
 //! On-device remote pairing for Built-in StikJIT (iOS 27 and later).
 //!
-//! Husk plays the computer in iOS 27's device-initiated pairing: it listens
+//! AppleDroid plays the computer in iOS 27's device-initiated pairing: it listens
 //! on a TCP port, the app advertises that port as a
 //! `_remotepairing-pairable-host._tcp` Bonjour service (through mDNSResponder, so
-//! no multicast entitlement is needed), the user taps "Pair with Husk" under
-//! Settings > Privacy & Security > Developer Mode and types the PIN Husk
+//! no multicast entitlement is needed), the user taps "Pair with AppleDroid" under
+//! Settings > Privacy & Security > Developer Mode and types the PIN AppleDroid
 //! shows. The result is the RPPairing plist StikJIT reads.
 //!
 //! The protocol is idevice's `PairableHost` (MIT, jkcoxson/idevice). This file
@@ -26,7 +26,7 @@ use tokio::task::JoinSet;
 /// iOS shows the host as a computer; keep this a Mac model identifier.
 const HOST_MODEL: &str = "Mac17,7";
 
-pub struct HuskRPPairing {
+pub struct AppleDroidRPPairing {
     port: u16,
     service_name: CString,
     txt: Vec<(CString, CString)>,
@@ -36,11 +36,11 @@ pub struct HuskRPPairing {
     cancel: Notify,
 }
 
-pub type HuskRPPairingPinCallback = Option<extern "C" fn(pin: *const c_char, context: *mut c_void)>;
+pub type AppleDroidRPPairingPinCallback = Option<extern "C" fn(pin: *const c_char, context: *mut c_void)>;
 
 #[derive(Clone, Copy)]
 struct PinTarget {
-    callback: HuskRPPairingPinCallback,
+    callback: AppleDroidRPPairingPinCallback,
     context: *mut c_void,
 }
 // The context is only handed back to the caller's callback, on the accepting thread.
@@ -68,12 +68,12 @@ fn set_error(out: *mut *mut c_char, message: impl Into<Vec<u8>>) {
 
 /// Generates a fresh host identity and binds a TCP listener on all IPv4
 /// interfaces. Returns NULL on failure, with `*error` set (free it with
-/// `husk_rppairing_string_free`).
+/// `appledroid_rppairing_string_free`).
 ///
 /// # Safety
 /// `name` must be a valid NUL-terminated string. `error` must be NULL or writable.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn husk_rppairing_new(name: *const c_char, error: *mut *mut c_char) -> *mut HuskRPPairing {
+pub unsafe extern "C" fn appledroid_rppairing_new(name: *const c_char, error: *mut *mut c_char) -> *mut AppleDroidRPPairing {
     if name.is_null() {
         set_error(error, "missing host name");
         return ptr::null_mut();
@@ -113,7 +113,7 @@ pub unsafe extern "C" fn husk_rppairing_new(name: *const c_char, error: *mut *mu
         .filter_map(|(k, v)| Some((CString::new(k).ok()?, CString::new(v).ok()?)))
         .collect();
 
-    Box::into_raw(Box::new(HuskRPPairing {
+    Box::into_raw(Box::new(AppleDroidRPPairing {
         port,
         service_name: CString::new(identifier).unwrap_or_default(),
         txt,
@@ -125,60 +125,60 @@ pub unsafe extern "C" fn husk_rppairing_new(name: *const c_char, error: *mut *mu
 }
 
 /// # Safety
-/// `session` must be a live pointer from `husk_rppairing_new`.
+/// `session` must be a live pointer from `appledroid_rppairing_new`.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn husk_rppairing_port(session: *const HuskRPPairing) -> u16 {
+pub unsafe extern "C" fn appledroid_rppairing_port(session: *const AppleDroidRPPairing) -> u16 {
     unsafe { &*session }.port
 }
 
 /// The Bonjour service instance name to publish. Owned by the session.
 ///
 /// # Safety
-/// `session` must be a live pointer from `husk_rppairing_new`.
+/// `session` must be a live pointer from `appledroid_rppairing_new`.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn husk_rppairing_service_name(session: *const HuskRPPairing) -> *const c_char {
+pub unsafe extern "C" fn appledroid_rppairing_service_name(session: *const AppleDroidRPPairing) -> *const c_char {
     unsafe { &*session }.service_name.as_ptr()
 }
 
 /// # Safety
-/// `session` must be a live pointer from `husk_rppairing_new`.
+/// `session` must be a live pointer from `appledroid_rppairing_new`.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn husk_rppairing_txt_count(session: *const HuskRPPairing) -> usize {
+pub unsafe extern "C" fn appledroid_rppairing_txt_count(session: *const AppleDroidRPPairing) -> usize {
     unsafe { &*session }.txt.len()
 }
 
 /// TXT record key at `index`, or NULL past the end. Owned by the session.
 ///
 /// # Safety
-/// `session` must be a live pointer from `husk_rppairing_new`.
+/// `session` must be a live pointer from `appledroid_rppairing_new`.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn husk_rppairing_txt_key(session: *const HuskRPPairing, index: usize) -> *const c_char {
+pub unsafe extern "C" fn appledroid_rppairing_txt_key(session: *const AppleDroidRPPairing, index: usize) -> *const c_char {
     unsafe { &*session }.txt.get(index).map_or(ptr::null(), |(k, _)| k.as_ptr())
 }
 
 /// TXT record value at `index`, or NULL past the end. Owned by the session.
 ///
 /// # Safety
-/// `session` must be a live pointer from `husk_rppairing_new`.
+/// `session` must be a live pointer from `appledroid_rppairing_new`.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn husk_rppairing_txt_value(session: *const HuskRPPairing, index: usize) -> *const c_char {
+pub unsafe extern "C" fn appledroid_rppairing_txt_value(session: *const AppleDroidRPPairing, index: usize) -> *const c_char {
     unsafe { &*session }.txt.get(index).map_or(ptr::null(), |(_, v)| v.as_ptr())
 }
 
-/// Blocks until a device pairs, pairing fails, or `husk_rppairing_cancel`
+/// Blocks until a device pairs, pairing fails, or `appledroid_rppairing_cancel`
 /// is called. `pin_callback` runs on this thread with the 6-digit code to show.
 ///
 /// Returns 0 on success (`*out_plist`/`*out_len` hold the RPPairing plist, free
-/// with `husk_rppairing_bytes_free`; `*out_device_name` the device's name),
+/// with `appledroid_rppairing_bytes_free`; `*out_device_name` the device's name),
 /// 1 on failure (`*error` set), 2 when cancelled. Call at most once per session.
 ///
 /// # Safety
-/// `session` must be a live pointer from `husk_rppairing_new`; the out
+/// `session` must be a live pointer from `appledroid_rppairing_new`; the out
 /// pointers must be NULL or writable.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn husk_rppairing_accept(
-    session: *const HuskRPPairing,
-    pin_callback: HuskRPPairingPinCallback,
+pub unsafe extern "C" fn appledroid_rppairing_accept(
+    session: *const AppleDroidRPPairing,
+    pin_callback: AppleDroidRPPairingPinCallback,
     pin_context: *mut c_void,
     out_plist: *mut *mut u8,
     out_len: *mut usize,
@@ -243,7 +243,7 @@ async fn attempt(
 }
 
 async fn accept(
-    session: &HuskRPPairing,
+    session: &AppleDroidRPPairing,
     listener: TcpListener,
     pairing_file: RpPairingFile,
     host_info: PairableHostInfo,
@@ -254,7 +254,7 @@ async fn accept(
     let pin_shown = Arc::new(AtomicBool::new(false));
 
     // Every connection is served at once, so one that stays open without
-    // speaking cannot keep the device from reaching Husk.
+    // speaking cannot keep the device from reaching AppleDroid.
     let pair = async {
         let mut attempts = JoinSet::new();
         loop {
@@ -286,32 +286,32 @@ async fn accept(
     }
 }
 
-/// Ends a running or future `husk_rppairing_accept` with result 2. Safe from
+/// Ends a running or future `appledroid_rppairing_accept` with result 2. Safe from
 /// any thread, any number of times.
 ///
 /// # Safety
-/// `session` must be a live pointer from `husk_rppairing_new`.
+/// `session` must be a live pointer from `appledroid_rppairing_new`.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn husk_rppairing_cancel(session: *const HuskRPPairing) {
+pub unsafe extern "C" fn appledroid_rppairing_cancel(session: *const AppleDroidRPPairing) {
     let session = unsafe { &*session };
     session.cancelled.store(true, Ordering::SeqCst);
     session.cancel.notify_one();
 }
 
 /// # Safety
-/// `session` must be NULL or a pointer from `husk_rppairing_new` whose
+/// `session` must be NULL or a pointer from `appledroid_rppairing_new` whose
 /// accept, if any, has returned.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn husk_rppairing_free(session: *mut HuskRPPairing) {
+pub unsafe extern "C" fn appledroid_rppairing_free(session: *mut AppleDroidRPPairing) {
     if !session.is_null() {
         drop(unsafe { Box::from_raw(session) });
     }
 }
 
 /// # Safety
-/// `bytes`/`len` must come from `husk_rppairing_accept`, or `bytes` be NULL.
+/// `bytes`/`len` must come from `appledroid_rppairing_accept`, or `bytes` be NULL.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn husk_rppairing_bytes_free(bytes: *mut u8, len: usize) {
+pub unsafe extern "C" fn appledroid_rppairing_bytes_free(bytes: *mut u8, len: usize) {
     if !bytes.is_null() {
         drop(unsafe { Box::from_raw(ptr::slice_from_raw_parts_mut(bytes, len)) });
     }
@@ -320,7 +320,7 @@ pub unsafe extern "C" fn husk_rppairing_bytes_free(bytes: *mut u8, len: usize) {
 /// # Safety
 /// `string` must be NULL or a string returned by this library.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn husk_rppairing_string_free(string: *mut c_char) {
+pub unsafe extern "C" fn appledroid_rppairing_string_free(string: *mut c_char) {
     if !string.is_null() {
         drop(unsafe { CString::from_raw(string) });
     }
@@ -334,13 +334,13 @@ mod tests {
     use std::thread;
     use std::time::Duration;
 
-    struct Session(*mut HuskRPPairing);
+    struct Session(*mut AppleDroidRPPairing);
     unsafe impl Send for Session {}
     unsafe impl Sync for Session {}
 
     fn new_session() -> Session {
         let mut error = ptr::null_mut();
-        let session = unsafe { husk_rppairing_new(c"Husk".as_ptr(), &mut error) };
+        let session = unsafe { appledroid_rppairing_new(c"AppleDroid".as_ptr(), &mut error) };
         assert!(!session.is_null() && error.is_null());
         Session(session)
     }
@@ -348,12 +348,12 @@ mod tests {
     fn accept(session: &Session) -> (i32, Option<String>) {
         let (mut bytes, mut len, mut name, mut error) = (ptr::null_mut(), 0, ptr::null_mut(), ptr::null_mut());
         let status = unsafe {
-            husk_rppairing_accept(session.0, None, ptr::null_mut(), &mut bytes, &mut len, &mut name, &mut error)
+            appledroid_rppairing_accept(session.0, None, ptr::null_mut(), &mut bytes, &mut len, &mut name, &mut error)
         };
         assert!(bytes.is_null() && name.is_null());
         let message = (!error.is_null()).then(|| {
             let text = unsafe { CStr::from_ptr(error) }.to_string_lossy().into_owned();
-            unsafe { husk_rppairing_string_free(error) };
+            unsafe { appledroid_rppairing_string_free(error) };
             text
         });
         (status, message)
@@ -367,20 +367,20 @@ mod tests {
     fn advertisement_matches_the_host_identity() {
         let session = new_session();
         unsafe {
-            assert_ne!(husk_rppairing_port(session.0), 0);
-            let identifier = string(husk_rppairing_service_name(session.0));
+            assert_ne!(appledroid_rppairing_port(session.0), 0);
+            let identifier = string(appledroid_rppairing_service_name(session.0));
             assert_eq!(identifier.len(), 36, "a UUID");
-            let txt: Vec<(String, String)> = (0..husk_rppairing_txt_count(session.0))
-                .map(|i| (string(husk_rppairing_txt_key(session.0, i)), string(husk_rppairing_txt_value(session.0, i))))
+            let txt: Vec<(String, String)> = (0..appledroid_rppairing_txt_count(session.0))
+                .map(|i| (string(appledroid_rppairing_txt_key(session.0, i)), string(appledroid_rppairing_txt_value(session.0, i))))
                 .collect();
             let get = |key: &str| txt.iter().find(|(k, _)| k == key).map(|(_, v)| v.clone());
-            assert_eq!(get("name").as_deref(), Some("Husk"));
+            assert_eq!(get("name").as_deref(), Some("AppleDroid"));
             assert_eq!(get("identifier"), Some(identifier));
             assert_eq!(get("model").as_deref(), Some(HOST_MODEL));
             assert!(get("authTag").is_some_and(|tag| !tag.is_empty()));
             assert!(txt.iter().all(|(k, v)| k.len() + v.len() < 255), "every TXT entry fits one length byte");
-            assert!(husk_rppairing_txt_key(session.0, txt.len()).is_null());
-            husk_rppairing_free(session.0);
+            assert!(appledroid_rppairing_txt_key(session.0, txt.len()).is_null());
+            appledroid_rppairing_free(session.0);
         }
     }
 
@@ -388,28 +388,28 @@ mod tests {
     fn identifier_is_stable_across_runs() {
         let (a, b) = (new_session(), new_session());
         unsafe {
-            assert_eq!(string(husk_rppairing_service_name(a.0)), string(husk_rppairing_service_name(b.0)));
-            assert_ne!(husk_rppairing_port(a.0), husk_rppairing_port(b.0));
-            husk_rppairing_free(a.0);
-            husk_rppairing_free(b.0);
+            assert_eq!(string(appledroid_rppairing_service_name(a.0)), string(appledroid_rppairing_service_name(b.0)));
+            assert_ne!(appledroid_rppairing_port(a.0), appledroid_rppairing_port(b.0));
+            appledroid_rppairing_free(a.0);
+            appledroid_rppairing_free(b.0);
         }
     }
 
     #[test]
     fn cancel_before_accept_returns_cancelled() {
         let session = new_session();
-        unsafe { husk_rppairing_cancel(session.0) };
+        unsafe { appledroid_rppairing_cancel(session.0) };
         assert_eq!(accept(&session), (2, None));
         let (status, message) = accept(&session);
         assert_eq!(status, 1, "a session is single use");
         assert!(message.is_some());
-        unsafe { husk_rppairing_free(session.0) };
+        unsafe { appledroid_rppairing_free(session.0) };
     }
 
     #[test]
     fn stray_connections_do_not_end_the_wait_and_cancel_does() {
         let session = new_session();
-        let port = unsafe { husk_rppairing_port(session.0) };
+        let port = unsafe { appledroid_rppairing_port(session.0) };
         thread::scope(|scope| {
             let waiter = scope.spawn(|| accept(&session));
             // A connection that closes, then one that sends garbage, before any PIN.
@@ -419,17 +419,17 @@ mod tests {
             drop(junk);
             thread::sleep(Duration::from_millis(300));
             assert!(!waiter.is_finished(), "still listening for the device");
-            unsafe { husk_rppairing_cancel(session.0) };
+            unsafe { appledroid_rppairing_cancel(session.0) };
             assert_eq!(waiter.join().unwrap(), (2, None));
         });
-        unsafe { husk_rppairing_free(session.0) };
+        unsafe { appledroid_rppairing_free(session.0) };
     }
 
     #[test]
     fn a_silent_connection_does_not_block_the_next_one() {
         use std::io::{ErrorKind, Read};
         let session = new_session();
-        let port = unsafe { husk_rppairing_port(session.0) };
+        let port = unsafe { appledroid_rppairing_port(session.0) };
         thread::scope(|scope| {
             let waiter = scope.spawn(|| accept(&session));
             let _silent = TcpStream::connect((Ipv4Addr::LOCALHOST, port)).unwrap();
@@ -444,10 +444,10 @@ mod tests {
                 Ok(_) => true,
                 Err(e) => !matches!(e.kind(), ErrorKind::WouldBlock | ErrorKind::TimedOut),
             };
-            unsafe { husk_rppairing_cancel(session.0) };
+            unsafe { appledroid_rppairing_cancel(session.0) };
             assert_eq!(waiter.join().unwrap(), (2, None));
             assert!(served, "the second connection was not served while the first stayed silent");
         });
-        unsafe { husk_rppairing_free(session.0) };
+        unsafe { appledroid_rppairing_free(session.0) };
     }
 }

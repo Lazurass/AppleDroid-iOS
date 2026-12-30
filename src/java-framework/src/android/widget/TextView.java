@@ -82,8 +82,8 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
         mTextPaint.density = getResources().getDisplayMetrics().density;
         mTextPaint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 14, getResources().getDisplayMetrics()));
         // text appearance from the theme, then the style's own, then the attributes in the XML
-        TypedArray ta = c.obtainStyledAttributes(attrs, husk.S.TextView, defStyleAttr, defStyleRes);
-        int appearance = ta.getResourceId(husk.S.TextView_textAppearance, -1);
+        TypedArray ta = c.obtainStyledAttributes(attrs, appledroid.S.TextView, defStyleAttr, defStyleRes);
+        int appearance = ta.getResourceId(appledroid.S.TextView_textAppearance, -1);
         if (appearance == -1) { TypedValue v = new TypedValue(); if (c.getTheme().resolveAttribute(android.R.attr.textAppearance, v, true) && v.resourceId != 0) appearance = v.resourceId; }
         if (appearance != -1 && appearance != 0) applyTextAppearance(getContext(), appearance);   // not the overridable setter: a subclass is not constructed yet
         CharSequence text = "", hint = null;
@@ -96,69 +96,69 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
         for (int i = 0, n = ta.getIndexCount(); i < n; i++) {
             int at = ta.getIndex(i);
             switch (at) {
-            case husk.S.TextView_text: text = ta.getText(at); break;
-            case husk.S.TextView_hint: hint = ta.getText(at); break;
-            case husk.S.TextView_textSize: setRawTextSize(ta.getDimensionPixelSize(at, (int) mTextPaint.getTextSize())); break;
-            case husk.S.TextView_textColor: mTextColor = ta.getColorStateList(at); break;
-            case husk.S.TextView_textColorHint: mHintTextColor = ta.getColorStateList(at); break;
-            case husk.S.TextView_textColorLink: mLinkTextColor = ta.getColorStateList(at); break;
-            case husk.S.TextView_textStyle: styleIndex = ta.getInt(at, -1); break;
-            case husk.S.TextView_typeface: typefaceIndex = ta.getInt(at, -1); break;
-            case husk.S.TextView_fontFamily: { Typeface tf = null; try { tf = ta.getFont(at); } catch (Exception e) {} if (tf != null) mTextPaint.setTypeface(tf); else family = ta.getString(at); break; }
-            case husk.S.TextView_textFontWeight: weight = ta.getInt(at, -1); break;
-            case husk.S.TextView_gravity: mGravity = ta.getInt(at, mGravity); break;
-            case husk.S.TextView_singleLine: singleLine = ta.getBoolean(at, false); break;
-            case husk.S.TextView_maxLines: maxLines = ta.getInt(at, -1); break;
-            case husk.S.TextView_minLines: minLines = ta.getInt(at, -1); break;
-            case husk.S.TextView_lines: lines = ta.getInt(at, -1); break;
-            case husk.S.TextView_ellipsize: ellipsize = ta.getInt(at, -1); break;
-            case husk.S.TextView_inputType: inputType = ta.getInt(at, EditorInfo.TYPE_NULL); break;
-            case husk.S.TextView_imeOptions: mImeOptions = ta.getInt(at, mImeOptions); break;
-            case husk.S.TextView_imeActionLabel: mImeActionLabel = ta.getText(at); break;
-            case husk.S.TextView_imeActionId: mImeActionId = ta.getInt(at, 0); break;
-            case husk.S.TextView_privateImeOptions: mPrivateImeOptions = ta.getString(at); break;
-            case husk.S.TextView_drawableLeft: dl = ta.getDrawable(at); break;
-            case husk.S.TextView_drawableTop: dt = ta.getDrawable(at); break;
-            case husk.S.TextView_drawableRight: dr = ta.getDrawable(at); break;
-            case husk.S.TextView_drawableBottom: db = ta.getDrawable(at); break;
-            case husk.S.TextView_drawableStart: ds = ta.getDrawable(at); break;
-            case husk.S.TextView_drawableEnd: de = ta.getDrawable(at); break;
-            case husk.S.TextView_drawablePadding: mDrawablePadding = ta.getDimensionPixelSize(at, 0); break;
-            case husk.S.TextView_drawableTint: mDrawableTint = ta.getColorStateList(at); break;
-            case husk.S.TextView_lineSpacingExtra: mSpacingAdd = ta.getDimensionPixelSize(at, 0); break;
-            case husk.S.TextView_lineSpacingMultiplier: mSpacingMult = ta.getFloat(at, 1); break;
-            case husk.S.TextView_lineHeight: mLineHeight = ta.getDimensionPixelSize(at, -1); break;
-            case husk.S.TextView_includeFontPadding: mIncludePad = ta.getBoolean(at, true); break;
-            case husk.S.TextView_textAllCaps: mAllCaps = ta.getBoolean(at, false); break;
-            case husk.S.TextView_letterSpacing: setLetterSpacing(ta.getFloat(at, 0)); break;
-            case husk.S.TextView_shadowColor: mShadowColor = ta.getInt(at, 0); break;
-            case husk.S.TextView_shadowDx: mShadowDx = ta.getFloat(at, 0); break;
-            case husk.S.TextView_shadowDy: mShadowDy = ta.getFloat(at, 0); break;
-            case husk.S.TextView_shadowRadius: mShadowRadius = ta.getFloat(at, 0); break;
-            case husk.S.TextView_maxWidth: mMaxWidth = ta.getDimensionPixelSize(at, Integer.MAX_VALUE); mMaxWidthMode = PIXELS; break;
-            case husk.S.TextView_minWidth: mMinWidth = ta.getDimensionPixelSize(at, 0); mMinWidthMode = PIXELS; break;
-            case husk.S.TextView_maxHeight: mMaximum = ta.getDimensionPixelSize(at, Integer.MAX_VALUE); mMaxMode = PIXELS; break;
-            case husk.S.TextView_minHeight: mMinimum = ta.getDimensionPixelSize(at, 0); mMinMode = PIXELS; break;
-            case husk.S.TextView_ems: ems = ta.getInt(at, -1); break;
-            case husk.S.TextView_maxEms: maxEms = ta.getInt(at, -1); break;
-            case husk.S.TextView_minEms: minEms = ta.getInt(at, -1); break;
-            case husk.S.TextView_editable: editable = ta.getBoolean(at, false); break;
-            case husk.S.TextView_password: password = ta.getBoolean(at, false); break;
-            case husk.S.TextView_digits: digits = ta.getString(at); break;
-            case husk.S.TextView_numeric: numeric = ta.getInt(at, 0); hasNumeric = true; break;
-            case husk.S.TextView_phoneNumber: phone = ta.getBoolean(at, false); break;
-            case husk.S.TextView_autoLink: mAutoLinkMask = ta.getInt(at, 0); break;
-            case husk.S.TextView_linksClickable: mLinksClickable = ta.getBoolean(at, true); break;
-            case husk.S.TextView_textIsSelectable: mTextIsSelectable = ta.getBoolean(at, false); break;
-            case husk.S.TextView_cursorVisible: mCursorVisible = ta.getBoolean(at, true); break;
-            case husk.S.TextView_selectAllOnFocus: mSelectAllOnFocus = ta.getBoolean(at, false); break;
-            case husk.S.TextView_scrollHorizontally: mHorizontallyScrolling = ta.getBoolean(at, false); break;
-            case husk.S.TextView_maxLength: maxLength = ta.getInt(at, -1); break;
-            case husk.S.TextView_breakStrategy: mBreakStrategy = ta.getInt(at, 0); break;
-            case husk.S.TextView_autoSizeTextType: mAutoSizeType = ta.getInt(at, 0); break;
-            case husk.S.TextView_textScaleX: mTextPaint.setTextScaleX(ta.getFloat(at, 1)); break;
-            case husk.S.TextView_freezesText: mFreezesText = ta.getBoolean(at, false); break;
-            case husk.S.TextView_textCursorDrawable: try { mCursorDrawable = ta.getDrawable(at); } catch (Exception e) {} break;
+            case appledroid.S.TextView_text: text = ta.getText(at); break;
+            case appledroid.S.TextView_hint: hint = ta.getText(at); break;
+            case appledroid.S.TextView_textSize: setRawTextSize(ta.getDimensionPixelSize(at, (int) mTextPaint.getTextSize())); break;
+            case appledroid.S.TextView_textColor: mTextColor = ta.getColorStateList(at); break;
+            case appledroid.S.TextView_textColorHint: mHintTextColor = ta.getColorStateList(at); break;
+            case appledroid.S.TextView_textColorLink: mLinkTextColor = ta.getColorStateList(at); break;
+            case appledroid.S.TextView_textStyle: styleIndex = ta.getInt(at, -1); break;
+            case appledroid.S.TextView_typeface: typefaceIndex = ta.getInt(at, -1); break;
+            case appledroid.S.TextView_fontFamily: { Typeface tf = null; try { tf = ta.getFont(at); } catch (Exception e) {} if (tf != null) mTextPaint.setTypeface(tf); else family = ta.getString(at); break; }
+            case appledroid.S.TextView_textFontWeight: weight = ta.getInt(at, -1); break;
+            case appledroid.S.TextView_gravity: mGravity = ta.getInt(at, mGravity); break;
+            case appledroid.S.TextView_singleLine: singleLine = ta.getBoolean(at, false); break;
+            case appledroid.S.TextView_maxLines: maxLines = ta.getInt(at, -1); break;
+            case appledroid.S.TextView_minLines: minLines = ta.getInt(at, -1); break;
+            case appledroid.S.TextView_lines: lines = ta.getInt(at, -1); break;
+            case appledroid.S.TextView_ellipsize: ellipsize = ta.getInt(at, -1); break;
+            case appledroid.S.TextView_inputType: inputType = ta.getInt(at, EditorInfo.TYPE_NULL); break;
+            case appledroid.S.TextView_imeOptions: mImeOptions = ta.getInt(at, mImeOptions); break;
+            case appledroid.S.TextView_imeActionLabel: mImeActionLabel = ta.getText(at); break;
+            case appledroid.S.TextView_imeActionId: mImeActionId = ta.getInt(at, 0); break;
+            case appledroid.S.TextView_privateImeOptions: mPrivateImeOptions = ta.getString(at); break;
+            case appledroid.S.TextView_drawableLeft: dl = ta.getDrawable(at); break;
+            case appledroid.S.TextView_drawableTop: dt = ta.getDrawable(at); break;
+            case appledroid.S.TextView_drawableRight: dr = ta.getDrawable(at); break;
+            case appledroid.S.TextView_drawableBottom: db = ta.getDrawable(at); break;
+            case appledroid.S.TextView_drawableStart: ds = ta.getDrawable(at); break;
+            case appledroid.S.TextView_drawableEnd: de = ta.getDrawable(at); break;
+            case appledroid.S.TextView_drawablePadding: mDrawablePadding = ta.getDimensionPixelSize(at, 0); break;
+            case appledroid.S.TextView_drawableTint: mDrawableTint = ta.getColorStateList(at); break;
+            case appledroid.S.TextView_lineSpacingExtra: mSpacingAdd = ta.getDimensionPixelSize(at, 0); break;
+            case appledroid.S.TextView_lineSpacingMultiplier: mSpacingMult = ta.getFloat(at, 1); break;
+            case appledroid.S.TextView_lineHeight: mLineHeight = ta.getDimensionPixelSize(at, -1); break;
+            case appledroid.S.TextView_includeFontPadding: mIncludePad = ta.getBoolean(at, true); break;
+            case appledroid.S.TextView_textAllCaps: mAllCaps = ta.getBoolean(at, false); break;
+            case appledroid.S.TextView_letterSpacing: setLetterSpacing(ta.getFloat(at, 0)); break;
+            case appledroid.S.TextView_shadowColor: mShadowColor = ta.getInt(at, 0); break;
+            case appledroid.S.TextView_shadowDx: mShadowDx = ta.getFloat(at, 0); break;
+            case appledroid.S.TextView_shadowDy: mShadowDy = ta.getFloat(at, 0); break;
+            case appledroid.S.TextView_shadowRadius: mShadowRadius = ta.getFloat(at, 0); break;
+            case appledroid.S.TextView_maxWidth: mMaxWidth = ta.getDimensionPixelSize(at, Integer.MAX_VALUE); mMaxWidthMode = PIXELS; break;
+            case appledroid.S.TextView_minWidth: mMinWidth = ta.getDimensionPixelSize(at, 0); mMinWidthMode = PIXELS; break;
+            case appledroid.S.TextView_maxHeight: mMaximum = ta.getDimensionPixelSize(at, Integer.MAX_VALUE); mMaxMode = PIXELS; break;
+            case appledroid.S.TextView_minHeight: mMinimum = ta.getDimensionPixelSize(at, 0); mMinMode = PIXELS; break;
+            case appledroid.S.TextView_ems: ems = ta.getInt(at, -1); break;
+            case appledroid.S.TextView_maxEms: maxEms = ta.getInt(at, -1); break;
+            case appledroid.S.TextView_minEms: minEms = ta.getInt(at, -1); break;
+            case appledroid.S.TextView_editable: editable = ta.getBoolean(at, false); break;
+            case appledroid.S.TextView_password: password = ta.getBoolean(at, false); break;
+            case appledroid.S.TextView_digits: digits = ta.getString(at); break;
+            case appledroid.S.TextView_numeric: numeric = ta.getInt(at, 0); hasNumeric = true; break;
+            case appledroid.S.TextView_phoneNumber: phone = ta.getBoolean(at, false); break;
+            case appledroid.S.TextView_autoLink: mAutoLinkMask = ta.getInt(at, 0); break;
+            case appledroid.S.TextView_linksClickable: mLinksClickable = ta.getBoolean(at, true); break;
+            case appledroid.S.TextView_textIsSelectable: mTextIsSelectable = ta.getBoolean(at, false); break;
+            case appledroid.S.TextView_cursorVisible: mCursorVisible = ta.getBoolean(at, true); break;
+            case appledroid.S.TextView_selectAllOnFocus: mSelectAllOnFocus = ta.getBoolean(at, false); break;
+            case appledroid.S.TextView_scrollHorizontally: mHorizontallyScrolling = ta.getBoolean(at, false); break;
+            case appledroid.S.TextView_maxLength: maxLength = ta.getInt(at, -1); break;
+            case appledroid.S.TextView_breakStrategy: mBreakStrategy = ta.getInt(at, 0); break;
+            case appledroid.S.TextView_autoSizeTextType: mAutoSizeType = ta.getInt(at, 0); break;
+            case appledroid.S.TextView_textScaleX: mTextPaint.setTextScaleX(ta.getFloat(at, 1)); break;
+            case appledroid.S.TextView_freezesText: mFreezesText = ta.getBoolean(at, false); break;
+            case appledroid.S.TextView_textCursorDrawable: try { mCursorDrawable = ta.getDrawable(at); } catch (Exception e) {} break;
             }
         }
         ta.recycle();
@@ -225,25 +225,25 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
     public void setTextAppearance(int resId) { setTextAppearance(getContext(), resId); }
     @Deprecated public void setTextAppearance(Context c, int resId) { applyTextAppearance(c, resId); }
     private void applyTextAppearance(Context c, int resId) {
-        TypedArray a = c.obtainStyledAttributes(resId, husk.S.TextAppearance);
-        ColorStateList col = a.getColorStateList(husk.S.TextAppearance_textColor);
+        TypedArray a = c.obtainStyledAttributes(resId, appledroid.S.TextAppearance);
+        ColorStateList col = a.getColorStateList(appledroid.S.TextAppearance_textColor);
         if (col != null) mTextColor = col;
-        ColorStateList hint = a.getColorStateList(husk.S.TextAppearance_textColorHint);
+        ColorStateList hint = a.getColorStateList(appledroid.S.TextAppearance_textColorHint);
         if (hint != null) mHintTextColor = hint;
-        ColorStateList link = a.getColorStateList(husk.S.TextAppearance_textColorLink);
+        ColorStateList link = a.getColorStateList(appledroid.S.TextAppearance_textColorLink);
         if (link != null) mLinkTextColor = link;
-        int size = a.getDimensionPixelSize(husk.S.TextAppearance_textSize, 0);
+        int size = a.getDimensionPixelSize(appledroid.S.TextAppearance_textSize, 0);
         if (size != 0) setRawTextSize(size);
-        String family = a.getString(husk.S.TextAppearance_fontFamily);
+        String family = a.getString(appledroid.S.TextAppearance_fontFamily);
         Typeface font = null;
-        try { if (a.peekValue(husk.S.TextAppearance_fontFamily) != null && a.peekValue(husk.S.TextAppearance_fontFamily).resourceId != 0) font = a.getFont(husk.S.TextAppearance_fontFamily); } catch (Exception e) {}
-        int tfi = a.getInt(husk.S.TextAppearance_typeface, -1), st = a.getInt(husk.S.TextAppearance_textStyle, -1), w = a.getInt(husk.S.TextAppearance_textFontWeight, -1);
+        try { if (a.peekValue(appledroid.S.TextAppearance_fontFamily) != null && a.peekValue(appledroid.S.TextAppearance_fontFamily).resourceId != 0) font = a.getFont(appledroid.S.TextAppearance_fontFamily); } catch (Exception e) {}
+        int tfi = a.getInt(appledroid.S.TextAppearance_typeface, -1), st = a.getInt(appledroid.S.TextAppearance_textStyle, -1), w = a.getInt(appledroid.S.TextAppearance_textFontWeight, -1);
         if (font != null) mTextPaint.setTypeface(font);
         else if (family != null || tfi >= 0 || st >= 0 || w >= 0) setTypefaceFromAttrs(font == null ? family : null, tfi, st >= 0 ? st : 0, w);
-        if (a.hasValue(husk.S.TextAppearance_textAllCaps)) setAllCaps(a.getBoolean(husk.S.TextAppearance_textAllCaps, false));
-        if (a.hasValue(husk.S.TextAppearance_letterSpacing)) setLetterSpacing(a.getFloat(husk.S.TextAppearance_letterSpacing, 0));
-        if (a.hasValue(husk.S.TextAppearance_shadowColor)) { mShadowColor = a.getInt(husk.S.TextAppearance_shadowColor, 0); mShadowRadius = a.getFloat(husk.S.TextAppearance_shadowRadius, 0); mShadowDx = a.getFloat(husk.S.TextAppearance_shadowDx, 0); mShadowDy = a.getFloat(husk.S.TextAppearance_shadowDy, 0); if (mShadowRadius > 0) mTextPaint.setShadowLayer(mShadowRadius, mShadowDx, mShadowDy, mShadowColor); }
-        int hl = a.getColor(husk.S.TextAppearance_textColorHighlight, 0);
+        if (a.hasValue(appledroid.S.TextAppearance_textAllCaps)) setAllCaps(a.getBoolean(appledroid.S.TextAppearance_textAllCaps, false));
+        if (a.hasValue(appledroid.S.TextAppearance_letterSpacing)) setLetterSpacing(a.getFloat(appledroid.S.TextAppearance_letterSpacing, 0));
+        if (a.hasValue(appledroid.S.TextAppearance_shadowColor)) { mShadowColor = a.getInt(appledroid.S.TextAppearance_shadowColor, 0); mShadowRadius = a.getFloat(appledroid.S.TextAppearance_shadowRadius, 0); mShadowDx = a.getFloat(appledroid.S.TextAppearance_shadowDx, 0); mShadowDy = a.getFloat(appledroid.S.TextAppearance_shadowDy, 0); if (mShadowRadius > 0) mTextPaint.setShadowLayer(mShadowRadius, mShadowDx, mShadowDy, mShadowColor); }
+        int hl = a.getColor(appledroid.S.TextAppearance_textColorHighlight, 0);
         if (hl != 0) mHighlightColor = hl;
         a.recycle();
         updateTextColors();
@@ -382,7 +382,7 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
         sendOnTextChanged(text, 0, oldLen, text.length());
         onTextChanged(text, 0, oldLen, text.length());
         sendAfterTextChanged(text instanceof Editable ? (Editable) text : null);
-        if (husk.InputMethods.focused() == this) husk.InputMethods.restart(this);
+        if (appledroid.InputMethods.focused() == this) appledroid.InputMethods.restart(this);
     }
     /** Edits to an Editable buffer, as they happen: relayout and the watchers' callbacks. */
     private final class ChangeWatcher implements TextWatcher, SpanWatcher {
@@ -828,7 +828,7 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
         if (action == EditorInfo.IME_ACTION_NEXT) { View v = focusSearch(FOCUS_FORWARD); if (v != null && v.requestFocus(FOCUS_FORWARD)) return; }
         if (action == EditorInfo.IME_ACTION_PREVIOUS) { View v = focusSearch(FOCUS_BACKWARD); if (v != null && v.requestFocus(FOCUS_BACKWARD)) return; }
         if (action == EditorInfo.IME_ACTION_DONE || action == EditorInfo.IME_ACTION_GO || action == EditorInfo.IME_ACTION_SEND || action == EditorInfo.IME_ACTION_SEARCH || action == EditorInfo.IME_ACTION_NEXT) {
-            husk.InputMethods.hide();
+            appledroid.InputMethods.hide();
             if (action != EditorInfo.IME_ACTION_DONE) {
                 long t = android.os.SystemClock.uptimeMillis();
                 // the enter key the action stands for, as Android sends it to a single-line field
@@ -850,7 +850,7 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
             if (!(mText instanceof Editable)) setText(mText, BufferType.EDITABLE);
             if (!multi && !mSingleLine && (type & EditorInfo.TYPE_MASK_CLASS) != EditorInfo.TYPE_CLASS_TEXT) applySingleLine(true, false);
         }
-        husk.InputMethods.restart(this);
+        appledroid.InputMethods.restart(this);
     }
     public void setRawInputType(int type) { mInputType = type; }
     public int getInputType() { return mInputType; }
@@ -871,7 +871,7 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
     public boolean getShowSoftInputOnFocus() { return true; }
     public void setCustomSelectionActionModeCallback(ActionMode.Callback cb) {}
     public void setCustomInsertionActionModeCallback(ActionMode.Callback cb) {}
-    public boolean isInputMethodTarget() { return husk.InputMethods.focused() == this; }
+    public boolean isInputMethodTarget() { return appledroid.InputMethods.focused() == this; }
     public boolean didTouchFocusSelect() { return false; }
     public void beginBatchEdit() {}
     public void endBatchEdit() {}
@@ -922,7 +922,7 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
             if (mMovement != null) handled |= mMovement.onTouchEvent(this, (Spannable) mText, e);
             if (a == MotionEvent.ACTION_UP && isFocused() && onCheckIsTextEditor()) {
                 if (!(mMovement instanceof ArrowKeyMovementMethod)) { int off = getOffsetForPosition(e.getX(), e.getY()); if (off >= 0) Selection.setSelection((Spannable) mText, off); }
-                husk.InputMethods.show(this);
+                appledroid.InputMethods.show(this);
                 handled = true;
             }
             if (handled) return true;
@@ -931,7 +931,7 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
     }
     @Override public boolean performClick() {
         boolean r = super.performClick();
-        if (onCheckIsTextEditor()) { if (!isFocused()) requestFocus(); husk.InputMethods.show(this); }
+        if (onCheckIsTextEditor()) { if (!isFocused()) requestFocus(); appledroid.InputMethods.show(this); }
         return r;
     }
     @Override public boolean performLongClick() {
@@ -959,7 +959,7 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
     }
     @Override public CharSequence getAccessibilityClassName() { return TextView.class.getName(); }
     public static int getTextColor(Context c, TypedArray a, int def) { return def; }
-    public void setRawTextSizeHusk(float s) { setRawTextSize(s); }
+    public void setRawTextSizeAppleDroid(float s) { setRawTextSize(s); }
     public int getMarqueeRepeatLimit() { return 0; }
     public boolean bringPointIntoView(int offset) { return false; }
     public boolean moveCursorToVisibleOffset() { return false; }
@@ -971,13 +971,13 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
     public void setTextMetricsParams(android.text.PrecomputedText.Params p) {}
     public android.text.PrecomputedText.Params getTextMetricsParams() { return new android.text.PrecomputedText.Params.Builder(getPaint()).build(); }
     public void setPrecomputedText(Object p) { setText(String.valueOf(p)); }
-    public float getLineSpacingExtraHusk() { return mSpacingAdd; }
-    public void setEnabled(boolean e) { super.setEnabled(e); if (!e && husk.InputMethods.focused() == this) husk.InputMethods.hide(); }
+    public float getLineSpacingExtraAppleDroid() { return mSpacingAdd; }
+    public void setEnabled(boolean e) { super.setEnabled(e); if (!e && appledroid.InputMethods.focused() == this) appledroid.InputMethods.hide(); }
     public boolean extractText(ExtractedTextRequest r, ExtractedText out) { out.text = mText; out.selectionStart = getSelectionStart(); out.selectionEnd = getSelectionEnd(); return true; }
     public void setExtractedText(ExtractedText t) { setText(t.text); }
-    public void setTextAppearanceHusk(int r) { setTextAppearance(r); }
+    public void setTextAppearanceAppleDroid(int r) { setTextAppearance(r); }
     // ---- generated by tools/compat/fillmembers.py: the platform's members this class does not write (signatures only)
-    private final java.util.HashMap<String, Object> huskFill = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidFill = new java.util.HashMap<>();
     public static final long BORINGLAYOUT_FALLBACK_LINESPACING = 210923482L;
     public static final int PROCESS_TEXT_REQUEST_CODE = 100;
     public static final long STATICLAYOUT_FALLBACK_LINESPACING = 37756858L;
@@ -1007,17 +1007,17 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
     public java.lang.String[] getAutofillHints() { return null; }
     public android.view.autofill.AutofillValue getAutofillValue() { return null; }
     protected int getBottomPaddingOffset() { return 0; }
-    public android.graphics.BlendMode getCompoundDrawableTintBlendMode() { return (android.graphics.BlendMode) huskFill.get("CompoundDrawableTintBlendMode"); }
+    public android.graphics.BlendMode getCompoundDrawableTintBlendMode() { return (android.graphics.BlendMode) appleDroidFill.get("CompoundDrawableTintBlendMode"); }
     public android.view.inputmethod.CursorAnchorInfo getCursorAnchorInfo(int p0, android.view.inputmethod.CursorAnchorInfo.Builder p1, android.graphics.Matrix p2) { return null; }
     public android.view.ActionMode.Callback getCustomInsertionActionModeCallback() { return null; }
     public android.view.ActionMode.Callback getCustomSelectionActionModeCallback() { return null; }
     protected int getFadeHeight(boolean p0) { return 0; }
     protected int getFadeTop(boolean p0) { return 0; }
     public void getFocusedRect(android.graphics.Rect p0) {}
-    public int getFocusedSearchResultHighlightColor() { return (huskFill.get("FocusedSearchResultHighlightColor") instanceof Integer ? (Integer) huskFill.get("FocusedSearchResultHighlightColor") : 0); }
-    public int getFocusedSearchResultIndex() { return (huskFill.get("FocusedSearchResultIndex") instanceof Integer ? (Integer) huskFill.get("FocusedSearchResultIndex") : 0); }
+    public int getFocusedSearchResultHighlightColor() { return (appleDroidFill.get("FocusedSearchResultHighlightColor") instanceof Integer ? (Integer) appleDroidFill.get("FocusedSearchResultHighlightColor") : 0); }
+    public int getFocusedSearchResultIndex() { return (appleDroidFill.get("FocusedSearchResultIndex") instanceof Integer ? (Integer) appleDroidFill.get("FocusedSearchResultIndex") : 0); }
     public java.lang.String getFontVariationSettings() { return null; }
-    public android.text.Highlights getHighlights() { return (android.text.Highlights) huskFill.get("Highlights"); }
+    public android.text.Highlights getHighlights() { return (android.text.Highlights) appleDroidFill.get("Highlights"); }
     public int getHorizontalOffsetForDrawables() { return 0; }
     public boolean getHorizontallyScrolling() { return false; }
     public android.os.LocaleList getImeHintLocales() { return null; }
@@ -1027,15 +1027,15 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
     public int getLineAtCoordinate(float p0) { return 0; }
     public int getLineBreakStyle() { return 0; }
     public int getLineBreakWordStyle() { return 0; }
-    public android.graphics.Paint.FontMetrics getMinimumFontMetrics() { return (android.graphics.Paint.FontMetrics) huskFill.get("MinimumFontMetrics"); }
+    public android.graphics.Paint.FontMetrics getMinimumFontMetrics() { return (android.graphics.Paint.FontMetrics) appleDroidFill.get("MinimumFontMetrics"); }
     protected float getRightFadingEdgeStrength() { return 0f; }
     protected int getRightPaddingOffset() { return 0; }
     public float getScaledTextSize() { return 0f; }
-    public int getSearchResultHighlightColor() { return (huskFill.get("SearchResultHighlightColor") instanceof Integer ? (Integer) huskFill.get("SearchResultHighlightColor") : 0); }
-    public int[] getSearchResultHighlights() { return (int[]) huskFill.get("SearchResultHighlights"); }
+    public int getSearchResultHighlightColor() { return (appleDroidFill.get("SearchResultHighlightColor") instanceof Integer ? (Integer) appleDroidFill.get("SearchResultHighlightColor") : 0); }
+    public int[] getSearchResultHighlights() { return (int[]) appleDroidFill.get("SearchResultHighlights"); }
     public java.lang.String getSelectedText() { return null; }
     public void getSelection(int p0, int p1, android.text.Layout.SelectionRectangleConsumer p2) {}
-    public boolean getShiftDrawingOffsetForStartOverhang() { return (huskFill.get("ShiftDrawingOffsetForStartOverhang") instanceof Boolean ? (Boolean) huskFill.get("ShiftDrawingOffsetForStartOverhang") : false); }
+    public boolean getShiftDrawingOffsetForStartOverhang() { return (appleDroidFill.get("ShiftDrawingOffsetForStartOverhang") instanceof Boolean ? (Boolean) appleDroidFill.get("ShiftDrawingOffsetForStartOverhang") : false); }
     public java.util.Locale getSpellCheckerLocale() { return null; }
     public android.view.inputmethod.TextBoundsInfo getTextBoundsInfo(android.graphics.RectF p0) { return null; }
     public android.text.TextDirectionHeuristic getTextDirectionHeuristic() { return null; }
@@ -1043,7 +1043,7 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
     public java.util.Locale getTextServicesLocale() { return null; }
     protected int getTopPaddingOffset() { return 0; }
     public int getTypefaceStyle() { return 0; }
-    public boolean getUseBoundsForWidth() { return (huskFill.get("UseBoundsForWidth") instanceof Boolean ? (Boolean) huskFill.get("UseBoundsForWidth") : false); }
+    public boolean getUseBoundsForWidth() { return (appleDroidFill.get("UseBoundsForWidth") instanceof Boolean ? (Boolean) appleDroidFill.get("UseBoundsForWidth") : false); }
     public android.text.method.WordIterator getWordIterator() { return null; }
     public boolean handleBackInTextActionModeIfNeeded(android.view.KeyEvent p0) { return false; }
     public boolean handleClick(android.view.textclassifier.TextLinks.TextLinkSpan p0) { return false; }
@@ -1054,7 +1054,7 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
     public boolean isAnyPasswordInputType() { return false; }
     public boolean isAutoHandwritingEnabled() { return false; }
     public boolean isCursorVisibleFromAttr() { return false; }
-    public boolean isLocalePreferredLineHeightForMinimumUsed() { return (huskFill.get("LocalePreferredLineHeightForMinimumUsed") instanceof Boolean ? (Boolean) huskFill.get("LocalePreferredLineHeightForMinimumUsed") : false); }
+    public boolean isLocalePreferredLineHeightForMinimumUsed() { return (appleDroidFill.get("LocalePreferredLineHeightForMinimumUsed") instanceof Boolean ? (Boolean) appleDroidFill.get("LocalePreferredLineHeightForMinimumUsed") : false); }
     public boolean isOffsetMappingAvailable() { return false; }
     protected boolean isPaddingOffsetRequired() { return false; }
     public boolean isPositionVisible(float p0, float p1) { return false; }
@@ -1097,23 +1097,23 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
     protected void resetResolvedDrawables() {}
     public void sendAccessibilityEventInternal(int p0) {}
     public void setAccessibilitySelection(int p0, int p1) {}
-    public void setCompoundDrawableTintBlendMode(android.graphics.BlendMode p0) { huskFill.put("CompoundDrawableTintBlendMode", p0); }
+    public void setCompoundDrawableTintBlendMode(android.graphics.BlendMode p0) { appleDroidFill.put("CompoundDrawableTintBlendMode", p0); }
     public void setEnforceImePolicyUser(android.os.UserHandle p0) {}
     public void setExtracting(android.view.inputmethod.ExtractedTextRequest p0) {}
-    public void setFocusedSearchResultHighlightColor(int p0) { huskFill.put("FocusedSearchResultHighlightColor", Integer.valueOf(p0)); }
-    public void setFocusedSearchResultIndex(int p0) { huskFill.put("FocusedSearchResultIndex", Integer.valueOf(p0)); }
-    public void setHighlights(android.text.Highlights p0) { huskFill.put("Highlights", p0); }
+    public void setFocusedSearchResultHighlightColor(int p0) { appleDroidFill.put("FocusedSearchResultHighlightColor", Integer.valueOf(p0)); }
+    public void setFocusedSearchResultIndex(int p0) { appleDroidFill.put("FocusedSearchResultIndex", Integer.valueOf(p0)); }
+    public void setHighlights(android.text.Highlights p0) { appleDroidFill.put("Highlights", p0); }
     public void setImeConsumesInput(boolean p0) {}
     public void setInputExtras(int p0) {}
-    public void setLocalePreferredLineHeightForMinimumUsed(boolean p0) { huskFill.put("LocalePreferredLineHeightForMinimumUsed", Boolean.valueOf(p0)); }
-    public void setMinimumFontMetrics(android.graphics.Paint.FontMetrics p0) { huskFill.put("MinimumFontMetrics", p0); }
+    public void setLocalePreferredLineHeightForMinimumUsed(boolean p0) { appleDroidFill.put("LocalePreferredLineHeightForMinimumUsed", Boolean.valueOf(p0)); }
+    public void setMinimumFontMetrics(android.graphics.Paint.FontMetrics p0) { appleDroidFill.put("MinimumFontMetrics", p0); }
     public void setScroller(android.widget.Scroller p0) {}
-    public void setSearchResultHighlightColor(int p0) { huskFill.put("SearchResultHighlightColor", Integer.valueOf(p0)); }
-    public void setSearchResultHighlights(int[] p0) { huskFill.put("SearchResultHighlights", p0); }
-    public void setShiftDrawingOffsetForStartOverhang(boolean p0) { huskFill.put("ShiftDrawingOffsetForStartOverhang", Boolean.valueOf(p0)); }
+    public void setSearchResultHighlightColor(int p0) { appleDroidFill.put("SearchResultHighlightColor", Integer.valueOf(p0)); }
+    public void setSearchResultHighlights(int[] p0) { appleDroidFill.put("SearchResultHighlights", p0); }
+    public void setShiftDrawingOffsetForStartOverhang(boolean p0) { appleDroidFill.put("ShiftDrawingOffsetForStartOverhang", Boolean.valueOf(p0)); }
     public java.lang.Runnable setTextAsync(java.lang.CharSequence p0) { return null; }
     public void setTextOperationUser(android.os.UserHandle p0) {}
-    public void setUseBoundsForWidth(boolean p0) { huskFill.put("UseBoundsForWidth", Boolean.valueOf(p0)); }
+    public void setUseBoundsForWidth(boolean p0) { appleDroidFill.put("UseBoundsForWidth", Boolean.valueOf(p0)); }
     public boolean shouldTrackHandwritingArea() { return false; }
     public boolean showUIForTouchScreen() { return false; }
     protected void startMarquee() {}
@@ -1125,7 +1125,7 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
     // ---- end of generated members
     // ---- generated by tools/compat/genstubs.py: the platform's nested classes this class does not write
     public static final class InspectionCompanion implements android.view.inspector.InspectionCompanion {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public InspectionCompanion() {}
         public void mapProperties(android.view.inspector.PropertyMapper p0) {}
         public void readProperties(android.widget.TextView p0, android.view.inspector.PropertyReader p1) {}
