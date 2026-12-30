@@ -3,16 +3,16 @@ package android.app.admin;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SystemUpdateInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SystemUpdateInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SystemUpdateInfo.class);
     public static final int SECURITY_PATCH_STATE_FALSE = 1;
     public static final int SECURITY_PATCH_STATE_TRUE = 2;
     public static final int SECURITY_PATCH_STATE_UNKNOWN = 0;
     public static android.app.admin.SystemUpdateInfo of(long p0) { return new SystemUpdateInfo(); }
     public static android.app.admin.SystemUpdateInfo of(long p0, boolean p1) { return new SystemUpdateInfo(); }
     public int describeContents() { return 0; }
-    public long getReceivedTime() { return (huskProps.get("ReceivedTime") instanceof Long ? (Long) huskProps.get("ReceivedTime") : 0L); }
-    public int getSecurityPatchState() { return (huskProps.get("SecurityPatchState") instanceof Integer ? (Integer) huskProps.get("SecurityPatchState") : 0); }
+    public long getReceivedTime() { return (appleDroidProps.get("ReceivedTime") instanceof Long ? (Long) appleDroidProps.get("ReceivedTime") : 0L); }
+    public int getSecurityPatchState() { return (appleDroidProps.get("SecurityPatchState") instanceof Integer ? (Integer) appleDroidProps.get("SecurityPatchState") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected SystemUpdateInfo() {}
 }

@@ -3,8 +3,8 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Rating implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(Rating.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(Rating.class);
     public static final int RATING_3_STARS = 3;
     public static final int RATING_4_STARS = 4;
     public static final int RATING_5_STARS = 5;
@@ -18,12 +18,12 @@ public final class Rating implements android.os.Parcelable {
     public static android.media.Rating newThumbRating(boolean p0) { return new Rating(); }
     public static android.media.Rating newUnratedRating(int p0) { return new Rating(); }
     public int describeContents() { return 0; }
-    public float getPercentRating() { return (huskProps.get("PercentRating") instanceof Float ? (Float) huskProps.get("PercentRating") : 0f); }
-    public int getRatingStyle() { return (huskProps.get("RatingStyle") instanceof Integer ? (Integer) huskProps.get("RatingStyle") : 0); }
-    public float getStarRating() { return (huskProps.get("StarRating") instanceof Float ? (Float) huskProps.get("StarRating") : 0f); }
+    public float getPercentRating() { return (appleDroidProps.get("PercentRating") instanceof Float ? (Float) appleDroidProps.get("PercentRating") : 0f); }
+    public int getRatingStyle() { return (appleDroidProps.get("RatingStyle") instanceof Integer ? (Integer) appleDroidProps.get("RatingStyle") : 0); }
+    public float getStarRating() { return (appleDroidProps.get("StarRating") instanceof Float ? (Float) appleDroidProps.get("StarRating") : 0f); }
     public boolean hasHeart() { return false; }
-    public boolean isRated() { return (huskProps.get("Rated") instanceof Boolean ? (Boolean) huskProps.get("Rated") : false); }
-    public boolean isThumbUp() { return (huskProps.get("ThumbUp") instanceof Boolean ? (Boolean) huskProps.get("ThumbUp") : false); }
+    public boolean isRated() { return (appleDroidProps.get("Rated") instanceof Boolean ? (Boolean) appleDroidProps.get("Rated") : false); }
+    public boolean isThumbUp() { return (appleDroidProps.get("ThumbUp") instanceof Boolean ? (Boolean) appleDroidProps.get("ThumbUp") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected Rating() {}
 }

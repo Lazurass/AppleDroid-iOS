@@ -3,7 +3,7 @@ package android.inputmethodservice;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class InputMethodService extends android.inputmethodservice.AbstractInputMethodService {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int BACK_DISPOSITION_ADJUST_NOTHING = 3;
     public static final int BACK_DISPOSITION_DEFAULT = 0;
     public static final int BACK_DISPOSITION_WILL_DISMISS = 2;
@@ -17,27 +17,27 @@ public class InputMethodService extends android.inputmethodservice.AbstractInput
     public boolean enableHardwareAcceleration() { return false; }
     public void finishConnectionlessStylusHandwriting(java.lang.CharSequence p0) {}
     public void finishStylusHandwriting() {}
-    public int getBackDisposition() { return (huskProps.get("BackDisposition") instanceof Integer ? (Integer) huskProps.get("BackDisposition") : 0); }
-    public int getCandidatesHiddenVisibility() { return (huskProps.get("CandidatesHiddenVisibility") instanceof Integer ? (Integer) huskProps.get("CandidatesHiddenVisibility") : 0); }
-    public android.view.inputmethod.InputBinding getCurrentInputBinding() { return (android.view.inputmethod.InputBinding) huskProps.get("CurrentInputBinding"); }
-    public android.view.inputmethod.InputConnection getCurrentInputConnection() { return (android.view.inputmethod.InputConnection) huskProps.get("CurrentInputConnection"); }
-    public android.view.inputmethod.EditorInfo getCurrentInputEditorInfo() { return (android.view.inputmethod.EditorInfo) huskProps.get("CurrentInputEditorInfo"); }
-    public boolean getCurrentInputStarted() { return (huskProps.get("CurrentInputStarted") instanceof Boolean ? (Boolean) huskProps.get("CurrentInputStarted") : false); }
-    public int getInputMethodWindowRecommendedHeight() { return (huskProps.get("InputMethodWindowRecommendedHeight") instanceof Integer ? (Integer) huskProps.get("InputMethodWindowRecommendedHeight") : 0); }
-    public android.view.LayoutInflater getLayoutInflater() { return (android.view.LayoutInflater) huskProps.get("LayoutInflater"); }
-    public int getMaxWidth() { return (huskProps.get("MaxWidth") instanceof Integer ? (Integer) huskProps.get("MaxWidth") : 0); }
-    public java.lang.Boolean getShouldShowImeWithHardKeyboardForTesting() { return (java.lang.Boolean) huskProps.get("ShouldShowImeWithHardKeyboardForTesting"); }
-    public java.time.Duration getStylusHandwritingSessionTimeout() { return (java.time.Duration) huskProps.get("StylusHandwritingSessionTimeout"); }
-    public android.view.Window getStylusHandwritingWindow() { return (android.view.Window) huskProps.get("StylusHandwritingWindow"); }
+    public int getBackDisposition() { return (appleDroidProps.get("BackDisposition") instanceof Integer ? (Integer) appleDroidProps.get("BackDisposition") : 0); }
+    public int getCandidatesHiddenVisibility() { return (appleDroidProps.get("CandidatesHiddenVisibility") instanceof Integer ? (Integer) appleDroidProps.get("CandidatesHiddenVisibility") : 0); }
+    public android.view.inputmethod.InputBinding getCurrentInputBinding() { return (android.view.inputmethod.InputBinding) appleDroidProps.get("CurrentInputBinding"); }
+    public android.view.inputmethod.InputConnection getCurrentInputConnection() { return (android.view.inputmethod.InputConnection) appleDroidProps.get("CurrentInputConnection"); }
+    public android.view.inputmethod.EditorInfo getCurrentInputEditorInfo() { return (android.view.inputmethod.EditorInfo) appleDroidProps.get("CurrentInputEditorInfo"); }
+    public boolean getCurrentInputStarted() { return (appleDroidProps.get("CurrentInputStarted") instanceof Boolean ? (Boolean) appleDroidProps.get("CurrentInputStarted") : false); }
+    public int getInputMethodWindowRecommendedHeight() { return (appleDroidProps.get("InputMethodWindowRecommendedHeight") instanceof Integer ? (Integer) appleDroidProps.get("InputMethodWindowRecommendedHeight") : 0); }
+    public android.view.LayoutInflater getLayoutInflater() { return (android.view.LayoutInflater) appleDroidProps.get("LayoutInflater"); }
+    public int getMaxWidth() { return (appleDroidProps.get("MaxWidth") instanceof Integer ? (Integer) appleDroidProps.get("MaxWidth") : 0); }
+    public java.lang.Boolean getShouldShowImeWithHardKeyboardForTesting() { return (java.lang.Boolean) appleDroidProps.get("ShouldShowImeWithHardKeyboardForTesting"); }
+    public java.time.Duration getStylusHandwritingSessionTimeout() { return (java.time.Duration) appleDroidProps.get("StylusHandwritingSessionTimeout"); }
+    public android.view.Window getStylusHandwritingWindow() { return (android.view.Window) appleDroidProps.get("StylusHandwritingWindow"); }
     public java.lang.CharSequence getTextForImeAction(int p0) { return null; }
-    public android.app.Dialog getWindow() { return (android.app.Dialog) huskProps.get("Window"); }
+    public android.app.Dialog getWindow() { return (android.app.Dialog) appleDroidProps.get("Window"); }
     public void hideStatusIcon() {}
     public void hideWindow() {}
-    public boolean isExtractViewShown() { return (huskProps.get("ExtractViewShown") instanceof Boolean ? (Boolean) huskProps.get("ExtractViewShown") : false); }
-    public boolean isFullscreenMode() { return (huskProps.get("FullscreenMode") instanceof Boolean ? (Boolean) huskProps.get("FullscreenMode") : false); }
-    public boolean isImeNavigationBarShownForTesting() { return (huskProps.get("ImeNavigationBarShownForTesting") instanceof Boolean ? (Boolean) huskProps.get("ImeNavigationBarShownForTesting") : false); }
-    public boolean isInputViewShown() { return (huskProps.get("InputViewShown") instanceof Boolean ? (Boolean) huskProps.get("InputViewShown") : false); }
-    public boolean isShowInputRequested() { return (huskProps.get("ShowInputRequested") instanceof Boolean ? (Boolean) huskProps.get("ShowInputRequested") : false); }
+    public boolean isExtractViewShown() { return (appleDroidProps.get("ExtractViewShown") instanceof Boolean ? (Boolean) appleDroidProps.get("ExtractViewShown") : false); }
+    public boolean isFullscreenMode() { return (appleDroidProps.get("FullscreenMode") instanceof Boolean ? (Boolean) appleDroidProps.get("FullscreenMode") : false); }
+    public boolean isImeNavigationBarShownForTesting() { return (appleDroidProps.get("ImeNavigationBarShownForTesting") instanceof Boolean ? (Boolean) appleDroidProps.get("ImeNavigationBarShownForTesting") : false); }
+    public boolean isInputViewShown() { return (appleDroidProps.get("InputViewShown") instanceof Boolean ? (Boolean) appleDroidProps.get("InputViewShown") : false); }
+    public boolean isShowInputRequested() { return (appleDroidProps.get("ShowInputRequested") instanceof Boolean ? (Boolean) appleDroidProps.get("ShowInputRequested") : false); }
     public void onAppPrivateCommand(java.lang.String p0, android.os.Bundle p1) {}
     public void onBindInput() {}
     public void onComputeInsets(android.inputmethodservice.InputMethodService.Insets p0) {}
@@ -98,14 +98,14 @@ public class InputMethodService extends android.inputmethodservice.AbstractInput
     public boolean sendDefaultEditorAction(boolean p0) { return false; }
     public void sendDownUpKeyEvents(int p0) {}
     public void sendKeyChar(char p0) {}
-    public void setBackDisposition(int p0) { huskProps.put("BackDisposition", Integer.valueOf(p0)); }
-    public void setCandidatesView(android.view.View p0) { huskProps.put("CandidatesView", p0); }
-    public void setCandidatesViewShown(boolean p0) { huskProps.put("CandidatesViewShown", Boolean.valueOf(p0)); }
-    public void setExtractView(android.view.View p0) { huskProps.put("ExtractView", p0); }
-    public void setExtractViewShown(boolean p0) { huskProps.put("ExtractViewShown", Boolean.valueOf(p0)); }
-    public void setInputView(android.view.View p0) { huskProps.put("InputView", p0); }
-    public void setStylusHandwritingRegion(android.graphics.Region p0) { huskProps.put("StylusHandwritingRegion", p0); }
-    public void setStylusHandwritingSessionTimeout(java.time.Duration p0) { huskProps.put("StylusHandwritingSessionTimeout", p0); }
+    public void setBackDisposition(int p0) { appleDroidProps.put("BackDisposition", Integer.valueOf(p0)); }
+    public void setCandidatesView(android.view.View p0) { appleDroidProps.put("CandidatesView", p0); }
+    public void setCandidatesViewShown(boolean p0) { appleDroidProps.put("CandidatesViewShown", Boolean.valueOf(p0)); }
+    public void setExtractView(android.view.View p0) { appleDroidProps.put("ExtractView", p0); }
+    public void setExtractViewShown(boolean p0) { appleDroidProps.put("ExtractViewShown", Boolean.valueOf(p0)); }
+    public void setInputView(android.view.View p0) { appleDroidProps.put("InputView", p0); }
+    public void setStylusHandwritingRegion(android.graphics.Region p0) { appleDroidProps.put("StylusHandwritingRegion", p0); }
+    public void setStylusHandwritingSessionTimeout(java.time.Duration p0) { appleDroidProps.put("StylusHandwritingSessionTimeout", p0); }
     public boolean shouldOfferSwitchingToNextInputMethod() { return false; }
     public void showStatusIcon(int p0) {}
     public void showWindow(boolean p0) {}
@@ -116,7 +116,7 @@ public class InputMethodService extends android.inputmethodservice.AbstractInput
     public void updateFullscreenMode() {}
     public void updateInputViewShown() {}
     public static class InputMethodImpl extends android.inputmethodservice.AbstractInputMethodService.AbstractInputMethodImpl {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public InputMethodImpl(android.inputmethodservice.InputMethodService p0) { super((android.inputmethodservice.AbstractInputMethodService) null); }
         public void attachToken(android.os.IBinder p0) {}
         public void bindInput(android.view.inputmethod.InputBinding p0) {}
@@ -130,7 +130,7 @@ public class InputMethodService extends android.inputmethodservice.AbstractInput
         public void onNavButtonFlagsChanged(int p0) {}
         public void removeStylusHandwritingWindow() {}
         public void restartInput(android.view.inputmethod.InputConnection p0, android.view.inputmethod.EditorInfo p1) {}
-        public void setStylusWindowIdleTimeoutForTest(long p0) { huskProps.put("StylusWindowIdleTimeoutForTest", Long.valueOf(p0)); }
+        public void setStylusWindowIdleTimeoutForTest(long p0) { appleDroidProps.put("StylusWindowIdleTimeoutForTest", Long.valueOf(p0)); }
         public void showSoftInput(int p0, android.os.ResultReceiver p1) {}
         public void showSoftInputWithToken(android.view.inputmethod.ImeTracker.Token p0) {}
         public void startInput(android.view.inputmethod.InputConnection p0, android.view.inputmethod.EditorInfo p1) {}
@@ -140,7 +140,7 @@ public class InputMethodService extends android.inputmethodservice.AbstractInput
         InputMethodImpl() { this((android.inputmethodservice.InputMethodService) null); }
     }
     public static abstract class InputMethodSessionImpl extends android.inputmethodservice.AbstractInputMethodService.AbstractInputMethodSessionImpl {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public InputMethodSessionImpl(android.inputmethodservice.InputMethodService p0) { super(); }
         public void appPrivateCommand(java.lang.String p0, android.os.Bundle p1) {}
         public void displayCompletions(android.view.inputmethod.CompletionInfo[] p0) {}
@@ -155,7 +155,7 @@ public class InputMethodService extends android.inputmethodservice.AbstractInput
         InputMethodSessionImpl() { this((android.inputmethodservice.InputMethodService) null); }
     }
     public static final class Insets {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int TOUCHABLE_INSETS_CONTENT = 1;
         public static final int TOUCHABLE_INSETS_FRAME = 0;
         public static final int TOUCHABLE_INSETS_REGION = 3;

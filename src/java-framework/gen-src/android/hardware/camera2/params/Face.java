@@ -3,29 +3,29 @@ package android.hardware.camera2.params;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Face {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int ID_UNSUPPORTED = -1;
     public static final int SCORE_MAX = 100;
     public static final int SCORE_MIN = 1;
     public Face(android.graphics.Rect p0, int p1) {}
     public Face(android.graphics.Rect p0, int p1, int p2, android.graphics.Point p3, android.graphics.Point p4, android.graphics.Point p5) {}
-    public android.graphics.Rect getBounds() { return (android.graphics.Rect) huskProps.get("Bounds"); }
-    public int getId() { return (huskProps.get("Id") instanceof Integer ? (Integer) huskProps.get("Id") : 0); }
-    public android.graphics.Point getLeftEyePosition() { return (android.graphics.Point) huskProps.get("LeftEyePosition"); }
-    public android.graphics.Point getMouthPosition() { return (android.graphics.Point) huskProps.get("MouthPosition"); }
-    public android.graphics.Point getRightEyePosition() { return (android.graphics.Point) huskProps.get("RightEyePosition"); }
-    public int getScore() { return (huskProps.get("Score") instanceof Integer ? (Integer) huskProps.get("Score") : 0); }
+    public android.graphics.Rect getBounds() { return (android.graphics.Rect) appleDroidProps.get("Bounds"); }
+    public int getId() { return (appleDroidProps.get("Id") instanceof Integer ? (Integer) appleDroidProps.get("Id") : 0); }
+    public android.graphics.Point getLeftEyePosition() { return (android.graphics.Point) appleDroidProps.get("LeftEyePosition"); }
+    public android.graphics.Point getMouthPosition() { return (android.graphics.Point) appleDroidProps.get("MouthPosition"); }
+    public android.graphics.Point getRightEyePosition() { return (android.graphics.Point) appleDroidProps.get("RightEyePosition"); }
+    public int getScore() { return (appleDroidProps.get("Score") instanceof Integer ? (Integer) appleDroidProps.get("Score") : 0); }
     Face() { this((android.graphics.Rect) null, (int) 0); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public Builder(android.hardware.camera2.params.Face p0) {}
-        public android.hardware.camera2.params.Face build() { android.hardware.camera2.params.Face x = new android.hardware.camera2.params.Face(); x.huskProps.putAll(huskProps); return x; }
-        public android.hardware.camera2.params.Face.Builder setBounds(android.graphics.Rect p0) { huskProps.put("Bounds", p0); return this; }
-        public android.hardware.camera2.params.Face.Builder setId(int p0) { huskProps.put("Id", Integer.valueOf(p0)); return this; }
-        public android.hardware.camera2.params.Face.Builder setLeftEyePosition(android.graphics.Point p0) { huskProps.put("LeftEyePosition", p0); return this; }
-        public android.hardware.camera2.params.Face.Builder setMouthPosition(android.graphics.Point p0) { huskProps.put("MouthPosition", p0); return this; }
-        public android.hardware.camera2.params.Face.Builder setRightEyePosition(android.graphics.Point p0) { huskProps.put("RightEyePosition", p0); return this; }
-        public android.hardware.camera2.params.Face.Builder setScore(int p0) { huskProps.put("Score", Integer.valueOf(p0)); return this; }
+        public android.hardware.camera2.params.Face build() { android.hardware.camera2.params.Face x = new android.hardware.camera2.params.Face(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.hardware.camera2.params.Face.Builder setBounds(android.graphics.Rect p0) { appleDroidProps.put("Bounds", p0); return this; }
+        public android.hardware.camera2.params.Face.Builder setId(int p0) { appleDroidProps.put("Id", Integer.valueOf(p0)); return this; }
+        public android.hardware.camera2.params.Face.Builder setLeftEyePosition(android.graphics.Point p0) { appleDroidProps.put("LeftEyePosition", p0); return this; }
+        public android.hardware.camera2.params.Face.Builder setMouthPosition(android.graphics.Point p0) { appleDroidProps.put("MouthPosition", p0); return this; }
+        public android.hardware.camera2.params.Face.Builder setRightEyePosition(android.graphics.Point p0) { appleDroidProps.put("RightEyePosition", p0); return this; }
+        public android.hardware.camera2.params.Face.Builder setScore(int p0) { appleDroidProps.put("Score", Integer.valueOf(p0)); return this; }
     }
 }

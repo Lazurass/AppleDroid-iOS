@@ -3,7 +3,7 @@ package android.adservices;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class AdServicesState {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static boolean isAdServicesStateEnabled() { return false; }
     protected AdServicesState() {}
 }

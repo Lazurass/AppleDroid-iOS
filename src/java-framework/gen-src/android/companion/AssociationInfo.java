@@ -3,61 +3,61 @@ package android.companion;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AssociationInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AssociationInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AssociationInfo.class);
     public static final java.lang.String METADATA_TIMESTAMP = "_timestamp_";
     public boolean belongsToPackage(int p0, java.lang.String p1) { return false; }
     public int describeContents() { return 0; }
-    public android.companion.AssociatedDevice getAssociatedDevice() { return (android.companion.AssociatedDevice) huskProps.get("AssociatedDevice"); }
-    public android.graphics.drawable.Icon getDeviceIcon() { return (android.graphics.drawable.Icon) huskProps.get("DeviceIcon"); }
-    public android.companion.DeviceId getDeviceId() { return (android.companion.DeviceId) huskProps.get("DeviceId"); }
-    public android.net.MacAddress getDeviceMacAddress() { return (android.net.MacAddress) huskProps.get("DeviceMacAddress"); }
-    public java.lang.String getDeviceMacAddressAsString() { return (java.lang.String) huskProps.get("DeviceMacAddressAsString"); }
-    public java.lang.String getDeviceProfile() { return (java.lang.String) huskProps.get("DeviceProfile"); }
-    public java.lang.CharSequence getDisplayName() { return (java.lang.CharSequence) huskProps.get("DisplayName"); }
-    public int getId() { return (huskProps.get("Id") instanceof Integer ? (Integer) huskProps.get("Id") : 0); }
-    public long getLastTimeConnectedMs() { return (huskProps.get("LastTimeConnectedMs") instanceof Long ? (Long) huskProps.get("LastTimeConnectedMs") : 0L); }
-    public android.os.PersistableBundle getMetadata() { return (android.os.PersistableBundle) huskProps.get("Metadata"); }
+    public android.companion.AssociatedDevice getAssociatedDevice() { return (android.companion.AssociatedDevice) appleDroidProps.get("AssociatedDevice"); }
+    public android.graphics.drawable.Icon getDeviceIcon() { return (android.graphics.drawable.Icon) appleDroidProps.get("DeviceIcon"); }
+    public android.companion.DeviceId getDeviceId() { return (android.companion.DeviceId) appleDroidProps.get("DeviceId"); }
+    public android.net.MacAddress getDeviceMacAddress() { return (android.net.MacAddress) appleDroidProps.get("DeviceMacAddress"); }
+    public java.lang.String getDeviceMacAddressAsString() { return (java.lang.String) appleDroidProps.get("DeviceMacAddressAsString"); }
+    public java.lang.String getDeviceProfile() { return (java.lang.String) appleDroidProps.get("DeviceProfile"); }
+    public java.lang.CharSequence getDisplayName() { return (java.lang.CharSequence) appleDroidProps.get("DisplayName"); }
+    public int getId() { return (appleDroidProps.get("Id") instanceof Integer ? (Integer) appleDroidProps.get("Id") : 0); }
+    public long getLastTimeConnectedMs() { return (appleDroidProps.get("LastTimeConnectedMs") instanceof Long ? (Long) appleDroidProps.get("LastTimeConnectedMs") : 0L); }
+    public android.os.PersistableBundle getMetadata() { return (android.os.PersistableBundle) appleDroidProps.get("Metadata"); }
     public android.os.PersistableBundle getMetadata(java.lang.String p0) { return null; }
-    public long getMetadataTimestamp() { return (huskProps.get("MetadataTimestamp") instanceof Long ? (Long) huskProps.get("MetadataTimestamp") : 0L); }
-    public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
-    public java.util.List getPackagesToNotify() { return (huskProps.get("PackagesToNotify") != null ? (java.util.List) huskProps.get("PackagesToNotify") : new java.util.ArrayList()); }
-    public int getSystemDataSyncFlags() { return (huskProps.get("SystemDataSyncFlags") instanceof Integer ? (Integer) huskProps.get("SystemDataSyncFlags") : 0); }
-    public long getTimeApprovedMs() { return (huskProps.get("TimeApprovedMs") instanceof Long ? (Long) huskProps.get("TimeApprovedMs") : 0L); }
-    public int getTransportFlags() { return (huskProps.get("TransportFlags") instanceof Integer ? (Integer) huskProps.get("TransportFlags") : 0); }
-    public int getUserId() { return (huskProps.get("UserId") instanceof Integer ? (Integer) huskProps.get("UserId") : 0); }
-    public boolean isActive() { return (huskProps.get("Active") instanceof Boolean ? (Boolean) huskProps.get("Active") : false); }
+    public long getMetadataTimestamp() { return (appleDroidProps.get("MetadataTimestamp") instanceof Long ? (Long) appleDroidProps.get("MetadataTimestamp") : 0L); }
+    public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
+    public java.util.List getPackagesToNotify() { return (appleDroidProps.get("PackagesToNotify") != null ? (java.util.List) appleDroidProps.get("PackagesToNotify") : new java.util.ArrayList()); }
+    public int getSystemDataSyncFlags() { return (appleDroidProps.get("SystemDataSyncFlags") instanceof Integer ? (Integer) appleDroidProps.get("SystemDataSyncFlags") : 0); }
+    public long getTimeApprovedMs() { return (appleDroidProps.get("TimeApprovedMs") instanceof Long ? (Long) appleDroidProps.get("TimeApprovedMs") : 0L); }
+    public int getTransportFlags() { return (appleDroidProps.get("TransportFlags") instanceof Integer ? (Integer) appleDroidProps.get("TransportFlags") : 0); }
+    public int getUserId() { return (appleDroidProps.get("UserId") instanceof Integer ? (Integer) appleDroidProps.get("UserId") : 0); }
+    public boolean isActive() { return (appleDroidProps.get("Active") instanceof Boolean ? (Boolean) appleDroidProps.get("Active") : false); }
     public boolean isLinkedTo(java.lang.String p0) { return false; }
-    public boolean isNotifyOnDeviceNearby() { return (huskProps.get("NotifyOnDeviceNearby") instanceof Boolean ? (Boolean) huskProps.get("NotifyOnDeviceNearby") : false); }
-    public boolean isPending() { return (huskProps.get("Pending") instanceof Boolean ? (Boolean) huskProps.get("Pending") : false); }
-    public boolean isRevoked() { return (huskProps.get("Revoked") instanceof Boolean ? (Boolean) huskProps.get("Revoked") : false); }
-    public boolean isSelfManaged() { return (huskProps.get("SelfManaged") instanceof Boolean ? (Boolean) huskProps.get("SelfManaged") : false); }
+    public boolean isNotifyOnDeviceNearby() { return (appleDroidProps.get("NotifyOnDeviceNearby") instanceof Boolean ? (Boolean) appleDroidProps.get("NotifyOnDeviceNearby") : false); }
+    public boolean isPending() { return (appleDroidProps.get("Pending") instanceof Boolean ? (Boolean) appleDroidProps.get("Pending") : false); }
+    public boolean isRevoked() { return (appleDroidProps.get("Revoked") instanceof Boolean ? (Boolean) appleDroidProps.get("Revoked") : false); }
+    public boolean isSelfManaged() { return (appleDroidProps.get("SelfManaged") instanceof Boolean ? (Boolean) appleDroidProps.get("SelfManaged") : false); }
     public boolean shouldBindWhenPresent() { return false; }
     public java.lang.String toShortString() { return null; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected AssociationInfo() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(int p0, int p1, java.lang.String p2) {}
         public Builder(int p0, int p1, java.lang.String p2, android.companion.AssociationInfo p3) {}
         public Builder(android.companion.AssociationInfo p0) {}
-        public android.companion.AssociationInfo build() { android.companion.AssociationInfo x = new android.companion.AssociationInfo(); x.huskProps.putAll(huskProps); return x; }
-        public android.companion.AssociationInfo.Builder setAssociatedDevice(android.companion.AssociatedDevice p0) { huskProps.put("AssociatedDevice", p0); return this; }
-        public android.companion.AssociationInfo.Builder setDeviceIcon(android.graphics.drawable.Icon p0) { huskProps.put("DeviceIcon", p0); return this; }
-        public android.companion.AssociationInfo.Builder setDeviceId(android.companion.DeviceId p0) { huskProps.put("DeviceId", p0); return this; }
-        public android.companion.AssociationInfo.Builder setDeviceMacAddress(android.net.MacAddress p0) { huskProps.put("DeviceMacAddress", p0); return this; }
-        public android.companion.AssociationInfo.Builder setDeviceProfile(java.lang.String p0) { huskProps.put("DeviceProfile", p0); return this; }
-        public android.companion.AssociationInfo.Builder setDisplayName(java.lang.CharSequence p0) { huskProps.put("DisplayName", p0); return this; }
-        public android.companion.AssociationInfo.Builder setLastTimeConnected(long p0) { huskProps.put("LastTimeConnected", Long.valueOf(p0)); huskProps.put("LastTimeConnectedMs", Long.valueOf(p0)); return this; }
-        public android.companion.AssociationInfo.Builder setMetadata(android.os.PersistableBundle p0) { huskProps.put("Metadata", p0); return this; }
-        public android.companion.AssociationInfo.Builder setNotifyOnDeviceNearby(boolean p0) { huskProps.put("NotifyOnDeviceNearby", Boolean.valueOf(p0)); return this; }
-        public android.companion.AssociationInfo.Builder setPackagesToNotify(java.util.List p0) { huskProps.put("PackagesToNotify", p0); return this; }
-        public android.companion.AssociationInfo.Builder setPending(boolean p0) { huskProps.put("Pending", Boolean.valueOf(p0)); return this; }
-        public android.companion.AssociationInfo.Builder setRevoked(boolean p0) { huskProps.put("Revoked", Boolean.valueOf(p0)); return this; }
-        public android.companion.AssociationInfo.Builder setSelfManaged(boolean p0) { huskProps.put("SelfManaged", Boolean.valueOf(p0)); return this; }
-        public android.companion.AssociationInfo.Builder setSystemDataSyncFlags(int p0) { huskProps.put("SystemDataSyncFlags", Integer.valueOf(p0)); return this; }
-        public android.companion.AssociationInfo.Builder setTimeApproved(long p0) { huskProps.put("TimeApproved", Long.valueOf(p0)); huskProps.put("TimeApprovedMs", Long.valueOf(p0)); return this; }
-        public android.companion.AssociationInfo.Builder setTransportFlags(int p0) { huskProps.put("TransportFlags", Integer.valueOf(p0)); return this; }
+        public android.companion.AssociationInfo build() { android.companion.AssociationInfo x = new android.companion.AssociationInfo(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.companion.AssociationInfo.Builder setAssociatedDevice(android.companion.AssociatedDevice p0) { appleDroidProps.put("AssociatedDevice", p0); return this; }
+        public android.companion.AssociationInfo.Builder setDeviceIcon(android.graphics.drawable.Icon p0) { appleDroidProps.put("DeviceIcon", p0); return this; }
+        public android.companion.AssociationInfo.Builder setDeviceId(android.companion.DeviceId p0) { appleDroidProps.put("DeviceId", p0); return this; }
+        public android.companion.AssociationInfo.Builder setDeviceMacAddress(android.net.MacAddress p0) { appleDroidProps.put("DeviceMacAddress", p0); return this; }
+        public android.companion.AssociationInfo.Builder setDeviceProfile(java.lang.String p0) { appleDroidProps.put("DeviceProfile", p0); return this; }
+        public android.companion.AssociationInfo.Builder setDisplayName(java.lang.CharSequence p0) { appleDroidProps.put("DisplayName", p0); return this; }
+        public android.companion.AssociationInfo.Builder setLastTimeConnected(long p0) { appleDroidProps.put("LastTimeConnected", Long.valueOf(p0)); appleDroidProps.put("LastTimeConnectedMs", Long.valueOf(p0)); return this; }
+        public android.companion.AssociationInfo.Builder setMetadata(android.os.PersistableBundle p0) { appleDroidProps.put("Metadata", p0); return this; }
+        public android.companion.AssociationInfo.Builder setNotifyOnDeviceNearby(boolean p0) { appleDroidProps.put("NotifyOnDeviceNearby", Boolean.valueOf(p0)); return this; }
+        public android.companion.AssociationInfo.Builder setPackagesToNotify(java.util.List p0) { appleDroidProps.put("PackagesToNotify", p0); return this; }
+        public android.companion.AssociationInfo.Builder setPending(boolean p0) { appleDroidProps.put("Pending", Boolean.valueOf(p0)); return this; }
+        public android.companion.AssociationInfo.Builder setRevoked(boolean p0) { appleDroidProps.put("Revoked", Boolean.valueOf(p0)); return this; }
+        public android.companion.AssociationInfo.Builder setSelfManaged(boolean p0) { appleDroidProps.put("SelfManaged", Boolean.valueOf(p0)); return this; }
+        public android.companion.AssociationInfo.Builder setSystemDataSyncFlags(int p0) { appleDroidProps.put("SystemDataSyncFlags", Integer.valueOf(p0)); return this; }
+        public android.companion.AssociationInfo.Builder setTimeApproved(long p0) { appleDroidProps.put("TimeApproved", Long.valueOf(p0)); appleDroidProps.put("TimeApprovedMs", Long.valueOf(p0)); return this; }
+        public android.companion.AssociationInfo.Builder setTransportFlags(int p0) { appleDroidProps.put("TransportFlags", Integer.valueOf(p0)); return this; }
         Builder() { this((android.companion.AssociationInfo) null); }
     }
 }

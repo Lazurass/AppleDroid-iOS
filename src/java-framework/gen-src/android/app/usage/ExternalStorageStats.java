@@ -3,8 +3,8 @@ package android.app.usage;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ExternalStorageStats implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ExternalStorageStats.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ExternalStorageStats.class);
     public long appBytes;
     public long audioBytes;
     public long imageBytes;
@@ -14,11 +14,11 @@ public final class ExternalStorageStats implements android.os.Parcelable {
     public ExternalStorageStats() {}
     public ExternalStorageStats(android.os.Parcel p0) {}
     public int describeContents() { return 0; }
-    public long getAppBytes() { return (huskProps.get("AppBytes") instanceof Long ? (Long) huskProps.get("AppBytes") : 0L); }
-    public long getAudioBytes() { return (huskProps.get("AudioBytes") instanceof Long ? (Long) huskProps.get("AudioBytes") : 0L); }
-    public long getImageBytes() { return (huskProps.get("ImageBytes") instanceof Long ? (Long) huskProps.get("ImageBytes") : 0L); }
-    public long getObbBytes() { return (huskProps.get("ObbBytes") instanceof Long ? (Long) huskProps.get("ObbBytes") : 0L); }
-    public long getTotalBytes() { return (huskProps.get("TotalBytes") instanceof Long ? (Long) huskProps.get("TotalBytes") : 0L); }
-    public long getVideoBytes() { return (huskProps.get("VideoBytes") instanceof Long ? (Long) huskProps.get("VideoBytes") : 0L); }
+    public long getAppBytes() { return (appleDroidProps.get("AppBytes") instanceof Long ? (Long) appleDroidProps.get("AppBytes") : 0L); }
+    public long getAudioBytes() { return (appleDroidProps.get("AudioBytes") instanceof Long ? (Long) appleDroidProps.get("AudioBytes") : 0L); }
+    public long getImageBytes() { return (appleDroidProps.get("ImageBytes") instanceof Long ? (Long) appleDroidProps.get("ImageBytes") : 0L); }
+    public long getObbBytes() { return (appleDroidProps.get("ObbBytes") instanceof Long ? (Long) appleDroidProps.get("ObbBytes") : 0L); }
+    public long getTotalBytes() { return (appleDroidProps.get("TotalBytes") instanceof Long ? (Long) appleDroidProps.get("TotalBytes") : 0L); }
+    public long getVideoBytes() { return (appleDroidProps.get("VideoBytes") instanceof Long ? (Long) appleDroidProps.get("VideoBytes") : 0L); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
 }

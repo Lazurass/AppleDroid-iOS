@@ -3,11 +3,11 @@ package android.media.midi;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class MidiReceiver {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public MidiReceiver() {}
     public MidiReceiver(int p0) {}
     public void flush() {}
-    public int getMaxMessageSize() { return (huskProps.get("MaxMessageSize") instanceof Integer ? (Integer) huskProps.get("MaxMessageSize") : 0); }
+    public int getMaxMessageSize() { return (appleDroidProps.get("MaxMessageSize") instanceof Integer ? (Integer) appleDroidProps.get("MaxMessageSize") : 0); }
     public void onFlush() {}
     public abstract void onSend(byte[] p0, int p1, int p2, long p3);
     public void send(byte[] p0, int p1, int p2) {}

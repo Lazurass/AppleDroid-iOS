@@ -3,18 +3,18 @@ package android.health.connect.changelog;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ChangeLogsRequest implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ChangeLogsRequest.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ChangeLogsRequest.class);
     public int describeContents() { return 0; }
-    public int getPageSize() { return (huskProps.get("PageSize") instanceof Integer ? (Integer) huskProps.get("PageSize") : 0); }
-    public java.lang.String getToken() { return (java.lang.String) huskProps.get("Token"); }
+    public int getPageSize() { return (appleDroidProps.get("PageSize") instanceof Integer ? (Integer) appleDroidProps.get("PageSize") : 0); }
+    public java.lang.String getToken() { return (java.lang.String) appleDroidProps.get("Token"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected ChangeLogsRequest() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(java.lang.String p0) {}
-        public android.health.connect.changelog.ChangeLogsRequest build() { android.health.connect.changelog.ChangeLogsRequest x = new android.health.connect.changelog.ChangeLogsRequest(); x.huskProps.putAll(huskProps); return x; }
-        public android.health.connect.changelog.ChangeLogsRequest.Builder setPageSize(int p0) { huskProps.put("PageSize", Integer.valueOf(p0)); return this; }
+        public android.health.connect.changelog.ChangeLogsRequest build() { android.health.connect.changelog.ChangeLogsRequest x = new android.health.connect.changelog.ChangeLogsRequest(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.health.connect.changelog.ChangeLogsRequest.Builder setPageSize(int p0) { appleDroidProps.put("PageSize", Integer.valueOf(p0)); return this; }
         Builder() { this((java.lang.String) null); }
     }
 }

@@ -3,10 +3,10 @@ package android.adservices.adselection;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class AddAdSelectionFromOutcomesOverrideRequest {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public AddAdSelectionFromOutcomesOverrideRequest(android.adservices.adselection.AdSelectionFromOutcomesConfig p0, java.lang.String p1, android.adservices.common.AdSelectionSignals p2) {}
-    public android.adservices.adselection.AdSelectionFromOutcomesConfig getAdSelectionFromOutcomesConfig() { return (android.adservices.adselection.AdSelectionFromOutcomesConfig) huskProps.get("AdSelectionFromOutcomesConfig"); }
-    public java.lang.String getOutcomeSelectionLogicJs() { return (java.lang.String) huskProps.get("OutcomeSelectionLogicJs"); }
-    public android.adservices.common.AdSelectionSignals getOutcomeSelectionTrustedSignals() { return (android.adservices.common.AdSelectionSignals) huskProps.get("OutcomeSelectionTrustedSignals"); }
+    public android.adservices.adselection.AdSelectionFromOutcomesConfig getAdSelectionFromOutcomesConfig() { return (android.adservices.adselection.AdSelectionFromOutcomesConfig) appleDroidProps.get("AdSelectionFromOutcomesConfig"); }
+    public java.lang.String getOutcomeSelectionLogicJs() { return (java.lang.String) appleDroidProps.get("OutcomeSelectionLogicJs"); }
+    public android.adservices.common.AdSelectionSignals getOutcomeSelectionTrustedSignals() { return (android.adservices.common.AdSelectionSignals) appleDroidProps.get("OutcomeSelectionTrustedSignals"); }
     AddAdSelectionFromOutcomesOverrideRequest() { this((android.adservices.adselection.AdSelectionFromOutcomesConfig) null, (java.lang.String) null, (android.adservices.common.AdSelectionSignals) null); }
 }

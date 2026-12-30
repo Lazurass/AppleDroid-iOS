@@ -3,13 +3,13 @@ package android.credentials;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class CredentialDescription implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(CredentialDescription.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(CredentialDescription.class);
     public CredentialDescription(java.lang.String p0, java.util.Set p1, java.util.List p2) {}
     public int describeContents() { return 0; }
-    public java.util.List getCredentialEntries() { return (huskProps.get("CredentialEntries") != null ? (java.util.List) huskProps.get("CredentialEntries") : new java.util.ArrayList()); }
-    public java.util.Set getSupportedElementKeys() { return (huskProps.get("SupportedElementKeys") != null ? (java.util.Set) huskProps.get("SupportedElementKeys") : new java.util.HashSet()); }
-    public java.lang.String getType() { return (java.lang.String) huskProps.get("Type"); }
+    public java.util.List getCredentialEntries() { return (appleDroidProps.get("CredentialEntries") != null ? (java.util.List) appleDroidProps.get("CredentialEntries") : new java.util.ArrayList()); }
+    public java.util.Set getSupportedElementKeys() { return (appleDroidProps.get("SupportedElementKeys") != null ? (java.util.Set) appleDroidProps.get("SupportedElementKeys") : new java.util.HashSet()); }
+    public java.lang.String getType() { return (java.lang.String) appleDroidProps.get("Type"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     CredentialDescription() { this((java.lang.String) null, (java.util.Set) null, (java.util.List) null); }
 }

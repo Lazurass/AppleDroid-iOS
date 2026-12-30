@@ -3,18 +3,18 @@ package android.adservices.ondevicepersonalization;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class TrainingInterval {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int SCHEDULING_MODE_ONE_TIME = 1;
     public static final int SCHEDULING_MODE_RECURRENT = 2;
     public static java.lang.String schedulingModeToString(int p0) { return null; }
-    public java.time.Duration getMinimumInterval() { return (java.time.Duration) huskProps.get("MinimumInterval"); }
-    public int getSchedulingMode() { return (huskProps.get("SchedulingMode") instanceof Integer ? (Integer) huskProps.get("SchedulingMode") : 0); }
+    public java.time.Duration getMinimumInterval() { return (java.time.Duration) appleDroidProps.get("MinimumInterval"); }
+    public int getSchedulingMode() { return (appleDroidProps.get("SchedulingMode") instanceof Integer ? (Integer) appleDroidProps.get("SchedulingMode") : 0); }
     protected TrainingInterval() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.adservices.ondevicepersonalization.TrainingInterval build() { android.adservices.ondevicepersonalization.TrainingInterval x = new android.adservices.ondevicepersonalization.TrainingInterval(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.ondevicepersonalization.TrainingInterval.Builder setMinimumInterval(java.time.Duration p0) { huskProps.put("MinimumInterval", p0); return this; }
-        public android.adservices.ondevicepersonalization.TrainingInterval.Builder setSchedulingMode(int p0) { huskProps.put("SchedulingMode", Integer.valueOf(p0)); return this; }
+        public android.adservices.ondevicepersonalization.TrainingInterval build() { android.adservices.ondevicepersonalization.TrainingInterval x = new android.adservices.ondevicepersonalization.TrainingInterval(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.ondevicepersonalization.TrainingInterval.Builder setMinimumInterval(java.time.Duration p0) { appleDroidProps.put("MinimumInterval", p0); return this; }
+        public android.adservices.ondevicepersonalization.TrainingInterval.Builder setSchedulingMode(int p0) { appleDroidProps.put("SchedulingMode", Integer.valueOf(p0)); return this; }
     }
 }

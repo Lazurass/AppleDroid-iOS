@@ -3,15 +3,15 @@ package android.app.appsearch;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class SchemaVisibilityConfig extends android.app.appsearch.safeparcel.AbstractSafeParcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SchemaVisibilityConfig.class);
-    public java.util.List getAllowedPackages() { return (huskProps.get("AllowedPackages") != null ? (java.util.List) huskProps.get("AllowedPackages") : new java.util.ArrayList()); }
-    public android.app.appsearch.PackageIdentifier getPubliclyVisibleTargetPackage() { return (android.app.appsearch.PackageIdentifier) huskProps.get("PubliclyVisibleTargetPackage"); }
-    public java.util.Set getRequiredPermissions() { return (huskProps.get("RequiredPermissions") != null ? (java.util.Set) huskProps.get("RequiredPermissions") : new java.util.HashSet()); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SchemaVisibilityConfig.class);
+    public java.util.List getAllowedPackages() { return (appleDroidProps.get("AllowedPackages") != null ? (java.util.List) appleDroidProps.get("AllowedPackages") : new java.util.ArrayList()); }
+    public android.app.appsearch.PackageIdentifier getPubliclyVisibleTargetPackage() { return (android.app.appsearch.PackageIdentifier) appleDroidProps.get("PubliclyVisibleTargetPackage"); }
+    public java.util.Set getRequiredPermissions() { return (appleDroidProps.get("RequiredPermissions") != null ? (java.util.Set) appleDroidProps.get("RequiredPermissions") : new java.util.HashSet()); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected SchemaVisibilityConfig() { super(); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public Builder(android.app.appsearch.SchemaVisibilityConfig p0) {}
         public android.app.appsearch.SchemaVisibilityConfig.Builder addAllowedPackage(android.app.appsearch.PackageIdentifier p0) { return this; }
@@ -19,6 +19,6 @@ public abstract class SchemaVisibilityConfig extends android.app.appsearch.safep
         public android.app.appsearch.SchemaVisibilityConfig build() { return null; }
         public android.app.appsearch.SchemaVisibilityConfig.Builder clearAllowedPackages() { return this; }
         public android.app.appsearch.SchemaVisibilityConfig.Builder clearRequiredPermissions() { return this; }
-        public android.app.appsearch.SchemaVisibilityConfig.Builder setPubliclyVisibleTargetPackage(android.app.appsearch.PackageIdentifier p0) { huskProps.put("PubliclyVisibleTargetPackage", p0); return this; }
+        public android.app.appsearch.SchemaVisibilityConfig.Builder setPubliclyVisibleTargetPackage(android.app.appsearch.PackageIdentifier p0) { appleDroidProps.put("PubliclyVisibleTargetPackage", p0); return this; }
     }
 }

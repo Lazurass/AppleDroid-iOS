@@ -3,20 +3,20 @@ package android.bluetooth;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class BluetoothHidDeviceAppQosSettings implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(BluetoothHidDeviceAppQosSettings.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(BluetoothHidDeviceAppQosSettings.class);
     public static final int MAX = -1;
     public static final int SERVICE_BEST_EFFORT = 1;
     public static final int SERVICE_GUARANTEED = 2;
     public static int SERVICE_NO_TRAFFIC;
     public BluetoothHidDeviceAppQosSettings(int p0, int p1, int p2, int p3, int p4, int p5) {}
     public int describeContents() { return 0; }
-    public int getDelayVariation() { return (huskProps.get("DelayVariation") instanceof Integer ? (Integer) huskProps.get("DelayVariation") : 0); }
-    public int getLatency() { return (huskProps.get("Latency") instanceof Integer ? (Integer) huskProps.get("Latency") : 0); }
-    public int getPeakBandwidth() { return (huskProps.get("PeakBandwidth") instanceof Integer ? (Integer) huskProps.get("PeakBandwidth") : 0); }
-    public int getServiceType() { return (huskProps.get("ServiceType") instanceof Integer ? (Integer) huskProps.get("ServiceType") : 0); }
-    public int getTokenBucketSize() { return (huskProps.get("TokenBucketSize") instanceof Integer ? (Integer) huskProps.get("TokenBucketSize") : 0); }
-    public int getTokenRate() { return (huskProps.get("TokenRate") instanceof Integer ? (Integer) huskProps.get("TokenRate") : 0); }
+    public int getDelayVariation() { return (appleDroidProps.get("DelayVariation") instanceof Integer ? (Integer) appleDroidProps.get("DelayVariation") : 0); }
+    public int getLatency() { return (appleDroidProps.get("Latency") instanceof Integer ? (Integer) appleDroidProps.get("Latency") : 0); }
+    public int getPeakBandwidth() { return (appleDroidProps.get("PeakBandwidth") instanceof Integer ? (Integer) appleDroidProps.get("PeakBandwidth") : 0); }
+    public int getServiceType() { return (appleDroidProps.get("ServiceType") instanceof Integer ? (Integer) appleDroidProps.get("ServiceType") : 0); }
+    public int getTokenBucketSize() { return (appleDroidProps.get("TokenBucketSize") instanceof Integer ? (Integer) appleDroidProps.get("TokenBucketSize") : 0); }
+    public int getTokenRate() { return (appleDroidProps.get("TokenRate") instanceof Integer ? (Integer) appleDroidProps.get("TokenRate") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     BluetoothHidDeviceAppQosSettings() { this((int) 0, (int) 0, (int) 0, (int) 0, (int) 0, (int) 0); }
 }

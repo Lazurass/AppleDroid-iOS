@@ -3,7 +3,7 @@ package android.media.session;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class MediaSessionManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int RESULT_MEDIA_KEY_HANDLED = 1;
     public static final int RESULT_MEDIA_KEY_NOT_HANDLED = 0;
     public MediaSessionManager(android.content.Context p0) {}
@@ -25,13 +25,13 @@ public final class MediaSessionManager {
     public void dispatchVolumeKeyEventToSessionAsSystemService(android.view.KeyEvent p0, android.media.session.MediaSession.Token p1) {}
     public java.util.List getActiveSessions(android.content.ComponentName p0) { return new java.util.ArrayList(); }
     public java.util.List getActiveSessionsForUser(android.content.ComponentName p0, android.os.UserHandle p1) { return new java.util.ArrayList(); }
-    public android.media.session.MediaSession.Token getMediaKeyEventSession() { return (android.media.session.MediaSession.Token) huskProps.get("MediaKeyEventSession"); }
-    public java.lang.String getMediaKeyEventSessionPackageName() { return (java.lang.String) huskProps.get("MediaKeyEventSessionPackageName"); }
-    public java.util.List getSession2Tokens() { return (huskProps.get("Session2Tokens") != null ? (java.util.List) huskProps.get("Session2Tokens") : new java.util.ArrayList()); }
+    public android.media.session.MediaSession.Token getMediaKeyEventSession() { return (android.media.session.MediaSession.Token) appleDroidProps.get("MediaKeyEventSession"); }
+    public java.lang.String getMediaKeyEventSessionPackageName() { return (java.lang.String) appleDroidProps.get("MediaKeyEventSessionPackageName"); }
+    public java.util.List getSession2Tokens() { return (appleDroidProps.get("Session2Tokens") != null ? (java.util.List) appleDroidProps.get("Session2Tokens") : new java.util.ArrayList()); }
     public int getSessionPolicies(android.media.session.MediaSession.Token p0) { return 0; }
     public boolean hasCustomMediaKeyDispatcher(java.lang.String p0) { return false; }
     public boolean hasCustomMediaSessionPolicyProvider(java.lang.String p0) { return false; }
-    public boolean isGlobalPriorityActive() { return (huskProps.get("GlobalPriorityActive") instanceof Boolean ? (Boolean) huskProps.get("GlobalPriorityActive") : false); }
+    public boolean isGlobalPriorityActive() { return (appleDroidProps.get("GlobalPriorityActive") instanceof Boolean ? (Boolean) appleDroidProps.get("GlobalPriorityActive") : false); }
     public boolean isTrustedForMediaControl(android.media.session.MediaSessionManager.RemoteUserInfo p0) { return false; }
     public void notifySession2Created(android.media.Session2Token p0) {}
     public void registerRemoteSessionCallback(java.util.concurrent.Executor p0, android.media.session.MediaSessionManager.RemoteSessionCallback p1) {}
@@ -39,8 +39,8 @@ public final class MediaSessionManager {
     public void removeOnMediaKeyEventDispatchedListener(android.media.session.MediaSessionManager.OnMediaKeyEventDispatchedListener p0) {}
     public void removeOnMediaKeyEventSessionChangedListener(android.media.session.MediaSessionManager.OnMediaKeyEventSessionChangedListener p0) {}
     public void removeOnSession2TokensChangedListener(android.media.session.MediaSessionManager.OnSession2TokensChangedListener p0) {}
-    public void setCustomMediaKeyDispatcher(java.lang.String p0) { huskProps.put("CustomMediaKeyDispatcher", p0); }
-    public void setCustomMediaSessionPolicyProvider(java.lang.String p0) { huskProps.put("CustomMediaSessionPolicyProvider", p0); }
+    public void setCustomMediaKeyDispatcher(java.lang.String p0) { appleDroidProps.put("CustomMediaKeyDispatcher", p0); }
+    public void setCustomMediaSessionPolicyProvider(java.lang.String p0) { appleDroidProps.put("CustomMediaSessionPolicyProvider", p0); }
     public void setOnMediaKeyListener(android.media.session.MediaSessionManager.OnMediaKeyListener p0, android.os.Handler p1) {}
     public void setOnVolumeKeyLongPressListener(android.media.session.MediaSessionManager.OnVolumeKeyLongPressListener p0, android.os.Handler p1) {}
     public void setSessionPolicies(android.media.session.MediaSession.Token p0, int p1) {}

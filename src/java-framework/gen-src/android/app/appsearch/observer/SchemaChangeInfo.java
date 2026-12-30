@@ -3,10 +3,10 @@ package android.app.appsearch.observer;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SchemaChangeInfo {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public SchemaChangeInfo(java.lang.String p0, java.lang.String p1, java.util.Set p2) {}
-    public java.util.Set getChangedSchemaNames() { return (huskProps.get("ChangedSchemaNames") != null ? (java.util.Set) huskProps.get("ChangedSchemaNames") : new java.util.HashSet()); }
-    public java.lang.String getDatabaseName() { return (java.lang.String) huskProps.get("DatabaseName"); }
-    public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
+    public java.util.Set getChangedSchemaNames() { return (appleDroidProps.get("ChangedSchemaNames") != null ? (java.util.Set) appleDroidProps.get("ChangedSchemaNames") : new java.util.HashSet()); }
+    public java.lang.String getDatabaseName() { return (java.lang.String) appleDroidProps.get("DatabaseName"); }
+    public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
     SchemaChangeInfo() { this((java.lang.String) null, (java.lang.String) null, (java.util.Set) null); }
 }

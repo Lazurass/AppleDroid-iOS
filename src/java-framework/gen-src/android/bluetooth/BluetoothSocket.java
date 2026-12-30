@@ -3,7 +3,7 @@ package android.bluetooth;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class BluetoothSocket implements java.io.Closeable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int MAX_RFCOMM_CHANNEL = 30;
     public static final int TYPE_L2CAP = 3;
     public static final int TYPE_LE = 4;
@@ -12,18 +12,18 @@ public final class BluetoothSocket implements java.io.Closeable {
     public void close() {}
     public void connect() {}
     protected void finalize() {}
-    public int getConnectionType() { return (huskProps.get("ConnectionType") instanceof Integer ? (Integer) huskProps.get("ConnectionType") : 0); }
-    public java.io.InputStream getInputStream() { return (java.io.InputStream) huskProps.get("InputStream"); }
-    public int getL2capLocalChannelId() { return (huskProps.get("L2capLocalChannelId") instanceof Integer ? (Integer) huskProps.get("L2capLocalChannelId") : 0); }
-    public int getL2capRemoteChannelId() { return (huskProps.get("L2capRemoteChannelId") instanceof Integer ? (Integer) huskProps.get("L2capRemoteChannelId") : 0); }
-    public int getMaxReceivePacketSize() { return (huskProps.get("MaxReceivePacketSize") instanceof Integer ? (Integer) huskProps.get("MaxReceivePacketSize") : 0); }
-    public int getMaxTransmitPacketSize() { return (huskProps.get("MaxTransmitPacketSize") instanceof Integer ? (Integer) huskProps.get("MaxTransmitPacketSize") : 0); }
-    public java.io.OutputStream getOutputStream() { return (java.io.OutputStream) huskProps.get("OutputStream"); }
-    public android.os.ParcelFileDescriptor getParcelFileDescriptor() { return (android.os.ParcelFileDescriptor) huskProps.get("ParcelFileDescriptor"); }
-    public android.bluetooth.BluetoothDevice getRemoteDevice() { return (android.bluetooth.BluetoothDevice) huskProps.get("RemoteDevice"); }
-    public long getSocketId() { return (huskProps.get("SocketId") instanceof Long ? (Long) huskProps.get("SocketId") : 0L); }
-    public boolean isConnected() { return (huskProps.get("Connected") instanceof Boolean ? (Boolean) huskProps.get("Connected") : false); }
+    public int getConnectionType() { return (appleDroidProps.get("ConnectionType") instanceof Integer ? (Integer) appleDroidProps.get("ConnectionType") : 0); }
+    public java.io.InputStream getInputStream() { return (java.io.InputStream) appleDroidProps.get("InputStream"); }
+    public int getL2capLocalChannelId() { return (appleDroidProps.get("L2capLocalChannelId") instanceof Integer ? (Integer) appleDroidProps.get("L2capLocalChannelId") : 0); }
+    public int getL2capRemoteChannelId() { return (appleDroidProps.get("L2capRemoteChannelId") instanceof Integer ? (Integer) appleDroidProps.get("L2capRemoteChannelId") : 0); }
+    public int getMaxReceivePacketSize() { return (appleDroidProps.get("MaxReceivePacketSize") instanceof Integer ? (Integer) appleDroidProps.get("MaxReceivePacketSize") : 0); }
+    public int getMaxTransmitPacketSize() { return (appleDroidProps.get("MaxTransmitPacketSize") instanceof Integer ? (Integer) appleDroidProps.get("MaxTransmitPacketSize") : 0); }
+    public java.io.OutputStream getOutputStream() { return (java.io.OutputStream) appleDroidProps.get("OutputStream"); }
+    public android.os.ParcelFileDescriptor getParcelFileDescriptor() { return (android.os.ParcelFileDescriptor) appleDroidProps.get("ParcelFileDescriptor"); }
+    public android.bluetooth.BluetoothDevice getRemoteDevice() { return (android.bluetooth.BluetoothDevice) appleDroidProps.get("RemoteDevice"); }
+    public long getSocketId() { return (appleDroidProps.get("SocketId") instanceof Long ? (Long) appleDroidProps.get("SocketId") : 0L); }
+    public boolean isConnected() { return (appleDroidProps.get("Connected") instanceof Boolean ? (Boolean) appleDroidProps.get("Connected") : false); }
     public void requestMaximumTxDataLength() {}
-    public void setExcludeSdp(boolean p0) { huskProps.put("ExcludeSdp", Boolean.valueOf(p0)); }
+    public void setExcludeSdp(boolean p0) { appleDroidProps.put("ExcludeSdp", Boolean.valueOf(p0)); }
     protected BluetoothSocket() {}
 }

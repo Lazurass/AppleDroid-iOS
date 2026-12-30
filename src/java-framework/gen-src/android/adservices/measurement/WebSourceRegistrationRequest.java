@@ -3,25 +3,25 @@ package android.adservices.measurement;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class WebSourceRegistrationRequest implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(WebSourceRegistrationRequest.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(WebSourceRegistrationRequest.class);
     public int describeContents() { return 0; }
-    public android.net.Uri getAppDestination() { return (android.net.Uri) huskProps.get("AppDestination"); }
-    public android.view.InputEvent getInputEvent() { return (android.view.InputEvent) huskProps.get("InputEvent"); }
-    public java.util.List getSourceParams() { return (huskProps.get("SourceParams") != null ? (java.util.List) huskProps.get("SourceParams") : new java.util.ArrayList()); }
-    public android.net.Uri getTopOriginUri() { return (android.net.Uri) huskProps.get("TopOriginUri"); }
-    public android.net.Uri getVerifiedDestination() { return (android.net.Uri) huskProps.get("VerifiedDestination"); }
-    public android.net.Uri getWebDestination() { return (android.net.Uri) huskProps.get("WebDestination"); }
+    public android.net.Uri getAppDestination() { return (android.net.Uri) appleDroidProps.get("AppDestination"); }
+    public android.view.InputEvent getInputEvent() { return (android.view.InputEvent) appleDroidProps.get("InputEvent"); }
+    public java.util.List getSourceParams() { return (appleDroidProps.get("SourceParams") != null ? (java.util.List) appleDroidProps.get("SourceParams") : new java.util.ArrayList()); }
+    public android.net.Uri getTopOriginUri() { return (android.net.Uri) appleDroidProps.get("TopOriginUri"); }
+    public android.net.Uri getVerifiedDestination() { return (android.net.Uri) appleDroidProps.get("VerifiedDestination"); }
+    public android.net.Uri getWebDestination() { return (android.net.Uri) appleDroidProps.get("WebDestination"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected WebSourceRegistrationRequest() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(java.util.List p0, android.net.Uri p1) {}
-        public android.adservices.measurement.WebSourceRegistrationRequest build() { android.adservices.measurement.WebSourceRegistrationRequest x = new android.adservices.measurement.WebSourceRegistrationRequest(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.measurement.WebSourceRegistrationRequest.Builder setAppDestination(android.net.Uri p0) { huskProps.put("AppDestination", p0); return this; }
-        public android.adservices.measurement.WebSourceRegistrationRequest.Builder setInputEvent(android.view.InputEvent p0) { huskProps.put("InputEvent", p0); return this; }
-        public android.adservices.measurement.WebSourceRegistrationRequest.Builder setVerifiedDestination(android.net.Uri p0) { huskProps.put("VerifiedDestination", p0); return this; }
-        public android.adservices.measurement.WebSourceRegistrationRequest.Builder setWebDestination(android.net.Uri p0) { huskProps.put("WebDestination", p0); return this; }
+        public android.adservices.measurement.WebSourceRegistrationRequest build() { android.adservices.measurement.WebSourceRegistrationRequest x = new android.adservices.measurement.WebSourceRegistrationRequest(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.measurement.WebSourceRegistrationRequest.Builder setAppDestination(android.net.Uri p0) { appleDroidProps.put("AppDestination", p0); return this; }
+        public android.adservices.measurement.WebSourceRegistrationRequest.Builder setInputEvent(android.view.InputEvent p0) { appleDroidProps.put("InputEvent", p0); return this; }
+        public android.adservices.measurement.WebSourceRegistrationRequest.Builder setVerifiedDestination(android.net.Uri p0) { appleDroidProps.put("VerifiedDestination", p0); return this; }
+        public android.adservices.measurement.WebSourceRegistrationRequest.Builder setWebDestination(android.net.Uri p0) { appleDroidProps.put("WebDestination", p0); return this; }
         Builder() { this((java.util.List) null, (android.net.Uri) null); }
     }
 }

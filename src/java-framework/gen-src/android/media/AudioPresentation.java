@@ -3,7 +3,7 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AudioPresentation implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int CONTENT_COMMENTARY = 5;
     public static final int CONTENT_DIALOG = 4;
     public static final int CONTENT_EMERGENCY = 6;
@@ -13,7 +13,7 @@ public final class AudioPresentation implements android.os.Parcelable {
     public static final int CONTENT_UNKNOWN = -1;
     public static final int CONTENT_VISUALLY_IMPAIRED = 2;
     public static final int CONTENT_VOICEOVER = 7;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AudioPresentation.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AudioPresentation.class);
     public static final int MASTERED_FOR_3D = 3;
     public static final int MASTERED_FOR_HEADPHONE = 4;
     public static final int MASTERED_FOR_STEREO = 1;
@@ -22,26 +22,26 @@ public final class AudioPresentation implements android.os.Parcelable {
     public static final int PRESENTATION_ID_UNKNOWN = -1;
     public static final int PROGRAM_ID_UNKNOWN = -1;
     public int describeContents() { return 0; }
-    public java.util.Map getLabels() { return (huskProps.get("Labels") != null ? (java.util.Map) huskProps.get("Labels") : new java.util.HashMap()); }
-    public java.util.Locale getLocale() { return (java.util.Locale) huskProps.get("Locale"); }
-    public int getMasteringIndication() { return (huskProps.get("MasteringIndication") instanceof Integer ? (Integer) huskProps.get("MasteringIndication") : 0); }
-    public int getPresentationId() { return (huskProps.get("PresentationId") instanceof Integer ? (Integer) huskProps.get("PresentationId") : 0); }
-    public int getProgramId() { return (huskProps.get("ProgramId") instanceof Integer ? (Integer) huskProps.get("ProgramId") : 0); }
+    public java.util.Map getLabels() { return (appleDroidProps.get("Labels") != null ? (java.util.Map) appleDroidProps.get("Labels") : new java.util.HashMap()); }
+    public java.util.Locale getLocale() { return (java.util.Locale) appleDroidProps.get("Locale"); }
+    public int getMasteringIndication() { return (appleDroidProps.get("MasteringIndication") instanceof Integer ? (Integer) appleDroidProps.get("MasteringIndication") : 0); }
+    public int getPresentationId() { return (appleDroidProps.get("PresentationId") instanceof Integer ? (Integer) appleDroidProps.get("PresentationId") : 0); }
+    public int getProgramId() { return (appleDroidProps.get("ProgramId") instanceof Integer ? (Integer) appleDroidProps.get("ProgramId") : 0); }
     public boolean hasAudioDescription() { return false; }
     public boolean hasDialogueEnhancement() { return false; }
     public boolean hasSpokenSubtitles() { return false; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected AudioPresentation() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(int p0) {}
-        public android.media.AudioPresentation build() { android.media.AudioPresentation x = new android.media.AudioPresentation(); x.huskProps.putAll(huskProps); return x; }
-        public android.media.AudioPresentation.Builder setHasAudioDescription(boolean p0) { huskProps.put("HasAudioDescription", Boolean.valueOf(p0)); return this; }
-        public android.media.AudioPresentation.Builder setHasDialogueEnhancement(boolean p0) { huskProps.put("HasDialogueEnhancement", Boolean.valueOf(p0)); return this; }
-        public android.media.AudioPresentation.Builder setHasSpokenSubtitles(boolean p0) { huskProps.put("HasSpokenSubtitles", Boolean.valueOf(p0)); return this; }
-        public android.media.AudioPresentation.Builder setLabels(java.util.Map p0) { huskProps.put("Labels", p0); return this; }
-        public android.media.AudioPresentation.Builder setMasteringIndication(int p0) { huskProps.put("MasteringIndication", Integer.valueOf(p0)); return this; }
-        public android.media.AudioPresentation.Builder setProgramId(int p0) { huskProps.put("ProgramId", Integer.valueOf(p0)); return this; }
+        public android.media.AudioPresentation build() { android.media.AudioPresentation x = new android.media.AudioPresentation(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.media.AudioPresentation.Builder setHasAudioDescription(boolean p0) { appleDroidProps.put("HasAudioDescription", Boolean.valueOf(p0)); return this; }
+        public android.media.AudioPresentation.Builder setHasDialogueEnhancement(boolean p0) { appleDroidProps.put("HasDialogueEnhancement", Boolean.valueOf(p0)); return this; }
+        public android.media.AudioPresentation.Builder setHasSpokenSubtitles(boolean p0) { appleDroidProps.put("HasSpokenSubtitles", Boolean.valueOf(p0)); return this; }
+        public android.media.AudioPresentation.Builder setLabels(java.util.Map p0) { appleDroidProps.put("Labels", p0); return this; }
+        public android.media.AudioPresentation.Builder setMasteringIndication(int p0) { appleDroidProps.put("MasteringIndication", Integer.valueOf(p0)); return this; }
+        public android.media.AudioPresentation.Builder setProgramId(int p0) { appleDroidProps.put("ProgramId", Integer.valueOf(p0)); return this; }
         Builder() { this((int) 0); }
     }
 }

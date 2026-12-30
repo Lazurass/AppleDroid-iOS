@@ -3,56 +3,56 @@ package android.health.connect.datatypes;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class ExercisePerformanceGoal {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     protected ExercisePerformanceGoal() {}
     public static final class AmrapGoal extends android.health.connect.datatypes.ExercisePerformanceGoal {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static android.health.connect.datatypes.ExercisePerformanceGoal.AmrapGoal INSTANCE;
         protected AmrapGoal() { super(); }
     }
     public static final class CadenceGoal extends android.health.connect.datatypes.ExercisePerformanceGoal {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public CadenceGoal(double p0, double p1) { super(); }
-        public double getMaxRpm() { return (huskProps.get("MaxRpm") instanceof Double ? (Double) huskProps.get("MaxRpm") : 0d); }
-        public double getMinRpm() { return (huskProps.get("MinRpm") instanceof Double ? (Double) huskProps.get("MinRpm") : 0d); }
+        public double getMaxRpm() { return (appleDroidProps.get("MaxRpm") instanceof Double ? (Double) appleDroidProps.get("MaxRpm") : 0d); }
+        public double getMinRpm() { return (appleDroidProps.get("MinRpm") instanceof Double ? (Double) appleDroidProps.get("MinRpm") : 0d); }
         CadenceGoal() { this((double) 0d, (double) 0d); }
     }
     public static final class HeartRateGoal extends android.health.connect.datatypes.ExercisePerformanceGoal {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public HeartRateGoal(int p0, int p1) { super(); }
-        public int getMaxBpm() { return (huskProps.get("MaxBpm") instanceof Integer ? (Integer) huskProps.get("MaxBpm") : 0); }
-        public int getMinBpm() { return (huskProps.get("MinBpm") instanceof Integer ? (Integer) huskProps.get("MinBpm") : 0); }
+        public int getMaxBpm() { return (appleDroidProps.get("MaxBpm") instanceof Integer ? (Integer) appleDroidProps.get("MaxBpm") : 0); }
+        public int getMinBpm() { return (appleDroidProps.get("MinBpm") instanceof Integer ? (Integer) appleDroidProps.get("MinBpm") : 0); }
         HeartRateGoal() { this((int) 0, (int) 0); }
     }
     public static final class PowerGoal extends android.health.connect.datatypes.ExercisePerformanceGoal {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public PowerGoal(android.health.connect.datatypes.units.Power p0, android.health.connect.datatypes.units.Power p1) { super(); }
-        public android.health.connect.datatypes.units.Power getMaxPower() { return (android.health.connect.datatypes.units.Power) huskProps.get("MaxPower"); }
-        public android.health.connect.datatypes.units.Power getMinPower() { return (android.health.connect.datatypes.units.Power) huskProps.get("MinPower"); }
+        public android.health.connect.datatypes.units.Power getMaxPower() { return (android.health.connect.datatypes.units.Power) appleDroidProps.get("MaxPower"); }
+        public android.health.connect.datatypes.units.Power getMinPower() { return (android.health.connect.datatypes.units.Power) appleDroidProps.get("MinPower"); }
         PowerGoal() { this((android.health.connect.datatypes.units.Power) null, (android.health.connect.datatypes.units.Power) null); }
     }
     public static final class RateOfPerceivedExertionGoal extends android.health.connect.datatypes.ExercisePerformanceGoal {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public RateOfPerceivedExertionGoal(int p0) { super(); }
-        public int getRpe() { return (huskProps.get("Rpe") instanceof Integer ? (Integer) huskProps.get("Rpe") : 0); }
+        public int getRpe() { return (appleDroidProps.get("Rpe") instanceof Integer ? (Integer) appleDroidProps.get("Rpe") : 0); }
         RateOfPerceivedExertionGoal() { this((int) 0); }
     }
     public static final class SpeedGoal extends android.health.connect.datatypes.ExercisePerformanceGoal {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public SpeedGoal(android.health.connect.datatypes.units.Velocity p0, android.health.connect.datatypes.units.Velocity p1) { super(); }
-        public android.health.connect.datatypes.units.Velocity getMaxSpeed() { return (android.health.connect.datatypes.units.Velocity) huskProps.get("MaxSpeed"); }
-        public android.health.connect.datatypes.units.Velocity getMinSpeed() { return (android.health.connect.datatypes.units.Velocity) huskProps.get("MinSpeed"); }
+        public android.health.connect.datatypes.units.Velocity getMaxSpeed() { return (android.health.connect.datatypes.units.Velocity) appleDroidProps.get("MaxSpeed"); }
+        public android.health.connect.datatypes.units.Velocity getMinSpeed() { return (android.health.connect.datatypes.units.Velocity) appleDroidProps.get("MinSpeed"); }
         SpeedGoal() { this((android.health.connect.datatypes.units.Velocity) null, (android.health.connect.datatypes.units.Velocity) null); }
     }
     public static final class UnknownGoal extends android.health.connect.datatypes.ExercisePerformanceGoal {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static android.health.connect.datatypes.ExercisePerformanceGoal.UnknownGoal INSTANCE;
         protected UnknownGoal() { super(); }
     }
     public static final class WeightGoal extends android.health.connect.datatypes.ExercisePerformanceGoal {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public WeightGoal(android.health.connect.datatypes.units.Mass p0) { super(); }
-        public android.health.connect.datatypes.units.Mass getMass() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Mass"); }
+        public android.health.connect.datatypes.units.Mass getMass() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Mass"); }
         WeightGoal() { this((android.health.connect.datatypes.units.Mass) null); }
     }
 }

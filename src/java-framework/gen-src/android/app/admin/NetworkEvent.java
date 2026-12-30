@@ -3,13 +3,13 @@ package android.app.admin;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class NetworkEvent implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(NetworkEvent.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(NetworkEvent.class);
     public int describeContents() { return 0; }
-    public long getId() { return (huskProps.get("Id") instanceof Long ? (Long) huskProps.get("Id") : 0L); }
-    public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
-    public long getTimestamp() { return (huskProps.get("Timestamp") instanceof Long ? (Long) huskProps.get("Timestamp") : 0L); }
-    public void setId(long p0) { huskProps.put("Id", Long.valueOf(p0)); }
+    public long getId() { return (appleDroidProps.get("Id") instanceof Long ? (Long) appleDroidProps.get("Id") : 0L); }
+    public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
+    public long getTimestamp() { return (appleDroidProps.get("Timestamp") instanceof Long ? (Long) appleDroidProps.get("Timestamp") : 0L); }
+    public void setId(long p0) { appleDroidProps.put("Id", Long.valueOf(p0)); }
     public abstract void writeToParcel(android.os.Parcel p0, int p1);
     protected NetworkEvent() {}
 }

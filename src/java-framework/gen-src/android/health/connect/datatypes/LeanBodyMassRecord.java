@@ -3,17 +3,17 @@ package android.health.connect.datatypes;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class LeanBodyMassRecord extends android.health.connect.datatypes.InstantRecord {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public android.health.connect.datatypes.units.Mass getMass() { return (android.health.connect.datatypes.units.Mass) huskProps.get("Mass"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public android.health.connect.datatypes.units.Mass getMass() { return (android.health.connect.datatypes.units.Mass) appleDroidProps.get("Mass"); }
     public android.health.connect.internal.datatypes.LeanBodyMassRecordInternal toRecordInternal() { return null; }
     protected LeanBodyMassRecord() { super(); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.health.connect.datatypes.Metadata p0, java.time.Instant p1, android.health.connect.datatypes.units.Mass p2) {}
-        public android.health.connect.datatypes.LeanBodyMassRecord build() { android.health.connect.datatypes.LeanBodyMassRecord x = new android.health.connect.datatypes.LeanBodyMassRecord(); x.huskProps.putAll(huskProps); return x; }
+        public android.health.connect.datatypes.LeanBodyMassRecord build() { android.health.connect.datatypes.LeanBodyMassRecord x = new android.health.connect.datatypes.LeanBodyMassRecord(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.health.connect.datatypes.LeanBodyMassRecord buildWithoutValidation() { return null; }
         public android.health.connect.datatypes.LeanBodyMassRecord.Builder clearZoneOffset() { return this; }
-        public android.health.connect.datatypes.LeanBodyMassRecord.Builder setZoneOffset(java.time.ZoneOffset p0) { huskProps.put("ZoneOffset", p0); return this; }
+        public android.health.connect.datatypes.LeanBodyMassRecord.Builder setZoneOffset(java.time.ZoneOffset p0) { appleDroidProps.put("ZoneOffset", p0); return this; }
         Builder() { this((android.health.connect.datatypes.Metadata) null, (java.time.Instant) null, (android.health.connect.datatypes.units.Mass) null); }
     }
 }

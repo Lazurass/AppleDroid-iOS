@@ -3,13 +3,13 @@ package android.adservices.adselection;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class SetAppInstallAdvertisersRequest {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.util.Set getAdvertisers() { return (huskProps.get("Advertisers") != null ? (java.util.Set) huskProps.get("Advertisers") : new java.util.HashSet()); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.util.Set getAdvertisers() { return (appleDroidProps.get("Advertisers") != null ? (java.util.Set) appleDroidProps.get("Advertisers") : new java.util.HashSet()); }
     protected SetAppInstallAdvertisersRequest() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.adservices.adselection.SetAppInstallAdvertisersRequest build() { android.adservices.adselection.SetAppInstallAdvertisersRequest x = new android.adservices.adselection.SetAppInstallAdvertisersRequest(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.adselection.SetAppInstallAdvertisersRequest.Builder setAdvertisers(java.util.Set p0) { huskProps.put("Advertisers", p0); return this; }
+        public android.adservices.adselection.SetAppInstallAdvertisersRequest build() { android.adservices.adselection.SetAppInstallAdvertisersRequest x = new android.adservices.adselection.SetAppInstallAdvertisersRequest(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.adselection.SetAppInstallAdvertisersRequest.Builder setAdvertisers(java.util.Set p0) { appleDroidProps.put("Advertisers", p0); return this; }
     }
 }

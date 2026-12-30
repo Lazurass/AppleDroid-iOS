@@ -3,8 +3,8 @@ package android.bluetooth;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class BluetoothGattDescriptor implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(BluetoothGattDescriptor.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(BluetoothGattDescriptor.class);
     public static byte[] DISABLE_NOTIFICATION_VALUE;
     public static byte[] ENABLE_INDICATION_VALUE;
     public static byte[] ENABLE_NOTIFICATION_VALUE;
@@ -24,12 +24,12 @@ public class BluetoothGattDescriptor implements android.os.Parcelable {
     public BluetoothGattDescriptor(java.util.UUID p0, int p1) {}
     public BluetoothGattDescriptor(java.util.UUID p0, int p1, int p2) {}
     public int describeContents() { return 0; }
-    public android.bluetooth.BluetoothGattCharacteristic getCharacteristic() { return (android.bluetooth.BluetoothGattCharacteristic) huskProps.get("Characteristic"); }
-    public int getInstanceId() { return (huskProps.get("InstanceId") instanceof Integer ? (Integer) huskProps.get("InstanceId") : 0); }
-    public int getPermissions() { return (huskProps.get("Permissions") instanceof Integer ? (Integer) huskProps.get("Permissions") : 0); }
-    public java.util.UUID getUuid() { return (java.util.UUID) huskProps.get("Uuid"); }
-    public byte[] getValue() { return (byte[]) huskProps.get("Value"); }
-    public void setInstanceId(int p0) { huskProps.put("InstanceId", Integer.valueOf(p0)); }
+    public android.bluetooth.BluetoothGattCharacteristic getCharacteristic() { return (android.bluetooth.BluetoothGattCharacteristic) appleDroidProps.get("Characteristic"); }
+    public int getInstanceId() { return (appleDroidProps.get("InstanceId") instanceof Integer ? (Integer) appleDroidProps.get("InstanceId") : 0); }
+    public int getPermissions() { return (appleDroidProps.get("Permissions") instanceof Integer ? (Integer) appleDroidProps.get("Permissions") : 0); }
+    public java.util.UUID getUuid() { return (java.util.UUID) appleDroidProps.get("Uuid"); }
+    public byte[] getValue() { return (byte[]) appleDroidProps.get("Value"); }
+    public void setInstanceId(int p0) { appleDroidProps.put("InstanceId", Integer.valueOf(p0)); }
     public boolean setValue(byte[] p0) { return false; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     BluetoothGattDescriptor() { this((java.util.UUID) null, (int) 0); }

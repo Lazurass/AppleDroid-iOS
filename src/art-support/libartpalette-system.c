@@ -2,7 +2,7 @@
 /*
  * ART's palette: the few things the runtime asks of the system it runs on (thread priorities, tracing, ashmem, crash
  * stacks). libartpalette.so, in the ART module, dlopens libartpalette-system.so and calls these. On a phone that library
- * talks to the platform; on Husk there is no platform behind it, so each answer is the one an ordinary app process gets.
+ * talks to the platform; on AppleDroid there is no platform behind it, so each answer is the one an ordinary app process gets.
  *
  * Built for the guest with the NDK (scripts/build_art_support.sh) and loaded by the translation layer like any app library.
  */

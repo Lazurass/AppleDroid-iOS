@@ -3,13 +3,13 @@ package android.content.pm;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ChangedPackages implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ChangedPackages.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ChangedPackages.class);
     public ChangedPackages(int p0, java.util.List p1) {}
     protected ChangedPackages(android.os.Parcel p0) {}
     public int describeContents() { return 0; }
-    public java.util.List getPackageNames() { return (huskProps.get("PackageNames") != null ? (java.util.List) huskProps.get("PackageNames") : new java.util.ArrayList()); }
-    public int getSequenceNumber() { return (huskProps.get("SequenceNumber") instanceof Integer ? (Integer) huskProps.get("SequenceNumber") : 0); }
+    public java.util.List getPackageNames() { return (appleDroidProps.get("PackageNames") != null ? (java.util.List) appleDroidProps.get("PackageNames") : new java.util.ArrayList()); }
+    public int getSequenceNumber() { return (appleDroidProps.get("SequenceNumber") instanceof Integer ? (Integer) appleDroidProps.get("SequenceNumber") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     ChangedPackages() { this((android.os.Parcel) null); }
 }

@@ -3,7 +3,7 @@ package android.hardware.fingerprint;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class FingerprintManager implements android.hardware.biometrics.BiometricAuthenticator, android.hardware.biometrics.BiometricFingerprintConstants {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int ENROLL_ENROLL = 2;
     public static final int ENROLL_FIND_SENSOR = 1;
     public static final int SENSOR_ID_ANY = -1;
@@ -23,19 +23,19 @@ public class FingerprintManager implements android.hardware.biometrics.Biometric
     public void enroll(byte[] p0, android.os.CancellationSignal p1, int p2, android.hardware.fingerprint.FingerprintManager.EnrollmentCallback p3, int p4, android.hardware.fingerprint.FingerprintEnrollOptions p5) {}
     public void generateChallenge(int p0, int p1, android.hardware.fingerprint.FingerprintManager.GenerateChallengeCallback p2) {}
     public void generateChallenge(int p0, android.hardware.fingerprint.FingerprintManager.GenerateChallengeCallback p1) {}
-    public int getEnrollStageCount() { return (huskProps.get("EnrollStageCount") instanceof Integer ? (Integer) huskProps.get("EnrollStageCount") : 0); }
+    public int getEnrollStageCount() { return (appleDroidProps.get("EnrollStageCount") instanceof Integer ? (Integer) appleDroidProps.get("EnrollStageCount") : 0); }
     public float getEnrollStageThreshold(int p0) { return 0f; }
-    public java.util.List getEnrolledFingerprints() { return (huskProps.get("EnrolledFingerprints") != null ? (java.util.List) huskProps.get("EnrolledFingerprints") : new java.util.ArrayList()); }
+    public java.util.List getEnrolledFingerprints() { return (appleDroidProps.get("EnrolledFingerprints") != null ? (java.util.List) appleDroidProps.get("EnrolledFingerprints") : new java.util.ArrayList()); }
     public java.util.List getEnrolledFingerprints(int p0) { return new java.util.ArrayList(); }
     public int getLockoutModeForUser(int p0, int p1) { return 0; }
-    public java.util.List getSensorProperties() { return (huskProps.get("SensorProperties") != null ? (java.util.List) huskProps.get("SensorProperties") : new java.util.ArrayList()); }
-    public java.util.List getSensorPropertiesInternal() { return (huskProps.get("SensorPropertiesInternal") != null ? (java.util.List) huskProps.get("SensorPropertiesInternal") : new java.util.ArrayList()); }
+    public java.util.List getSensorProperties() { return (appleDroidProps.get("SensorProperties") != null ? (java.util.List) appleDroidProps.get("SensorProperties") : new java.util.ArrayList()); }
+    public java.util.List getSensorPropertiesInternal() { return (appleDroidProps.get("SensorPropertiesInternal") != null ? (java.util.List) appleDroidProps.get("SensorPropertiesInternal") : new java.util.ArrayList()); }
     public boolean hasEnrolledFingerprints() { return false; }
     public boolean hasEnrolledFingerprints(int p0) { return false; }
     public boolean hasEnrolledTemplates() { return false; }
     public boolean hasEnrolledTemplates(int p0) { return false; }
-    public boolean isHardwareDetected() { return (huskProps.get("HardwareDetected") instanceof Boolean ? (Boolean) huskProps.get("HardwareDetected") : false); }
-    public boolean isPowerbuttonFps() { return (huskProps.get("PowerbuttonFps") instanceof Boolean ? (Boolean) huskProps.get("PowerbuttonFps") : false); }
+    public boolean isHardwareDetected() { return (appleDroidProps.get("HardwareDetected") instanceof Boolean ? (Boolean) appleDroidProps.get("HardwareDetected") : false); }
+    public boolean isPowerbuttonFps() { return (appleDroidProps.get("PowerbuttonFps") instanceof Boolean ? (Boolean) appleDroidProps.get("PowerbuttonFps") : false); }
     public void onPointerDown(long p0, int p1, int p2, float p3, float p4, float p5, float p6, float p7, long p8, long p9, boolean p10) {}
     public void onPointerDown(long p0, int p1, int p2, int p3, float p4, float p5) {}
     public void onPointerUp(long p0, int p1) {}
@@ -50,10 +50,10 @@ public class FingerprintManager implements android.hardware.biometrics.Biometric
     public void revokeChallenge(int p0, long p1) {}
     public void scheduleWatchdog() {}
     public void setIgnoreDisplayTouches(long p0, int p1, boolean p2) {}
-    public void setUdfpsOverlayController(android.hardware.fingerprint.IUdfpsOverlayController p0) { huskProps.put("UdfpsOverlayController", p0); }
+    public void setUdfpsOverlayController(android.hardware.fingerprint.IUdfpsOverlayController p0) { appleDroidProps.put("UdfpsOverlayController", p0); }
     FingerprintManager() { this((android.content.Context) null, (android.hardware.fingerprint.IFingerprintService) null); }
     public static abstract class AuthenticationCallback extends android.hardware.biometrics.BiometricAuthenticator.AuthenticationCallback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public AuthenticationCallback() { super(); }
         public void onAuthenticationAcquired(int p0) {}
         public void onAuthenticationError(int p0, java.lang.CharSequence p1) {}
@@ -64,29 +64,29 @@ public class FingerprintManager implements android.hardware.biometrics.Biometric
         public void onUdfpsPointerUp(int p0) {}
     }
     public static class AuthenticationResult {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public AuthenticationResult(android.hardware.fingerprint.FingerprintManager.CryptoObject p0, android.hardware.fingerprint.Fingerprint p1, int p2, boolean p3) {}
-        public android.hardware.fingerprint.FingerprintManager.CryptoObject getCryptoObject() { return (android.hardware.fingerprint.FingerprintManager.CryptoObject) huskProps.get("CryptoObject"); }
-        public android.hardware.fingerprint.Fingerprint getFingerprint() { return (android.hardware.fingerprint.Fingerprint) huskProps.get("Fingerprint"); }
-        public int getUserId() { return (huskProps.get("UserId") instanceof Integer ? (Integer) huskProps.get("UserId") : 0); }
-        public boolean isStrongBiometric() { return (huskProps.get("StrongBiometric") instanceof Boolean ? (Boolean) huskProps.get("StrongBiometric") : false); }
+        public android.hardware.fingerprint.FingerprintManager.CryptoObject getCryptoObject() { return (android.hardware.fingerprint.FingerprintManager.CryptoObject) appleDroidProps.get("CryptoObject"); }
+        public android.hardware.fingerprint.Fingerprint getFingerprint() { return (android.hardware.fingerprint.Fingerprint) appleDroidProps.get("Fingerprint"); }
+        public int getUserId() { return (appleDroidProps.get("UserId") instanceof Integer ? (Integer) appleDroidProps.get("UserId") : 0); }
+        public boolean isStrongBiometric() { return (appleDroidProps.get("StrongBiometric") instanceof Boolean ? (Boolean) appleDroidProps.get("StrongBiometric") : false); }
         AuthenticationResult() { this((android.hardware.fingerprint.FingerprintManager.CryptoObject) null, (android.hardware.fingerprint.Fingerprint) null, (int) 0, (boolean) false); }
     }
     public static abstract class CryptoObject extends android.hardware.biometrics.CryptoObject {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public CryptoObject(java.security.Signature p0) { super(); }
         public CryptoObject(javax.crypto.Cipher p0) { super(); }
         public CryptoObject(javax.crypto.Mac p0) { super(); }
-        public javax.crypto.Cipher getCipher() { return (javax.crypto.Cipher) huskProps.get("Cipher"); }
-        public android.security.identity.IdentityCredential getIdentityCredential() { return (android.security.identity.IdentityCredential) huskProps.get("IdentityCredential"); }
-        public javax.crypto.KeyAgreement getKeyAgreement() { return (javax.crypto.KeyAgreement) huskProps.get("KeyAgreement"); }
-        public javax.crypto.Mac getMac() { return (javax.crypto.Mac) huskProps.get("Mac"); }
-        public android.security.identity.PresentationSession getPresentationSession() { return (android.security.identity.PresentationSession) huskProps.get("PresentationSession"); }
-        public java.security.Signature getSignature() { return (java.security.Signature) huskProps.get("Signature"); }
+        public javax.crypto.Cipher getCipher() { return (javax.crypto.Cipher) appleDroidProps.get("Cipher"); }
+        public android.security.identity.IdentityCredential getIdentityCredential() { return (android.security.identity.IdentityCredential) appleDroidProps.get("IdentityCredential"); }
+        public javax.crypto.KeyAgreement getKeyAgreement() { return (javax.crypto.KeyAgreement) appleDroidProps.get("KeyAgreement"); }
+        public javax.crypto.Mac getMac() { return (javax.crypto.Mac) appleDroidProps.get("Mac"); }
+        public android.security.identity.PresentationSession getPresentationSession() { return (android.security.identity.PresentationSession) appleDroidProps.get("PresentationSession"); }
+        public java.security.Signature getSignature() { return (java.security.Signature) appleDroidProps.get("Signature"); }
         CryptoObject() { this((java.security.Signature) null); }
     }
     public static abstract class EnrollmentCallback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public EnrollmentCallback() {}
         public void onAcquired(boolean p0) {}
         public void onEnrollmentError(int p0, java.lang.CharSequence p1) {}
@@ -104,12 +104,12 @@ public class FingerprintManager implements android.hardware.biometrics.Biometric
         void onChallengeGenerated(int p0, int p1, long p2);
     }
     public static abstract class LockoutResetCallback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public LockoutResetCallback() {}
         public void onLockoutReset(int p0) {}
     }
     public static abstract class RemovalCallback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public RemovalCallback() {}
         public void onRemovalError(android.hardware.fingerprint.Fingerprint p0, int p1, java.lang.CharSequence p2) {}
         public void onRemovalSucceeded(android.hardware.fingerprint.Fingerprint p0, int p1) {}

@@ -3,16 +3,16 @@ package android.health.connect;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class TimeInstantRangeFilter implements android.health.connect.TimeRangeFilter {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.time.Instant getEndTime() { return (java.time.Instant) huskProps.get("EndTime"); }
-    public java.time.Instant getStartTime() { return (java.time.Instant) huskProps.get("StartTime"); }
-    public boolean isBounded() { return (huskProps.get("Bounded") instanceof Boolean ? (Boolean) huskProps.get("Bounded") : false); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.time.Instant getEndTime() { return (java.time.Instant) appleDroidProps.get("EndTime"); }
+    public java.time.Instant getStartTime() { return (java.time.Instant) appleDroidProps.get("StartTime"); }
+    public boolean isBounded() { return (appleDroidProps.get("Bounded") instanceof Boolean ? (Boolean) appleDroidProps.get("Bounded") : false); }
     protected TimeInstantRangeFilter() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.health.connect.TimeInstantRangeFilter build() { android.health.connect.TimeInstantRangeFilter x = new android.health.connect.TimeInstantRangeFilter(); x.huskProps.putAll(huskProps); return x; }
-        public android.health.connect.TimeInstantRangeFilter.Builder setEndTime(java.time.Instant p0) { huskProps.put("EndTime", p0); return this; }
-        public android.health.connect.TimeInstantRangeFilter.Builder setStartTime(java.time.Instant p0) { huskProps.put("StartTime", p0); return this; }
+        public android.health.connect.TimeInstantRangeFilter build() { android.health.connect.TimeInstantRangeFilter x = new android.health.connect.TimeInstantRangeFilter(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.health.connect.TimeInstantRangeFilter.Builder setEndTime(java.time.Instant p0) { appleDroidProps.put("EndTime", p0); return this; }
+        public android.health.connect.TimeInstantRangeFilter.Builder setStartTime(java.time.Instant p0) { appleDroidProps.put("StartTime", p0); return this; }
     }
 }

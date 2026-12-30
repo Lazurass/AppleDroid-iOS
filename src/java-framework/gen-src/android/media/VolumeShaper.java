@@ -3,16 +3,16 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class VolumeShaper implements java.lang.AutoCloseable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public void apply(android.media.VolumeShaper.Operation p0) {}
     public void close() {}
     protected void finalize() {}
-    public float getVolume() { return (huskProps.get("Volume") instanceof Float ? (Float) huskProps.get("Volume") : 0f); }
+    public float getVolume() { return (appleDroidProps.get("Volume") instanceof Float ? (Float) appleDroidProps.get("Volume") : 0f); }
     public void replace(android.media.VolumeShaper.Configuration p0, android.media.VolumeShaper.Operation p1, boolean p2) {}
     protected VolumeShaper() {}
     public static final class Configuration implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(Configuration.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(Configuration.class);
         public static android.media.VolumeShaper.Configuration CUBIC_RAMP;
         public static final int INTERPOLATOR_TYPE_CUBIC = 2;
         public static final int INTERPOLATOR_TYPE_CUBIC_MONOTONIC = 3;
@@ -27,35 +27,35 @@ public final class VolumeShaper implements java.lang.AutoCloseable {
         public static android.media.VolumeShaper.Configuration fromParcelable(android.media.VolumeShaperConfiguration p0) { return new Configuration(); }
         public static int getMaximumCurvePoints() { return 0; }
         public int describeContents() { return 0; }
-        public long getDuration() { return (huskProps.get("Duration") instanceof Long ? (Long) huskProps.get("Duration") : 0L); }
-        public int getId() { return (huskProps.get("Id") instanceof Integer ? (Integer) huskProps.get("Id") : 0); }
-        public int getInterpolatorType() { return (huskProps.get("InterpolatorType") instanceof Integer ? (Integer) huskProps.get("InterpolatorType") : 0); }
-        public int getOptionFlags() { return (huskProps.get("OptionFlags") instanceof Integer ? (Integer) huskProps.get("OptionFlags") : 0); }
-        public float[] getTimes() { return (float[]) huskProps.get("Times"); }
-        public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
-        public float[] getVolumes() { return (float[]) huskProps.get("Volumes"); }
+        public long getDuration() { return (appleDroidProps.get("Duration") instanceof Long ? (Long) appleDroidProps.get("Duration") : 0L); }
+        public int getId() { return (appleDroidProps.get("Id") instanceof Integer ? (Integer) appleDroidProps.get("Id") : 0); }
+        public int getInterpolatorType() { return (appleDroidProps.get("InterpolatorType") instanceof Integer ? (Integer) appleDroidProps.get("InterpolatorType") : 0); }
+        public int getOptionFlags() { return (appleDroidProps.get("OptionFlags") instanceof Integer ? (Integer) appleDroidProps.get("OptionFlags") : 0); }
+        public float[] getTimes() { return (float[]) appleDroidProps.get("Times"); }
+        public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
+        public float[] getVolumes() { return (float[]) appleDroidProps.get("Volumes"); }
         public android.media.VolumeShaperConfiguration toParcelable() { return null; }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         Configuration() { this((int) 0); }
         public static final class Builder {
-            private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+            private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
             public Builder() {}
             public Builder(android.media.VolumeShaper.Configuration p0) {}
-            public android.media.VolumeShaper.Configuration build() { android.media.VolumeShaper.Configuration x = new android.media.VolumeShaper.Configuration(); x.huskProps.putAll(huskProps); return x; }
+            public android.media.VolumeShaper.Configuration build() { android.media.VolumeShaper.Configuration x = new android.media.VolumeShaper.Configuration(); x.appleDroidProps.putAll(appleDroidProps); return x; }
             public android.media.VolumeShaper.Configuration.Builder invertVolumes() { return this; }
             public android.media.VolumeShaper.Configuration.Builder reflectTimes() { return this; }
             public android.media.VolumeShaper.Configuration.Builder scaleToEndVolume(float p0) { return this; }
             public android.media.VolumeShaper.Configuration.Builder scaleToStartVolume(float p0) { return this; }
             public android.media.VolumeShaper.Configuration.Builder setCurve(float[] p0, float[] p1) { return this; }
-            public android.media.VolumeShaper.Configuration.Builder setDuration(long p0) { huskProps.put("Duration", Long.valueOf(p0)); return this; }
-            public android.media.VolumeShaper.Configuration.Builder setId(int p0) { huskProps.put("Id", Integer.valueOf(p0)); return this; }
-            public android.media.VolumeShaper.Configuration.Builder setInterpolatorType(int p0) { huskProps.put("InterpolatorType", Integer.valueOf(p0)); return this; }
-            public android.media.VolumeShaper.Configuration.Builder setOptionFlags(int p0) { huskProps.put("OptionFlags", Integer.valueOf(p0)); return this; }
+            public android.media.VolumeShaper.Configuration.Builder setDuration(long p0) { appleDroidProps.put("Duration", Long.valueOf(p0)); return this; }
+            public android.media.VolumeShaper.Configuration.Builder setId(int p0) { appleDroidProps.put("Id", Integer.valueOf(p0)); return this; }
+            public android.media.VolumeShaper.Configuration.Builder setInterpolatorType(int p0) { appleDroidProps.put("InterpolatorType", Integer.valueOf(p0)); return this; }
+            public android.media.VolumeShaper.Configuration.Builder setOptionFlags(int p0) { appleDroidProps.put("OptionFlags", Integer.valueOf(p0)); return this; }
         }
     }
     public static final class Operation implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(Operation.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(Operation.class);
         public static android.media.VolumeShaper.Operation PLAY;
         public static android.media.VolumeShaper.Operation REVERSE;
         public static android.media.VolumeShaper.Operation fromParcelable(android.media.VolumeShaperOperation p0) { return new Operation(); }
@@ -64,25 +64,25 @@ public final class VolumeShaper implements java.lang.AutoCloseable {
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         protected Operation() {}
         public static final class Builder {
-            private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+            private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
             public Builder() {}
             public Builder(android.media.VolumeShaper.Operation p0) {}
-            public android.media.VolumeShaper.Operation build() { android.media.VolumeShaper.Operation x = new android.media.VolumeShaper.Operation(); x.huskProps.putAll(huskProps); return x; }
+            public android.media.VolumeShaper.Operation build() { android.media.VolumeShaper.Operation x = new android.media.VolumeShaper.Operation(); x.appleDroidProps.putAll(appleDroidProps); return x; }
             public android.media.VolumeShaper.Operation.Builder createIfNeeded() { return this; }
             public android.media.VolumeShaper.Operation.Builder defer() { return this; }
             public android.media.VolumeShaper.Operation.Builder replace(int p0, boolean p1) { return this; }
             public android.media.VolumeShaper.Operation.Builder reverse() { return this; }
-            public android.media.VolumeShaper.Operation.Builder setXOffset(float p0) { huskProps.put("XOffset", Float.valueOf(p0)); return this; }
+            public android.media.VolumeShaper.Operation.Builder setXOffset(float p0) { appleDroidProps.put("XOffset", Float.valueOf(p0)); return this; }
             public android.media.VolumeShaper.Operation.Builder terminate() { return this; }
         }
     }
     public static final class State implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(State.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(State.class);
         public static android.media.VolumeShaper.State fromParcelable(android.media.VolumeShaperState p0) { return new State(); }
         public int describeContents() { return 0; }
-        public float getVolume() { return (huskProps.get("Volume") instanceof Float ? (Float) huskProps.get("Volume") : 0f); }
-        public float getXOffset() { return (huskProps.get("XOffset") instanceof Float ? (Float) huskProps.get("XOffset") : 0f); }
+        public float getVolume() { return (appleDroidProps.get("Volume") instanceof Float ? (Float) appleDroidProps.get("Volume") : 0f); }
+        public float getXOffset() { return (appleDroidProps.get("XOffset") instanceof Float ? (Float) appleDroidProps.get("XOffset") : 0f); }
         public android.media.VolumeShaperState toParcelable() { return null; }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         protected State() {}

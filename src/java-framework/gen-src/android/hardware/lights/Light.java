@@ -3,8 +3,8 @@ package android.hardware.lights;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Light implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(Light.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(Light.class);
     public static final int LIGHT_CAPABILITY_BRIGHTNESS = 1;
     public static final int LIGHT_CAPABILITY_COLOR_RGB = 2;
     public static final int LIGHT_CAPABILITY_RGB = 0;
@@ -19,12 +19,12 @@ public final class Light implements android.os.Parcelable {
     public Light(int p0, java.lang.String p1, int p2, int p3, int p4) {}
     public Light(int p0, java.lang.String p1, int p2, int p3, int p4, int[] p5) {}
     public int describeContents() { return 0; }
-    public int getCapabilities() { return (huskProps.get("Capabilities") instanceof Integer ? (Integer) huskProps.get("Capabilities") : 0); }
-    public int getId() { return (huskProps.get("Id") instanceof Integer ? (Integer) huskProps.get("Id") : 0); }
-    public java.lang.String getName() { return (java.lang.String) huskProps.get("Name"); }
-    public int getOrdinal() { return (huskProps.get("Ordinal") instanceof Integer ? (Integer) huskProps.get("Ordinal") : 0); }
-    public int[] getPreferredBrightnessLevels() { return (int[]) huskProps.get("PreferredBrightnessLevels"); }
-    public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
+    public int getCapabilities() { return (appleDroidProps.get("Capabilities") instanceof Integer ? (Integer) appleDroidProps.get("Capabilities") : 0); }
+    public int getId() { return (appleDroidProps.get("Id") instanceof Integer ? (Integer) appleDroidProps.get("Id") : 0); }
+    public java.lang.String getName() { return (java.lang.String) appleDroidProps.get("Name"); }
+    public int getOrdinal() { return (appleDroidProps.get("Ordinal") instanceof Integer ? (Integer) appleDroidProps.get("Ordinal") : 0); }
+    public int[] getPreferredBrightnessLevels() { return (int[]) appleDroidProps.get("PreferredBrightnessLevels"); }
+    public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
     public boolean hasBrightnessControl() { return false; }
     public boolean hasRgbControl() { return false; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}

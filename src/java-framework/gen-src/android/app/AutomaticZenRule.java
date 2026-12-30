@@ -3,8 +3,8 @@ package android.app;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AutomaticZenRule implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AutomaticZenRule.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AutomaticZenRule.class);
     public static final int FIELD_ICON = 4;
     public static final int FIELD_INTERRUPTION_FILTER = 2;
     public static final int FIELD_NAME = 1;
@@ -24,39 +24,39 @@ public final class AutomaticZenRule implements android.os.Parcelable {
     public AutomaticZenRule(java.lang.String p0, android.content.ComponentName p1, android.net.Uri p2, int p3, boolean p4) {}
     public static java.lang.String fieldsToString(int p0) { return null; }
     public int describeContents() { return 0; }
-    public android.net.Uri getConditionId() { return (android.net.Uri) huskProps.get("ConditionId"); }
-    public android.content.ComponentName getConfigurationActivity() { return (android.content.ComponentName) huskProps.get("ConfigurationActivity"); }
-    public long getCreationTime() { return (huskProps.get("CreationTime") instanceof Long ? (Long) huskProps.get("CreationTime") : 0L); }
-    public android.service.notification.ZenDeviceEffects getDeviceEffects() { return (android.service.notification.ZenDeviceEffects) huskProps.get("DeviceEffects"); }
-    public int getIconResId() { return (huskProps.get("IconResId") instanceof Integer ? (Integer) huskProps.get("IconResId") : 0); }
-    public int getInterruptionFilter() { return (huskProps.get("InterruptionFilter") instanceof Integer ? (Integer) huskProps.get("InterruptionFilter") : 0); }
-    public java.lang.String getName() { return (java.lang.String) huskProps.get("Name"); }
-    public android.content.ComponentName getOwner() { return (android.content.ComponentName) huskProps.get("Owner"); }
-    public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
-    public java.lang.String getTriggerDescription() { return (java.lang.String) huskProps.get("TriggerDescription"); }
-    public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
-    public android.service.notification.ZenPolicy getZenPolicy() { return (android.service.notification.ZenPolicy) huskProps.get("ZenPolicy"); }
-    public boolean isEnabled() { return (huskProps.get("Enabled") instanceof Boolean ? (Boolean) huskProps.get("Enabled") : false); }
-    public boolean isManualInvocationAllowed() { return (huskProps.get("ManualInvocationAllowed") instanceof Boolean ? (Boolean) huskProps.get("ManualInvocationAllowed") : false); }
-    public void setConditionId(android.net.Uri p0) { huskProps.put("ConditionId", p0); }
-    public void setConfigurationActivity(android.content.ComponentName p0) { huskProps.put("ConfigurationActivity", p0); }
-    public void setDeviceEffects(android.service.notification.ZenDeviceEffects p0) { huskProps.put("DeviceEffects", p0); }
-    public void setEnabled(boolean p0) { huskProps.put("Enabled", Boolean.valueOf(p0)); }
-    public void setIconResId(int p0) { huskProps.put("IconResId", Integer.valueOf(p0)); }
-    public void setInterruptionFilter(int p0) { huskProps.put("InterruptionFilter", Integer.valueOf(p0)); }
-    public void setManualInvocationAllowed(boolean p0) { huskProps.put("ManualInvocationAllowed", Boolean.valueOf(p0)); }
-    public void setName(java.lang.String p0) { huskProps.put("Name", p0); }
-    public void setOwner(android.content.ComponentName p0) { huskProps.put("Owner", p0); }
-    public void setPackageName(java.lang.String p0) { huskProps.put("PackageName", p0); }
-    public void setTriggerDescription(java.lang.String p0) { huskProps.put("TriggerDescription", p0); }
-    public void setType(int p0) { huskProps.put("Type", Integer.valueOf(p0)); }
-    public void setZenPolicy(android.service.notification.ZenPolicy p0) { huskProps.put("ZenPolicy", p0); }
+    public android.net.Uri getConditionId() { return (android.net.Uri) appleDroidProps.get("ConditionId"); }
+    public android.content.ComponentName getConfigurationActivity() { return (android.content.ComponentName) appleDroidProps.get("ConfigurationActivity"); }
+    public long getCreationTime() { return (appleDroidProps.get("CreationTime") instanceof Long ? (Long) appleDroidProps.get("CreationTime") : 0L); }
+    public android.service.notification.ZenDeviceEffects getDeviceEffects() { return (android.service.notification.ZenDeviceEffects) appleDroidProps.get("DeviceEffects"); }
+    public int getIconResId() { return (appleDroidProps.get("IconResId") instanceof Integer ? (Integer) appleDroidProps.get("IconResId") : 0); }
+    public int getInterruptionFilter() { return (appleDroidProps.get("InterruptionFilter") instanceof Integer ? (Integer) appleDroidProps.get("InterruptionFilter") : 0); }
+    public java.lang.String getName() { return (java.lang.String) appleDroidProps.get("Name"); }
+    public android.content.ComponentName getOwner() { return (android.content.ComponentName) appleDroidProps.get("Owner"); }
+    public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
+    public java.lang.String getTriggerDescription() { return (java.lang.String) appleDroidProps.get("TriggerDescription"); }
+    public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
+    public android.service.notification.ZenPolicy getZenPolicy() { return (android.service.notification.ZenPolicy) appleDroidProps.get("ZenPolicy"); }
+    public boolean isEnabled() { return (appleDroidProps.get("Enabled") instanceof Boolean ? (Boolean) appleDroidProps.get("Enabled") : false); }
+    public boolean isManualInvocationAllowed() { return (appleDroidProps.get("ManualInvocationAllowed") instanceof Boolean ? (Boolean) appleDroidProps.get("ManualInvocationAllowed") : false); }
+    public void setConditionId(android.net.Uri p0) { appleDroidProps.put("ConditionId", p0); }
+    public void setConfigurationActivity(android.content.ComponentName p0) { appleDroidProps.put("ConfigurationActivity", p0); }
+    public void setDeviceEffects(android.service.notification.ZenDeviceEffects p0) { appleDroidProps.put("DeviceEffects", p0); }
+    public void setEnabled(boolean p0) { appleDroidProps.put("Enabled", Boolean.valueOf(p0)); }
+    public void setIconResId(int p0) { appleDroidProps.put("IconResId", Integer.valueOf(p0)); }
+    public void setInterruptionFilter(int p0) { appleDroidProps.put("InterruptionFilter", Integer.valueOf(p0)); }
+    public void setManualInvocationAllowed(boolean p0) { appleDroidProps.put("ManualInvocationAllowed", Boolean.valueOf(p0)); }
+    public void setName(java.lang.String p0) { appleDroidProps.put("Name", p0); }
+    public void setOwner(android.content.ComponentName p0) { appleDroidProps.put("Owner", p0); }
+    public void setPackageName(java.lang.String p0) { appleDroidProps.put("PackageName", p0); }
+    public void setTriggerDescription(java.lang.String p0) { appleDroidProps.put("TriggerDescription", p0); }
+    public void setType(int p0) { appleDroidProps.put("Type", Integer.valueOf(p0)); }
+    public void setZenPolicy(android.service.notification.ZenPolicy p0) { appleDroidProps.put("ZenPolicy", p0); }
     public void validate() {}
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     AutomaticZenRule() { this((android.os.Parcel) null); }
     public static final class AzrWithId implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AzrWithId.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AzrWithId.class);
         public java.lang.String mId;
         public android.app.AutomaticZenRule mRule;
         public AzrWithId(java.lang.String p0, android.app.AutomaticZenRule p1) {}
@@ -65,24 +65,24 @@ public final class AutomaticZenRule implements android.os.Parcelable {
         AzrWithId() { this((java.lang.String) null, (android.app.AutomaticZenRule) null); }
     }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.app.AutomaticZenRule p0) {}
         public Builder(java.lang.String p0, android.net.Uri p1) {}
-        public android.app.AutomaticZenRule build() { android.app.AutomaticZenRule x = new android.app.AutomaticZenRule(); x.huskProps.putAll(huskProps); return x; }
-        public android.app.AutomaticZenRule.Builder setConditionId(android.net.Uri p0) { huskProps.put("ConditionId", p0); return this; }
-        public android.app.AutomaticZenRule.Builder setConfigurationActivity(android.content.ComponentName p0) { huskProps.put("ConfigurationActivity", p0); return this; }
-        public android.app.AutomaticZenRule.Builder setCreationTime(long p0) { huskProps.put("CreationTime", Long.valueOf(p0)); return this; }
-        public android.app.AutomaticZenRule.Builder setDeviceEffects(android.service.notification.ZenDeviceEffects p0) { huskProps.put("DeviceEffects", p0); return this; }
-        public android.app.AutomaticZenRule.Builder setEnabled(boolean p0) { huskProps.put("Enabled", Boolean.valueOf(p0)); return this; }
-        public android.app.AutomaticZenRule.Builder setIconResId(int p0) { huskProps.put("IconResId", Integer.valueOf(p0)); return this; }
-        public android.app.AutomaticZenRule.Builder setInterruptionFilter(int p0) { huskProps.put("InterruptionFilter", Integer.valueOf(p0)); return this; }
-        public android.app.AutomaticZenRule.Builder setManualInvocationAllowed(boolean p0) { huskProps.put("ManualInvocationAllowed", Boolean.valueOf(p0)); return this; }
-        public android.app.AutomaticZenRule.Builder setName(java.lang.String p0) { huskProps.put("Name", p0); return this; }
-        public android.app.AutomaticZenRule.Builder setOwner(android.content.ComponentName p0) { huskProps.put("Owner", p0); return this; }
-        public android.app.AutomaticZenRule.Builder setPackage(java.lang.String p0) { huskProps.put("Package", p0); return this; }
-        public android.app.AutomaticZenRule.Builder setTriggerDescription(java.lang.String p0) { huskProps.put("TriggerDescription", p0); return this; }
-        public android.app.AutomaticZenRule.Builder setType(int p0) { huskProps.put("Type", Integer.valueOf(p0)); return this; }
-        public android.app.AutomaticZenRule.Builder setZenPolicy(android.service.notification.ZenPolicy p0) { huskProps.put("ZenPolicy", p0); return this; }
+        public android.app.AutomaticZenRule build() { android.app.AutomaticZenRule x = new android.app.AutomaticZenRule(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.app.AutomaticZenRule.Builder setConditionId(android.net.Uri p0) { appleDroidProps.put("ConditionId", p0); return this; }
+        public android.app.AutomaticZenRule.Builder setConfigurationActivity(android.content.ComponentName p0) { appleDroidProps.put("ConfigurationActivity", p0); return this; }
+        public android.app.AutomaticZenRule.Builder setCreationTime(long p0) { appleDroidProps.put("CreationTime", Long.valueOf(p0)); return this; }
+        public android.app.AutomaticZenRule.Builder setDeviceEffects(android.service.notification.ZenDeviceEffects p0) { appleDroidProps.put("DeviceEffects", p0); return this; }
+        public android.app.AutomaticZenRule.Builder setEnabled(boolean p0) { appleDroidProps.put("Enabled", Boolean.valueOf(p0)); return this; }
+        public android.app.AutomaticZenRule.Builder setIconResId(int p0) { appleDroidProps.put("IconResId", Integer.valueOf(p0)); return this; }
+        public android.app.AutomaticZenRule.Builder setInterruptionFilter(int p0) { appleDroidProps.put("InterruptionFilter", Integer.valueOf(p0)); return this; }
+        public android.app.AutomaticZenRule.Builder setManualInvocationAllowed(boolean p0) { appleDroidProps.put("ManualInvocationAllowed", Boolean.valueOf(p0)); return this; }
+        public android.app.AutomaticZenRule.Builder setName(java.lang.String p0) { appleDroidProps.put("Name", p0); return this; }
+        public android.app.AutomaticZenRule.Builder setOwner(android.content.ComponentName p0) { appleDroidProps.put("Owner", p0); return this; }
+        public android.app.AutomaticZenRule.Builder setPackage(java.lang.String p0) { appleDroidProps.put("Package", p0); return this; }
+        public android.app.AutomaticZenRule.Builder setTriggerDescription(java.lang.String p0) { appleDroidProps.put("TriggerDescription", p0); return this; }
+        public android.app.AutomaticZenRule.Builder setType(int p0) { appleDroidProps.put("Type", Integer.valueOf(p0)); return this; }
+        public android.app.AutomaticZenRule.Builder setZenPolicy(android.service.notification.ZenPolicy p0) { appleDroidProps.put("ZenPolicy", p0); return this; }
         Builder() { this((android.app.AutomaticZenRule) null); }
     }
 }

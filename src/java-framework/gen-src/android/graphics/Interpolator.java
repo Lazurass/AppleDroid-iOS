@@ -3,12 +3,12 @@ package android.graphics;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class Interpolator {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public Interpolator(int p0) {}
     public Interpolator(int p0, int p1) {}
     protected void finalize() {}
-    public int getKeyFrameCount() { return (huskProps.get("KeyFrameCount") instanceof Integer ? (Integer) huskProps.get("KeyFrameCount") : 0); }
-    public int getValueCount() { return (huskProps.get("ValueCount") instanceof Integer ? (Integer) huskProps.get("ValueCount") : 0); }
+    public int getKeyFrameCount() { return (appleDroidProps.get("KeyFrameCount") instanceof Integer ? (Integer) appleDroidProps.get("KeyFrameCount") : 0); }
+    public int getValueCount() { return (appleDroidProps.get("ValueCount") instanceof Integer ? (Integer) appleDroidProps.get("ValueCount") : 0); }
     public void reset(int p0) {}
     public void reset(int p0, int p1) {}
     public void setKeyFrame(int p0, int p1, float[] p2) {}

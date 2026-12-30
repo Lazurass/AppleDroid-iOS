@@ -3,11 +3,11 @@ package android.adservices.adselection;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class DecisionLogic implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(DecisionLogic.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(DecisionLogic.class);
     public DecisionLogic(java.lang.String p0) {}
     public int describeContents() { return 0; }
-    public java.lang.String getLogic() { return (java.lang.String) huskProps.get("Logic"); }
+    public java.lang.String getLogic() { return (java.lang.String) appleDroidProps.get("Logic"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     DecisionLogic() { this((java.lang.String) null); }
 }

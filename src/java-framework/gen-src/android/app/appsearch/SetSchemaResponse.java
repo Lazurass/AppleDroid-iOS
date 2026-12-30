@@ -3,16 +3,16 @@ package android.app.appsearch;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class SetSchemaResponse extends android.app.appsearch.safeparcel.AbstractSafeParcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SetSchemaResponse.class);
-    public java.util.Set getDeletedTypes() { return (huskProps.get("DeletedTypes") != null ? (java.util.Set) huskProps.get("DeletedTypes") : new java.util.HashSet()); }
-    public java.util.Set getIncompatibleTypes() { return (huskProps.get("IncompatibleTypes") != null ? (java.util.Set) huskProps.get("IncompatibleTypes") : new java.util.HashSet()); }
-    public java.util.Set getMigratedTypes() { return (huskProps.get("MigratedTypes") != null ? (java.util.Set) huskProps.get("MigratedTypes") : new java.util.HashSet()); }
-    public java.util.List getMigrationFailures() { return (huskProps.get("MigrationFailures") != null ? (java.util.List) huskProps.get("MigrationFailures") : new java.util.ArrayList()); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SetSchemaResponse.class);
+    public java.util.Set getDeletedTypes() { return (appleDroidProps.get("DeletedTypes") != null ? (java.util.Set) appleDroidProps.get("DeletedTypes") : new java.util.HashSet()); }
+    public java.util.Set getIncompatibleTypes() { return (appleDroidProps.get("IncompatibleTypes") != null ? (java.util.Set) appleDroidProps.get("IncompatibleTypes") : new java.util.HashSet()); }
+    public java.util.Set getMigratedTypes() { return (appleDroidProps.get("MigratedTypes") != null ? (java.util.Set) appleDroidProps.get("MigratedTypes") : new java.util.HashSet()); }
+    public java.util.List getMigrationFailures() { return (appleDroidProps.get("MigrationFailures") != null ? (java.util.List) appleDroidProps.get("MigrationFailures") : new java.util.ArrayList()); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected SetSchemaResponse() { super(); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public Builder(android.app.appsearch.SetSchemaResponse p0) {}
         public android.app.appsearch.SetSchemaResponse.Builder addDeletedType(java.lang.String p0) { return this; }
@@ -26,13 +26,13 @@ public abstract class SetSchemaResponse extends android.app.appsearch.safeparcel
         public android.app.appsearch.SetSchemaResponse build() { return null; }
     }
     public static abstract class MigrationFailure extends android.app.appsearch.safeparcel.AbstractSafeParcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(MigrationFailure.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(MigrationFailure.class);
         public MigrationFailure(java.lang.String p0, java.lang.String p1, java.lang.String p2, android.app.appsearch.AppSearchResult p3) { super(); }
-        public android.app.appsearch.AppSearchResult getAppSearchResult() { return (android.app.appsearch.AppSearchResult) huskProps.get("AppSearchResult"); }
-        public java.lang.String getDocumentId() { return (java.lang.String) huskProps.get("DocumentId"); }
-        public java.lang.String getNamespace() { return (java.lang.String) huskProps.get("Namespace"); }
-        public java.lang.String getSchemaType() { return (java.lang.String) huskProps.get("SchemaType"); }
+        public android.app.appsearch.AppSearchResult getAppSearchResult() { return (android.app.appsearch.AppSearchResult) appleDroidProps.get("AppSearchResult"); }
+        public java.lang.String getDocumentId() { return (java.lang.String) appleDroidProps.get("DocumentId"); }
+        public java.lang.String getNamespace() { return (java.lang.String) appleDroidProps.get("Namespace"); }
+        public java.lang.String getSchemaType() { return (java.lang.String) appleDroidProps.get("SchemaType"); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         MigrationFailure() { this((java.lang.String) null, (java.lang.String) null, (java.lang.String) null, (android.app.appsearch.AppSearchResult) null); }
     }

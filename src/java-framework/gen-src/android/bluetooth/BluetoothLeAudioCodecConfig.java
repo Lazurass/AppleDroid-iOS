@@ -3,7 +3,7 @@ package android.bluetooth;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class BluetoothLeAudioCodecConfig implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int BITS_PER_SAMPLE_16 = 1;
     public static final int BITS_PER_SAMPLE_24 = 2;
     public static final int BITS_PER_SAMPLE_32 = 8;
@@ -14,7 +14,7 @@ public final class BluetoothLeAudioCodecConfig implements android.os.Parcelable 
     public static final int CODEC_PRIORITY_DEFAULT = 0;
     public static final int CODEC_PRIORITY_DISABLED = -1;
     public static final int CODEC_PRIORITY_HIGHEST = 1000000;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(BluetoothLeAudioCodecConfig.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(BluetoothLeAudioCodecConfig.class);
     public static final int FRAME_DURATION_10000 = 2;
     public static final int FRAME_DURATION_20000 = 4;
     public static final int FRAME_DURATION_7500 = 1;
@@ -38,31 +38,31 @@ public final class BluetoothLeAudioCodecConfig implements android.os.Parcelable 
     public static final int SOURCE_CODEC_TYPE_OPUS = 1;
     public static final int SOURCE_CODEC_TYPE_OPUS_HI_RES = 2;
     public int describeContents() { return 0; }
-    public int getBitsPerSample() { return (huskProps.get("BitsPerSample") instanceof Integer ? (Integer) huskProps.get("BitsPerSample") : 0); }
-    public int getChannelCount() { return (huskProps.get("ChannelCount") instanceof Integer ? (Integer) huskProps.get("ChannelCount") : 0); }
-    public java.lang.String getCodecName() { return (java.lang.String) huskProps.get("CodecName"); }
-    public int getCodecPriority() { return (huskProps.get("CodecPriority") instanceof Integer ? (Integer) huskProps.get("CodecPriority") : 0); }
-    public int getCodecType() { return (huskProps.get("CodecType") instanceof Integer ? (Integer) huskProps.get("CodecType") : 0); }
-    public int getFrameDuration() { return (huskProps.get("FrameDuration") instanceof Integer ? (Integer) huskProps.get("FrameDuration") : 0); }
-    public int getMaxOctetsPerFrame() { return (huskProps.get("MaxOctetsPerFrame") instanceof Integer ? (Integer) huskProps.get("MaxOctetsPerFrame") : 0); }
-    public int getMinOctetsPerFrame() { return (huskProps.get("MinOctetsPerFrame") instanceof Integer ? (Integer) huskProps.get("MinOctetsPerFrame") : 0); }
-    public int getOctetsPerFrame() { return (huskProps.get("OctetsPerFrame") instanceof Integer ? (Integer) huskProps.get("OctetsPerFrame") : 0); }
-    public int getSampleRate() { return (huskProps.get("SampleRate") instanceof Integer ? (Integer) huskProps.get("SampleRate") : 0); }
+    public int getBitsPerSample() { return (appleDroidProps.get("BitsPerSample") instanceof Integer ? (Integer) appleDroidProps.get("BitsPerSample") : 0); }
+    public int getChannelCount() { return (appleDroidProps.get("ChannelCount") instanceof Integer ? (Integer) appleDroidProps.get("ChannelCount") : 0); }
+    public java.lang.String getCodecName() { return (java.lang.String) appleDroidProps.get("CodecName"); }
+    public int getCodecPriority() { return (appleDroidProps.get("CodecPriority") instanceof Integer ? (Integer) appleDroidProps.get("CodecPriority") : 0); }
+    public int getCodecType() { return (appleDroidProps.get("CodecType") instanceof Integer ? (Integer) appleDroidProps.get("CodecType") : 0); }
+    public int getFrameDuration() { return (appleDroidProps.get("FrameDuration") instanceof Integer ? (Integer) appleDroidProps.get("FrameDuration") : 0); }
+    public int getMaxOctetsPerFrame() { return (appleDroidProps.get("MaxOctetsPerFrame") instanceof Integer ? (Integer) appleDroidProps.get("MaxOctetsPerFrame") : 0); }
+    public int getMinOctetsPerFrame() { return (appleDroidProps.get("MinOctetsPerFrame") instanceof Integer ? (Integer) appleDroidProps.get("MinOctetsPerFrame") : 0); }
+    public int getOctetsPerFrame() { return (appleDroidProps.get("OctetsPerFrame") instanceof Integer ? (Integer) appleDroidProps.get("OctetsPerFrame") : 0); }
+    public int getSampleRate() { return (appleDroidProps.get("SampleRate") instanceof Integer ? (Integer) appleDroidProps.get("SampleRate") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected BluetoothLeAudioCodecConfig() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public Builder(android.bluetooth.BluetoothLeAudioCodecConfig p0) {}
-        public android.bluetooth.BluetoothLeAudioCodecConfig build() { android.bluetooth.BluetoothLeAudioCodecConfig x = new android.bluetooth.BluetoothLeAudioCodecConfig(); x.huskProps.putAll(huskProps); return x; }
-        public android.bluetooth.BluetoothLeAudioCodecConfig.Builder setBitsPerSample(int p0) { huskProps.put("BitsPerSample", Integer.valueOf(p0)); return this; }
-        public android.bluetooth.BluetoothLeAudioCodecConfig.Builder setChannelCount(int p0) { huskProps.put("ChannelCount", Integer.valueOf(p0)); return this; }
-        public android.bluetooth.BluetoothLeAudioCodecConfig.Builder setCodecPriority(int p0) { huskProps.put("CodecPriority", Integer.valueOf(p0)); return this; }
-        public android.bluetooth.BluetoothLeAudioCodecConfig.Builder setCodecType(int p0) { huskProps.put("CodecType", Integer.valueOf(p0)); return this; }
-        public android.bluetooth.BluetoothLeAudioCodecConfig.Builder setFrameDuration(int p0) { huskProps.put("FrameDuration", Integer.valueOf(p0)); return this; }
-        public android.bluetooth.BluetoothLeAudioCodecConfig.Builder setMaxOctetsPerFrame(int p0) { huskProps.put("MaxOctetsPerFrame", Integer.valueOf(p0)); return this; }
-        public android.bluetooth.BluetoothLeAudioCodecConfig.Builder setMinOctetsPerFrame(int p0) { huskProps.put("MinOctetsPerFrame", Integer.valueOf(p0)); return this; }
-        public android.bluetooth.BluetoothLeAudioCodecConfig.Builder setOctetsPerFrame(int p0) { huskProps.put("OctetsPerFrame", Integer.valueOf(p0)); return this; }
-        public android.bluetooth.BluetoothLeAudioCodecConfig.Builder setSampleRate(int p0) { huskProps.put("SampleRate", Integer.valueOf(p0)); return this; }
+        public android.bluetooth.BluetoothLeAudioCodecConfig build() { android.bluetooth.BluetoothLeAudioCodecConfig x = new android.bluetooth.BluetoothLeAudioCodecConfig(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.bluetooth.BluetoothLeAudioCodecConfig.Builder setBitsPerSample(int p0) { appleDroidProps.put("BitsPerSample", Integer.valueOf(p0)); return this; }
+        public android.bluetooth.BluetoothLeAudioCodecConfig.Builder setChannelCount(int p0) { appleDroidProps.put("ChannelCount", Integer.valueOf(p0)); return this; }
+        public android.bluetooth.BluetoothLeAudioCodecConfig.Builder setCodecPriority(int p0) { appleDroidProps.put("CodecPriority", Integer.valueOf(p0)); return this; }
+        public android.bluetooth.BluetoothLeAudioCodecConfig.Builder setCodecType(int p0) { appleDroidProps.put("CodecType", Integer.valueOf(p0)); return this; }
+        public android.bluetooth.BluetoothLeAudioCodecConfig.Builder setFrameDuration(int p0) { appleDroidProps.put("FrameDuration", Integer.valueOf(p0)); return this; }
+        public android.bluetooth.BluetoothLeAudioCodecConfig.Builder setMaxOctetsPerFrame(int p0) { appleDroidProps.put("MaxOctetsPerFrame", Integer.valueOf(p0)); return this; }
+        public android.bluetooth.BluetoothLeAudioCodecConfig.Builder setMinOctetsPerFrame(int p0) { appleDroidProps.put("MinOctetsPerFrame", Integer.valueOf(p0)); return this; }
+        public android.bluetooth.BluetoothLeAudioCodecConfig.Builder setOctetsPerFrame(int p0) { appleDroidProps.put("OctetsPerFrame", Integer.valueOf(p0)); return this; }
+        public android.bluetooth.BluetoothLeAudioCodecConfig.Builder setSampleRate(int p0) { appleDroidProps.put("SampleRate", Integer.valueOf(p0)); return this; }
     }
 }

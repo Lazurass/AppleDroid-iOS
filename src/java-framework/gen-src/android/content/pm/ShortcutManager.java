@@ -3,7 +3,7 @@ package android.content.pm;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class ShortcutManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int FLAG_MATCH_CACHED = 8;
     public static final int FLAG_MATCH_DYNAMIC = 2;
     public static final int FLAG_MATCH_MANIFEST = 1;
@@ -17,21 +17,21 @@ public class ShortcutManager {
     public void disableShortcuts(java.util.List p0, java.lang.CharSequence p1) {}
     public void disableShortcuts(java.util.List p0, java.lang.String p1) {}
     public void enableShortcuts(java.util.List p0) {}
-    public java.util.List getDynamicShortcuts() { return (huskProps.get("DynamicShortcuts") != null ? (java.util.List) huskProps.get("DynamicShortcuts") : new java.util.ArrayList()); }
-    public int getIconMaxHeight() { return (huskProps.get("IconMaxHeight") instanceof Integer ? (Integer) huskProps.get("IconMaxHeight") : 0); }
-    public int getIconMaxWidth() { return (huskProps.get("IconMaxWidth") instanceof Integer ? (Integer) huskProps.get("IconMaxWidth") : 0); }
-    public java.util.List getManifestShortcuts() { return (huskProps.get("ManifestShortcuts") != null ? (java.util.List) huskProps.get("ManifestShortcuts") : new java.util.ArrayList()); }
-    public int getMaxShortcutCountForActivity() { return (huskProps.get("MaxShortcutCountForActivity") instanceof Integer ? (Integer) huskProps.get("MaxShortcutCountForActivity") : 0); }
-    public int getMaxShortcutCountPerActivity() { return (huskProps.get("MaxShortcutCountPerActivity") instanceof Integer ? (Integer) huskProps.get("MaxShortcutCountPerActivity") : 0); }
-    public java.util.List getPinnedShortcuts() { return (huskProps.get("PinnedShortcuts") != null ? (java.util.List) huskProps.get("PinnedShortcuts") : new java.util.ArrayList()); }
-    public long getRateLimitResetTime() { return (huskProps.get("RateLimitResetTime") instanceof Long ? (Long) huskProps.get("RateLimitResetTime") : 0L); }
-    public int getRemainingCallCount() { return (huskProps.get("RemainingCallCount") instanceof Integer ? (Integer) huskProps.get("RemainingCallCount") : 0); }
+    public java.util.List getDynamicShortcuts() { return (appleDroidProps.get("DynamicShortcuts") != null ? (java.util.List) appleDroidProps.get("DynamicShortcuts") : new java.util.ArrayList()); }
+    public int getIconMaxHeight() { return (appleDroidProps.get("IconMaxHeight") instanceof Integer ? (Integer) appleDroidProps.get("IconMaxHeight") : 0); }
+    public int getIconMaxWidth() { return (appleDroidProps.get("IconMaxWidth") instanceof Integer ? (Integer) appleDroidProps.get("IconMaxWidth") : 0); }
+    public java.util.List getManifestShortcuts() { return (appleDroidProps.get("ManifestShortcuts") != null ? (java.util.List) appleDroidProps.get("ManifestShortcuts") : new java.util.ArrayList()); }
+    public int getMaxShortcutCountForActivity() { return (appleDroidProps.get("MaxShortcutCountForActivity") instanceof Integer ? (Integer) appleDroidProps.get("MaxShortcutCountForActivity") : 0); }
+    public int getMaxShortcutCountPerActivity() { return (appleDroidProps.get("MaxShortcutCountPerActivity") instanceof Integer ? (Integer) appleDroidProps.get("MaxShortcutCountPerActivity") : 0); }
+    public java.util.List getPinnedShortcuts() { return (appleDroidProps.get("PinnedShortcuts") != null ? (java.util.List) appleDroidProps.get("PinnedShortcuts") : new java.util.ArrayList()); }
+    public long getRateLimitResetTime() { return (appleDroidProps.get("RateLimitResetTime") instanceof Long ? (Long) appleDroidProps.get("RateLimitResetTime") : 0L); }
+    public int getRemainingCallCount() { return (appleDroidProps.get("RemainingCallCount") instanceof Integer ? (Integer) appleDroidProps.get("RemainingCallCount") : 0); }
     public java.util.List getShareTargets(android.content.IntentFilter p0) { return new java.util.ArrayList(); }
     public java.util.List getShortcuts(int p0) { return new java.util.ArrayList(); }
     public boolean hasShareTargets(java.lang.String p0) { return false; }
     protected int injectMyUserId() { return 0; }
-    public boolean isRateLimitingActive() { return (huskProps.get("RateLimitingActive") instanceof Boolean ? (Boolean) huskProps.get("RateLimitingActive") : false); }
-    public boolean isRequestPinShortcutSupported() { return (huskProps.get("RequestPinShortcutSupported") instanceof Boolean ? (Boolean) huskProps.get("RequestPinShortcutSupported") : false); }
+    public boolean isRateLimitingActive() { return (appleDroidProps.get("RateLimitingActive") instanceof Boolean ? (Boolean) appleDroidProps.get("RateLimitingActive") : false); }
+    public boolean isRequestPinShortcutSupported() { return (appleDroidProps.get("RequestPinShortcutSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("RequestPinShortcutSupported") : false); }
     public void onApplicationActive(java.lang.String p0, int p1) {}
     public void pushDynamicShortcut(android.content.pm.ShortcutInfo p0) {}
     public void removeAllDynamicShortcuts() {}
@@ -43,12 +43,12 @@ public class ShortcutManager {
     public boolean updateShortcuts(java.util.List p0) { return false; }
     ShortcutManager() { this((android.content.Context) null); }
     public static final class ShareShortcutInfo implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ShareShortcutInfo.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ShareShortcutInfo.class);
         public ShareShortcutInfo(android.content.pm.ShortcutInfo p0, android.content.ComponentName p1) {}
         public int describeContents() { return 0; }
-        public android.content.pm.ShortcutInfo getShortcutInfo() { return (android.content.pm.ShortcutInfo) huskProps.get("ShortcutInfo"); }
-        public android.content.ComponentName getTargetComponent() { return (android.content.ComponentName) huskProps.get("TargetComponent"); }
+        public android.content.pm.ShortcutInfo getShortcutInfo() { return (android.content.pm.ShortcutInfo) appleDroidProps.get("ShortcutInfo"); }
+        public android.content.ComponentName getTargetComponent() { return (android.content.ComponentName) appleDroidProps.get("TargetComponent"); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         ShareShortcutInfo() { this((android.content.pm.ShortcutInfo) null, (android.content.ComponentName) null); }
     }

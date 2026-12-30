@@ -3,62 +3,62 @@ package android.hardware.display;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class DeviceProductInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int CONNECTION_TO_SINK_BUILT_IN = 1;
     public static final int CONNECTION_TO_SINK_DIRECT = 2;
     public static final int CONNECTION_TO_SINK_TRANSITIVE = 3;
     public static final int CONNECTION_TO_SINK_UNKNOWN = 0;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(DeviceProductInfo.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(DeviceProductInfo.class);
     public static final int VIDEO_INPUT_TYPE_ANALOG = 0;
     public static final int VIDEO_INPUT_TYPE_DIGITAL = 1;
     public static final int VIDEO_INPUT_TYPE_UNKNOWN = -1;
     public DeviceProductInfo(java.lang.String p0, java.lang.String p1, java.lang.String p2, int p3, int p4) {}
     public DeviceProductInfo(java.lang.String p0, java.lang.String p1, java.lang.String p2, java.lang.Integer p3, android.hardware.display.DeviceProductInfo.ManufactureDate p4, int p5, android.hardware.display.DeviceProductInfo.EdidStructureMetadata p6, int p7) {}
     public int describeContents() { return 0; }
-    public int getConnectionToSinkType() { return (huskProps.get("ConnectionToSinkType") instanceof Integer ? (Integer) huskProps.get("ConnectionToSinkType") : 0); }
-    public android.hardware.display.DeviceProductInfo.EdidStructureMetadata getEdidStructureMetadata() { return (android.hardware.display.DeviceProductInfo.EdidStructureMetadata) huskProps.get("EdidStructureMetadata"); }
-    public android.hardware.display.DeviceProductInfo.ManufactureDate getManufactureDate() { return (android.hardware.display.DeviceProductInfo.ManufactureDate) huskProps.get("ManufactureDate"); }
-    public int getManufactureWeek() { return (huskProps.get("ManufactureWeek") instanceof Integer ? (Integer) huskProps.get("ManufactureWeek") : 0); }
-    public int getManufactureYear() { return (huskProps.get("ManufactureYear") instanceof Integer ? (Integer) huskProps.get("ManufactureYear") : 0); }
-    public java.lang.String getManufacturerPnpId() { return (java.lang.String) huskProps.get("ManufacturerPnpId"); }
-    public int getModelYear() { return (huskProps.get("ModelYear") instanceof Integer ? (Integer) huskProps.get("ModelYear") : 0); }
-    public java.lang.String getName() { return (java.lang.String) huskProps.get("Name"); }
-    public java.lang.String getProductId() { return (java.lang.String) huskProps.get("ProductId"); }
-    public int getVideoInputType() { return (huskProps.get("VideoInputType") instanceof Integer ? (Integer) huskProps.get("VideoInputType") : 0); }
+    public int getConnectionToSinkType() { return (appleDroidProps.get("ConnectionToSinkType") instanceof Integer ? (Integer) appleDroidProps.get("ConnectionToSinkType") : 0); }
+    public android.hardware.display.DeviceProductInfo.EdidStructureMetadata getEdidStructureMetadata() { return (android.hardware.display.DeviceProductInfo.EdidStructureMetadata) appleDroidProps.get("EdidStructureMetadata"); }
+    public android.hardware.display.DeviceProductInfo.ManufactureDate getManufactureDate() { return (android.hardware.display.DeviceProductInfo.ManufactureDate) appleDroidProps.get("ManufactureDate"); }
+    public int getManufactureWeek() { return (appleDroidProps.get("ManufactureWeek") instanceof Integer ? (Integer) appleDroidProps.get("ManufactureWeek") : 0); }
+    public int getManufactureYear() { return (appleDroidProps.get("ManufactureYear") instanceof Integer ? (Integer) appleDroidProps.get("ManufactureYear") : 0); }
+    public java.lang.String getManufacturerPnpId() { return (java.lang.String) appleDroidProps.get("ManufacturerPnpId"); }
+    public int getModelYear() { return (appleDroidProps.get("ModelYear") instanceof Integer ? (Integer) appleDroidProps.get("ModelYear") : 0); }
+    public java.lang.String getName() { return (java.lang.String) appleDroidProps.get("Name"); }
+    public java.lang.String getProductId() { return (java.lang.String) appleDroidProps.get("ProductId"); }
+    public int getVideoInputType() { return (appleDroidProps.get("VideoInputType") instanceof Integer ? (Integer) appleDroidProps.get("VideoInputType") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     DeviceProductInfo() { this((java.lang.String) null, (java.lang.String) null, (java.lang.String) null, (int) 0, (int) 0); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(java.lang.String p0, java.lang.String p1) {}
-        public android.hardware.display.DeviceProductInfo build() { android.hardware.display.DeviceProductInfo x = new android.hardware.display.DeviceProductInfo(); x.huskProps.putAll(huskProps); return x; }
-        public android.hardware.display.DeviceProductInfo.Builder setConnectionToSinkType(int p0) { huskProps.put("ConnectionToSinkType", Integer.valueOf(p0)); return this; }
+        public android.hardware.display.DeviceProductInfo build() { android.hardware.display.DeviceProductInfo x = new android.hardware.display.DeviceProductInfo(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.hardware.display.DeviceProductInfo.Builder setConnectionToSinkType(int p0) { appleDroidProps.put("ConnectionToSinkType", Integer.valueOf(p0)); return this; }
         public android.hardware.display.DeviceProductInfo.Builder setEdidStructureMetadata(int p0, int p1) { return this; }
         public android.hardware.display.DeviceProductInfo.Builder setManufactureDate(int p0, int p1) { return this; }
-        public android.hardware.display.DeviceProductInfo.Builder setManufacturerPnpId(java.lang.String p0) { huskProps.put("ManufacturerPnpId", p0); return this; }
-        public android.hardware.display.DeviceProductInfo.Builder setModelYear(int p0) { huskProps.put("ModelYear", Integer.valueOf(p0)); return this; }
-        public android.hardware.display.DeviceProductInfo.Builder setName(java.lang.String p0) { huskProps.put("Name", p0); return this; }
-        public android.hardware.display.DeviceProductInfo.Builder setProductId(java.lang.String p0) { huskProps.put("ProductId", p0); return this; }
-        public android.hardware.display.DeviceProductInfo.Builder setVideoInputType(int p0) { huskProps.put("VideoInputType", Integer.valueOf(p0)); return this; }
+        public android.hardware.display.DeviceProductInfo.Builder setManufacturerPnpId(java.lang.String p0) { appleDroidProps.put("ManufacturerPnpId", p0); return this; }
+        public android.hardware.display.DeviceProductInfo.Builder setModelYear(int p0) { appleDroidProps.put("ModelYear", Integer.valueOf(p0)); return this; }
+        public android.hardware.display.DeviceProductInfo.Builder setName(java.lang.String p0) { appleDroidProps.put("Name", p0); return this; }
+        public android.hardware.display.DeviceProductInfo.Builder setProductId(java.lang.String p0) { appleDroidProps.put("ProductId", p0); return this; }
+        public android.hardware.display.DeviceProductInfo.Builder setVideoInputType(int p0) { appleDroidProps.put("VideoInputType", Integer.valueOf(p0)); return this; }
         Builder() { this((java.lang.String) null, (java.lang.String) null); }
     }
     public static final class EdidStructureMetadata implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(EdidStructureMetadata.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(EdidStructureMetadata.class);
         public EdidStructureMetadata(int p0, int p1) {}
         public int describeContents() { return 0; }
-        public int getRevision() { return (huskProps.get("Revision") instanceof Integer ? (Integer) huskProps.get("Revision") : 0); }
-        public int getVersion() { return (huskProps.get("Version") instanceof Integer ? (Integer) huskProps.get("Version") : 0); }
+        public int getRevision() { return (appleDroidProps.get("Revision") instanceof Integer ? (Integer) appleDroidProps.get("Revision") : 0); }
+        public int getVersion() { return (appleDroidProps.get("Version") instanceof Integer ? (Integer) appleDroidProps.get("Version") : 0); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         EdidStructureMetadata() { this((int) 0, (int) 0); }
     }
     public static class ManufactureDate implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ManufactureDate.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ManufactureDate.class);
         protected ManufactureDate(android.os.Parcel p0) {}
         public ManufactureDate(java.lang.Integer p0, java.lang.Integer p1) {}
         public int describeContents() { return 0; }
-        public java.lang.Integer getWeek() { return (java.lang.Integer) huskProps.get("Week"); }
-        public java.lang.Integer getYear() { return (java.lang.Integer) huskProps.get("Year"); }
+        public java.lang.Integer getWeek() { return (java.lang.Integer) appleDroidProps.get("Week"); }
+        public java.lang.Integer getYear() { return (java.lang.Integer) appleDroidProps.get("Year"); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         ManufactureDate() { this((android.os.Parcel) null); }
     }

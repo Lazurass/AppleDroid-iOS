@@ -3,8 +3,8 @@ package android.app.slice;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SliceItem implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SliceItem.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SliceItem.class);
     public static final java.lang.String FORMAT_ACTION = "action";
     public static final java.lang.String FORMAT_BUNDLE = "bundle";
     public static final java.lang.String FORMAT_IMAGE = "image";
@@ -19,18 +19,18 @@ public final class SliceItem implements android.os.Parcelable {
     public SliceItem(java.lang.Object p0, java.lang.String p1, java.lang.String p2, java.util.List p3) {}
     public SliceItem(java.lang.Object p0, java.lang.String p1, java.lang.String p2, java.lang.String[] p3) {}
     public int describeContents() { return 0; }
-    public android.app.PendingIntent getAction() { return (android.app.PendingIntent) huskProps.get("Action"); }
-    public android.os.Bundle getBundle() { return (android.os.Bundle) huskProps.get("Bundle"); }
-    public java.lang.String getFormat() { return (java.lang.String) huskProps.get("Format"); }
-    public java.util.List getHints() { return (huskProps.get("Hints") != null ? (java.util.List) huskProps.get("Hints") : new java.util.ArrayList()); }
-    public android.graphics.drawable.Icon getIcon() { return (android.graphics.drawable.Icon) huskProps.get("Icon"); }
-    public int getInt() { return (huskProps.get("Int") instanceof Integer ? (Integer) huskProps.get("Int") : 0); }
-    public long getLong() { return (huskProps.get("Long") instanceof Long ? (Long) huskProps.get("Long") : 0L); }
-    public android.app.RemoteInput getRemoteInput() { return (android.app.RemoteInput) huskProps.get("RemoteInput"); }
-    public android.widget.RemoteViews getRemoteView() { return (android.widget.RemoteViews) huskProps.get("RemoteView"); }
-    public android.app.slice.Slice getSlice() { return (android.app.slice.Slice) huskProps.get("Slice"); }
-    public java.lang.String getSubType() { return (java.lang.String) huskProps.get("SubType"); }
-    public java.lang.CharSequence getText() { return (java.lang.CharSequence) huskProps.get("Text"); }
+    public android.app.PendingIntent getAction() { return (android.app.PendingIntent) appleDroidProps.get("Action"); }
+    public android.os.Bundle getBundle() { return (android.os.Bundle) appleDroidProps.get("Bundle"); }
+    public java.lang.String getFormat() { return (java.lang.String) appleDroidProps.get("Format"); }
+    public java.util.List getHints() { return (appleDroidProps.get("Hints") != null ? (java.util.List) appleDroidProps.get("Hints") : new java.util.ArrayList()); }
+    public android.graphics.drawable.Icon getIcon() { return (android.graphics.drawable.Icon) appleDroidProps.get("Icon"); }
+    public int getInt() { return (appleDroidProps.get("Int") instanceof Integer ? (Integer) appleDroidProps.get("Int") : 0); }
+    public long getLong() { return (appleDroidProps.get("Long") instanceof Long ? (Long) appleDroidProps.get("Long") : 0L); }
+    public android.app.RemoteInput getRemoteInput() { return (android.app.RemoteInput) appleDroidProps.get("RemoteInput"); }
+    public android.widget.RemoteViews getRemoteView() { return (android.widget.RemoteViews) appleDroidProps.get("RemoteView"); }
+    public android.app.slice.Slice getSlice() { return (android.app.slice.Slice) appleDroidProps.get("Slice"); }
+    public java.lang.String getSubType() { return (java.lang.String) appleDroidProps.get("SubType"); }
+    public java.lang.CharSequence getText() { return (java.lang.CharSequence) appleDroidProps.get("Text"); }
     public boolean hasAnyHints(java.lang.String[] p0) { return false; }
     public boolean hasHint(java.lang.String p0) { return false; }
     public boolean hasHints(java.lang.String[] p0) { return false; }

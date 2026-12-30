@@ -3,8 +3,8 @@ package android.app.admin;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SystemUpdatePolicy implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SystemUpdatePolicy.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SystemUpdatePolicy.class);
     public static final int TYPE_INSTALL_AUTOMATIC = 1;
     public static final int TYPE_INSTALL_WINDOWED = 2;
     public static final int TYPE_PAUSE = 4;
@@ -14,28 +14,28 @@ public final class SystemUpdatePolicy implements android.os.Parcelable {
     public static android.app.admin.SystemUpdatePolicy createWindowedInstallPolicy(int p0, int p1) { return new SystemUpdatePolicy(); }
     public int describeContents() { return 0; }
     public android.util.Pair getCurrentFreezePeriod(java.time.LocalDate p0) { return null; }
-    public java.util.List getFreezePeriods() { return (huskProps.get("FreezePeriods") != null ? (java.util.List) huskProps.get("FreezePeriods") : new java.util.ArrayList()); }
-    public int getInstallWindowEnd() { return (huskProps.get("InstallWindowEnd") instanceof Integer ? (Integer) huskProps.get("InstallWindowEnd") : 0); }
-    public int getInstallWindowStart() { return (huskProps.get("InstallWindowStart") instanceof Integer ? (Integer) huskProps.get("InstallWindowStart") : 0); }
+    public java.util.List getFreezePeriods() { return (appleDroidProps.get("FreezePeriods") != null ? (java.util.List) appleDroidProps.get("FreezePeriods") : new java.util.ArrayList()); }
+    public int getInstallWindowEnd() { return (appleDroidProps.get("InstallWindowEnd") instanceof Integer ? (Integer) appleDroidProps.get("InstallWindowEnd") : 0); }
+    public int getInstallWindowStart() { return (appleDroidProps.get("InstallWindowStart") instanceof Integer ? (Integer) appleDroidProps.get("InstallWindowStart") : 0); }
     public android.app.admin.SystemUpdatePolicy.InstallationOption getInstallationOptionAt(long p0) { return null; }
-    public int getPolicyType() { return (huskProps.get("PolicyType") instanceof Integer ? (Integer) huskProps.get("PolicyType") : 0); }
-    public boolean isValid() { return (huskProps.get("Valid") instanceof Boolean ? (Boolean) huskProps.get("Valid") : false); }
-    public android.app.admin.SystemUpdatePolicy setFreezePeriods(java.util.List p0) { huskProps.put("FreezePeriods", p0); return this; }
+    public int getPolicyType() { return (appleDroidProps.get("PolicyType") instanceof Integer ? (Integer) appleDroidProps.get("PolicyType") : 0); }
+    public boolean isValid() { return (appleDroidProps.get("Valid") instanceof Boolean ? (Boolean) appleDroidProps.get("Valid") : false); }
+    public android.app.admin.SystemUpdatePolicy setFreezePeriods(java.util.List p0) { appleDroidProps.put("FreezePeriods", p0); return this; }
     public void validateAgainstPreviousFreezePeriod(java.time.LocalDate p0, java.time.LocalDate p1, java.time.LocalDate p2) {}
     public void validateFreezePeriods() {}
     public void validateType() {}
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected SystemUpdatePolicy() {}
     public static class InstallationOption {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public long getEffectiveTime() { return (huskProps.get("EffectiveTime") instanceof Long ? (Long) huskProps.get("EffectiveTime") : 0L); }
-        public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public long getEffectiveTime() { return (appleDroidProps.get("EffectiveTime") instanceof Long ? (Long) appleDroidProps.get("EffectiveTime") : 0L); }
+        public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
         protected void limitEffectiveTime(long p0) {}
         protected InstallationOption() {}
     }
     public static final class ValidationFailedException extends java.lang.IllegalArgumentException implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ValidationFailedException.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ValidationFailedException.class);
         public static final int ERROR_COMBINED_FREEZE_PERIOD_TOO_CLOSE = 6;
         public static final int ERROR_COMBINED_FREEZE_PERIOD_TOO_LONG = 5;
         public static final int ERROR_DUPLICATE_OR_OVERLAP = 2;
@@ -49,7 +49,7 @@ public final class SystemUpdatePolicy implements android.os.Parcelable {
         public static android.app.admin.SystemUpdatePolicy.ValidationFailedException freezePeriodTooClose(java.lang.String p0) { return new ValidationFailedException(); }
         public static android.app.admin.SystemUpdatePolicy.ValidationFailedException freezePeriodTooLong(java.lang.String p0) { return new ValidationFailedException(); }
         public int describeContents() { return 0; }
-        public int getErrorCode() { return (huskProps.get("ErrorCode") instanceof Integer ? (Integer) huskProps.get("ErrorCode") : 0); }
+        public int getErrorCode() { return (appleDroidProps.get("ErrorCode") instanceof Integer ? (Integer) appleDroidProps.get("ErrorCode") : 0); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         protected ValidationFailedException() { super(); }
     }

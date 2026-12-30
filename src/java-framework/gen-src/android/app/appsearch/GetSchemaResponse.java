@@ -3,19 +3,19 @@ package android.app.appsearch;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class GetSchemaResponse extends android.app.appsearch.safeparcel.AbstractSafeParcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(GetSchemaResponse.class);
-    public java.util.Map getPubliclyVisibleSchemas() { return (huskProps.get("PubliclyVisibleSchemas") != null ? (java.util.Map) huskProps.get("PubliclyVisibleSchemas") : new java.util.HashMap()); }
-    public java.util.Map getRequiredPermissionsForSchemaTypeVisibility() { return (huskProps.get("RequiredPermissionsForSchemaTypeVisibility") != null ? (java.util.Map) huskProps.get("RequiredPermissionsForSchemaTypeVisibility") : new java.util.HashMap()); }
-    public java.util.Set getSchemaTypesNotDisplayedBySystem() { return (huskProps.get("SchemaTypesNotDisplayedBySystem") != null ? (java.util.Set) huskProps.get("SchemaTypesNotDisplayedBySystem") : new java.util.HashSet()); }
-    public java.util.Map getSchemaTypesVisibleToConfigs() { return (huskProps.get("SchemaTypesVisibleToConfigs") != null ? (java.util.Map) huskProps.get("SchemaTypesVisibleToConfigs") : new java.util.HashMap()); }
-    public java.util.Map getSchemaTypesVisibleToPackages() { return (huskProps.get("SchemaTypesVisibleToPackages") != null ? (java.util.Map) huskProps.get("SchemaTypesVisibleToPackages") : new java.util.HashMap()); }
-    public java.util.Set getSchemas() { return (huskProps.get("Schemas") != null ? (java.util.Set) huskProps.get("Schemas") : new java.util.HashSet()); }
-    public int getVersion() { return (huskProps.get("Version") instanceof Integer ? (Integer) huskProps.get("Version") : 0); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(GetSchemaResponse.class);
+    public java.util.Map getPubliclyVisibleSchemas() { return (appleDroidProps.get("PubliclyVisibleSchemas") != null ? (java.util.Map) appleDroidProps.get("PubliclyVisibleSchemas") : new java.util.HashMap()); }
+    public java.util.Map getRequiredPermissionsForSchemaTypeVisibility() { return (appleDroidProps.get("RequiredPermissionsForSchemaTypeVisibility") != null ? (java.util.Map) appleDroidProps.get("RequiredPermissionsForSchemaTypeVisibility") : new java.util.HashMap()); }
+    public java.util.Set getSchemaTypesNotDisplayedBySystem() { return (appleDroidProps.get("SchemaTypesNotDisplayedBySystem") != null ? (java.util.Set) appleDroidProps.get("SchemaTypesNotDisplayedBySystem") : new java.util.HashSet()); }
+    public java.util.Map getSchemaTypesVisibleToConfigs() { return (appleDroidProps.get("SchemaTypesVisibleToConfigs") != null ? (java.util.Map) appleDroidProps.get("SchemaTypesVisibleToConfigs") : new java.util.HashMap()); }
+    public java.util.Map getSchemaTypesVisibleToPackages() { return (appleDroidProps.get("SchemaTypesVisibleToPackages") != null ? (java.util.Map) appleDroidProps.get("SchemaTypesVisibleToPackages") : new java.util.HashMap()); }
+    public java.util.Set getSchemas() { return (appleDroidProps.get("Schemas") != null ? (java.util.Set) appleDroidProps.get("Schemas") : new java.util.HashSet()); }
+    public int getVersion() { return (appleDroidProps.get("Version") instanceof Integer ? (Integer) appleDroidProps.get("Version") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected GetSchemaResponse() { super(); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public Builder(android.app.appsearch.GetSchemaResponse p0) {}
         public android.app.appsearch.GetSchemaResponse.Builder addSchema(android.app.appsearch.AppSearchSchema p0) { return this; }
@@ -31,7 +31,7 @@ public abstract class GetSchemaResponse extends android.app.appsearch.safeparcel
         public android.app.appsearch.GetSchemaResponse.Builder setRequiredPermissionsForSchemaTypeVisibility(java.lang.String p0, java.util.Set p1) { return this; }
         public android.app.appsearch.GetSchemaResponse.Builder setSchemaTypeVisibleToConfigs(java.lang.String p0, java.util.Set p1) { return this; }
         public android.app.appsearch.GetSchemaResponse.Builder setSchemaTypeVisibleToPackages(java.lang.String p0, java.util.Set p1) { return this; }
-        public android.app.appsearch.GetSchemaResponse.Builder setVersion(int p0) { huskProps.put("Version", Integer.valueOf(p0)); return this; }
-        public android.app.appsearch.GetSchemaResponse.Builder setVisibilitySettingSupported(boolean p0) { huskProps.put("VisibilitySettingSupported", Boolean.valueOf(p0)); return this; }
+        public android.app.appsearch.GetSchemaResponse.Builder setVersion(int p0) { appleDroidProps.put("Version", Integer.valueOf(p0)); return this; }
+        public android.app.appsearch.GetSchemaResponse.Builder setVisibilitySettingSupported(boolean p0) { appleDroidProps.put("VisibilitySettingSupported", Boolean.valueOf(p0)); return this; }
     }
 }

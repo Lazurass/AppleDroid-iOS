@@ -3,22 +3,22 @@ package android.adservices.customaudience;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PartialCustomAudience implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(PartialCustomAudience.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(PartialCustomAudience.class);
     public int describeContents() { return 0; }
-    public java.time.Instant getActivationTime() { return (java.time.Instant) huskProps.get("ActivationTime"); }
-    public java.time.Instant getExpirationTime() { return (java.time.Instant) huskProps.get("ExpirationTime"); }
-    public java.lang.String getName() { return (java.lang.String) huskProps.get("Name"); }
-    public android.adservices.common.AdSelectionSignals getUserBiddingSignals() { return (android.adservices.common.AdSelectionSignals) huskProps.get("UserBiddingSignals"); }
+    public java.time.Instant getActivationTime() { return (java.time.Instant) appleDroidProps.get("ActivationTime"); }
+    public java.time.Instant getExpirationTime() { return (java.time.Instant) appleDroidProps.get("ExpirationTime"); }
+    public java.lang.String getName() { return (java.lang.String) appleDroidProps.get("Name"); }
+    public android.adservices.common.AdSelectionSignals getUserBiddingSignals() { return (android.adservices.common.AdSelectionSignals) appleDroidProps.get("UserBiddingSignals"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected PartialCustomAudience() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(java.lang.String p0) {}
-        public android.adservices.customaudience.PartialCustomAudience build() { android.adservices.customaudience.PartialCustomAudience x = new android.adservices.customaudience.PartialCustomAudience(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.customaudience.PartialCustomAudience.Builder setActivationTime(java.time.Instant p0) { huskProps.put("ActivationTime", p0); return this; }
-        public android.adservices.customaudience.PartialCustomAudience.Builder setExpirationTime(java.time.Instant p0) { huskProps.put("ExpirationTime", p0); return this; }
-        public android.adservices.customaudience.PartialCustomAudience.Builder setUserBiddingSignals(android.adservices.common.AdSelectionSignals p0) { huskProps.put("UserBiddingSignals", p0); return this; }
+        public android.adservices.customaudience.PartialCustomAudience build() { android.adservices.customaudience.PartialCustomAudience x = new android.adservices.customaudience.PartialCustomAudience(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.customaudience.PartialCustomAudience.Builder setActivationTime(java.time.Instant p0) { appleDroidProps.put("ActivationTime", p0); return this; }
+        public android.adservices.customaudience.PartialCustomAudience.Builder setExpirationTime(java.time.Instant p0) { appleDroidProps.put("ExpirationTime", p0); return this; }
+        public android.adservices.customaudience.PartialCustomAudience.Builder setUserBiddingSignals(android.adservices.common.AdSelectionSignals p0) { appleDroidProps.put("UserBiddingSignals", p0); return this; }
         Builder() { this((java.lang.String) null); }
     }
 }

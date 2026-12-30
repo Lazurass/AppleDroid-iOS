@@ -3,22 +3,22 @@ package android.adservices.customaudience;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class FetchAndJoinCustomAudienceRequest {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.time.Instant getActivationTime() { return (java.time.Instant) huskProps.get("ActivationTime"); }
-    public java.time.Instant getExpirationTime() { return (java.time.Instant) huskProps.get("ExpirationTime"); }
-    public android.net.Uri getFetchUri() { return (android.net.Uri) huskProps.get("FetchUri"); }
-    public java.lang.String getName() { return (java.lang.String) huskProps.get("Name"); }
-    public android.adservices.common.AdSelectionSignals getUserBiddingSignals() { return (android.adservices.common.AdSelectionSignals) huskProps.get("UserBiddingSignals"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.time.Instant getActivationTime() { return (java.time.Instant) appleDroidProps.get("ActivationTime"); }
+    public java.time.Instant getExpirationTime() { return (java.time.Instant) appleDroidProps.get("ExpirationTime"); }
+    public android.net.Uri getFetchUri() { return (android.net.Uri) appleDroidProps.get("FetchUri"); }
+    public java.lang.String getName() { return (java.lang.String) appleDroidProps.get("Name"); }
+    public android.adservices.common.AdSelectionSignals getUserBiddingSignals() { return (android.adservices.common.AdSelectionSignals) appleDroidProps.get("UserBiddingSignals"); }
     protected FetchAndJoinCustomAudienceRequest() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.net.Uri p0) {}
-        public android.adservices.customaudience.FetchAndJoinCustomAudienceRequest build() { android.adservices.customaudience.FetchAndJoinCustomAudienceRequest x = new android.adservices.customaudience.FetchAndJoinCustomAudienceRequest(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.customaudience.FetchAndJoinCustomAudienceRequest.Builder setActivationTime(java.time.Instant p0) { huskProps.put("ActivationTime", p0); return this; }
-        public android.adservices.customaudience.FetchAndJoinCustomAudienceRequest.Builder setExpirationTime(java.time.Instant p0) { huskProps.put("ExpirationTime", p0); return this; }
-        public android.adservices.customaudience.FetchAndJoinCustomAudienceRequest.Builder setFetchUri(android.net.Uri p0) { huskProps.put("FetchUri", p0); return this; }
-        public android.adservices.customaudience.FetchAndJoinCustomAudienceRequest.Builder setName(java.lang.String p0) { huskProps.put("Name", p0); return this; }
-        public android.adservices.customaudience.FetchAndJoinCustomAudienceRequest.Builder setUserBiddingSignals(android.adservices.common.AdSelectionSignals p0) { huskProps.put("UserBiddingSignals", p0); return this; }
+        public android.adservices.customaudience.FetchAndJoinCustomAudienceRequest build() { android.adservices.customaudience.FetchAndJoinCustomAudienceRequest x = new android.adservices.customaudience.FetchAndJoinCustomAudienceRequest(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.customaudience.FetchAndJoinCustomAudienceRequest.Builder setActivationTime(java.time.Instant p0) { appleDroidProps.put("ActivationTime", p0); return this; }
+        public android.adservices.customaudience.FetchAndJoinCustomAudienceRequest.Builder setExpirationTime(java.time.Instant p0) { appleDroidProps.put("ExpirationTime", p0); return this; }
+        public android.adservices.customaudience.FetchAndJoinCustomAudienceRequest.Builder setFetchUri(android.net.Uri p0) { appleDroidProps.put("FetchUri", p0); return this; }
+        public android.adservices.customaudience.FetchAndJoinCustomAudienceRequest.Builder setName(java.lang.String p0) { appleDroidProps.put("Name", p0); return this; }
+        public android.adservices.customaudience.FetchAndJoinCustomAudienceRequest.Builder setUserBiddingSignals(android.adservices.common.AdSelectionSignals p0) { appleDroidProps.put("UserBiddingSignals", p0); return this; }
         Builder() { this((android.net.Uri) null); }
     }
 }

@@ -3,8 +3,8 @@ package android.hardware.camera2.params;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class OutputConfiguration implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(OutputConfiguration.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(OutputConfiguration.class);
     public static final int MIRROR_MODE_AUTO = 0;
     public static final int MIRROR_MODE_H = 2;
     public static final int MIRROR_MODE_NONE = 1;
@@ -38,38 +38,38 @@ public final class OutputConfiguration implements android.os.Parcelable {
     public void clearColorSpace() {}
     public int describeContents() { return 0; }
     public void enableSurfaceSharing() {}
-    public android.graphics.ColorSpace getColorSpace() { return (android.graphics.ColorSpace) huskProps.get("ColorSpace"); }
-    public int getConfiguredFormat() { return (huskProps.get("ConfiguredFormat") instanceof Integer ? (Integer) huskProps.get("ConfiguredFormat") : 0); }
-    public android.util.Size getConfiguredSize() { return (android.util.Size) huskProps.get("ConfiguredSize"); }
-    public long getDynamicRangeProfile() { return (huskProps.get("DynamicRangeProfile") instanceof Long ? (Long) huskProps.get("DynamicRangeProfile") : 0L); }
-    public int getMaxSharedSurfaceCount() { return (huskProps.get("MaxSharedSurfaceCount") instanceof Integer ? (Integer) huskProps.get("MaxSharedSurfaceCount") : 0); }
-    public int getMirrorMode() { return (huskProps.get("MirrorMode") instanceof Integer ? (Integer) huskProps.get("MirrorMode") : 0); }
+    public android.graphics.ColorSpace getColorSpace() { return (android.graphics.ColorSpace) appleDroidProps.get("ColorSpace"); }
+    public int getConfiguredFormat() { return (appleDroidProps.get("ConfiguredFormat") instanceof Integer ? (Integer) appleDroidProps.get("ConfiguredFormat") : 0); }
+    public android.util.Size getConfiguredSize() { return (android.util.Size) appleDroidProps.get("ConfiguredSize"); }
+    public long getDynamicRangeProfile() { return (appleDroidProps.get("DynamicRangeProfile") instanceof Long ? (Long) appleDroidProps.get("DynamicRangeProfile") : 0L); }
+    public int getMaxSharedSurfaceCount() { return (appleDroidProps.get("MaxSharedSurfaceCount") instanceof Integer ? (Integer) appleDroidProps.get("MaxSharedSurfaceCount") : 0); }
+    public int getMirrorMode() { return (appleDroidProps.get("MirrorMode") instanceof Integer ? (Integer) appleDroidProps.get("MirrorMode") : 0); }
     public int getMirrorMode(android.view.Surface p0) { return 0; }
-    public java.lang.String getPhysicalCameraId() { return (java.lang.String) huskProps.get("PhysicalCameraId"); }
-    public int getRotation() { return (huskProps.get("Rotation") instanceof Integer ? (Integer) huskProps.get("Rotation") : 0); }
-    public java.util.List getSensorPixelModes() { return (huskProps.get("SensorPixelModes") != null ? (java.util.List) huskProps.get("SensorPixelModes") : new java.util.ArrayList()); }
-    public long getStreamUseCase() { return (huskProps.get("StreamUseCase") instanceof Long ? (Long) huskProps.get("StreamUseCase") : 0L); }
-    public android.view.Surface getSurface() { return (android.view.Surface) huskProps.get("Surface"); }
-    public int getSurfaceGroupId() { return (huskProps.get("SurfaceGroupId") instanceof Integer ? (Integer) huskProps.get("SurfaceGroupId") : 0); }
-    public java.util.List getSurfaces() { return (huskProps.get("Surfaces") != null ? (java.util.List) huskProps.get("Surfaces") : new java.util.ArrayList()); }
-    public int getTimestampBase() { return (huskProps.get("TimestampBase") instanceof Integer ? (Integer) huskProps.get("TimestampBase") : 0); }
-    public long getUsage() { return (huskProps.get("Usage") instanceof Long ? (Long) huskProps.get("Usage") : 0L); }
-    public boolean isDeferredConfiguration() { return (huskProps.get("DeferredConfiguration") instanceof Boolean ? (Boolean) huskProps.get("DeferredConfiguration") : false); }
-    public boolean isForPhysicalCamera() { return (huskProps.get("ForPhysicalCamera") instanceof Boolean ? (Boolean) huskProps.get("ForPhysicalCamera") : false); }
-    public boolean isMultiResolution() { return (huskProps.get("MultiResolution") instanceof Boolean ? (Boolean) huskProps.get("MultiResolution") : false); }
-    public boolean isReadoutTimestampEnabled() { return (huskProps.get("ReadoutTimestampEnabled") instanceof Boolean ? (Boolean) huskProps.get("ReadoutTimestampEnabled") : false); }
-    public boolean isShared() { return (huskProps.get("Shared") instanceof Boolean ? (Boolean) huskProps.get("Shared") : false); }
+    public java.lang.String getPhysicalCameraId() { return (java.lang.String) appleDroidProps.get("PhysicalCameraId"); }
+    public int getRotation() { return (appleDroidProps.get("Rotation") instanceof Integer ? (Integer) appleDroidProps.get("Rotation") : 0); }
+    public java.util.List getSensorPixelModes() { return (appleDroidProps.get("SensorPixelModes") != null ? (java.util.List) appleDroidProps.get("SensorPixelModes") : new java.util.ArrayList()); }
+    public long getStreamUseCase() { return (appleDroidProps.get("StreamUseCase") instanceof Long ? (Long) appleDroidProps.get("StreamUseCase") : 0L); }
+    public android.view.Surface getSurface() { return (android.view.Surface) appleDroidProps.get("Surface"); }
+    public int getSurfaceGroupId() { return (appleDroidProps.get("SurfaceGroupId") instanceof Integer ? (Integer) appleDroidProps.get("SurfaceGroupId") : 0); }
+    public java.util.List getSurfaces() { return (appleDroidProps.get("Surfaces") != null ? (java.util.List) appleDroidProps.get("Surfaces") : new java.util.ArrayList()); }
+    public int getTimestampBase() { return (appleDroidProps.get("TimestampBase") instanceof Integer ? (Integer) appleDroidProps.get("TimestampBase") : 0); }
+    public long getUsage() { return (appleDroidProps.get("Usage") instanceof Long ? (Long) appleDroidProps.get("Usage") : 0L); }
+    public boolean isDeferredConfiguration() { return (appleDroidProps.get("DeferredConfiguration") instanceof Boolean ? (Boolean) appleDroidProps.get("DeferredConfiguration") : false); }
+    public boolean isForPhysicalCamera() { return (appleDroidProps.get("ForPhysicalCamera") instanceof Boolean ? (Boolean) appleDroidProps.get("ForPhysicalCamera") : false); }
+    public boolean isMultiResolution() { return (appleDroidProps.get("MultiResolution") instanceof Boolean ? (Boolean) appleDroidProps.get("MultiResolution") : false); }
+    public boolean isReadoutTimestampEnabled() { return (appleDroidProps.get("ReadoutTimestampEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("ReadoutTimestampEnabled") : false); }
+    public boolean isShared() { return (appleDroidProps.get("Shared") instanceof Boolean ? (Boolean) appleDroidProps.get("Shared") : false); }
     public void removeSensorPixelModeUsed(int p0) {}
     public void removeSurface(android.view.Surface p0) {}
-    public void setColorSpace(android.graphics.ColorSpace.Named p0) { huskProps.put("ColorSpace", p0); }
-    public void setDynamicRangeProfile(long p0) { huskProps.put("DynamicRangeProfile", Long.valueOf(p0)); }
-    public void setMirrorMode(int p0) { huskProps.put("MirrorMode", Integer.valueOf(p0)); }
+    public void setColorSpace(android.graphics.ColorSpace.Named p0) { appleDroidProps.put("ColorSpace", p0); }
+    public void setDynamicRangeProfile(long p0) { appleDroidProps.put("DynamicRangeProfile", Long.valueOf(p0)); }
+    public void setMirrorMode(int p0) { appleDroidProps.put("MirrorMode", Integer.valueOf(p0)); }
     public void setMirrorMode(android.view.Surface p0, int p1) {}
     public void setMultiResolutionOutput() {}
-    public void setPhysicalCameraId(java.lang.String p0) { huskProps.put("PhysicalCameraId", p0); }
-    public void setReadoutTimestampEnabled(boolean p0) { huskProps.put("ReadoutTimestampEnabled", Boolean.valueOf(p0)); }
-    public void setStreamUseCase(long p0) { huskProps.put("StreamUseCase", Long.valueOf(p0)); }
-    public void setTimestampBase(int p0) { huskProps.put("TimestampBase", Integer.valueOf(p0)); }
+    public void setPhysicalCameraId(java.lang.String p0) { appleDroidProps.put("PhysicalCameraId", p0); }
+    public void setReadoutTimestampEnabled(boolean p0) { appleDroidProps.put("ReadoutTimestampEnabled", Boolean.valueOf(p0)); }
+    public void setStreamUseCase(long p0) { appleDroidProps.put("StreamUseCase", Long.valueOf(p0)); }
+    public void setTimestampBase(int p0) { appleDroidProps.put("TimestampBase", Integer.valueOf(p0)); }
     public void updateCachedSurfaceSize() {}
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     OutputConfiguration() { this((android.hardware.camera2.params.OutputConfiguration) null); }

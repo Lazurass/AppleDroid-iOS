@@ -3,19 +3,19 @@ package android.content.pm;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class CapabilityParams implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(CapabilityParams.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(CapabilityParams.class);
     public int describeContents() { return 0; }
-    public java.util.List getAliases() { return (huskProps.get("Aliases") != null ? (java.util.List) huskProps.get("Aliases") : new java.util.ArrayList()); }
-    public java.lang.String getName() { return (java.lang.String) huskProps.get("Name"); }
-    public java.lang.String getValue() { return (java.lang.String) huskProps.get("Value"); }
+    public java.util.List getAliases() { return (appleDroidProps.get("Aliases") != null ? (java.util.List) appleDroidProps.get("Aliases") : new java.util.ArrayList()); }
+    public java.lang.String getName() { return (java.lang.String) appleDroidProps.get("Name"); }
+    public java.lang.String getValue() { return (java.lang.String) appleDroidProps.get("Value"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected CapabilityParams() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(java.lang.String p0, java.lang.String p1) {}
         public android.content.pm.CapabilityParams.Builder addAlias(java.lang.String p0) { return this; }
-        public android.content.pm.CapabilityParams build() { android.content.pm.CapabilityParams x = new android.content.pm.CapabilityParams(); x.huskProps.putAll(huskProps); return x; }
+        public android.content.pm.CapabilityParams build() { android.content.pm.CapabilityParams x = new android.content.pm.CapabilityParams(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         Builder() { this((java.lang.String) null, (java.lang.String) null); }
     }
 }

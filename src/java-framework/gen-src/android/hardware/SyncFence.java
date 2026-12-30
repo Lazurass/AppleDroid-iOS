@@ -3,8 +3,8 @@ package android.hardware;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SyncFence implements java.lang.AutoCloseable, android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SyncFence.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SyncFence.class);
     public static final long SIGNAL_TIME_INVALID = -1L;
     public static final long SIGNAL_TIME_PENDING = 9223372036854775807L;
     public SyncFence(long p0) {}
@@ -16,11 +16,11 @@ public final class SyncFence implements java.lang.AutoCloseable, android.os.Parc
     public boolean awaitForever() { return false; }
     public void close() {}
     public int describeContents() { return 0; }
-    public android.os.ParcelFileDescriptor getFdDup() { return (android.os.ParcelFileDescriptor) huskProps.get("FdDup"); }
-    public java.lang.Object getLock() { return (java.lang.Object) huskProps.get("Lock"); }
-    public long getNativeFence() { return (huskProps.get("NativeFence") instanceof Long ? (Long) huskProps.get("NativeFence") : 0L); }
-    public long getSignalTime() { return (huskProps.get("SignalTime") instanceof Long ? (Long) huskProps.get("SignalTime") : 0L); }
-    public boolean isValid() { return (huskProps.get("Valid") instanceof Boolean ? (Boolean) huskProps.get("Valid") : false); }
+    public android.os.ParcelFileDescriptor getFdDup() { return (android.os.ParcelFileDescriptor) appleDroidProps.get("FdDup"); }
+    public java.lang.Object getLock() { return (java.lang.Object) appleDroidProps.get("Lock"); }
+    public long getNativeFence() { return (appleDroidProps.get("NativeFence") instanceof Long ? (Long) appleDroidProps.get("NativeFence") : 0L); }
+    public long getSignalTime() { return (appleDroidProps.get("SignalTime") instanceof Long ? (Long) appleDroidProps.get("SignalTime") : 0L); }
+    public boolean isValid() { return (appleDroidProps.get("Valid") instanceof Boolean ? (Boolean) appleDroidProps.get("Valid") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     SyncFence() { this((long) 0L); }
 }

@@ -3,16 +3,16 @@ package android.hardware.lights;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class LightsRequest {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.util.List getLightStates() { return (huskProps.get("LightStates") != null ? (java.util.List) huskProps.get("LightStates") : new java.util.ArrayList()); }
-    public java.util.List getLights() { return (huskProps.get("Lights") != null ? (java.util.List) huskProps.get("Lights") : new java.util.ArrayList()); }
-    public java.util.Map getLightsAndStates() { return (huskProps.get("LightsAndStates") != null ? (java.util.Map) huskProps.get("LightsAndStates") : new java.util.HashMap()); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.util.List getLightStates() { return (appleDroidProps.get("LightStates") != null ? (java.util.List) appleDroidProps.get("LightStates") : new java.util.ArrayList()); }
+    public java.util.List getLights() { return (appleDroidProps.get("Lights") != null ? (java.util.List) appleDroidProps.get("Lights") : new java.util.ArrayList()); }
+    public java.util.Map getLightsAndStates() { return (appleDroidProps.get("LightsAndStates") != null ? (java.util.Map) appleDroidProps.get("LightsAndStates") : new java.util.HashMap()); }
     protected LightsRequest() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public android.hardware.lights.LightsRequest.Builder addLight(android.hardware.lights.Light p0, android.hardware.lights.LightState p1) { return this; }
-        public android.hardware.lights.LightsRequest build() { android.hardware.lights.LightsRequest x = new android.hardware.lights.LightsRequest(); x.huskProps.putAll(huskProps); return x; }
+        public android.hardware.lights.LightsRequest build() { android.hardware.lights.LightsRequest x = new android.hardware.lights.LightsRequest(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.hardware.lights.LightsRequest.Builder clearLight(android.hardware.lights.Light p0) { return this; }
         public android.hardware.lights.LightsRequest.Builder setLight(android.hardware.lights.Light p0, android.hardware.lights.LightState p1) { return this; }
     }

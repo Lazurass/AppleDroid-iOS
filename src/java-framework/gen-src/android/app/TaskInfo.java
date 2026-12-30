@@ -3,7 +3,7 @@ package android.app;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class TaskInfo {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int PROPERTY_VALUE_UNSET = -1;
     public static final int SELF_MOVABLE_ALLOWED = 1;
     public static final int SELF_MOVABLE_DEFAULT = 0;
@@ -63,17 +63,17 @@ public class TaskInfo {
     public boolean containsLaunchCookie(android.os.IBinder p0) { return false; }
     public boolean equalsForCompatUi(android.app.TaskInfo p0) { return false; }
     public boolean equalsForTaskOrganizer(android.app.TaskInfo p0) { return false; }
-    public int getActivityType() { return (huskProps.get("ActivityType") instanceof Integer ? (Integer) huskProps.get("ActivityType") : 0); }
-    public android.content.res.Configuration getConfiguration() { return (android.content.res.Configuration) huskProps.get("Configuration"); }
-    public int getDisplayId() { return (huskProps.get("DisplayId") instanceof Integer ? (Integer) huskProps.get("DisplayId") : 0); }
-    public int getParentTaskId() { return (huskProps.get("ParentTaskId") instanceof Integer ? (Integer) huskProps.get("ParentTaskId") : 0); }
-    public android.app.PictureInPictureParams getPictureInPictureParams() { return (android.app.PictureInPictureParams) huskProps.get("PictureInPictureParams"); }
-    public int getTaskId() { return (huskProps.get("TaskId") instanceof Integer ? (Integer) huskProps.get("TaskId") : 0); }
-    public android.window.WindowContainerToken getToken() { return (android.window.WindowContainerToken) huskProps.get("Token"); }
-    public int getWindowingMode() { return (huskProps.get("WindowingMode") instanceof Integer ? (Integer) huskProps.get("WindowingMode") : 0); }
+    public int getActivityType() { return (appleDroidProps.get("ActivityType") instanceof Integer ? (Integer) appleDroidProps.get("ActivityType") : 0); }
+    public android.content.res.Configuration getConfiguration() { return (android.content.res.Configuration) appleDroidProps.get("Configuration"); }
+    public int getDisplayId() { return (appleDroidProps.get("DisplayId") instanceof Integer ? (Integer) appleDroidProps.get("DisplayId") : 0); }
+    public int getParentTaskId() { return (appleDroidProps.get("ParentTaskId") instanceof Integer ? (Integer) appleDroidProps.get("ParentTaskId") : 0); }
+    public android.app.PictureInPictureParams getPictureInPictureParams() { return (android.app.PictureInPictureParams) appleDroidProps.get("PictureInPictureParams"); }
+    public int getTaskId() { return (appleDroidProps.get("TaskId") instanceof Integer ? (Integer) appleDroidProps.get("TaskId") : 0); }
+    public android.window.WindowContainerToken getToken() { return (android.window.WindowContainerToken) appleDroidProps.get("Token"); }
+    public int getWindowingMode() { return (appleDroidProps.get("WindowingMode") instanceof Integer ? (Integer) appleDroidProps.get("WindowingMode") : 0); }
     public boolean hasParentTask() { return false; }
-    public boolean isFreeform() { return (huskProps.get("Freeform") instanceof Boolean ? (Boolean) huskProps.get("Freeform") : false); }
-    public boolean isVisible() { return (huskProps.get("Visible") instanceof Boolean ? (Boolean) huskProps.get("Visible") : false); }
+    public boolean isFreeform() { return (appleDroidProps.get("Freeform") instanceof Boolean ? (Boolean) appleDroidProps.get("Freeform") : false); }
+    public boolean isVisible() { return (appleDroidProps.get("Visible") instanceof Boolean ? (Boolean) appleDroidProps.get("Visible") : false); }
     public boolean shouldDockBigOverlays() { return false; }
     public void writeTaskToParcel(android.os.Parcel p0, int p1) {}
     TaskInfo() { this((android.os.Parcel) null); }

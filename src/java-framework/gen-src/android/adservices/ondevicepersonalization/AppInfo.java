@@ -3,17 +3,17 @@ package android.adservices.ondevicepersonalization;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AppInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AppInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AppInfo.class);
     public AppInfo(boolean p0) {}
     public int describeContents() { return 0; }
-    public boolean isInstalled() { return (huskProps.get("Installed") instanceof Boolean ? (Boolean) huskProps.get("Installed") : false); }
+    public boolean isInstalled() { return (appleDroidProps.get("Installed") instanceof Boolean ? (Boolean) appleDroidProps.get("Installed") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     AppInfo() { this((boolean) false); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.adservices.ondevicepersonalization.AppInfo build() { android.adservices.ondevicepersonalization.AppInfo x = new android.adservices.ondevicepersonalization.AppInfo(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.ondevicepersonalization.AppInfo.Builder setInstalled(boolean p0) { huskProps.put("Installed", Boolean.valueOf(p0)); return this; }
+        public android.adservices.ondevicepersonalization.AppInfo build() { android.adservices.ondevicepersonalization.AppInfo x = new android.adservices.ondevicepersonalization.AppInfo(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.ondevicepersonalization.AppInfo.Builder setInstalled(boolean p0) { appleDroidProps.put("Installed", Boolean.valueOf(p0)); return this; }
     }
 }

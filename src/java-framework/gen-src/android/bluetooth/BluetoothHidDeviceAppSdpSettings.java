@@ -3,15 +3,15 @@ package android.bluetooth;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class BluetoothHidDeviceAppSdpSettings implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(BluetoothHidDeviceAppSdpSettings.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(BluetoothHidDeviceAppSdpSettings.class);
     public BluetoothHidDeviceAppSdpSettings(java.lang.String p0, java.lang.String p1, java.lang.String p2, byte p3, byte[] p4) {}
     public int describeContents() { return 0; }
-    public java.lang.String getDescription() { return (java.lang.String) huskProps.get("Description"); }
-    public byte[] getDescriptors() { return (byte[]) huskProps.get("Descriptors"); }
-    public java.lang.String getName() { return (java.lang.String) huskProps.get("Name"); }
-    public java.lang.String getProvider() { return (java.lang.String) huskProps.get("Provider"); }
-    public byte getSubclass() { return (huskProps.get("Subclass") instanceof Byte ? (Byte) huskProps.get("Subclass") : (byte) 0); }
+    public java.lang.String getDescription() { return (java.lang.String) appleDroidProps.get("Description"); }
+    public byte[] getDescriptors() { return (byte[]) appleDroidProps.get("Descriptors"); }
+    public java.lang.String getName() { return (java.lang.String) appleDroidProps.get("Name"); }
+    public java.lang.String getProvider() { return (java.lang.String) appleDroidProps.get("Provider"); }
+    public byte getSubclass() { return (appleDroidProps.get("Subclass") instanceof Byte ? (Byte) appleDroidProps.get("Subclass") : (byte) 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     BluetoothHidDeviceAppSdpSettings() { this((java.lang.String) null, (java.lang.String) null, (java.lang.String) null, (byte) (byte) 0, (byte[]) null); }
 }

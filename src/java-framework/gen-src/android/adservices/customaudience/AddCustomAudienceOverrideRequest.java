@@ -3,22 +3,22 @@ package android.adservices.customaudience;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class AddCustomAudienceOverrideRequest {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public AddCustomAudienceOverrideRequest(android.adservices.common.AdTechIdentifier p0, java.lang.String p1, java.lang.String p2, android.adservices.common.AdSelectionSignals p3) {}
-    public java.lang.String getBiddingLogicJs() { return (java.lang.String) huskProps.get("BiddingLogicJs"); }
-    public long getBiddingLogicJsVersion() { return (huskProps.get("BiddingLogicJsVersion") instanceof Long ? (Long) huskProps.get("BiddingLogicJsVersion") : 0L); }
-    public android.adservices.common.AdTechIdentifier getBuyer() { return (android.adservices.common.AdTechIdentifier) huskProps.get("Buyer"); }
-    public java.lang.String getName() { return (java.lang.String) huskProps.get("Name"); }
-    public android.adservices.common.AdSelectionSignals getTrustedBiddingSignals() { return (android.adservices.common.AdSelectionSignals) huskProps.get("TrustedBiddingSignals"); }
+    public java.lang.String getBiddingLogicJs() { return (java.lang.String) appleDroidProps.get("BiddingLogicJs"); }
+    public long getBiddingLogicJsVersion() { return (appleDroidProps.get("BiddingLogicJsVersion") instanceof Long ? (Long) appleDroidProps.get("BiddingLogicJsVersion") : 0L); }
+    public android.adservices.common.AdTechIdentifier getBuyer() { return (android.adservices.common.AdTechIdentifier) appleDroidProps.get("Buyer"); }
+    public java.lang.String getName() { return (java.lang.String) appleDroidProps.get("Name"); }
+    public android.adservices.common.AdSelectionSignals getTrustedBiddingSignals() { return (android.adservices.common.AdSelectionSignals) appleDroidProps.get("TrustedBiddingSignals"); }
     AddCustomAudienceOverrideRequest() { this((android.adservices.common.AdTechIdentifier) null, (java.lang.String) null, (java.lang.String) null, (android.adservices.common.AdSelectionSignals) null); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.adservices.customaudience.AddCustomAudienceOverrideRequest build() { android.adservices.customaudience.AddCustomAudienceOverrideRequest x = new android.adservices.customaudience.AddCustomAudienceOverrideRequest(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.customaudience.AddCustomAudienceOverrideRequest.Builder setBiddingLogicJs(java.lang.String p0) { huskProps.put("BiddingLogicJs", p0); return this; }
-        public android.adservices.customaudience.AddCustomAudienceOverrideRequest.Builder setBiddingLogicJsVersion(long p0) { huskProps.put("BiddingLogicJsVersion", Long.valueOf(p0)); return this; }
-        public android.adservices.customaudience.AddCustomAudienceOverrideRequest.Builder setBuyer(android.adservices.common.AdTechIdentifier p0) { huskProps.put("Buyer", p0); return this; }
-        public android.adservices.customaudience.AddCustomAudienceOverrideRequest.Builder setName(java.lang.String p0) { huskProps.put("Name", p0); return this; }
-        public android.adservices.customaudience.AddCustomAudienceOverrideRequest.Builder setTrustedBiddingSignals(android.adservices.common.AdSelectionSignals p0) { huskProps.put("TrustedBiddingSignals", p0); return this; }
+        public android.adservices.customaudience.AddCustomAudienceOverrideRequest build() { android.adservices.customaudience.AddCustomAudienceOverrideRequest x = new android.adservices.customaudience.AddCustomAudienceOverrideRequest(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.customaudience.AddCustomAudienceOverrideRequest.Builder setBiddingLogicJs(java.lang.String p0) { appleDroidProps.put("BiddingLogicJs", p0); return this; }
+        public android.adservices.customaudience.AddCustomAudienceOverrideRequest.Builder setBiddingLogicJsVersion(long p0) { appleDroidProps.put("BiddingLogicJsVersion", Long.valueOf(p0)); return this; }
+        public android.adservices.customaudience.AddCustomAudienceOverrideRequest.Builder setBuyer(android.adservices.common.AdTechIdentifier p0) { appleDroidProps.put("Buyer", p0); return this; }
+        public android.adservices.customaudience.AddCustomAudienceOverrideRequest.Builder setName(java.lang.String p0) { appleDroidProps.put("Name", p0); return this; }
+        public android.adservices.customaudience.AddCustomAudienceOverrideRequest.Builder setTrustedBiddingSignals(android.adservices.common.AdSelectionSignals p0) { appleDroidProps.put("TrustedBiddingSignals", p0); return this; }
     }
 }

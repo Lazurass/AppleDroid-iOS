@@ -3,18 +3,18 @@ package android.adservices.measurement;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class WebTriggerParams implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(WebTriggerParams.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(WebTriggerParams.class);
     public int describeContents() { return 0; }
-    public android.net.Uri getRegistrationUri() { return (android.net.Uri) huskProps.get("RegistrationUri"); }
-    public boolean isDebugKeyAllowed() { return (huskProps.get("DebugKeyAllowed") instanceof Boolean ? (Boolean) huskProps.get("DebugKeyAllowed") : false); }
+    public android.net.Uri getRegistrationUri() { return (android.net.Uri) appleDroidProps.get("RegistrationUri"); }
+    public boolean isDebugKeyAllowed() { return (appleDroidProps.get("DebugKeyAllowed") instanceof Boolean ? (Boolean) appleDroidProps.get("DebugKeyAllowed") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected WebTriggerParams() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.net.Uri p0) {}
-        public android.adservices.measurement.WebTriggerParams build() { android.adservices.measurement.WebTriggerParams x = new android.adservices.measurement.WebTriggerParams(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.measurement.WebTriggerParams.Builder setDebugKeyAllowed(boolean p0) { huskProps.put("DebugKeyAllowed", Boolean.valueOf(p0)); return this; }
+        public android.adservices.measurement.WebTriggerParams build() { android.adservices.measurement.WebTriggerParams x = new android.adservices.measurement.WebTriggerParams(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.measurement.WebTriggerParams.Builder setDebugKeyAllowed(boolean p0) { appleDroidProps.put("DebugKeyAllowed", Boolean.valueOf(p0)); return this; }
         Builder() { this((android.net.Uri) null); }
     }
 }

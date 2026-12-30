@@ -3,15 +3,15 @@ package android.location;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class GpsStatus {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int GPS_EVENT_FIRST_FIX = 3;
     public static final int GPS_EVENT_SATELLITE_STATUS = 4;
     public static final int GPS_EVENT_STARTED = 1;
     public static final int GPS_EVENT_STOPPED = 2;
     public static android.location.GpsStatus create(android.location.GnssStatus p0, int p1) { return new GpsStatus(); }
-    public int getMaxSatellites() { return (huskProps.get("MaxSatellites") instanceof Integer ? (Integer) huskProps.get("MaxSatellites") : 0); }
-    public java.lang.Iterable getSatellites() { return (huskProps.get("Satellites") != null ? (java.lang.Iterable) huskProps.get("Satellites") : new java.util.ArrayList()); }
-    public int getTimeToFirstFix() { return (huskProps.get("TimeToFirstFix") instanceof Integer ? (Integer) huskProps.get("TimeToFirstFix") : 0); }
+    public int getMaxSatellites() { return (appleDroidProps.get("MaxSatellites") instanceof Integer ? (Integer) appleDroidProps.get("MaxSatellites") : 0); }
+    public java.lang.Iterable getSatellites() { return (appleDroidProps.get("Satellites") != null ? (java.lang.Iterable) appleDroidProps.get("Satellites") : new java.util.ArrayList()); }
+    public int getTimeToFirstFix() { return (appleDroidProps.get("TimeToFirstFix") instanceof Integer ? (Integer) appleDroidProps.get("TimeToFirstFix") : 0); }
     protected GpsStatus() {}
     public interface Listener {
         void onGpsStatusChanged(int p0);

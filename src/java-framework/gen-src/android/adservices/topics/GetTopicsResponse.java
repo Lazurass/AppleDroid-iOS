@@ -3,15 +3,15 @@ package android.adservices.topics;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class GetTopicsResponse {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.util.List getEncryptedTopics() { return (huskProps.get("EncryptedTopics") != null ? (java.util.List) huskProps.get("EncryptedTopics") : new java.util.ArrayList()); }
-    public java.util.List getTopics() { return (huskProps.get("Topics") != null ? (java.util.List) huskProps.get("Topics") : new java.util.ArrayList()); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.util.List getEncryptedTopics() { return (appleDroidProps.get("EncryptedTopics") != null ? (java.util.List) appleDroidProps.get("EncryptedTopics") : new java.util.ArrayList()); }
+    public java.util.List getTopics() { return (appleDroidProps.get("Topics") != null ? (java.util.List) appleDroidProps.get("Topics") : new java.util.ArrayList()); }
     protected GetTopicsResponse() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(java.util.List p0) {}
         public Builder(java.util.List p0, java.util.List p1) {}
-        public android.adservices.topics.GetTopicsResponse build() { android.adservices.topics.GetTopicsResponse x = new android.adservices.topics.GetTopicsResponse(); x.huskProps.putAll(huskProps); return x; }
+        public android.adservices.topics.GetTopicsResponse build() { android.adservices.topics.GetTopicsResponse x = new android.adservices.topics.GetTopicsResponse(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         Builder() { this((java.util.List) null); }
     }
 }

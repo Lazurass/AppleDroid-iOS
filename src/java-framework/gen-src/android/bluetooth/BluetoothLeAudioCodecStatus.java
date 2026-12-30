@@ -3,17 +3,17 @@ package android.bluetooth;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class BluetoothLeAudioCodecStatus implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(BluetoothLeAudioCodecStatus.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(BluetoothLeAudioCodecStatus.class);
     public static final java.lang.String EXTRA_LE_AUDIO_CODEC_STATUS = "android.bluetooth.extra.LE_AUDIO_CODEC_STATUS";
     public BluetoothLeAudioCodecStatus(android.bluetooth.BluetoothLeAudioCodecConfig p0, android.bluetooth.BluetoothLeAudioCodecConfig p1, java.util.List p2, java.util.List p3, java.util.List p4, java.util.List p5) {}
     public int describeContents() { return 0; }
-    public android.bluetooth.BluetoothLeAudioCodecConfig getInputCodecConfig() { return (android.bluetooth.BluetoothLeAudioCodecConfig) huskProps.get("InputCodecConfig"); }
-    public java.util.List getInputCodecLocalCapabilities() { return (huskProps.get("InputCodecLocalCapabilities") != null ? (java.util.List) huskProps.get("InputCodecLocalCapabilities") : new java.util.ArrayList()); }
-    public java.util.List getInputCodecSelectableCapabilities() { return (huskProps.get("InputCodecSelectableCapabilities") != null ? (java.util.List) huskProps.get("InputCodecSelectableCapabilities") : new java.util.ArrayList()); }
-    public android.bluetooth.BluetoothLeAudioCodecConfig getOutputCodecConfig() { return (android.bluetooth.BluetoothLeAudioCodecConfig) huskProps.get("OutputCodecConfig"); }
-    public java.util.List getOutputCodecLocalCapabilities() { return (huskProps.get("OutputCodecLocalCapabilities") != null ? (java.util.List) huskProps.get("OutputCodecLocalCapabilities") : new java.util.ArrayList()); }
-    public java.util.List getOutputCodecSelectableCapabilities() { return (huskProps.get("OutputCodecSelectableCapabilities") != null ? (java.util.List) huskProps.get("OutputCodecSelectableCapabilities") : new java.util.ArrayList()); }
+    public android.bluetooth.BluetoothLeAudioCodecConfig getInputCodecConfig() { return (android.bluetooth.BluetoothLeAudioCodecConfig) appleDroidProps.get("InputCodecConfig"); }
+    public java.util.List getInputCodecLocalCapabilities() { return (appleDroidProps.get("InputCodecLocalCapabilities") != null ? (java.util.List) appleDroidProps.get("InputCodecLocalCapabilities") : new java.util.ArrayList()); }
+    public java.util.List getInputCodecSelectableCapabilities() { return (appleDroidProps.get("InputCodecSelectableCapabilities") != null ? (java.util.List) appleDroidProps.get("InputCodecSelectableCapabilities") : new java.util.ArrayList()); }
+    public android.bluetooth.BluetoothLeAudioCodecConfig getOutputCodecConfig() { return (android.bluetooth.BluetoothLeAudioCodecConfig) appleDroidProps.get("OutputCodecConfig"); }
+    public java.util.List getOutputCodecLocalCapabilities() { return (appleDroidProps.get("OutputCodecLocalCapabilities") != null ? (java.util.List) appleDroidProps.get("OutputCodecLocalCapabilities") : new java.util.ArrayList()); }
+    public java.util.List getOutputCodecSelectableCapabilities() { return (appleDroidProps.get("OutputCodecSelectableCapabilities") != null ? (java.util.List) appleDroidProps.get("OutputCodecSelectableCapabilities") : new java.util.ArrayList()); }
     public boolean isInputCodecConfigSelectable(android.bluetooth.BluetoothLeAudioCodecConfig p0) { return false; }
     public boolean isOutputCodecConfigSelectable(android.bluetooth.BluetoothLeAudioCodecConfig p0) { return false; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}

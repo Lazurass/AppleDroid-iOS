@@ -3,13 +3,13 @@ package android.hardware.camera2.params;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class InputConfiguration {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public InputConfiguration(int p0, int p1, int p2) {}
     public InputConfiguration(int p0, int p1, int p2, boolean p3) {}
     public InputConfiguration(java.util.Collection p0, int p1) {}
-    public int getFormat() { return (huskProps.get("Format") instanceof Integer ? (Integer) huskProps.get("Format") : 0); }
-    public int getHeight() { return (huskProps.get("Height") instanceof Integer ? (Integer) huskProps.get("Height") : 0); }
-    public int getWidth() { return (huskProps.get("Width") instanceof Integer ? (Integer) huskProps.get("Width") : 0); }
-    public boolean isMultiResolution() { return (huskProps.get("MultiResolution") instanceof Boolean ? (Boolean) huskProps.get("MultiResolution") : false); }
+    public int getFormat() { return (appleDroidProps.get("Format") instanceof Integer ? (Integer) appleDroidProps.get("Format") : 0); }
+    public int getHeight() { return (appleDroidProps.get("Height") instanceof Integer ? (Integer) appleDroidProps.get("Height") : 0); }
+    public int getWidth() { return (appleDroidProps.get("Width") instanceof Integer ? (Integer) appleDroidProps.get("Width") : 0); }
+    public boolean isMultiResolution() { return (appleDroidProps.get("MultiResolution") instanceof Boolean ? (Boolean) appleDroidProps.get("MultiResolution") : false); }
     InputConfiguration() { this((java.util.Collection) null, (int) 0); }
 }

@@ -3,29 +3,29 @@ package android.inputmethodservice;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class KeyboardView extends android.view.View implements android.view.View.OnClickListener {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public KeyboardView(android.content.Context p0, android.util.AttributeSet p1) { super(p0, p1); }
     public KeyboardView(android.content.Context p0, android.util.AttributeSet p1, int p2) { super(p0, p1, p2); }
     public KeyboardView(android.content.Context p0, android.util.AttributeSet p1, int p2, int p3) { super(p0, p1, p2, p3); }
     public void closing() {}
-    public android.inputmethodservice.Keyboard getKeyboard() { return (android.inputmethodservice.Keyboard) huskProps.get("Keyboard"); }
-    protected android.inputmethodservice.KeyboardView.OnKeyboardActionListener getOnKeyboardActionListener() { return (android.inputmethodservice.KeyboardView.OnKeyboardActionListener) huskProps.get("OnKeyboardActionListener"); }
+    public android.inputmethodservice.Keyboard getKeyboard() { return (android.inputmethodservice.Keyboard) appleDroidProps.get("Keyboard"); }
+    protected android.inputmethodservice.KeyboardView.OnKeyboardActionListener getOnKeyboardActionListener() { return (android.inputmethodservice.KeyboardView.OnKeyboardActionListener) appleDroidProps.get("OnKeyboardActionListener"); }
     public boolean handleBack() { return false; }
     public void invalidateAllKeys() {}
     public void invalidateKey(int p0) {}
-    public boolean isPreviewEnabled() { return (huskProps.get("PreviewEnabled") instanceof Boolean ? (Boolean) huskProps.get("PreviewEnabled") : false); }
-    public boolean isProximityCorrectionEnabled() { return (huskProps.get("ProximityCorrectionEnabled") instanceof Boolean ? (Boolean) huskProps.get("ProximityCorrectionEnabled") : false); }
-    public boolean isShifted() { return (huskProps.get("Shifted") instanceof Boolean ? (Boolean) huskProps.get("Shifted") : false); }
+    public boolean isPreviewEnabled() { return (appleDroidProps.get("PreviewEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("PreviewEnabled") : false); }
+    public boolean isProximityCorrectionEnabled() { return (appleDroidProps.get("ProximityCorrectionEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("ProximityCorrectionEnabled") : false); }
+    public boolean isShifted() { return (appleDroidProps.get("Shifted") instanceof Boolean ? (Boolean) appleDroidProps.get("Shifted") : false); }
     public void onClick(android.view.View p0) {}
     protected boolean onLongPress(android.inputmethodservice.Keyboard.Key p0) { return false; }
-    public void setKeyboard(android.inputmethodservice.Keyboard p0) { huskProps.put("Keyboard", p0); }
-    public void setOnKeyboardActionListener(android.inputmethodservice.KeyboardView.OnKeyboardActionListener p0) { huskProps.put("OnKeyboardActionListener", p0); }
+    public void setKeyboard(android.inputmethodservice.Keyboard p0) { appleDroidProps.put("Keyboard", p0); }
+    public void setOnKeyboardActionListener(android.inputmethodservice.KeyboardView.OnKeyboardActionListener p0) { appleDroidProps.put("OnKeyboardActionListener", p0); }
     public void setPopupOffset(int p0, int p1) {}
-    public void setPopupParent(android.view.View p0) { huskProps.put("PopupParent", p0); }
-    public void setPreviewEnabled(boolean p0) { huskProps.put("PreviewEnabled", Boolean.valueOf(p0)); }
-    public void setProximityCorrectionEnabled(boolean p0) { huskProps.put("ProximityCorrectionEnabled", Boolean.valueOf(p0)); }
+    public void setPopupParent(android.view.View p0) { appleDroidProps.put("PopupParent", p0); }
+    public void setPreviewEnabled(boolean p0) { appleDroidProps.put("PreviewEnabled", Boolean.valueOf(p0)); }
+    public void setProximityCorrectionEnabled(boolean p0) { appleDroidProps.put("ProximityCorrectionEnabled", Boolean.valueOf(p0)); }
     public boolean setShifted(boolean p0) { return false; }
-    public void setVerticalCorrection(int p0) { huskProps.put("VerticalCorrection", Integer.valueOf(p0)); }
+    public void setVerticalCorrection(int p0) { appleDroidProps.put("VerticalCorrection", Integer.valueOf(p0)); }
     protected void swipeDown() {}
     protected void swipeLeft() {}
     protected void swipeRight() {}

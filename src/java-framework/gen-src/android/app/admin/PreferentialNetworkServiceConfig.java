@@ -3,8 +3,8 @@ package android.app.admin;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PreferentialNetworkServiceConfig implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(PreferentialNetworkServiceConfig.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(PreferentialNetworkServiceConfig.class);
     public static android.app.admin.PreferentialNetworkServiceConfig DEFAULT;
     public static final int PREFERENTIAL_NETWORK_ID_1 = 1;
     public static final int PREFERENTIAL_NETWORK_ID_2 = 2;
@@ -13,23 +13,23 @@ public final class PreferentialNetworkServiceConfig implements android.os.Parcel
     public static final int PREFERENTIAL_NETWORK_ID_5 = 5;
     public int describeContents() { return 0; }
     public void dump(android.util.IndentingPrintWriter p0) {}
-    public int[] getExcludedUids() { return (int[]) huskProps.get("ExcludedUids"); }
-    public int[] getIncludedUids() { return (int[]) huskProps.get("IncludedUids"); }
-    public int getNetworkId() { return (huskProps.get("NetworkId") instanceof Integer ? (Integer) huskProps.get("NetworkId") : 0); }
-    public boolean isEnabled() { return (huskProps.get("Enabled") instanceof Boolean ? (Boolean) huskProps.get("Enabled") : false); }
-    public boolean isFallbackToDefaultConnectionAllowed() { return (huskProps.get("FallbackToDefaultConnectionAllowed") instanceof Boolean ? (Boolean) huskProps.get("FallbackToDefaultConnectionAllowed") : false); }
+    public int[] getExcludedUids() { return (int[]) appleDroidProps.get("ExcludedUids"); }
+    public int[] getIncludedUids() { return (int[]) appleDroidProps.get("IncludedUids"); }
+    public int getNetworkId() { return (appleDroidProps.get("NetworkId") instanceof Integer ? (Integer) appleDroidProps.get("NetworkId") : 0); }
+    public boolean isEnabled() { return (appleDroidProps.get("Enabled") instanceof Boolean ? (Boolean) appleDroidProps.get("Enabled") : false); }
+    public boolean isFallbackToDefaultConnectionAllowed() { return (appleDroidProps.get("FallbackToDefaultConnectionAllowed") instanceof Boolean ? (Boolean) appleDroidProps.get("FallbackToDefaultConnectionAllowed") : false); }
     public boolean shouldBlockNonMatchingNetworks() { return false; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected PreferentialNetworkServiceConfig() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.app.admin.PreferentialNetworkServiceConfig build() { android.app.admin.PreferentialNetworkServiceConfig x = new android.app.admin.PreferentialNetworkServiceConfig(); x.huskProps.putAll(huskProps); return x; }
-        public android.app.admin.PreferentialNetworkServiceConfig.Builder setEnabled(boolean p0) { huskProps.put("Enabled", Boolean.valueOf(p0)); return this; }
-        public android.app.admin.PreferentialNetworkServiceConfig.Builder setExcludedUids(int[] p0) { huskProps.put("ExcludedUids", p0); return this; }
-        public android.app.admin.PreferentialNetworkServiceConfig.Builder setFallbackToDefaultConnectionAllowed(boolean p0) { huskProps.put("FallbackToDefaultConnectionAllowed", Boolean.valueOf(p0)); return this; }
-        public android.app.admin.PreferentialNetworkServiceConfig.Builder setIncludedUids(int[] p0) { huskProps.put("IncludedUids", p0); return this; }
-        public android.app.admin.PreferentialNetworkServiceConfig.Builder setNetworkId(int p0) { huskProps.put("NetworkId", Integer.valueOf(p0)); return this; }
-        public android.app.admin.PreferentialNetworkServiceConfig.Builder setShouldBlockNonMatchingNetworks(boolean p0) { huskProps.put("ShouldBlockNonMatchingNetworks", Boolean.valueOf(p0)); return this; }
+        public android.app.admin.PreferentialNetworkServiceConfig build() { android.app.admin.PreferentialNetworkServiceConfig x = new android.app.admin.PreferentialNetworkServiceConfig(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.app.admin.PreferentialNetworkServiceConfig.Builder setEnabled(boolean p0) { appleDroidProps.put("Enabled", Boolean.valueOf(p0)); return this; }
+        public android.app.admin.PreferentialNetworkServiceConfig.Builder setExcludedUids(int[] p0) { appleDroidProps.put("ExcludedUids", p0); return this; }
+        public android.app.admin.PreferentialNetworkServiceConfig.Builder setFallbackToDefaultConnectionAllowed(boolean p0) { appleDroidProps.put("FallbackToDefaultConnectionAllowed", Boolean.valueOf(p0)); return this; }
+        public android.app.admin.PreferentialNetworkServiceConfig.Builder setIncludedUids(int[] p0) { appleDroidProps.put("IncludedUids", p0); return this; }
+        public android.app.admin.PreferentialNetworkServiceConfig.Builder setNetworkId(int p0) { appleDroidProps.put("NetworkId", Integer.valueOf(p0)); return this; }
+        public android.app.admin.PreferentialNetworkServiceConfig.Builder setShouldBlockNonMatchingNetworks(boolean p0) { appleDroidProps.put("ShouldBlockNonMatchingNetworks", Boolean.valueOf(p0)); return this; }
     }
 }

@@ -3,10 +3,10 @@ package android.health.connect.datatypes;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class IntervalRecord extends android.health.connect.datatypes.Record {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.time.Instant getEndTime() { return (java.time.Instant) huskProps.get("EndTime"); }
-    public java.time.ZoneOffset getEndZoneOffset() { return (java.time.ZoneOffset) huskProps.get("EndZoneOffset"); }
-    public java.time.Instant getStartTime() { return (java.time.Instant) huskProps.get("StartTime"); }
-    public java.time.ZoneOffset getStartZoneOffset() { return (java.time.ZoneOffset) huskProps.get("StartZoneOffset"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.time.Instant getEndTime() { return (java.time.Instant) appleDroidProps.get("EndTime"); }
+    public java.time.ZoneOffset getEndZoneOffset() { return (java.time.ZoneOffset) appleDroidProps.get("EndZoneOffset"); }
+    public java.time.Instant getStartTime() { return (java.time.Instant) appleDroidProps.get("StartTime"); }
+    public java.time.ZoneOffset getStartZoneOffset() { return (java.time.ZoneOffset) appleDroidProps.get("StartZoneOffset"); }
     protected IntervalRecord() { super(); }
 }

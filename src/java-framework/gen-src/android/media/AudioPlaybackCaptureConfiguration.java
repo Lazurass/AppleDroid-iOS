@@ -3,19 +3,19 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AudioPlaybackCaptureConfiguration {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public int[] getExcludeUids() { return (int[]) huskProps.get("ExcludeUids"); }
-    public int[] getExcludeUsages() { return (int[]) huskProps.get("ExcludeUsages"); }
-    public int[] getMatchingUids() { return (int[]) huskProps.get("MatchingUids"); }
-    public int[] getMatchingUsages() { return (int[]) huskProps.get("MatchingUsages"); }
-    public android.media.projection.MediaProjection getMediaProjection() { return (android.media.projection.MediaProjection) huskProps.get("MediaProjection"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public int[] getExcludeUids() { return (int[]) appleDroidProps.get("ExcludeUids"); }
+    public int[] getExcludeUsages() { return (int[]) appleDroidProps.get("ExcludeUsages"); }
+    public int[] getMatchingUids() { return (int[]) appleDroidProps.get("MatchingUids"); }
+    public int[] getMatchingUsages() { return (int[]) appleDroidProps.get("MatchingUsages"); }
+    public android.media.projection.MediaProjection getMediaProjection() { return (android.media.projection.MediaProjection) appleDroidProps.get("MediaProjection"); }
     protected AudioPlaybackCaptureConfiguration() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.media.projection.MediaProjection p0) {}
         public android.media.AudioPlaybackCaptureConfiguration.Builder addMatchingUid(int p0) { return this; }
         public android.media.AudioPlaybackCaptureConfiguration.Builder addMatchingUsage(int p0) { return this; }
-        public android.media.AudioPlaybackCaptureConfiguration build() { android.media.AudioPlaybackCaptureConfiguration x = new android.media.AudioPlaybackCaptureConfiguration(); x.huskProps.putAll(huskProps); return x; }
+        public android.media.AudioPlaybackCaptureConfiguration build() { android.media.AudioPlaybackCaptureConfiguration x = new android.media.AudioPlaybackCaptureConfiguration(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.media.AudioPlaybackCaptureConfiguration.Builder excludeUid(int p0) { return this; }
         public android.media.AudioPlaybackCaptureConfiguration.Builder excludeUsage(int p0) { return this; }
         Builder() { this((android.media.projection.MediaProjection) null); }

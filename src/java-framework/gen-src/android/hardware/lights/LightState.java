@@ -3,20 +3,20 @@ package android.hardware.lights;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class LightState implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(LightState.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(LightState.class);
     public LightState(int p0) {}
     public LightState(int p0, int p1) {}
     public int describeContents() { return 0; }
-    public int getColor() { return (huskProps.get("Color") instanceof Integer ? (Integer) huskProps.get("Color") : 0); }
-    public int getPlayerId() { return (huskProps.get("PlayerId") instanceof Integer ? (Integer) huskProps.get("PlayerId") : 0); }
+    public int getColor() { return (appleDroidProps.get("Color") instanceof Integer ? (Integer) appleDroidProps.get("Color") : 0); }
+    public int getPlayerId() { return (appleDroidProps.get("PlayerId") instanceof Integer ? (Integer) appleDroidProps.get("PlayerId") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     LightState() { this((int) 0); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.hardware.lights.LightState build() { android.hardware.lights.LightState x = new android.hardware.lights.LightState(); x.huskProps.putAll(huskProps); return x; }
-        public android.hardware.lights.LightState.Builder setColor(int p0) { huskProps.put("Color", Integer.valueOf(p0)); return this; }
-        public android.hardware.lights.LightState.Builder setPlayerId(int p0) { huskProps.put("PlayerId", Integer.valueOf(p0)); return this; }
+        public android.hardware.lights.LightState build() { android.hardware.lights.LightState x = new android.hardware.lights.LightState(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.hardware.lights.LightState.Builder setColor(int p0) { appleDroidProps.put("Color", Integer.valueOf(p0)); return this; }
+        public android.hardware.lights.LightState.Builder setPlayerId(int p0) { appleDroidProps.put("PlayerId", Integer.valueOf(p0)); return this; }
     }
 }

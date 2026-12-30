@@ -3,8 +3,8 @@ package android.app.usage;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class EventStats implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(EventStats.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(EventStats.class);
     public long mBeginTimeStamp;
     public int mCount;
     public long mEndTimeStamp;
@@ -15,11 +15,11 @@ public final class EventStats implements android.os.Parcelable {
     public EventStats(android.app.usage.EventStats p0) {}
     public void add(android.app.usage.EventStats p0) {}
     public int describeContents() { return 0; }
-    public int getCount() { return (huskProps.get("Count") instanceof Integer ? (Integer) huskProps.get("Count") : 0); }
-    public int getEventType() { return (huskProps.get("EventType") instanceof Integer ? (Integer) huskProps.get("EventType") : 0); }
-    public long getFirstTimeStamp() { return (huskProps.get("FirstTimeStamp") instanceof Long ? (Long) huskProps.get("FirstTimeStamp") : 0L); }
-    public long getLastEventTime() { return (huskProps.get("LastEventTime") instanceof Long ? (Long) huskProps.get("LastEventTime") : 0L); }
-    public long getLastTimeStamp() { return (huskProps.get("LastTimeStamp") instanceof Long ? (Long) huskProps.get("LastTimeStamp") : 0L); }
-    public long getTotalTime() { return (huskProps.get("TotalTime") instanceof Long ? (Long) huskProps.get("TotalTime") : 0L); }
+    public int getCount() { return (appleDroidProps.get("Count") instanceof Integer ? (Integer) appleDroidProps.get("Count") : 0); }
+    public int getEventType() { return (appleDroidProps.get("EventType") instanceof Integer ? (Integer) appleDroidProps.get("EventType") : 0); }
+    public long getFirstTimeStamp() { return (appleDroidProps.get("FirstTimeStamp") instanceof Long ? (Long) appleDroidProps.get("FirstTimeStamp") : 0L); }
+    public long getLastEventTime() { return (appleDroidProps.get("LastEventTime") instanceof Long ? (Long) appleDroidProps.get("LastEventTime") : 0L); }
+    public long getLastTimeStamp() { return (appleDroidProps.get("LastTimeStamp") instanceof Long ? (Long) appleDroidProps.get("LastTimeStamp") : 0L); }
+    public long getTotalTime() { return (appleDroidProps.get("TotalTime") instanceof Long ? (Long) appleDroidProps.get("TotalTime") : 0L); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
 }

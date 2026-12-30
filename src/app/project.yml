@@ -1,4 +1,4 @@
-name: Husk
+name: AppleDroid
 options:
   bundleIdPrefix: com.lazurass
   deploymentTarget:
@@ -13,11 +13,11 @@ settings:
     # The app and its JIT helper extension follow this together: the helper's
     # identifier has to sit under the app's. Change this, not
     # PRODUCT_BUNDLE_IDENTIFIER.
-    HUSK_BUNDLE_IDENTIFIER: com.lazurass.appledroid
+    APPLEDROID_BUNDLE_IDENTIFIER: com.lazurass.appledroid
     # The app's entitlements only. A signed development build has to drop
     # dynamic-codesigning, which Apple will not provision; overriding this
     # rather than CODE_SIGN_ENTITLEMENTS keeps the override off the helper.
-    HUSK_ENTITLEMENTS: Husk/Husk.entitlements
+    APPLEDROID_ENTITLEMENTS: AppleDroid/AppleDroid.entitlements
     ARCHS: arm64
     ONLY_ACTIVE_ARCH: YES
     ENABLE_BITCODE: NO
@@ -27,36 +27,45 @@ settings:
     SWIFT_OPTIMIZATION_LEVEL: "-O"
 
 targets:
-  Husk:
+  AppleDroid:
     type: application
     platform: iOS
     sources:
-      - path: Husk
+      - path: AppleDroid
         excludes:
           - "Resources/**"
       # NOT `type: folder`: a folder reference copies the directory itself into the
       # bundle, and Bundle.path(forResource:ofType:) does not search subdirectories,
       # so the script would be present but unfindable at runtime.
-      - path: Husk/Resources
+      - path: AppleDroid/Resources
         buildPhase: resources
       # The experimental translation layer's C side. Compiled into the app,
       # not into the QEMU library -- see docs/04-translation-layer.md.
       - path: ../translation-layer
+        excludes:
+          # Pre-rename copies pending deletion (connector cannot batch-delete);
+          # excluded so they cannot duplicate symbols with the renamed files.
+          - "**/husk-*"
+          - "**/Husk*"
       # The native runtime: a real linker for Android's libraries, a bionic shim, JNI with a
       # Java world written in C, and the Unity and cocos2d-x drivers. Runs Unity games such as Subway Surfers
       # and cocos2d-x games such as Geometry Dash.
       - path: ../translation-layer-next
         excludes:
-          - "husk-tl-unity-app.h"
+          - "appledroid-tl-unity-app.h"
+          - "**/husk-*"
+          - "**/Husk*"
       # The messages the app and its JIT helper exchange.
-      - path: HuskJITHelper/HuskJITMessages.swift
+      - path: AppleDroidJITHelper/AppleDroidJITMessages.swift
       # The download Live Activity's attributes, shared with the widget that draws it.
       - path: Shared
+        excludes:
+          - "Husk*"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: $(HUSK_BUNDLE_IDENTIFIER)
+        PRODUCT_BUNDLE_IDENTIFIER: $(APPLEDROID_BUNDLE_IDENTIFIER)
         # Set your team here rather than in Xcode's UI: this file is the source of
-        # truth, and `xcodegen generate` overwrites Husk.xcodeproj.
+        # truth, and `xcodegen generate` overwrites AppleDroid.xcodeproj.
         # DEVELOPMENT_TEAM: XXXXXXXXXX
         # The icon lives in Assets.xcassets/AppIcon.appiconset. Without this
         # the catalog is compiled and the icon is never referenced.
@@ -67,14 +76,14 @@ targets:
         ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: AppIconClearLight AppIconClearDark AppIconTintedLight AppIconTintedDark
         ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: YES
         CODE_SIGN_STYLE: Automatic
-        INFOPLIST_FILE: Husk/Info.plist
-        CODE_SIGN_ENTITLEMENTS: "$(HUSK_ENTITLEMENTS)"
-        SWIFT_OBJC_BRIDGING_HEADER: Husk/HuskBridge.h
+        INFOPLIST_FILE: AppleDroid/Info.plist
+        CODE_SIGN_ENTITLEMENTS: "$(APPLEDROID_ENTITLEMENTS)"
+        SWIFT_OBJC_BRIDGING_HEADER: AppleDroid/AppleDroidBridge.h
         # libqemu-aarch64-softmmu.dylib has install_name @rpath/...
         LD_RUNPATH_SEARCH_PATHS:
           - "$(inherited)"
           - "@executable_path/Frameworks"
-        # Husk targets iPhones and iPads (iPadOS).
+        # AppleDroid targets iPhones and iPads (iPadOS).
         TARGETED_DEVICE_FAMILY: "1,2"
         # XcodeGen links the dylib by -l, so the linker needs a library search
         # path (not just the framework search path it infers from the file).
@@ -116,12 +125,12 @@ targets:
           - "-framework"
           - "Security"
           # On-device pairing for Built-in StikJIT, built by scripts/build_rppairing_ios.sh.
-          - "-lhusk_rppairing"
+          - "-lappledroid_rppairing"
     dependencies:
       # Built-in StikJIT's debugger process. Embedded into PlugIns/.
-      - target: HuskJITHelper
+      - target: AppleDroidJITHelper
       # The download Live Activity (Lock Screen and Dynamic Island). Embedded into PlugIns/.
-      - target: HuskDownloadsWidget
+      - target: AppleDroidDownloadsWidget
       # Built by scripts/build_ios.sh. Embedded and signed into the bundle.
       - framework: ../../build/ios-arm64/lib/libqemu-aarch64-softmmu.dylib
         embed: true
@@ -150,8 +159,8 @@ targets:
         embed: true
         codeSign: true
         link: false
-      # AppleDroid: the PS4 layer (libhuskps4.dylib) is NOT included. It needs
-      # external trees (Bachata-S4 + husk-fex) this fork does not vendor, and
+      # AppleDroid: the PS4 layer (libappledroidps4.dylib) is NOT included. It needs
+      # external trees (Bachata-S4 + appledroid-fex) this fork does not vendor, and
       # AppleDroid is Android-only. PS4Store.moduleURL is nil without it and
       # the UI already says so plainly instead of crashing.
     preBuildScripts:
@@ -210,10 +219,10 @@ targets:
             echo "warning: build/android-system missing (scripts/build_android_system.sh): Flutter apps will have no system fonts" >&2
           fi
 
-          # Husk's Dalvik runtime for Java apps (libGDX games and the like): libcore, ICU and Husk's Java framework
+          # AppleDroid's Dalvik runtime for Java apps (libGDX games and the like): libcore, ICU and AppleDroid's Java framework
           # (scripts/build_java_runtime.sh). ELF libraries and jars, so resources, not code the app links.
           JRT="$SRCROOT/../../build/java-runtime"
-          if [ -f "$JRT/husk-framework.dex" ]; then
+          if [ -f "$JRT/appledroid-framework.dex" ]; then
             rsync -a --delete "$JRT/" "$BUILT_PRODUCTS_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/java-runtime/"
           else
             echo "warning: build/java-runtime missing (scripts/build_java_runtime.sh): Java apps will not start" >&2
@@ -290,16 +299,16 @@ targets:
   # Built-in StikJIT's debugger (docs/06-built-in-jit.md). A process cannot
   # synchronously debug itself, so StikJIT runs here and attaches to the app.
   # iOS 26 only: the app falls back to StikDebug below that.
-  HuskJITHelper:
+  AppleDroidJITHelper:
     type: app-extension
     platform: iOS
     deploymentTarget: "26.0"
     sources:
-      - path: HuskJITHelper
+      - path: AppleDroidJITHelper
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: $(HUSK_BUNDLE_IDENTIFIER).JITHelper
-        INFOPLIST_FILE: HuskJITHelper/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: $(APPLEDROID_BUNDLE_IDENTIFIER).JITHelper
+        INFOPLIST_FILE: AppleDroidJITHelper/Info.plist
         GENERATE_INFOPLIST_FILE: NO
         APPLICATION_EXTENSION_API_ONLY: YES
         CODE_SIGN_STYLE: Automatic
@@ -318,17 +327,19 @@ targets:
         embed: false
 
   # Draws the Live Activity a download shows (Downloads.swift starts and updates it). Live Activities are iOS 16.1.
-  HuskDownloadsWidget:
+  AppleDroidDownloadsWidget:
     type: app-extension
     platform: iOS
     deploymentTarget: "16.1"
     sources:
-      - path: HuskDownloadsWidget
+      - path: AppleDroidDownloadsWidget
       - path: Shared
+        excludes:
+          - "Husk*"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: $(HUSK_BUNDLE_IDENTIFIER).Downloads
-        INFOPLIST_FILE: HuskDownloadsWidget/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: $(APPLEDROID_BUNDLE_IDENTIFIER).Downloads
+        INFOPLIST_FILE: AppleDroidDownloadsWidget/Info.plist
         GENERATE_INFOPLIST_FILE: NO
         APPLICATION_EXTENSION_API_ONLY: YES
         CODE_SIGN_STYLE: Automatic

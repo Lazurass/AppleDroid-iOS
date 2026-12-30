@@ -3,13 +3,13 @@ package android.graphics.pdf;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class LoadParams {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.lang.String getPassword() { return (java.lang.String) huskProps.get("Password"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.lang.String getPassword() { return (java.lang.String) appleDroidProps.get("Password"); }
     protected LoadParams() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.graphics.pdf.LoadParams build() { android.graphics.pdf.LoadParams x = new android.graphics.pdf.LoadParams(); x.huskProps.putAll(huskProps); return x; }
-        public android.graphics.pdf.LoadParams.Builder setPassword(java.lang.String p0) { huskProps.put("Password", p0); return this; }
+        public android.graphics.pdf.LoadParams build() { android.graphics.pdf.LoadParams x = new android.graphics.pdf.LoadParams(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.graphics.pdf.LoadParams.Builder setPassword(java.lang.String p0) { appleDroidProps.put("Password", p0); return this; }
     }
 }

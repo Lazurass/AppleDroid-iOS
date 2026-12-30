@@ -3,9 +3,9 @@ package android.hardware.camera2.params;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class LensIntrinsicsSample {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public LensIntrinsicsSample(long p0, float[] p1) {}
-    public float[] getLensIntrinsics() { return (float[]) huskProps.get("LensIntrinsics"); }
-    public long getTimestampNanos() { return (huskProps.get("TimestampNanos") instanceof Long ? (Long) huskProps.get("TimestampNanos") : 0L); }
+    public float[] getLensIntrinsics() { return (float[]) appleDroidProps.get("LensIntrinsics"); }
+    public long getTimestampNanos() { return (appleDroidProps.get("TimestampNanos") instanceof Long ? (Long) appleDroidProps.get("TimestampNanos") : 0L); }
     LensIntrinsicsSample() { this((long) 0L, (float[]) null); }
 }

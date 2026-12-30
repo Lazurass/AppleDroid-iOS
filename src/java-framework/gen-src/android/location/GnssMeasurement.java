@@ -3,7 +3,7 @@ package android.location;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class GnssMeasurement implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int ADR_STATE_ALL = 31;
     public static final int ADR_STATE_CYCLE_SLIP = 4;
     public static final int ADR_STATE_HALF_CYCLE_REPORTED = 16;
@@ -11,7 +11,7 @@ public final class GnssMeasurement implements android.os.Parcelable {
     public static final int ADR_STATE_RESET = 2;
     public static final int ADR_STATE_UNKNOWN = 0;
     public static final int ADR_STATE_VALID = 1;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(GnssMeasurement.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(GnssMeasurement.class);
     public static final int MULTIPATH_INDICATOR_DETECTED = 1;
     public static final int MULTIPATH_INDICATOR_NOT_DETECTED = 2;
     public static final int MULTIPATH_INDICATOR_UNKNOWN = 0;
@@ -35,33 +35,33 @@ public final class GnssMeasurement implements android.os.Parcelable {
     public static int STATE_UNKNOWN;
     public GnssMeasurement() {}
     public int describeContents() { return 0; }
-    public double getAccumulatedDeltaRangeMeters() { return (huskProps.get("AccumulatedDeltaRangeMeters") instanceof Double ? (Double) huskProps.get("AccumulatedDeltaRangeMeters") : 0d); }
-    public int getAccumulatedDeltaRangeState() { return (huskProps.get("AccumulatedDeltaRangeState") instanceof Integer ? (Integer) huskProps.get("AccumulatedDeltaRangeState") : 0); }
-    public double getAccumulatedDeltaRangeUncertaintyMeters() { return (huskProps.get("AccumulatedDeltaRangeUncertaintyMeters") instanceof Double ? (Double) huskProps.get("AccumulatedDeltaRangeUncertaintyMeters") : 0d); }
-    public double getAutomaticGainControlLevelDb() { return (huskProps.get("AutomaticGainControlLevelDb") instanceof Double ? (Double) huskProps.get("AutomaticGainControlLevelDb") : 0d); }
-    public double getBasebandCn0DbHz() { return (huskProps.get("BasebandCn0DbHz") instanceof Double ? (Double) huskProps.get("BasebandCn0DbHz") : 0d); }
-    public long getCarrierCycles() { return (huskProps.get("CarrierCycles") instanceof Long ? (Long) huskProps.get("CarrierCycles") : 0L); }
-    public float getCarrierFrequencyHz() { return (huskProps.get("CarrierFrequencyHz") instanceof Float ? (Float) huskProps.get("CarrierFrequencyHz") : 0f); }
-    public double getCarrierPhase() { return (huskProps.get("CarrierPhase") instanceof Double ? (Double) huskProps.get("CarrierPhase") : 0d); }
-    public double getCarrierPhaseUncertainty() { return (huskProps.get("CarrierPhaseUncertainty") instanceof Double ? (Double) huskProps.get("CarrierPhaseUncertainty") : 0d); }
-    public double getCn0DbHz() { return (huskProps.get("Cn0DbHz") instanceof Double ? (Double) huskProps.get("Cn0DbHz") : 0d); }
-    public java.lang.String getCodeType() { return (java.lang.String) huskProps.get("CodeType"); }
-    public int getConstellationType() { return (huskProps.get("ConstellationType") instanceof Integer ? (Integer) huskProps.get("ConstellationType") : 0); }
-    public java.util.Collection getCorrelationVectors() { return (huskProps.get("CorrelationVectors") != null ? (java.util.Collection) huskProps.get("CorrelationVectors") : new java.util.ArrayList()); }
-    public double getFullInterSignalBiasNanos() { return (huskProps.get("FullInterSignalBiasNanos") instanceof Double ? (Double) huskProps.get("FullInterSignalBiasNanos") : 0d); }
-    public double getFullInterSignalBiasUncertaintyNanos() { return (huskProps.get("FullInterSignalBiasUncertaintyNanos") instanceof Double ? (Double) huskProps.get("FullInterSignalBiasUncertaintyNanos") : 0d); }
-    public int getMultipathIndicator() { return (huskProps.get("MultipathIndicator") instanceof Integer ? (Integer) huskProps.get("MultipathIndicator") : 0); }
-    public double getPseudorangeRateMetersPerSecond() { return (huskProps.get("PseudorangeRateMetersPerSecond") instanceof Double ? (Double) huskProps.get("PseudorangeRateMetersPerSecond") : 0d); }
-    public double getPseudorangeRateUncertaintyMetersPerSecond() { return (huskProps.get("PseudorangeRateUncertaintyMetersPerSecond") instanceof Double ? (Double) huskProps.get("PseudorangeRateUncertaintyMetersPerSecond") : 0d); }
-    public long getReceivedSvTimeNanos() { return (huskProps.get("ReceivedSvTimeNanos") instanceof Long ? (Long) huskProps.get("ReceivedSvTimeNanos") : 0L); }
-    public long getReceivedSvTimeUncertaintyNanos() { return (huskProps.get("ReceivedSvTimeUncertaintyNanos") instanceof Long ? (Long) huskProps.get("ReceivedSvTimeUncertaintyNanos") : 0L); }
-    public double getSatelliteInterSignalBiasNanos() { return (huskProps.get("SatelliteInterSignalBiasNanos") instanceof Double ? (Double) huskProps.get("SatelliteInterSignalBiasNanos") : 0d); }
-    public double getSatelliteInterSignalBiasUncertaintyNanos() { return (huskProps.get("SatelliteInterSignalBiasUncertaintyNanos") instanceof Double ? (Double) huskProps.get("SatelliteInterSignalBiasUncertaintyNanos") : 0d); }
-    public android.location.SatellitePvt getSatellitePvt() { return (android.location.SatellitePvt) huskProps.get("SatellitePvt"); }
-    public double getSnrInDb() { return (huskProps.get("SnrInDb") instanceof Double ? (Double) huskProps.get("SnrInDb") : 0d); }
-    public int getState() { return (huskProps.get("State") instanceof Integer ? (Integer) huskProps.get("State") : 0); }
-    public int getSvid() { return (huskProps.get("Svid") instanceof Integer ? (Integer) huskProps.get("Svid") : 0); }
-    public double getTimeOffsetNanos() { return (huskProps.get("TimeOffsetNanos") instanceof Double ? (Double) huskProps.get("TimeOffsetNanos") : 0d); }
+    public double getAccumulatedDeltaRangeMeters() { return (appleDroidProps.get("AccumulatedDeltaRangeMeters") instanceof Double ? (Double) appleDroidProps.get("AccumulatedDeltaRangeMeters") : 0d); }
+    public int getAccumulatedDeltaRangeState() { return (appleDroidProps.get("AccumulatedDeltaRangeState") instanceof Integer ? (Integer) appleDroidProps.get("AccumulatedDeltaRangeState") : 0); }
+    public double getAccumulatedDeltaRangeUncertaintyMeters() { return (appleDroidProps.get("AccumulatedDeltaRangeUncertaintyMeters") instanceof Double ? (Double) appleDroidProps.get("AccumulatedDeltaRangeUncertaintyMeters") : 0d); }
+    public double getAutomaticGainControlLevelDb() { return (appleDroidProps.get("AutomaticGainControlLevelDb") instanceof Double ? (Double) appleDroidProps.get("AutomaticGainControlLevelDb") : 0d); }
+    public double getBasebandCn0DbHz() { return (appleDroidProps.get("BasebandCn0DbHz") instanceof Double ? (Double) appleDroidProps.get("BasebandCn0DbHz") : 0d); }
+    public long getCarrierCycles() { return (appleDroidProps.get("CarrierCycles") instanceof Long ? (Long) appleDroidProps.get("CarrierCycles") : 0L); }
+    public float getCarrierFrequencyHz() { return (appleDroidProps.get("CarrierFrequencyHz") instanceof Float ? (Float) appleDroidProps.get("CarrierFrequencyHz") : 0f); }
+    public double getCarrierPhase() { return (appleDroidProps.get("CarrierPhase") instanceof Double ? (Double) appleDroidProps.get("CarrierPhase") : 0d); }
+    public double getCarrierPhaseUncertainty() { return (appleDroidProps.get("CarrierPhaseUncertainty") instanceof Double ? (Double) appleDroidProps.get("CarrierPhaseUncertainty") : 0d); }
+    public double getCn0DbHz() { return (appleDroidProps.get("Cn0DbHz") instanceof Double ? (Double) appleDroidProps.get("Cn0DbHz") : 0d); }
+    public java.lang.String getCodeType() { return (java.lang.String) appleDroidProps.get("CodeType"); }
+    public int getConstellationType() { return (appleDroidProps.get("ConstellationType") instanceof Integer ? (Integer) appleDroidProps.get("ConstellationType") : 0); }
+    public java.util.Collection getCorrelationVectors() { return (appleDroidProps.get("CorrelationVectors") != null ? (java.util.Collection) appleDroidProps.get("CorrelationVectors") : new java.util.ArrayList()); }
+    public double getFullInterSignalBiasNanos() { return (appleDroidProps.get("FullInterSignalBiasNanos") instanceof Double ? (Double) appleDroidProps.get("FullInterSignalBiasNanos") : 0d); }
+    public double getFullInterSignalBiasUncertaintyNanos() { return (appleDroidProps.get("FullInterSignalBiasUncertaintyNanos") instanceof Double ? (Double) appleDroidProps.get("FullInterSignalBiasUncertaintyNanos") : 0d); }
+    public int getMultipathIndicator() { return (appleDroidProps.get("MultipathIndicator") instanceof Integer ? (Integer) appleDroidProps.get("MultipathIndicator") : 0); }
+    public double getPseudorangeRateMetersPerSecond() { return (appleDroidProps.get("PseudorangeRateMetersPerSecond") instanceof Double ? (Double) appleDroidProps.get("PseudorangeRateMetersPerSecond") : 0d); }
+    public double getPseudorangeRateUncertaintyMetersPerSecond() { return (appleDroidProps.get("PseudorangeRateUncertaintyMetersPerSecond") instanceof Double ? (Double) appleDroidProps.get("PseudorangeRateUncertaintyMetersPerSecond") : 0d); }
+    public long getReceivedSvTimeNanos() { return (appleDroidProps.get("ReceivedSvTimeNanos") instanceof Long ? (Long) appleDroidProps.get("ReceivedSvTimeNanos") : 0L); }
+    public long getReceivedSvTimeUncertaintyNanos() { return (appleDroidProps.get("ReceivedSvTimeUncertaintyNanos") instanceof Long ? (Long) appleDroidProps.get("ReceivedSvTimeUncertaintyNanos") : 0L); }
+    public double getSatelliteInterSignalBiasNanos() { return (appleDroidProps.get("SatelliteInterSignalBiasNanos") instanceof Double ? (Double) appleDroidProps.get("SatelliteInterSignalBiasNanos") : 0d); }
+    public double getSatelliteInterSignalBiasUncertaintyNanos() { return (appleDroidProps.get("SatelliteInterSignalBiasUncertaintyNanos") instanceof Double ? (Double) appleDroidProps.get("SatelliteInterSignalBiasUncertaintyNanos") : 0d); }
+    public android.location.SatellitePvt getSatellitePvt() { return (android.location.SatellitePvt) appleDroidProps.get("SatellitePvt"); }
+    public double getSnrInDb() { return (appleDroidProps.get("SnrInDb") instanceof Double ? (Double) appleDroidProps.get("SnrInDb") : 0d); }
+    public int getState() { return (appleDroidProps.get("State") instanceof Integer ? (Integer) appleDroidProps.get("State") : 0); }
+    public int getSvid() { return (appleDroidProps.get("Svid") instanceof Integer ? (Integer) appleDroidProps.get("Svid") : 0); }
+    public double getTimeOffsetNanos() { return (appleDroidProps.get("TimeOffsetNanos") instanceof Double ? (Double) appleDroidProps.get("TimeOffsetNanos") : 0d); }
     public boolean hasAutomaticGainControlLevelDb() { return false; }
     public boolean hasBasebandCn0DbHz() { return false; }
     public boolean hasCarrierCycles() { return false; }
@@ -92,32 +92,32 @@ public final class GnssMeasurement implements android.os.Parcelable {
     public void resetSatellitePvt() {}
     public void resetSnrInDb() {}
     public void set(android.location.GnssMeasurement p0) {}
-    public void setAccumulatedDeltaRangeMeters(double p0) { huskProps.put("AccumulatedDeltaRangeMeters", Double.valueOf(p0)); }
-    public void setAccumulatedDeltaRangeState(int p0) { huskProps.put("AccumulatedDeltaRangeState", Integer.valueOf(p0)); }
-    public void setAccumulatedDeltaRangeUncertaintyMeters(double p0) { huskProps.put("AccumulatedDeltaRangeUncertaintyMeters", Double.valueOf(p0)); }
-    public void setAutomaticGainControlLevelInDb(double p0) { huskProps.put("AutomaticGainControlLevelInDb", Double.valueOf(p0)); }
-    public void setBasebandCn0DbHz(double p0) { huskProps.put("BasebandCn0DbHz", Double.valueOf(p0)); }
-    public void setCarrierCycles(long p0) { huskProps.put("CarrierCycles", Long.valueOf(p0)); }
-    public void setCarrierFrequencyHz(float p0) { huskProps.put("CarrierFrequencyHz", Float.valueOf(p0)); }
-    public void setCarrierPhase(double p0) { huskProps.put("CarrierPhase", Double.valueOf(p0)); }
-    public void setCarrierPhaseUncertainty(double p0) { huskProps.put("CarrierPhaseUncertainty", Double.valueOf(p0)); }
-    public void setCn0DbHz(double p0) { huskProps.put("Cn0DbHz", Double.valueOf(p0)); }
-    public void setCodeType(java.lang.String p0) { huskProps.put("CodeType", p0); }
-    public void setConstellationType(int p0) { huskProps.put("ConstellationType", Integer.valueOf(p0)); }
-    public void setCorrelationVectors(java.util.Collection p0) { huskProps.put("CorrelationVectors", p0); }
-    public void setFullInterSignalBiasNanos(double p0) { huskProps.put("FullInterSignalBiasNanos", Double.valueOf(p0)); }
-    public void setFullInterSignalBiasUncertaintyNanos(double p0) { huskProps.put("FullInterSignalBiasUncertaintyNanos", Double.valueOf(p0)); }
-    public void setMultipathIndicator(int p0) { huskProps.put("MultipathIndicator", Integer.valueOf(p0)); }
-    public void setPseudorangeRateMetersPerSecond(double p0) { huskProps.put("PseudorangeRateMetersPerSecond", Double.valueOf(p0)); }
-    public void setPseudorangeRateUncertaintyMetersPerSecond(double p0) { huskProps.put("PseudorangeRateUncertaintyMetersPerSecond", Double.valueOf(p0)); }
-    public void setReceivedSvTimeNanos(long p0) { huskProps.put("ReceivedSvTimeNanos", Long.valueOf(p0)); }
-    public void setReceivedSvTimeUncertaintyNanos(long p0) { huskProps.put("ReceivedSvTimeUncertaintyNanos", Long.valueOf(p0)); }
-    public void setSatelliteInterSignalBiasNanos(double p0) { huskProps.put("SatelliteInterSignalBiasNanos", Double.valueOf(p0)); }
-    public void setSatelliteInterSignalBiasUncertaintyNanos(double p0) { huskProps.put("SatelliteInterSignalBiasUncertaintyNanos", Double.valueOf(p0)); }
-    public void setSatellitePvt(android.location.SatellitePvt p0) { huskProps.put("SatellitePvt", p0); }
-    public void setSnrInDb(double p0) { huskProps.put("SnrInDb", Double.valueOf(p0)); }
-    public void setState(int p0) { huskProps.put("State", Integer.valueOf(p0)); }
-    public void setSvid(int p0) { huskProps.put("Svid", Integer.valueOf(p0)); }
-    public void setTimeOffsetNanos(double p0) { huskProps.put("TimeOffsetNanos", Double.valueOf(p0)); }
+    public void setAccumulatedDeltaRangeMeters(double p0) { appleDroidProps.put("AccumulatedDeltaRangeMeters", Double.valueOf(p0)); }
+    public void setAccumulatedDeltaRangeState(int p0) { appleDroidProps.put("AccumulatedDeltaRangeState", Integer.valueOf(p0)); }
+    public void setAccumulatedDeltaRangeUncertaintyMeters(double p0) { appleDroidProps.put("AccumulatedDeltaRangeUncertaintyMeters", Double.valueOf(p0)); }
+    public void setAutomaticGainControlLevelInDb(double p0) { appleDroidProps.put("AutomaticGainControlLevelInDb", Double.valueOf(p0)); }
+    public void setBasebandCn0DbHz(double p0) { appleDroidProps.put("BasebandCn0DbHz", Double.valueOf(p0)); }
+    public void setCarrierCycles(long p0) { appleDroidProps.put("CarrierCycles", Long.valueOf(p0)); }
+    public void setCarrierFrequencyHz(float p0) { appleDroidProps.put("CarrierFrequencyHz", Float.valueOf(p0)); }
+    public void setCarrierPhase(double p0) { appleDroidProps.put("CarrierPhase", Double.valueOf(p0)); }
+    public void setCarrierPhaseUncertainty(double p0) { appleDroidProps.put("CarrierPhaseUncertainty", Double.valueOf(p0)); }
+    public void setCn0DbHz(double p0) { appleDroidProps.put("Cn0DbHz", Double.valueOf(p0)); }
+    public void setCodeType(java.lang.String p0) { appleDroidProps.put("CodeType", p0); }
+    public void setConstellationType(int p0) { appleDroidProps.put("ConstellationType", Integer.valueOf(p0)); }
+    public void setCorrelationVectors(java.util.Collection p0) { appleDroidProps.put("CorrelationVectors", p0); }
+    public void setFullInterSignalBiasNanos(double p0) { appleDroidProps.put("FullInterSignalBiasNanos", Double.valueOf(p0)); }
+    public void setFullInterSignalBiasUncertaintyNanos(double p0) { appleDroidProps.put("FullInterSignalBiasUncertaintyNanos", Double.valueOf(p0)); }
+    public void setMultipathIndicator(int p0) { appleDroidProps.put("MultipathIndicator", Integer.valueOf(p0)); }
+    public void setPseudorangeRateMetersPerSecond(double p0) { appleDroidProps.put("PseudorangeRateMetersPerSecond", Double.valueOf(p0)); }
+    public void setPseudorangeRateUncertaintyMetersPerSecond(double p0) { appleDroidProps.put("PseudorangeRateUncertaintyMetersPerSecond", Double.valueOf(p0)); }
+    public void setReceivedSvTimeNanos(long p0) { appleDroidProps.put("ReceivedSvTimeNanos", Long.valueOf(p0)); }
+    public void setReceivedSvTimeUncertaintyNanos(long p0) { appleDroidProps.put("ReceivedSvTimeUncertaintyNanos", Long.valueOf(p0)); }
+    public void setSatelliteInterSignalBiasNanos(double p0) { appleDroidProps.put("SatelliteInterSignalBiasNanos", Double.valueOf(p0)); }
+    public void setSatelliteInterSignalBiasUncertaintyNanos(double p0) { appleDroidProps.put("SatelliteInterSignalBiasUncertaintyNanos", Double.valueOf(p0)); }
+    public void setSatellitePvt(android.location.SatellitePvt p0) { appleDroidProps.put("SatellitePvt", p0); }
+    public void setSnrInDb(double p0) { appleDroidProps.put("SnrInDb", Double.valueOf(p0)); }
+    public void setState(int p0) { appleDroidProps.put("State", Integer.valueOf(p0)); }
+    public void setSvid(int p0) { appleDroidProps.put("Svid", Integer.valueOf(p0)); }
+    public void setTimeOffsetNanos(double p0) { appleDroidProps.put("TimeOffsetNanos", Double.valueOf(p0)); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
 }

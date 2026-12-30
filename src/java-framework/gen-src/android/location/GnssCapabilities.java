@@ -3,11 +3,11 @@ package android.location;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class GnssCapabilities implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int CAPABILITY_SUPPORTED = 1;
     public static final int CAPABILITY_UNKNOWN = 0;
     public static final int CAPABILITY_UNSUPPORTED = 2;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(GnssCapabilities.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(GnssCapabilities.class);
     public static final int SUB_HAL_MEASUREMENT_CORRECTIONS_CAPABILITY_EXCESS_PATH_LENGTH = 2;
     public static final int SUB_HAL_MEASUREMENT_CORRECTIONS_CAPABILITY_LOS_SATS = 1;
     public static final int SUB_HAL_MEASUREMENT_CORRECTIONS_CAPABILITY_REFLECTING_PLANE = 4;
@@ -35,7 +35,7 @@ public final class GnssCapabilities implements android.os.Parcelable {
     public static final int TOP_HAL_CAPABILITY_SINGLE_SHOT = 8;
     public static android.location.GnssCapabilities empty() { return new GnssCapabilities(); }
     public int describeContents() { return 0; }
-    public java.util.List getGnssSignalTypes() { return (huskProps.get("GnssSignalTypes") != null ? (java.util.List) huskProps.get("GnssSignalTypes") : new java.util.ArrayList()); }
+    public java.util.List getGnssSignalTypes() { return (appleDroidProps.get("GnssSignalTypes") != null ? (java.util.List) appleDroidProps.get("GnssSignalTypes") : new java.util.ArrayList()); }
     public int hasAccumulatedDeltaRange() { return 0; }
     public boolean hasAntennaInfo() { return false; }
     public boolean hasGeofencing() { return false; }
@@ -72,35 +72,35 @@ public final class GnssCapabilities implements android.os.Parcelable {
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected GnssCapabilities() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public Builder(android.location.GnssCapabilities p0) {}
-        public android.location.GnssCapabilities build() { android.location.GnssCapabilities x = new android.location.GnssCapabilities(); x.huskProps.putAll(huskProps); return x; }
-        public android.location.GnssCapabilities.Builder setGnssSignalTypes(java.util.List p0) { huskProps.put("GnssSignalTypes", p0); return this; }
-        public android.location.GnssCapabilities.Builder setHasAccumulatedDeltaRange(int p0) { huskProps.put("HasAccumulatedDeltaRange", Integer.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasAntennaInfo(boolean p0) { huskProps.put("HasAntennaInfo", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasGeofencing(boolean p0) { huskProps.put("HasGeofencing", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasLowPowerMode(boolean p0) { huskProps.put("HasLowPowerMode", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasMeasurementCorrections(boolean p0) { huskProps.put("HasMeasurementCorrections", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasMeasurementCorrectionsExcessPathLength(boolean p0) { huskProps.put("HasMeasurementCorrectionsExcessPathLength", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasMeasurementCorrectionsForDriving(boolean p0) { huskProps.put("HasMeasurementCorrectionsForDriving", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasMeasurementCorrectionsLosSats(boolean p0) { huskProps.put("HasMeasurementCorrectionsLosSats", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasMeasurementCorrectionsReflectingPlane(boolean p0) { huskProps.put("HasMeasurementCorrectionsReflectingPlane", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasMeasurementCorrelationVectors(boolean p0) { huskProps.put("HasMeasurementCorrelationVectors", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasMeasurements(boolean p0) { huskProps.put("HasMeasurements", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasMsa(boolean p0) { huskProps.put("HasMsa", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasMsb(boolean p0) { huskProps.put("HasMsb", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasNavigationMessages(boolean p0) { huskProps.put("HasNavigationMessages", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasOnDemandTime(boolean p0) { huskProps.put("HasOnDemandTime", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasPowerMultibandAcquisition(boolean p0) { huskProps.put("HasPowerMultibandAcquisition", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasPowerMultibandTracking(boolean p0) { huskProps.put("HasPowerMultibandTracking", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasPowerOtherModes(boolean p0) { huskProps.put("HasPowerOtherModes", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasPowerSinglebandAcquisition(boolean p0) { huskProps.put("HasPowerSinglebandAcquisition", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasPowerSinglebandTracking(boolean p0) { huskProps.put("HasPowerSinglebandTracking", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasPowerTotal(boolean p0) { huskProps.put("HasPowerTotal", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasSatelliteBlocklist(boolean p0) { huskProps.put("HasSatelliteBlocklist", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasSatellitePvt(boolean p0) { huskProps.put("HasSatellitePvt", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasScheduling(boolean p0) { huskProps.put("HasScheduling", Boolean.valueOf(p0)); return this; }
-        public android.location.GnssCapabilities.Builder setHasSingleShotFix(boolean p0) { huskProps.put("HasSingleShotFix", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities build() { android.location.GnssCapabilities x = new android.location.GnssCapabilities(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.location.GnssCapabilities.Builder setGnssSignalTypes(java.util.List p0) { appleDroidProps.put("GnssSignalTypes", p0); return this; }
+        public android.location.GnssCapabilities.Builder setHasAccumulatedDeltaRange(int p0) { appleDroidProps.put("HasAccumulatedDeltaRange", Integer.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasAntennaInfo(boolean p0) { appleDroidProps.put("HasAntennaInfo", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasGeofencing(boolean p0) { appleDroidProps.put("HasGeofencing", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasLowPowerMode(boolean p0) { appleDroidProps.put("HasLowPowerMode", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasMeasurementCorrections(boolean p0) { appleDroidProps.put("HasMeasurementCorrections", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasMeasurementCorrectionsExcessPathLength(boolean p0) { appleDroidProps.put("HasMeasurementCorrectionsExcessPathLength", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasMeasurementCorrectionsForDriving(boolean p0) { appleDroidProps.put("HasMeasurementCorrectionsForDriving", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasMeasurementCorrectionsLosSats(boolean p0) { appleDroidProps.put("HasMeasurementCorrectionsLosSats", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasMeasurementCorrectionsReflectingPlane(boolean p0) { appleDroidProps.put("HasMeasurementCorrectionsReflectingPlane", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasMeasurementCorrelationVectors(boolean p0) { appleDroidProps.put("HasMeasurementCorrelationVectors", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasMeasurements(boolean p0) { appleDroidProps.put("HasMeasurements", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasMsa(boolean p0) { appleDroidProps.put("HasMsa", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasMsb(boolean p0) { appleDroidProps.put("HasMsb", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasNavigationMessages(boolean p0) { appleDroidProps.put("HasNavigationMessages", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasOnDemandTime(boolean p0) { appleDroidProps.put("HasOnDemandTime", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasPowerMultibandAcquisition(boolean p0) { appleDroidProps.put("HasPowerMultibandAcquisition", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasPowerMultibandTracking(boolean p0) { appleDroidProps.put("HasPowerMultibandTracking", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasPowerOtherModes(boolean p0) { appleDroidProps.put("HasPowerOtherModes", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasPowerSinglebandAcquisition(boolean p0) { appleDroidProps.put("HasPowerSinglebandAcquisition", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasPowerSinglebandTracking(boolean p0) { appleDroidProps.put("HasPowerSinglebandTracking", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasPowerTotal(boolean p0) { appleDroidProps.put("HasPowerTotal", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasSatelliteBlocklist(boolean p0) { appleDroidProps.put("HasSatelliteBlocklist", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasSatellitePvt(boolean p0) { appleDroidProps.put("HasSatellitePvt", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasScheduling(boolean p0) { appleDroidProps.put("HasScheduling", Boolean.valueOf(p0)); return this; }
+        public android.location.GnssCapabilities.Builder setHasSingleShotFix(boolean p0) { appleDroidProps.put("HasSingleShotFix", Boolean.valueOf(p0)); return this; }
     }
 }

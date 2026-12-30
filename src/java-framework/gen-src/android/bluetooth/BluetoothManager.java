@@ -3,7 +3,7 @@ package android.bluetooth;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class BluetoothManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public BluetoothManager(android.content.Context p0) {}
     public android.bluetooth.BluetoothAdapter getAdapter() { return android.bluetooth.BluetoothAdapter.getDefaultAdapter(); }   /* there, and switched off */
     public java.util.List getConnectedDevices(int p0) { return new java.util.ArrayList(); }

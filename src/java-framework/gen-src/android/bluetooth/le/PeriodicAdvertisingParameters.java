@@ -3,18 +3,18 @@ package android.bluetooth.le;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PeriodicAdvertisingParameters implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(PeriodicAdvertisingParameters.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(PeriodicAdvertisingParameters.class);
     public int describeContents() { return 0; }
-    public boolean getIncludeTxPower() { return (huskProps.get("IncludeTxPower") instanceof Boolean ? (Boolean) huskProps.get("IncludeTxPower") : false); }
-    public int getInterval() { return (huskProps.get("Interval") instanceof Integer ? (Integer) huskProps.get("Interval") : 0); }
+    public boolean getIncludeTxPower() { return (appleDroidProps.get("IncludeTxPower") instanceof Boolean ? (Boolean) appleDroidProps.get("IncludeTxPower") : false); }
+    public int getInterval() { return (appleDroidProps.get("Interval") instanceof Integer ? (Integer) appleDroidProps.get("Interval") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected PeriodicAdvertisingParameters() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.bluetooth.le.PeriodicAdvertisingParameters build() { android.bluetooth.le.PeriodicAdvertisingParameters x = new android.bluetooth.le.PeriodicAdvertisingParameters(); x.huskProps.putAll(huskProps); return x; }
-        public android.bluetooth.le.PeriodicAdvertisingParameters.Builder setIncludeTxPower(boolean p0) { huskProps.put("IncludeTxPower", Boolean.valueOf(p0)); return this; }
-        public android.bluetooth.le.PeriodicAdvertisingParameters.Builder setInterval(int p0) { huskProps.put("Interval", Integer.valueOf(p0)); return this; }
+        public android.bluetooth.le.PeriodicAdvertisingParameters build() { android.bluetooth.le.PeriodicAdvertisingParameters x = new android.bluetooth.le.PeriodicAdvertisingParameters(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.bluetooth.le.PeriodicAdvertisingParameters.Builder setIncludeTxPower(boolean p0) { appleDroidProps.put("IncludeTxPower", Boolean.valueOf(p0)); return this; }
+        public android.bluetooth.le.PeriodicAdvertisingParameters.Builder setInterval(int p0) { appleDroidProps.put("Interval", Integer.valueOf(p0)); return this; }
     }
 }

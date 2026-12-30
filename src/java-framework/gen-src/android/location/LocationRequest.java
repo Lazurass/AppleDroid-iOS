@@ -3,11 +3,11 @@ package android.location;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class LocationRequest implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int ACCURACY_BLOCK = 102;
     public static final int ACCURACY_CITY = 104;
     public static final int ACCURACY_FINE = 100;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(LocationRequest.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(LocationRequest.class);
     public static final long LOW_POWER_EXCEPTIONS = 168936375L;
     public static final long PASSIVE_INTERVAL = 9223372036854775807L;
     public static final int POWER_HIGH = 203;
@@ -20,62 +20,62 @@ public final class LocationRequest implements android.os.Parcelable {
     public static android.location.LocationRequest createFromDeprecatedCriteria(android.location.Criteria p0, long p1, float p2, boolean p3) { return new LocationRequest(); }
     public static android.location.LocationRequest createFromDeprecatedProvider(java.lang.String p0, long p1, float p2, boolean p3) { return new LocationRequest(); }
     public int describeContents() { return 0; }
-    public long getDurationMillis() { return (huskProps.get("DurationMillis") instanceof Long ? (Long) huskProps.get("DurationMillis") : 0L); }
+    public long getDurationMillis() { return (appleDroidProps.get("DurationMillis") instanceof Long ? (Long) appleDroidProps.get("DurationMillis") : 0L); }
     public long getExpirationRealtimeMs(long p0) { return 0L; }
-    public long getExpireAt() { return (huskProps.get("ExpireAt") instanceof Long ? (Long) huskProps.get("ExpireAt") : 0L); }
-    public long getExpireIn() { return (huskProps.get("ExpireIn") instanceof Long ? (Long) huskProps.get("ExpireIn") : 0L); }
-    public long getFastestInterval() { return (huskProps.get("FastestInterval") instanceof Long ? (Long) huskProps.get("FastestInterval") : 0L); }
-    public boolean getHideFromAppOps() { return (huskProps.get("HideFromAppOps") instanceof Boolean ? (Boolean) huskProps.get("HideFromAppOps") : false); }
-    public long getInterval() { return (huskProps.get("Interval") instanceof Long ? (Long) huskProps.get("Interval") : 0L); }
-    public long getIntervalMillis() { return (huskProps.get("IntervalMillis") instanceof Long ? (Long) huskProps.get("IntervalMillis") : 0L); }
-    public long getMaxUpdateDelayMillis() { return (huskProps.get("MaxUpdateDelayMillis") instanceof Long ? (Long) huskProps.get("MaxUpdateDelayMillis") : 0L); }
-    public int getMaxUpdates() { return (huskProps.get("MaxUpdates") instanceof Integer ? (Integer) huskProps.get("MaxUpdates") : 0); }
-    public float getMinUpdateDistanceMeters() { return (huskProps.get("MinUpdateDistanceMeters") instanceof Float ? (Float) huskProps.get("MinUpdateDistanceMeters") : 0f); }
-    public long getMinUpdateIntervalMillis() { return (huskProps.get("MinUpdateIntervalMillis") instanceof Long ? (Long) huskProps.get("MinUpdateIntervalMillis") : 0L); }
-    public int getNumUpdates() { return (huskProps.get("NumUpdates") instanceof Integer ? (Integer) huskProps.get("NumUpdates") : 0); }
-    public java.lang.String getProvider() { return (java.lang.String) huskProps.get("Provider"); }
-    public int getQuality() { return (huskProps.get("Quality") instanceof Integer ? (Integer) huskProps.get("Quality") : 0); }
-    public float getSmallestDisplacement() { return (huskProps.get("SmallestDisplacement") instanceof Float ? (Float) huskProps.get("SmallestDisplacement") : 0f); }
-    public android.os.WorkSource getWorkSource() { return (android.os.WorkSource) huskProps.get("WorkSource"); }
-    public boolean isAdasGnssBypass() { return (huskProps.get("AdasGnssBypass") instanceof Boolean ? (Boolean) huskProps.get("AdasGnssBypass") : false); }
-    public boolean isBypass() { return (huskProps.get("Bypass") instanceof Boolean ? (Boolean) huskProps.get("Bypass") : false); }
-    public boolean isHiddenFromAppOps() { return (huskProps.get("HiddenFromAppOps") instanceof Boolean ? (Boolean) huskProps.get("HiddenFromAppOps") : false); }
-    public boolean isLocationSettingsIgnored() { return (huskProps.get("LocationSettingsIgnored") instanceof Boolean ? (Boolean) huskProps.get("LocationSettingsIgnored") : false); }
-    public boolean isLowPower() { return (huskProps.get("LowPower") instanceof Boolean ? (Boolean) huskProps.get("LowPower") : false); }
-    public boolean isLowPowerMode() { return (huskProps.get("LowPowerMode") instanceof Boolean ? (Boolean) huskProps.get("LowPowerMode") : false); }
-    public android.location.LocationRequest setExpireAt(long p0) { huskProps.put("ExpireAt", Long.valueOf(p0)); return this; }
-    public android.location.LocationRequest setExpireIn(long p0) { huskProps.put("ExpireIn", Long.valueOf(p0)); return this; }
-    public android.location.LocationRequest setFastestInterval(long p0) { huskProps.put("FastestInterval", Long.valueOf(p0)); return this; }
-    public void setHideFromAppOps(boolean p0) { huskProps.put("HideFromAppOps", Boolean.valueOf(p0)); }
-    public android.location.LocationRequest setInterval(long p0) { huskProps.put("Interval", Long.valueOf(p0)); return this; }
-    public android.location.LocationRequest setLocationSettingsIgnored(boolean p0) { huskProps.put("LocationSettingsIgnored", Boolean.valueOf(p0)); return this; }
-    public android.location.LocationRequest setLowPowerMode(boolean p0) { huskProps.put("LowPowerMode", Boolean.valueOf(p0)); return this; }
-    public android.location.LocationRequest setNumUpdates(int p0) { huskProps.put("NumUpdates", Integer.valueOf(p0)); return this; }
-    public android.location.LocationRequest setProvider(java.lang.String p0) { huskProps.put("Provider", p0); return this; }
-    public android.location.LocationRequest setQuality(int p0) { huskProps.put("Quality", Integer.valueOf(p0)); return this; }
-    public android.location.LocationRequest setSmallestDisplacement(float p0) { huskProps.put("SmallestDisplacement", Float.valueOf(p0)); return this; }
-    public void setWorkSource(android.os.WorkSource p0) { huskProps.put("WorkSource", p0); }
+    public long getExpireAt() { return (appleDroidProps.get("ExpireAt") instanceof Long ? (Long) appleDroidProps.get("ExpireAt") : 0L); }
+    public long getExpireIn() { return (appleDroidProps.get("ExpireIn") instanceof Long ? (Long) appleDroidProps.get("ExpireIn") : 0L); }
+    public long getFastestInterval() { return (appleDroidProps.get("FastestInterval") instanceof Long ? (Long) appleDroidProps.get("FastestInterval") : 0L); }
+    public boolean getHideFromAppOps() { return (appleDroidProps.get("HideFromAppOps") instanceof Boolean ? (Boolean) appleDroidProps.get("HideFromAppOps") : false); }
+    public long getInterval() { return (appleDroidProps.get("Interval") instanceof Long ? (Long) appleDroidProps.get("Interval") : 0L); }
+    public long getIntervalMillis() { return (appleDroidProps.get("IntervalMillis") instanceof Long ? (Long) appleDroidProps.get("IntervalMillis") : 0L); }
+    public long getMaxUpdateDelayMillis() { return (appleDroidProps.get("MaxUpdateDelayMillis") instanceof Long ? (Long) appleDroidProps.get("MaxUpdateDelayMillis") : 0L); }
+    public int getMaxUpdates() { return (appleDroidProps.get("MaxUpdates") instanceof Integer ? (Integer) appleDroidProps.get("MaxUpdates") : 0); }
+    public float getMinUpdateDistanceMeters() { return (appleDroidProps.get("MinUpdateDistanceMeters") instanceof Float ? (Float) appleDroidProps.get("MinUpdateDistanceMeters") : 0f); }
+    public long getMinUpdateIntervalMillis() { return (appleDroidProps.get("MinUpdateIntervalMillis") instanceof Long ? (Long) appleDroidProps.get("MinUpdateIntervalMillis") : 0L); }
+    public int getNumUpdates() { return (appleDroidProps.get("NumUpdates") instanceof Integer ? (Integer) appleDroidProps.get("NumUpdates") : 0); }
+    public java.lang.String getProvider() { return (java.lang.String) appleDroidProps.get("Provider"); }
+    public int getQuality() { return (appleDroidProps.get("Quality") instanceof Integer ? (Integer) appleDroidProps.get("Quality") : 0); }
+    public float getSmallestDisplacement() { return (appleDroidProps.get("SmallestDisplacement") instanceof Float ? (Float) appleDroidProps.get("SmallestDisplacement") : 0f); }
+    public android.os.WorkSource getWorkSource() { return (android.os.WorkSource) appleDroidProps.get("WorkSource"); }
+    public boolean isAdasGnssBypass() { return (appleDroidProps.get("AdasGnssBypass") instanceof Boolean ? (Boolean) appleDroidProps.get("AdasGnssBypass") : false); }
+    public boolean isBypass() { return (appleDroidProps.get("Bypass") instanceof Boolean ? (Boolean) appleDroidProps.get("Bypass") : false); }
+    public boolean isHiddenFromAppOps() { return (appleDroidProps.get("HiddenFromAppOps") instanceof Boolean ? (Boolean) appleDroidProps.get("HiddenFromAppOps") : false); }
+    public boolean isLocationSettingsIgnored() { return (appleDroidProps.get("LocationSettingsIgnored") instanceof Boolean ? (Boolean) appleDroidProps.get("LocationSettingsIgnored") : false); }
+    public boolean isLowPower() { return (appleDroidProps.get("LowPower") instanceof Boolean ? (Boolean) appleDroidProps.get("LowPower") : false); }
+    public boolean isLowPowerMode() { return (appleDroidProps.get("LowPowerMode") instanceof Boolean ? (Boolean) appleDroidProps.get("LowPowerMode") : false); }
+    public android.location.LocationRequest setExpireAt(long p0) { appleDroidProps.put("ExpireAt", Long.valueOf(p0)); return this; }
+    public android.location.LocationRequest setExpireIn(long p0) { appleDroidProps.put("ExpireIn", Long.valueOf(p0)); return this; }
+    public android.location.LocationRequest setFastestInterval(long p0) { appleDroidProps.put("FastestInterval", Long.valueOf(p0)); return this; }
+    public void setHideFromAppOps(boolean p0) { appleDroidProps.put("HideFromAppOps", Boolean.valueOf(p0)); }
+    public android.location.LocationRequest setInterval(long p0) { appleDroidProps.put("Interval", Long.valueOf(p0)); return this; }
+    public android.location.LocationRequest setLocationSettingsIgnored(boolean p0) { appleDroidProps.put("LocationSettingsIgnored", Boolean.valueOf(p0)); return this; }
+    public android.location.LocationRequest setLowPowerMode(boolean p0) { appleDroidProps.put("LowPowerMode", Boolean.valueOf(p0)); return this; }
+    public android.location.LocationRequest setNumUpdates(int p0) { appleDroidProps.put("NumUpdates", Integer.valueOf(p0)); return this; }
+    public android.location.LocationRequest setProvider(java.lang.String p0) { appleDroidProps.put("Provider", p0); return this; }
+    public android.location.LocationRequest setQuality(int p0) { appleDroidProps.put("Quality", Integer.valueOf(p0)); return this; }
+    public android.location.LocationRequest setSmallestDisplacement(float p0) { appleDroidProps.put("SmallestDisplacement", Float.valueOf(p0)); return this; }
+    public void setWorkSource(android.os.WorkSource p0) { appleDroidProps.put("WorkSource", p0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected LocationRequest() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(long p0) {}
         public Builder(android.location.LocationRequest p0) {}
-        public android.location.LocationRequest build() { android.location.LocationRequest x = new android.location.LocationRequest(); x.huskProps.putAll(huskProps); return x; }
+        public android.location.LocationRequest build() { android.location.LocationRequest x = new android.location.LocationRequest(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.location.LocationRequest.Builder clearMinUpdateIntervalMillis() { return this; }
-        public android.location.LocationRequest.Builder setAdasGnssBypass(boolean p0) { huskProps.put("AdasGnssBypass", Boolean.valueOf(p0)); return this; }
-        public android.location.LocationRequest.Builder setDurationMillis(long p0) { huskProps.put("DurationMillis", Long.valueOf(p0)); return this; }
-        public android.location.LocationRequest.Builder setHiddenFromAppOps(boolean p0) { huskProps.put("HiddenFromAppOps", Boolean.valueOf(p0)); return this; }
-        public android.location.LocationRequest.Builder setIntervalMillis(long p0) { huskProps.put("IntervalMillis", Long.valueOf(p0)); return this; }
-        public android.location.LocationRequest.Builder setLocationSettingsIgnored(boolean p0) { huskProps.put("LocationSettingsIgnored", Boolean.valueOf(p0)); return this; }
-        public android.location.LocationRequest.Builder setLowPower(boolean p0) { huskProps.put("LowPower", Boolean.valueOf(p0)); return this; }
-        public android.location.LocationRequest.Builder setMaxUpdateDelayMillis(long p0) { huskProps.put("MaxUpdateDelayMillis", Long.valueOf(p0)); return this; }
-        public android.location.LocationRequest.Builder setMaxUpdates(int p0) { huskProps.put("MaxUpdates", Integer.valueOf(p0)); return this; }
-        public android.location.LocationRequest.Builder setMinUpdateDistanceMeters(float p0) { huskProps.put("MinUpdateDistanceMeters", Float.valueOf(p0)); return this; }
-        public android.location.LocationRequest.Builder setMinUpdateIntervalMillis(long p0) { huskProps.put("MinUpdateIntervalMillis", Long.valueOf(p0)); return this; }
-        public android.location.LocationRequest.Builder setQuality(int p0) { huskProps.put("Quality", Integer.valueOf(p0)); return this; }
-        public android.location.LocationRequest.Builder setQuality(android.location.Criteria p0) { huskProps.put("Quality", p0); return this; }
-        public android.location.LocationRequest.Builder setWorkSource(android.os.WorkSource p0) { huskProps.put("WorkSource", p0); return this; }
+        public android.location.LocationRequest.Builder setAdasGnssBypass(boolean p0) { appleDroidProps.put("AdasGnssBypass", Boolean.valueOf(p0)); return this; }
+        public android.location.LocationRequest.Builder setDurationMillis(long p0) { appleDroidProps.put("DurationMillis", Long.valueOf(p0)); return this; }
+        public android.location.LocationRequest.Builder setHiddenFromAppOps(boolean p0) { appleDroidProps.put("HiddenFromAppOps", Boolean.valueOf(p0)); return this; }
+        public android.location.LocationRequest.Builder setIntervalMillis(long p0) { appleDroidProps.put("IntervalMillis", Long.valueOf(p0)); return this; }
+        public android.location.LocationRequest.Builder setLocationSettingsIgnored(boolean p0) { appleDroidProps.put("LocationSettingsIgnored", Boolean.valueOf(p0)); return this; }
+        public android.location.LocationRequest.Builder setLowPower(boolean p0) { appleDroidProps.put("LowPower", Boolean.valueOf(p0)); return this; }
+        public android.location.LocationRequest.Builder setMaxUpdateDelayMillis(long p0) { appleDroidProps.put("MaxUpdateDelayMillis", Long.valueOf(p0)); return this; }
+        public android.location.LocationRequest.Builder setMaxUpdates(int p0) { appleDroidProps.put("MaxUpdates", Integer.valueOf(p0)); return this; }
+        public android.location.LocationRequest.Builder setMinUpdateDistanceMeters(float p0) { appleDroidProps.put("MinUpdateDistanceMeters", Float.valueOf(p0)); return this; }
+        public android.location.LocationRequest.Builder setMinUpdateIntervalMillis(long p0) { appleDroidProps.put("MinUpdateIntervalMillis", Long.valueOf(p0)); return this; }
+        public android.location.LocationRequest.Builder setQuality(int p0) { appleDroidProps.put("Quality", Integer.valueOf(p0)); return this; }
+        public android.location.LocationRequest.Builder setQuality(android.location.Criteria p0) { appleDroidProps.put("Quality", p0); return this; }
+        public android.location.LocationRequest.Builder setWorkSource(android.os.WorkSource p0) { appleDroidProps.put("WorkSource", p0); return this; }
         Builder() { this((long) 0L); }
     }
 }

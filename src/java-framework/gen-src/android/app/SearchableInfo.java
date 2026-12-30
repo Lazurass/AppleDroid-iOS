@@ -3,36 +3,36 @@ package android.app;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SearchableInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SearchableInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SearchableInfo.class);
     public static android.app.SearchableInfo getActivityMetaData(android.content.Context p0, android.content.pm.ActivityInfo p1, int p2) { return new SearchableInfo(); }
     public boolean autoUrlDetect() { return false; }
     public int describeContents() { return 0; }
     public android.app.SearchableInfo.ActionKeyInfo findActionKey(int p0) { return null; }
     public android.content.Context getActivityContext(android.content.Context p0) { return null; }
-    public int getHintId() { return (huskProps.get("HintId") instanceof Integer ? (Integer) huskProps.get("HintId") : 0); }
-    public int getIconId() { return (huskProps.get("IconId") instanceof Integer ? (Integer) huskProps.get("IconId") : 0); }
-    public int getImeOptions() { return (huskProps.get("ImeOptions") instanceof Integer ? (Integer) huskProps.get("ImeOptions") : 0); }
-    public int getInputType() { return (huskProps.get("InputType") instanceof Integer ? (Integer) huskProps.get("InputType") : 0); }
-    public int getLabelId() { return (huskProps.get("LabelId") instanceof Integer ? (Integer) huskProps.get("LabelId") : 0); }
+    public int getHintId() { return (appleDroidProps.get("HintId") instanceof Integer ? (Integer) appleDroidProps.get("HintId") : 0); }
+    public int getIconId() { return (appleDroidProps.get("IconId") instanceof Integer ? (Integer) appleDroidProps.get("IconId") : 0); }
+    public int getImeOptions() { return (appleDroidProps.get("ImeOptions") instanceof Integer ? (Integer) appleDroidProps.get("ImeOptions") : 0); }
+    public int getInputType() { return (appleDroidProps.get("InputType") instanceof Integer ? (Integer) appleDroidProps.get("InputType") : 0); }
+    public int getLabelId() { return (appleDroidProps.get("LabelId") instanceof Integer ? (Integer) appleDroidProps.get("LabelId") : 0); }
     public android.content.Context getProviderContext(android.content.Context p0, android.content.Context p1) { return null; }
-    public android.content.ComponentName getSearchActivity() { return (android.content.ComponentName) huskProps.get("SearchActivity"); }
-    public int getSearchButtonText() { return (huskProps.get("SearchButtonText") instanceof Integer ? (Integer) huskProps.get("SearchButtonText") : 0); }
-    public int getSettingsDescriptionId() { return (huskProps.get("SettingsDescriptionId") instanceof Integer ? (Integer) huskProps.get("SettingsDescriptionId") : 0); }
-    public java.lang.String getSuggestAuthority() { return (java.lang.String) huskProps.get("SuggestAuthority"); }
-    public java.lang.String getSuggestIntentAction() { return (java.lang.String) huskProps.get("SuggestIntentAction"); }
-    public java.lang.String getSuggestIntentData() { return (java.lang.String) huskProps.get("SuggestIntentData"); }
-    public java.lang.String getSuggestPackage() { return (java.lang.String) huskProps.get("SuggestPackage"); }
-    public java.lang.String getSuggestPath() { return (java.lang.String) huskProps.get("SuggestPath"); }
-    public java.lang.String getSuggestSelection() { return (java.lang.String) huskProps.get("SuggestSelection"); }
-    public int getSuggestThreshold() { return (huskProps.get("SuggestThreshold") instanceof Integer ? (Integer) huskProps.get("SuggestThreshold") : 0); }
-    public int getVoiceLanguageId() { return (huskProps.get("VoiceLanguageId") instanceof Integer ? (Integer) huskProps.get("VoiceLanguageId") : 0); }
-    public int getVoiceLanguageModeId() { return (huskProps.get("VoiceLanguageModeId") instanceof Integer ? (Integer) huskProps.get("VoiceLanguageModeId") : 0); }
-    public int getVoiceMaxResults() { return (huskProps.get("VoiceMaxResults") instanceof Integer ? (Integer) huskProps.get("VoiceMaxResults") : 0); }
-    public int getVoicePromptTextId() { return (huskProps.get("VoicePromptTextId") instanceof Integer ? (Integer) huskProps.get("VoicePromptTextId") : 0); }
-    public boolean getVoiceSearchEnabled() { return (huskProps.get("VoiceSearchEnabled") instanceof Boolean ? (Boolean) huskProps.get("VoiceSearchEnabled") : false); }
-    public boolean getVoiceSearchLaunchRecognizer() { return (huskProps.get("VoiceSearchLaunchRecognizer") instanceof Boolean ? (Boolean) huskProps.get("VoiceSearchLaunchRecognizer") : false); }
-    public boolean getVoiceSearchLaunchWebSearch() { return (huskProps.get("VoiceSearchLaunchWebSearch") instanceof Boolean ? (Boolean) huskProps.get("VoiceSearchLaunchWebSearch") : false); }
+    public android.content.ComponentName getSearchActivity() { return (android.content.ComponentName) appleDroidProps.get("SearchActivity"); }
+    public int getSearchButtonText() { return (appleDroidProps.get("SearchButtonText") instanceof Integer ? (Integer) appleDroidProps.get("SearchButtonText") : 0); }
+    public int getSettingsDescriptionId() { return (appleDroidProps.get("SettingsDescriptionId") instanceof Integer ? (Integer) appleDroidProps.get("SettingsDescriptionId") : 0); }
+    public java.lang.String getSuggestAuthority() { return (java.lang.String) appleDroidProps.get("SuggestAuthority"); }
+    public java.lang.String getSuggestIntentAction() { return (java.lang.String) appleDroidProps.get("SuggestIntentAction"); }
+    public java.lang.String getSuggestIntentData() { return (java.lang.String) appleDroidProps.get("SuggestIntentData"); }
+    public java.lang.String getSuggestPackage() { return (java.lang.String) appleDroidProps.get("SuggestPackage"); }
+    public java.lang.String getSuggestPath() { return (java.lang.String) appleDroidProps.get("SuggestPath"); }
+    public java.lang.String getSuggestSelection() { return (java.lang.String) appleDroidProps.get("SuggestSelection"); }
+    public int getSuggestThreshold() { return (appleDroidProps.get("SuggestThreshold") instanceof Integer ? (Integer) appleDroidProps.get("SuggestThreshold") : 0); }
+    public int getVoiceLanguageId() { return (appleDroidProps.get("VoiceLanguageId") instanceof Integer ? (Integer) appleDroidProps.get("VoiceLanguageId") : 0); }
+    public int getVoiceLanguageModeId() { return (appleDroidProps.get("VoiceLanguageModeId") instanceof Integer ? (Integer) appleDroidProps.get("VoiceLanguageModeId") : 0); }
+    public int getVoiceMaxResults() { return (appleDroidProps.get("VoiceMaxResults") instanceof Integer ? (Integer) appleDroidProps.get("VoiceMaxResults") : 0); }
+    public int getVoicePromptTextId() { return (appleDroidProps.get("VoicePromptTextId") instanceof Integer ? (Integer) appleDroidProps.get("VoicePromptTextId") : 0); }
+    public boolean getVoiceSearchEnabled() { return (appleDroidProps.get("VoiceSearchEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("VoiceSearchEnabled") : false); }
+    public boolean getVoiceSearchLaunchRecognizer() { return (appleDroidProps.get("VoiceSearchLaunchRecognizer") instanceof Boolean ? (Boolean) appleDroidProps.get("VoiceSearchLaunchRecognizer") : false); }
+    public boolean getVoiceSearchLaunchWebSearch() { return (appleDroidProps.get("VoiceSearchLaunchWebSearch") instanceof Boolean ? (Boolean) appleDroidProps.get("VoiceSearchLaunchWebSearch") : false); }
     public boolean queryAfterZeroResults() { return false; }
     public boolean shouldIncludeInGlobalSearch() { return false; }
     public boolean shouldRewriteQueryFromData() { return false; }
@@ -42,13 +42,13 @@ public final class SearchableInfo implements android.os.Parcelable {
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected SearchableInfo() {}
     public static class ActionKeyInfo implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ActionKeyInfo.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ActionKeyInfo.class);
         public int describeContents() { return 0; }
-        public int getKeyCode() { return (huskProps.get("KeyCode") instanceof Integer ? (Integer) huskProps.get("KeyCode") : 0); }
-        public java.lang.String getQueryActionMsg() { return (java.lang.String) huskProps.get("QueryActionMsg"); }
-        public java.lang.String getSuggestActionMsg() { return (java.lang.String) huskProps.get("SuggestActionMsg"); }
-        public java.lang.String getSuggestActionMsgColumn() { return (java.lang.String) huskProps.get("SuggestActionMsgColumn"); }
+        public int getKeyCode() { return (appleDroidProps.get("KeyCode") instanceof Integer ? (Integer) appleDroidProps.get("KeyCode") : 0); }
+        public java.lang.String getQueryActionMsg() { return (java.lang.String) appleDroidProps.get("QueryActionMsg"); }
+        public java.lang.String getSuggestActionMsg() { return (java.lang.String) appleDroidProps.get("SuggestActionMsg"); }
+        public java.lang.String getSuggestActionMsgColumn() { return (java.lang.String) appleDroidProps.get("SuggestActionMsgColumn"); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         protected ActionKeyInfo() {}
     }

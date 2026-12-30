@@ -3,17 +3,17 @@ package android.adservices.ondevicepersonalization;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class RenderOutput {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.lang.String getContent() { return (java.lang.String) huskProps.get("Content"); }
-    public java.lang.String getTemplateId() { return (java.lang.String) huskProps.get("TemplateId"); }
-    public android.os.PersistableBundle getTemplateParams() { return (android.os.PersistableBundle) huskProps.get("TemplateParams"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.lang.String getContent() { return (java.lang.String) appleDroidProps.get("Content"); }
+    public java.lang.String getTemplateId() { return (java.lang.String) appleDroidProps.get("TemplateId"); }
+    public android.os.PersistableBundle getTemplateParams() { return (android.os.PersistableBundle) appleDroidProps.get("TemplateParams"); }
     protected RenderOutput() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.adservices.ondevicepersonalization.RenderOutput build() { android.adservices.ondevicepersonalization.RenderOutput x = new android.adservices.ondevicepersonalization.RenderOutput(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.ondevicepersonalization.RenderOutput.Builder setContent(java.lang.String p0) { huskProps.put("Content", p0); return this; }
-        public android.adservices.ondevicepersonalization.RenderOutput.Builder setTemplateId(java.lang.String p0) { huskProps.put("TemplateId", p0); return this; }
-        public android.adservices.ondevicepersonalization.RenderOutput.Builder setTemplateParams(android.os.PersistableBundle p0) { huskProps.put("TemplateParams", p0); return this; }
+        public android.adservices.ondevicepersonalization.RenderOutput build() { android.adservices.ondevicepersonalization.RenderOutput x = new android.adservices.ondevicepersonalization.RenderOutput(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.ondevicepersonalization.RenderOutput.Builder setContent(java.lang.String p0) { appleDroidProps.put("Content", p0); return this; }
+        public android.adservices.ondevicepersonalization.RenderOutput.Builder setTemplateId(java.lang.String p0) { appleDroidProps.put("TemplateId", p0); return this; }
+        public android.adservices.ondevicepersonalization.RenderOutput.Builder setTemplateParams(android.os.PersistableBundle p0) { appleDroidProps.put("TemplateParams", p0); return this; }
     }
 }

@@ -3,8 +3,8 @@ package android.app.usage;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class UsageStats implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(UsageStats.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(UsageStats.class);
     public android.util.SparseIntArray mActivities;
     public int mAppLaunchCount;
     public long mBeginTimeStamp;
@@ -27,29 +27,29 @@ public final class UsageStats implements android.os.Parcelable {
     public UsageStats(android.app.usage.UsageStats p0) {}
     public void add(android.app.usage.UsageStats p0) {}
     public int describeContents() { return 0; }
-    public int getAppLaunchCount() { return (huskProps.get("AppLaunchCount") instanceof Integer ? (Integer) huskProps.get("AppLaunchCount") : 0); }
-    public long getFirstTimeStamp() { return (huskProps.get("FirstTimeStamp") instanceof Long ? (Long) huskProps.get("FirstTimeStamp") : 0L); }
-    public long getLastTimeAnyComponentUsed() { return (huskProps.get("LastTimeAnyComponentUsed") instanceof Long ? (Long) huskProps.get("LastTimeAnyComponentUsed") : 0L); }
-    public long getLastTimeForegroundServiceUsed() { return (huskProps.get("LastTimeForegroundServiceUsed") instanceof Long ? (Long) huskProps.get("LastTimeForegroundServiceUsed") : 0L); }
-    public long getLastTimePackageUsed() { return (huskProps.get("LastTimePackageUsed") instanceof Long ? (Long) huskProps.get("LastTimePackageUsed") : 0L); }
-    public long getLastTimeStamp() { return (huskProps.get("LastTimeStamp") instanceof Long ? (Long) huskProps.get("LastTimeStamp") : 0L); }
-    public long getLastTimeUsed() { return (huskProps.get("LastTimeUsed") instanceof Long ? (Long) huskProps.get("LastTimeUsed") : 0L); }
-    public long getLastTimeVisible() { return (huskProps.get("LastTimeVisible") instanceof Long ? (Long) huskProps.get("LastTimeVisible") : 0L); }
-    public android.app.usage.UsageStats getObfuscatedForInstantApp() { return (android.app.usage.UsageStats) huskProps.get("ObfuscatedForInstantApp"); }
-    public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
-    public long getTotalTimeForegroundServiceUsed() { return (huskProps.get("TotalTimeForegroundServiceUsed") instanceof Long ? (Long) huskProps.get("TotalTimeForegroundServiceUsed") : 0L); }
-    public long getTotalTimeInForeground() { return (huskProps.get("TotalTimeInForeground") instanceof Long ? (Long) huskProps.get("TotalTimeInForeground") : 0L); }
-    public long getTotalTimeVisible() { return (huskProps.get("TotalTimeVisible") instanceof Long ? (Long) huskProps.get("TotalTimeVisible") : 0L); }
+    public int getAppLaunchCount() { return (appleDroidProps.get("AppLaunchCount") instanceof Integer ? (Integer) appleDroidProps.get("AppLaunchCount") : 0); }
+    public long getFirstTimeStamp() { return (appleDroidProps.get("FirstTimeStamp") instanceof Long ? (Long) appleDroidProps.get("FirstTimeStamp") : 0L); }
+    public long getLastTimeAnyComponentUsed() { return (appleDroidProps.get("LastTimeAnyComponentUsed") instanceof Long ? (Long) appleDroidProps.get("LastTimeAnyComponentUsed") : 0L); }
+    public long getLastTimeForegroundServiceUsed() { return (appleDroidProps.get("LastTimeForegroundServiceUsed") instanceof Long ? (Long) appleDroidProps.get("LastTimeForegroundServiceUsed") : 0L); }
+    public long getLastTimePackageUsed() { return (appleDroidProps.get("LastTimePackageUsed") instanceof Long ? (Long) appleDroidProps.get("LastTimePackageUsed") : 0L); }
+    public long getLastTimeStamp() { return (appleDroidProps.get("LastTimeStamp") instanceof Long ? (Long) appleDroidProps.get("LastTimeStamp") : 0L); }
+    public long getLastTimeUsed() { return (appleDroidProps.get("LastTimeUsed") instanceof Long ? (Long) appleDroidProps.get("LastTimeUsed") : 0L); }
+    public long getLastTimeVisible() { return (appleDroidProps.get("LastTimeVisible") instanceof Long ? (Long) appleDroidProps.get("LastTimeVisible") : 0L); }
+    public android.app.usage.UsageStats getObfuscatedForInstantApp() { return (android.app.usage.UsageStats) appleDroidProps.get("ObfuscatedForInstantApp"); }
+    public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
+    public long getTotalTimeForegroundServiceUsed() { return (appleDroidProps.get("TotalTimeForegroundServiceUsed") instanceof Long ? (Long) appleDroidProps.get("TotalTimeForegroundServiceUsed") : 0L); }
+    public long getTotalTimeInForeground() { return (appleDroidProps.get("TotalTimeInForeground") instanceof Long ? (Long) appleDroidProps.get("TotalTimeInForeground") : 0L); }
+    public long getTotalTimeVisible() { return (appleDroidProps.get("TotalTimeVisible") instanceof Long ? (Long) appleDroidProps.get("TotalTimeVisible") : 0L); }
     public void update(java.lang.String p0, long p1, int p2, int p3) {}
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.app.usage.UsageStats build() { android.app.usage.UsageStats x = new android.app.usage.UsageStats(); x.huskProps.putAll(huskProps); return x; }
-        public android.app.usage.UsageStats.Builder setFirstTimeStamp(long p0) { huskProps.put("FirstTimeStamp", Long.valueOf(p0)); return this; }
-        public android.app.usage.UsageStats.Builder setLastTimeStamp(long p0) { huskProps.put("LastTimeStamp", Long.valueOf(p0)); return this; }
-        public android.app.usage.UsageStats.Builder setLastTimeUsed(long p0) { huskProps.put("LastTimeUsed", Long.valueOf(p0)); return this; }
-        public android.app.usage.UsageStats.Builder setPackageName(java.lang.String p0) { huskProps.put("PackageName", p0); return this; }
-        public android.app.usage.UsageStats.Builder setTotalTimeInForeground(long p0) { huskProps.put("TotalTimeInForeground", Long.valueOf(p0)); return this; }
+        public android.app.usage.UsageStats build() { android.app.usage.UsageStats x = new android.app.usage.UsageStats(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.app.usage.UsageStats.Builder setFirstTimeStamp(long p0) { appleDroidProps.put("FirstTimeStamp", Long.valueOf(p0)); return this; }
+        public android.app.usage.UsageStats.Builder setLastTimeStamp(long p0) { appleDroidProps.put("LastTimeStamp", Long.valueOf(p0)); return this; }
+        public android.app.usage.UsageStats.Builder setLastTimeUsed(long p0) { appleDroidProps.put("LastTimeUsed", Long.valueOf(p0)); return this; }
+        public android.app.usage.UsageStats.Builder setPackageName(java.lang.String p0) { appleDroidProps.put("PackageName", p0); return this; }
+        public android.app.usage.UsageStats.Builder setTotalTimeInForeground(long p0) { appleDroidProps.put("TotalTimeInForeground", Long.valueOf(p0)); return this; }
     }
 }

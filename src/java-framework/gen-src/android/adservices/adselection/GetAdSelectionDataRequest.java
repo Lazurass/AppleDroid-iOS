@@ -3,17 +3,17 @@ package android.adservices.adselection;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class GetAdSelectionDataRequest {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public android.net.Uri getCoordinatorOriginUri() { return (android.net.Uri) huskProps.get("CoordinatorOriginUri"); }
-    public android.adservices.common.AdTechIdentifier getSeller() { return (android.adservices.common.AdTechIdentifier) huskProps.get("Seller"); }
-    public android.adservices.adselection.SellerConfiguration getSellerConfiguration() { return (android.adservices.adselection.SellerConfiguration) huskProps.get("SellerConfiguration"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public android.net.Uri getCoordinatorOriginUri() { return (android.net.Uri) appleDroidProps.get("CoordinatorOriginUri"); }
+    public android.adservices.common.AdTechIdentifier getSeller() { return (android.adservices.common.AdTechIdentifier) appleDroidProps.get("Seller"); }
+    public android.adservices.adselection.SellerConfiguration getSellerConfiguration() { return (android.adservices.adselection.SellerConfiguration) appleDroidProps.get("SellerConfiguration"); }
     protected GetAdSelectionDataRequest() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.adservices.adselection.GetAdSelectionDataRequest build() { android.adservices.adselection.GetAdSelectionDataRequest x = new android.adservices.adselection.GetAdSelectionDataRequest(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.adselection.GetAdSelectionDataRequest.Builder setCoordinatorOriginUri(android.net.Uri p0) { huskProps.put("CoordinatorOriginUri", p0); return this; }
-        public android.adservices.adselection.GetAdSelectionDataRequest.Builder setSeller(android.adservices.common.AdTechIdentifier p0) { huskProps.put("Seller", p0); return this; }
-        public android.adservices.adselection.GetAdSelectionDataRequest.Builder setSellerConfiguration(android.adservices.adselection.SellerConfiguration p0) { huskProps.put("SellerConfiguration", p0); return this; }
+        public android.adservices.adselection.GetAdSelectionDataRequest build() { android.adservices.adselection.GetAdSelectionDataRequest x = new android.adservices.adselection.GetAdSelectionDataRequest(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.adselection.GetAdSelectionDataRequest.Builder setCoordinatorOriginUri(android.net.Uri p0) { appleDroidProps.put("CoordinatorOriginUri", p0); return this; }
+        public android.adservices.adselection.GetAdSelectionDataRequest.Builder setSeller(android.adservices.common.AdTechIdentifier p0) { appleDroidProps.put("Seller", p0); return this; }
+        public android.adservices.adselection.GetAdSelectionDataRequest.Builder setSellerConfiguration(android.adservices.adselection.SellerConfiguration p0) { appleDroidProps.put("SellerConfiguration", p0); return this; }
     }
 }

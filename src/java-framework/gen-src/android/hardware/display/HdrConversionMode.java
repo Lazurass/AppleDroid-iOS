@@ -3,8 +3,8 @@ package android.hardware.display;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class HdrConversionMode implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(HdrConversionMode.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(HdrConversionMode.class);
     public static final int HDR_CONVERSION_FORCE = 3;
     public static final int HDR_CONVERSION_PASSTHROUGH = 1;
     public static final int HDR_CONVERSION_SYSTEM = 2;
@@ -12,8 +12,8 @@ public final class HdrConversionMode implements android.os.Parcelable {
     public HdrConversionMode(int p0) {}
     public HdrConversionMode(int p0, int p1) {}
     public int describeContents() { return 0; }
-    public int getConversionMode() { return (huskProps.get("ConversionMode") instanceof Integer ? (Integer) huskProps.get("ConversionMode") : 0); }
-    public int getPreferredHdrOutputType() { return (huskProps.get("PreferredHdrOutputType") instanceof Integer ? (Integer) huskProps.get("PreferredHdrOutputType") : 0); }
+    public int getConversionMode() { return (appleDroidProps.get("ConversionMode") instanceof Integer ? (Integer) appleDroidProps.get("ConversionMode") : 0); }
+    public int getPreferredHdrOutputType() { return (appleDroidProps.get("PreferredHdrOutputType") instanceof Integer ? (Integer) appleDroidProps.get("PreferredHdrOutputType") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     HdrConversionMode() { this((int) 0); }
 }

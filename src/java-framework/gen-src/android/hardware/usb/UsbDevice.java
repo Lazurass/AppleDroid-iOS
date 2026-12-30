@@ -3,38 +3,38 @@ package android.hardware.usb;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class UsbDevice implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(UsbDevice.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(UsbDevice.class);
     public static int getDeviceId(java.lang.String p0) { return 0; }
     public static java.lang.String getDeviceName(int p0) { return null; }
     public int describeContents() { return 0; }
     public android.hardware.usb.UsbConfiguration getConfiguration(int p0) { return null; }
-    public int getConfigurationCount() { return (huskProps.get("ConfigurationCount") instanceof Integer ? (Integer) huskProps.get("ConfigurationCount") : 0); }
-    public int getDeviceClass() { return (huskProps.get("DeviceClass") instanceof Integer ? (Integer) huskProps.get("DeviceClass") : 0); }
-    public int getDeviceId() { return (huskProps.get("DeviceId") instanceof Integer ? (Integer) huskProps.get("DeviceId") : 0); }
-    public java.lang.String getDeviceName() { return (java.lang.String) huskProps.get("DeviceName"); }
-    public int getDeviceProtocol() { return (huskProps.get("DeviceProtocol") instanceof Integer ? (Integer) huskProps.get("DeviceProtocol") : 0); }
-    public int getDeviceSubclass() { return (huskProps.get("DeviceSubclass") instanceof Integer ? (Integer) huskProps.get("DeviceSubclass") : 0); }
-    public boolean getHasAudioCapture() { return (huskProps.get("HasAudioCapture") instanceof Boolean ? (Boolean) huskProps.get("HasAudioCapture") : false); }
-    public boolean getHasAudioPlayback() { return (huskProps.get("HasAudioPlayback") instanceof Boolean ? (Boolean) huskProps.get("HasAudioPlayback") : false); }
-    public boolean getHasMidi() { return (huskProps.get("HasMidi") instanceof Boolean ? (Boolean) huskProps.get("HasMidi") : false); }
-    public boolean getHasVideoCapture() { return (huskProps.get("HasVideoCapture") instanceof Boolean ? (Boolean) huskProps.get("HasVideoCapture") : false); }
-    public boolean getHasVideoPlayback() { return (huskProps.get("HasVideoPlayback") instanceof Boolean ? (Boolean) huskProps.get("HasVideoPlayback") : false); }
+    public int getConfigurationCount() { return (appleDroidProps.get("ConfigurationCount") instanceof Integer ? (Integer) appleDroidProps.get("ConfigurationCount") : 0); }
+    public int getDeviceClass() { return (appleDroidProps.get("DeviceClass") instanceof Integer ? (Integer) appleDroidProps.get("DeviceClass") : 0); }
+    public int getDeviceId() { return (appleDroidProps.get("DeviceId") instanceof Integer ? (Integer) appleDroidProps.get("DeviceId") : 0); }
+    public java.lang.String getDeviceName() { return (java.lang.String) appleDroidProps.get("DeviceName"); }
+    public int getDeviceProtocol() { return (appleDroidProps.get("DeviceProtocol") instanceof Integer ? (Integer) appleDroidProps.get("DeviceProtocol") : 0); }
+    public int getDeviceSubclass() { return (appleDroidProps.get("DeviceSubclass") instanceof Integer ? (Integer) appleDroidProps.get("DeviceSubclass") : 0); }
+    public boolean getHasAudioCapture() { return (appleDroidProps.get("HasAudioCapture") instanceof Boolean ? (Boolean) appleDroidProps.get("HasAudioCapture") : false); }
+    public boolean getHasAudioPlayback() { return (appleDroidProps.get("HasAudioPlayback") instanceof Boolean ? (Boolean) appleDroidProps.get("HasAudioPlayback") : false); }
+    public boolean getHasMidi() { return (appleDroidProps.get("HasMidi") instanceof Boolean ? (Boolean) appleDroidProps.get("HasMidi") : false); }
+    public boolean getHasVideoCapture() { return (appleDroidProps.get("HasVideoCapture") instanceof Boolean ? (Boolean) appleDroidProps.get("HasVideoCapture") : false); }
+    public boolean getHasVideoPlayback() { return (appleDroidProps.get("HasVideoPlayback") instanceof Boolean ? (Boolean) appleDroidProps.get("HasVideoPlayback") : false); }
     public android.hardware.usb.UsbInterface getInterface(int p0) { return null; }
-    public int getInterfaceCount() { return (huskProps.get("InterfaceCount") instanceof Integer ? (Integer) huskProps.get("InterfaceCount") : 0); }
-    public java.lang.String getManufacturerName() { return (java.lang.String) huskProps.get("ManufacturerName"); }
-    public int getProductId() { return (huskProps.get("ProductId") instanceof Integer ? (Integer) huskProps.get("ProductId") : 0); }
-    public java.lang.String getProductName() { return (java.lang.String) huskProps.get("ProductName"); }
-    public java.lang.String getSerialNumber() { return (java.lang.String) huskProps.get("SerialNumber"); }
-    public int getVendorId() { return (huskProps.get("VendorId") instanceof Integer ? (Integer) huskProps.get("VendorId") : 0); }
-    public java.lang.String getVersion() { return (java.lang.String) huskProps.get("Version"); }
+    public int getInterfaceCount() { return (appleDroidProps.get("InterfaceCount") instanceof Integer ? (Integer) appleDroidProps.get("InterfaceCount") : 0); }
+    public java.lang.String getManufacturerName() { return (java.lang.String) appleDroidProps.get("ManufacturerName"); }
+    public int getProductId() { return (appleDroidProps.get("ProductId") instanceof Integer ? (Integer) appleDroidProps.get("ProductId") : 0); }
+    public java.lang.String getProductName() { return (java.lang.String) appleDroidProps.get("ProductName"); }
+    public java.lang.String getSerialNumber() { return (java.lang.String) appleDroidProps.get("SerialNumber"); }
+    public int getVendorId() { return (appleDroidProps.get("VendorId") instanceof Integer ? (Integer) appleDroidProps.get("VendorId") : 0); }
+    public java.lang.String getVersion() { return (java.lang.String) appleDroidProps.get("Version"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected UsbDevice() {}
     public static class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public java.lang.String serialNumber;
         public Builder(java.lang.String p0, int p1, int p2, int p3, int p4, int p5, java.lang.String p6, java.lang.String p7, java.lang.String p8, android.hardware.usb.UsbConfiguration[] p9, java.lang.String p10, boolean p11, boolean p12, boolean p13, boolean p14, boolean p15) {}
-        public android.hardware.usb.UsbDevice build(android.hardware.usb.IUsbSerialReader p0) { android.hardware.usb.UsbDevice x = new android.hardware.usb.UsbDevice(); x.huskProps.putAll(huskProps); return x; }
+        public android.hardware.usb.UsbDevice build(android.hardware.usb.IUsbSerialReader p0) { android.hardware.usb.UsbDevice x = new android.hardware.usb.UsbDevice(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         Builder() { this((java.lang.String) null, (int) 0, (int) 0, (int) 0, (int) 0, (int) 0, (java.lang.String) null, (java.lang.String) null, (java.lang.String) null, (android.hardware.usb.UsbConfiguration[]) null, (java.lang.String) null, (boolean) false, (boolean) false, (boolean) false, (boolean) false, (boolean) false); }
     }
 }

@@ -3,7 +3,7 @@ package android.app.usage;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class UsageStatsManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String EXTRA_EVENT_ACTION = "android.app.usage.extra.EVENT_ACTION";
     public static final java.lang.String EXTRA_EVENT_CATEGORY = "android.app.usage.extra.EVENT_CATEGORY";
     public static final java.lang.String EXTRA_OBSERVER_ID = "android.app.usage.extra.OBSERVER_ID";
@@ -65,14 +65,14 @@ public final class UsageStatsManager {
     public void clearBroadcastResponseStats(java.lang.String p0, long p1) {}
     public void forceUsageSourceSettingRead() {}
     public int getAppMinStandbyBucket(java.lang.String p0) { return 0; }
-    public int getAppStandbyBucket() { return (huskProps.get("AppStandbyBucket") instanceof Integer ? (Integer) huskProps.get("AppStandbyBucket") : 0); }
+    public int getAppStandbyBucket() { return (appleDroidProps.get("AppStandbyBucket") instanceof Integer ? (Integer) appleDroidProps.get("AppStandbyBucket") : 0); }
     public int getAppStandbyBucket(java.lang.String p0) { return 0; }
-    public java.util.Map getAppStandbyBuckets() { return (huskProps.get("AppStandbyBuckets") != null ? (java.util.Map) huskProps.get("AppStandbyBuckets") : new java.util.HashMap()); }
+    public java.util.Map getAppStandbyBuckets() { return (appleDroidProps.get("AppStandbyBuckets") != null ? (java.util.Map) appleDroidProps.get("AppStandbyBuckets") : new java.util.HashMap()); }
     public java.lang.String getAppStandbyConstant(java.lang.String p0) { return null; }
     public long getLastTimeAnyComponentUsed(java.lang.String p0) { return 0L; }
-    public int getUsageSource() { return (huskProps.get("UsageSource") instanceof Integer ? (Integer) huskProps.get("UsageSource") : 0); }
+    public int getUsageSource() { return (appleDroidProps.get("UsageSource") instanceof Integer ? (Integer) appleDroidProps.get("UsageSource") : 0); }
     public boolean isAppInactive(java.lang.String p0) { return false; }
-    public boolean isAppStandbyEnabled() { return (huskProps.get("AppStandbyEnabled") instanceof Boolean ? (Boolean) huskProps.get("AppStandbyEnabled") : false); }
+    public boolean isAppStandbyEnabled() { return (appleDroidProps.get("AppStandbyEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("AppStandbyEnabled") : false); }
     public boolean isPackageExemptedFromBroadcastResponseStats(java.lang.String p0) { return false; }
     public void onCarrierPrivilegedAppsChanged() {}
     public java.util.Map queryAndAggregateUsageStats(long p0, long p1) { return new java.util.HashMap(); }
@@ -94,9 +94,9 @@ public final class UsageStatsManager {
     public void reportUserInteraction(java.lang.String p0, int p1, android.os.PersistableBundle p2) {}
     public void setAppInactive(java.lang.String p0, boolean p1) {}
     public void setAppStandbyBucket(java.lang.String p0, int p1) {}
-    public void setAppStandbyBuckets(java.util.Map p0) { huskProps.put("AppStandbyBuckets", p0); }
+    public void setAppStandbyBuckets(java.util.Map p0) { appleDroidProps.put("AppStandbyBuckets", p0); }
     public void setEstimatedLaunchTimeMillis(java.lang.String p0, long p1) {}
-    public void setEstimatedLaunchTimesMillis(java.util.Map p0) { huskProps.put("EstimatedLaunchTimesMillis", p0); }
+    public void setEstimatedLaunchTimesMillis(java.util.Map p0) { appleDroidProps.put("EstimatedLaunchTimesMillis", p0); }
     public void unregisterAppUsageLimitObserver(int p0) {}
     public void unregisterAppUsageObserver(int p0) {}
     public void unregisterUsageSessionObserver(int p0) {}

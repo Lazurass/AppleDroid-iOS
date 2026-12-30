@@ -3,10 +3,10 @@ package android.health.connect.datatypes.units;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Volume implements java.lang.Comparable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static android.health.connect.datatypes.units.Volume fromLiters(double p0) { return new Volume(); }
     public int compareTo(android.health.connect.datatypes.units.Volume p0) { return 0; }
     public int compareTo(java.lang.Object p0) { return 0; }
-    public double getInLiters() { return (huskProps.get("InLiters") instanceof Double ? (Double) huskProps.get("InLiters") : 0d); }
+    public double getInLiters() { return (appleDroidProps.get("InLiters") instanceof Double ? (Double) appleDroidProps.get("InLiters") : 0d); }
     protected Volume() {}
 }

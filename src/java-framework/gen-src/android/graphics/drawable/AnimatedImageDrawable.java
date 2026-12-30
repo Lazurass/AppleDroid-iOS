@@ -3,7 +3,7 @@ package android.graphics.drawable;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class AnimatedImageDrawable extends android.graphics.drawable.Drawable implements android.graphics.drawable.Animatable2 {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int LOOP_INFINITE = -1;
     public static final int REPEAT_INFINITE = -1;
     public AnimatedImageDrawable() { super(); }
@@ -11,11 +11,11 @@ public class AnimatedImageDrawable extends android.graphics.drawable.Drawable im
     public void clearAnimationCallbacks() {}
     public void draw(android.graphics.Canvas p0) {}
     public int getLoopCount(int p0) { return 0; }
-    public int getRepeatCount() { return (huskProps.get("RepeatCount") instanceof Integer ? (Integer) huskProps.get("RepeatCount") : 0); }
-    public boolean isRunning() { return (huskProps.get("Running") instanceof Boolean ? (Boolean) huskProps.get("Running") : false); }
+    public int getRepeatCount() { return (appleDroidProps.get("RepeatCount") instanceof Integer ? (Integer) appleDroidProps.get("RepeatCount") : 0); }
+    public boolean isRunning() { return (appleDroidProps.get("Running") instanceof Boolean ? (Boolean) appleDroidProps.get("Running") : false); }
     public void registerAnimationCallback(android.graphics.drawable.Animatable2.AnimationCallback p0) {}
-    public void setLoopCount(int p0) { huskProps.put("LoopCount", Integer.valueOf(p0)); }
-    public void setRepeatCount(int p0) { huskProps.put("RepeatCount", Integer.valueOf(p0)); }
+    public void setLoopCount(int p0) { appleDroidProps.put("LoopCount", Integer.valueOf(p0)); }
+    public void setRepeatCount(int p0) { appleDroidProps.put("RepeatCount", Integer.valueOf(p0)); }
     public void start() {}
     public void stop() {}
     public boolean unregisterAnimationCallback(android.graphics.drawable.Animatable2.AnimationCallback p0) { return false; }

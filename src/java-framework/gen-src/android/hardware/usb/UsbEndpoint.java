@@ -3,17 +3,17 @@ package android.hardware.usb;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class UsbEndpoint implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(UsbEndpoint.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(UsbEndpoint.class);
     public UsbEndpoint(int p0, int p1, int p2, int p3) {}
     public int describeContents() { return 0; }
-    public int getAddress() { return (huskProps.get("Address") instanceof Integer ? (Integer) huskProps.get("Address") : 0); }
-    public int getAttributes() { return (huskProps.get("Attributes") instanceof Integer ? (Integer) huskProps.get("Attributes") : 0); }
-    public int getDirection() { return (huskProps.get("Direction") instanceof Integer ? (Integer) huskProps.get("Direction") : 0); }
-    public int getEndpointNumber() { return (huskProps.get("EndpointNumber") instanceof Integer ? (Integer) huskProps.get("EndpointNumber") : 0); }
-    public int getInterval() { return (huskProps.get("Interval") instanceof Integer ? (Integer) huskProps.get("Interval") : 0); }
-    public int getMaxPacketSize() { return (huskProps.get("MaxPacketSize") instanceof Integer ? (Integer) huskProps.get("MaxPacketSize") : 0); }
-    public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
+    public int getAddress() { return (appleDroidProps.get("Address") instanceof Integer ? (Integer) appleDroidProps.get("Address") : 0); }
+    public int getAttributes() { return (appleDroidProps.get("Attributes") instanceof Integer ? (Integer) appleDroidProps.get("Attributes") : 0); }
+    public int getDirection() { return (appleDroidProps.get("Direction") instanceof Integer ? (Integer) appleDroidProps.get("Direction") : 0); }
+    public int getEndpointNumber() { return (appleDroidProps.get("EndpointNumber") instanceof Integer ? (Integer) appleDroidProps.get("EndpointNumber") : 0); }
+    public int getInterval() { return (appleDroidProps.get("Interval") instanceof Integer ? (Integer) appleDroidProps.get("Interval") : 0); }
+    public int getMaxPacketSize() { return (appleDroidProps.get("MaxPacketSize") instanceof Integer ? (Integer) appleDroidProps.get("MaxPacketSize") : 0); }
+    public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     UsbEndpoint() { this((int) 0, (int) 0, (int) 0, (int) 0); }
 }

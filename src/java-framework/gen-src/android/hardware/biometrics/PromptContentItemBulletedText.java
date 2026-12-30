@@ -3,11 +3,11 @@ package android.hardware.biometrics;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PromptContentItemBulletedText implements android.hardware.biometrics.PromptContentItemParcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(PromptContentItemBulletedText.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(PromptContentItemBulletedText.class);
     public PromptContentItemBulletedText(java.lang.String p0) {}
     public int describeContents() { return 0; }
-    public java.lang.String getText() { return (java.lang.String) huskProps.get("Text"); }
+    public java.lang.String getText() { return (java.lang.String) appleDroidProps.get("Text"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     PromptContentItemBulletedText() { this((java.lang.String) null); }
 }

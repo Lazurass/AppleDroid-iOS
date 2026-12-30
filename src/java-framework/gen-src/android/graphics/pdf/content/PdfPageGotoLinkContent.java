@@ -3,23 +3,23 @@ package android.graphics.pdf.content;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PdfPageGotoLinkContent implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(PdfPageGotoLinkContent.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(PdfPageGotoLinkContent.class);
     public PdfPageGotoLinkContent(java.util.List p0, android.graphics.pdf.content.PdfPageGotoLinkContent.Destination p1) {}
     public int describeContents() { return 0; }
-    public java.util.List getBounds() { return (huskProps.get("Bounds") != null ? (java.util.List) huskProps.get("Bounds") : new java.util.ArrayList()); }
-    public android.graphics.pdf.content.PdfPageGotoLinkContent.Destination getDestination() { return (android.graphics.pdf.content.PdfPageGotoLinkContent.Destination) huskProps.get("Destination"); }
+    public java.util.List getBounds() { return (appleDroidProps.get("Bounds") != null ? (java.util.List) appleDroidProps.get("Bounds") : new java.util.ArrayList()); }
+    public android.graphics.pdf.content.PdfPageGotoLinkContent.Destination getDestination() { return (android.graphics.pdf.content.PdfPageGotoLinkContent.Destination) appleDroidProps.get("Destination"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     PdfPageGotoLinkContent() { this((java.util.List) null, (android.graphics.pdf.content.PdfPageGotoLinkContent.Destination) null); }
     public static final class Destination implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(Destination.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(Destination.class);
         public Destination(int p0, float p1, float p2, float p3) {}
         public int describeContents() { return 0; }
-        public int getPageNumber() { return (huskProps.get("PageNumber") instanceof Integer ? (Integer) huskProps.get("PageNumber") : 0); }
-        public float getXCoordinate() { return (huskProps.get("XCoordinate") instanceof Float ? (Float) huskProps.get("XCoordinate") : 0f); }
-        public float getYCoordinate() { return (huskProps.get("YCoordinate") instanceof Float ? (Float) huskProps.get("YCoordinate") : 0f); }
-        public float getZoom() { return (huskProps.get("Zoom") instanceof Float ? (Float) huskProps.get("Zoom") : 0f); }
+        public int getPageNumber() { return (appleDroidProps.get("PageNumber") instanceof Integer ? (Integer) appleDroidProps.get("PageNumber") : 0); }
+        public float getXCoordinate() { return (appleDroidProps.get("XCoordinate") instanceof Float ? (Float) appleDroidProps.get("XCoordinate") : 0f); }
+        public float getYCoordinate() { return (appleDroidProps.get("YCoordinate") instanceof Float ? (Float) appleDroidProps.get("YCoordinate") : 0f); }
+        public float getZoom() { return (appleDroidProps.get("Zoom") instanceof Float ? (Float) appleDroidProps.get("Zoom") : 0f); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         Destination() { this((int) 0, (float) 0f, (float) 0f, (float) 0f); }
     }

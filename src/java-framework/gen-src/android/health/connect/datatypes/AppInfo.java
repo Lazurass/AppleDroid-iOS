@@ -3,15 +3,15 @@ package android.health.connect.datatypes;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AppInfo {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public android.graphics.Bitmap getIcon() { return (android.graphics.Bitmap) huskProps.get("Icon"); }
-    public java.lang.String getName() { return (java.lang.String) huskProps.get("Name"); }
-    public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public android.graphics.Bitmap getIcon() { return (android.graphics.Bitmap) appleDroidProps.get("Icon"); }
+    public java.lang.String getName() { return (java.lang.String) appleDroidProps.get("Name"); }
+    public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
     protected AppInfo() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(java.lang.String p0, java.lang.String p1, android.graphics.Bitmap p2) {}
-        public android.health.connect.datatypes.AppInfo build() { android.health.connect.datatypes.AppInfo x = new android.health.connect.datatypes.AppInfo(); x.huskProps.putAll(huskProps); return x; }
+        public android.health.connect.datatypes.AppInfo build() { android.health.connect.datatypes.AppInfo x = new android.health.connect.datatypes.AppInfo(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         Builder() { this((java.lang.String) null, (java.lang.String) null, (android.graphics.Bitmap) null); }
     }
 }

@@ -3,7 +3,7 @@ package android.media.midi;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class MidiManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String BLUETOOTH_MIDI_SERVICE_CLASS = "com.android.bluetoothmidiservice.BluetoothMidiService";
     public static final java.lang.String BLUETOOTH_MIDI_SERVICE_INTENT = "android.media.midi.BluetoothMidiService";
     public static final java.lang.String BLUETOOTH_MIDI_SERVICE_PACKAGE = "com.android.bluetoothmidiservice";
@@ -21,7 +21,7 @@ public final class MidiManager {
     public void unregisterDeviceCallback(android.media.midi.MidiManager.DeviceCallback p0) {}
     MidiManager() { this((android.media.midi.IMidiManager) null); }
     public static class DeviceCallback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public DeviceCallback() {}
         public void onDeviceAdded(android.media.midi.MidiDeviceInfo p0) {}
         public void onDeviceRemoved(android.media.midi.MidiDeviceInfo p0) {}

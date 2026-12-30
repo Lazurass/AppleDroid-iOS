@@ -3,7 +3,7 @@ package android.bluetooth;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class BluetoothHeadset implements android.bluetooth.BluetoothProfile {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String ACTION_ACTIVE_DEVICE_CHANGED = "android.bluetooth.headset.profile.action.ACTIVE_DEVICE_CHANGED";
     public static final java.lang.String ACTION_AUDIO_STATE_CHANGED = "android.bluetooth.headset.profile.action.AUDIO_STATE_CHANGED";
     public static final java.lang.String ACTION_CONNECTION_STATE_CHANGED = "android.bluetooth.headset.profile.action.CONNECTION_STATE_CHANGED";
@@ -41,16 +41,16 @@ public final class BluetoothHeadset implements android.bluetooth.BluetoothProfil
     public boolean disconnect(android.bluetooth.BluetoothDevice p0) { return false; }
     public int disconnectAudio() { return 0; }
     protected void finalize() {}
-    public android.bluetooth.BluetoothDevice getActiveDevice() { return (android.bluetooth.BluetoothDevice) huskProps.get("ActiveDevice"); }
-    public android.bluetooth.BluetoothAdapter getAdapter() { return (android.bluetooth.BluetoothAdapter) huskProps.get("Adapter"); }
-    public int getAudioRouteAllowed() { return (huskProps.get("AudioRouteAllowed") instanceof Integer ? (Integer) huskProps.get("AudioRouteAllowed") : 0); }
+    public android.bluetooth.BluetoothDevice getActiveDevice() { return (android.bluetooth.BluetoothDevice) appleDroidProps.get("ActiveDevice"); }
+    public android.bluetooth.BluetoothAdapter getAdapter() { return (android.bluetooth.BluetoothAdapter) appleDroidProps.get("Adapter"); }
+    public int getAudioRouteAllowed() { return (appleDroidProps.get("AudioRouteAllowed") instanceof Integer ? (Integer) appleDroidProps.get("AudioRouteAllowed") : 0); }
     public int getAudioState(android.bluetooth.BluetoothDevice p0) { return 0; }
-    public java.util.List getConnectedDevices() { return (huskProps.get("ConnectedDevices") != null ? (java.util.List) huskProps.get("ConnectedDevices") : new java.util.ArrayList()); }
+    public java.util.List getConnectedDevices() { return (appleDroidProps.get("ConnectedDevices") != null ? (java.util.List) appleDroidProps.get("ConnectedDevices") : new java.util.ArrayList()); }
     public int getConnectionPolicy(android.bluetooth.BluetoothDevice p0) { return 0; }
     public int getConnectionState(android.bluetooth.BluetoothDevice p0) { return 0; }
     public java.util.List getDevicesMatchingConnectionStates(int[] p0) { return new java.util.ArrayList(); }
     public boolean isAudioConnected(android.bluetooth.BluetoothDevice p0) { return false; }
-    public boolean isInbandRingingEnabled() { return (huskProps.get("InbandRingingEnabled") instanceof Boolean ? (Boolean) huskProps.get("InbandRingingEnabled") : false); }
+    public boolean isInbandRingingEnabled() { return (appleDroidProps.get("InbandRingingEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("InbandRingingEnabled") : false); }
     public boolean isNoiseReductionSupported(android.bluetooth.BluetoothDevice p0) { return false; }
     public boolean isVoiceRecognitionSupported(android.bluetooth.BluetoothDevice p0) { return false; }
     public void onServiceConnected(android.os.IBinder p0) {}
@@ -59,7 +59,7 @@ public final class BluetoothHeadset implements android.bluetooth.BluetoothProfil
     public boolean setActiveDevice(android.bluetooth.BluetoothDevice p0) { return false; }
     public int setAudioRouteAllowed(boolean p0) { return 0; }
     public boolean setConnectionPolicy(android.bluetooth.BluetoothDevice p0, int p1) { return false; }
-    public void setForceScoAudio(boolean p0) { huskProps.put("ForceScoAudio", Boolean.valueOf(p0)); }
+    public void setForceScoAudio(boolean p0) { appleDroidProps.put("ForceScoAudio", Boolean.valueOf(p0)); }
     public boolean startScoUsingVirtualVoiceCall() { return false; }
     public boolean startVoiceRecognition(android.bluetooth.BluetoothDevice p0) { return false; }
     public boolean stopScoUsingVirtualVoiceCall() { return false; }

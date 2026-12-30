@@ -3,16 +3,16 @@ package android.location.provider;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ProviderProperties implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int ACCURACY_COARSE = 2;
     public static final int ACCURACY_FINE = 1;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ProviderProperties.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ProviderProperties.class);
     public static final int POWER_USAGE_HIGH = 3;
     public static final int POWER_USAGE_LOW = 1;
     public static final int POWER_USAGE_MEDIUM = 2;
     public int describeContents() { return 0; }
-    public int getAccuracy() { return (huskProps.get("Accuracy") instanceof Integer ? (Integer) huskProps.get("Accuracy") : 0); }
-    public int getPowerUsage() { return (huskProps.get("PowerUsage") instanceof Integer ? (Integer) huskProps.get("PowerUsage") : 0); }
+    public int getAccuracy() { return (appleDroidProps.get("Accuracy") instanceof Integer ? (Integer) appleDroidProps.get("Accuracy") : 0); }
+    public int getPowerUsage() { return (appleDroidProps.get("PowerUsage") instanceof Integer ? (Integer) appleDroidProps.get("PowerUsage") : 0); }
     public boolean hasAltitudeSupport() { return false; }
     public boolean hasBearingSupport() { return false; }
     public boolean hasCellRequirement() { return false; }
@@ -23,18 +23,18 @@ public final class ProviderProperties implements android.os.Parcelable {
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected ProviderProperties() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public Builder(android.location.provider.ProviderProperties p0) {}
-        public android.location.provider.ProviderProperties build() { android.location.provider.ProviderProperties x = new android.location.provider.ProviderProperties(); x.huskProps.putAll(huskProps); return x; }
-        public android.location.provider.ProviderProperties.Builder setAccuracy(int p0) { huskProps.put("Accuracy", Integer.valueOf(p0)); return this; }
-        public android.location.provider.ProviderProperties.Builder setHasAltitudeSupport(boolean p0) { huskProps.put("HasAltitudeSupport", Boolean.valueOf(p0)); return this; }
-        public android.location.provider.ProviderProperties.Builder setHasBearingSupport(boolean p0) { huskProps.put("HasBearingSupport", Boolean.valueOf(p0)); return this; }
-        public android.location.provider.ProviderProperties.Builder setHasCellRequirement(boolean p0) { huskProps.put("HasCellRequirement", Boolean.valueOf(p0)); return this; }
-        public android.location.provider.ProviderProperties.Builder setHasMonetaryCost(boolean p0) { huskProps.put("HasMonetaryCost", Boolean.valueOf(p0)); return this; }
-        public android.location.provider.ProviderProperties.Builder setHasNetworkRequirement(boolean p0) { huskProps.put("HasNetworkRequirement", Boolean.valueOf(p0)); return this; }
-        public android.location.provider.ProviderProperties.Builder setHasSatelliteRequirement(boolean p0) { huskProps.put("HasSatelliteRequirement", Boolean.valueOf(p0)); return this; }
-        public android.location.provider.ProviderProperties.Builder setHasSpeedSupport(boolean p0) { huskProps.put("HasSpeedSupport", Boolean.valueOf(p0)); return this; }
-        public android.location.provider.ProviderProperties.Builder setPowerUsage(int p0) { huskProps.put("PowerUsage", Integer.valueOf(p0)); return this; }
+        public android.location.provider.ProviderProperties build() { android.location.provider.ProviderProperties x = new android.location.provider.ProviderProperties(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.location.provider.ProviderProperties.Builder setAccuracy(int p0) { appleDroidProps.put("Accuracy", Integer.valueOf(p0)); return this; }
+        public android.location.provider.ProviderProperties.Builder setHasAltitudeSupport(boolean p0) { appleDroidProps.put("HasAltitudeSupport", Boolean.valueOf(p0)); return this; }
+        public android.location.provider.ProviderProperties.Builder setHasBearingSupport(boolean p0) { appleDroidProps.put("HasBearingSupport", Boolean.valueOf(p0)); return this; }
+        public android.location.provider.ProviderProperties.Builder setHasCellRequirement(boolean p0) { appleDroidProps.put("HasCellRequirement", Boolean.valueOf(p0)); return this; }
+        public android.location.provider.ProviderProperties.Builder setHasMonetaryCost(boolean p0) { appleDroidProps.put("HasMonetaryCost", Boolean.valueOf(p0)); return this; }
+        public android.location.provider.ProviderProperties.Builder setHasNetworkRequirement(boolean p0) { appleDroidProps.put("HasNetworkRequirement", Boolean.valueOf(p0)); return this; }
+        public android.location.provider.ProviderProperties.Builder setHasSatelliteRequirement(boolean p0) { appleDroidProps.put("HasSatelliteRequirement", Boolean.valueOf(p0)); return this; }
+        public android.location.provider.ProviderProperties.Builder setHasSpeedSupport(boolean p0) { appleDroidProps.put("HasSpeedSupport", Boolean.valueOf(p0)); return this; }
+        public android.location.provider.ProviderProperties.Builder setPowerUsage(int p0) { appleDroidProps.put("PowerUsage", Integer.valueOf(p0)); return this; }
     }
 }

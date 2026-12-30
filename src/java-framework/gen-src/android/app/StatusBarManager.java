@@ -3,7 +3,7 @@ package android.app;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class StatusBarManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String ACTION_KEYGUARD_PRIVATE_NOTIFICATIONS_CHANGED = "android.app.action.KEYGUARD_PRIVATE_NOTIFICATIONS_CHANGED";
     public static java.util.Set ALL_SESSIONS;
     public static final int CAMERA_LAUNCH_SOURCE_LIFT_TRIGGER = 2;
@@ -83,9 +83,9 @@ public class StatusBarManager {
     public void expandNotificationsPanel() {}
     public void expandSettingsPanel() {}
     public void expandSettingsPanel(java.lang.String p0) {}
-    public android.app.StatusBarManager.DisableInfo getDisableInfo() { return (android.app.StatusBarManager.DisableInfo) huskProps.get("DisableInfo"); }
-    public int getLastSystemKey() { return (huskProps.get("LastSystemKey") instanceof Integer ? (Integer) huskProps.get("LastSystemKey") : 0); }
-    public int getNavBarMode() { return (huskProps.get("NavBarMode") instanceof Integer ? (Integer) huskProps.get("NavBarMode") : 0); }
+    public android.app.StatusBarManager.DisableInfo getDisableInfo() { return (android.app.StatusBarManager.DisableInfo) appleDroidProps.get("DisableInfo"); }
+    public int getLastSystemKey() { return (appleDroidProps.get("LastSystemKey") instanceof Integer ? (Integer) appleDroidProps.get("LastSystemKey") : 0); }
+    public int getNavBarMode() { return (appleDroidProps.get("NavBarMode") instanceof Integer ? (Integer) appleDroidProps.get("NavBarMode") : 0); }
     public void handleSystemKey(android.view.KeyEvent p0) {}
     public void logBlankMediaTitle(java.lang.String p0, int p1) {}
     public void registerNearbyMediaDevicesProvider(android.media.NearbyMediaDevicesProvider p0) {}
@@ -93,43 +93,43 @@ public class StatusBarManager {
     public void requestAddTileService(android.content.ComponentName p0, java.lang.CharSequence p1, android.graphics.drawable.Icon p2, java.util.concurrent.Executor p3, java.util.function.Consumer p4) {}
     public void requestTileServiceListeningState(android.content.ComponentName p0) {}
     public void sendNotificationFeedback(java.lang.String p0, android.os.Bundle p1) {}
-    public void setDisabledForSetup(boolean p0) { huskProps.put("DisabledForSetup", Boolean.valueOf(p0)); }
-    public void setExpansionDisabledForSimNetworkLock(boolean p0) { huskProps.put("ExpansionDisabledForSimNetworkLock", Boolean.valueOf(p0)); }
+    public void setDisabledForSetup(boolean p0) { appleDroidProps.put("DisabledForSetup", Boolean.valueOf(p0)); }
+    public void setExpansionDisabledForSimNetworkLock(boolean p0) { appleDroidProps.put("ExpansionDisabledForSimNetworkLock", Boolean.valueOf(p0)); }
     public void setIcon(java.lang.String p0, int p1, int p2, java.lang.String p3) {}
     public void setIconVisibility(java.lang.String p0, boolean p1) {}
-    public void setNavBarMode(int p0) { huskProps.put("NavBarMode", Integer.valueOf(p0)); }
+    public void setNavBarMode(int p0) { appleDroidProps.put("NavBarMode", Integer.valueOf(p0)); }
     public void togglePanel() {}
     public void unregisterNearbyMediaDevicesProvider(android.media.NearbyMediaDevicesProvider p0) {}
     public void updateMediaTapToTransferReceiverDisplay(int p0, android.media.MediaRoute2Info p1, android.graphics.drawable.Icon p2, java.lang.CharSequence p3) {}
     public void updateMediaTapToTransferSenderDisplay(int p0, android.media.MediaRoute2Info p1, java.util.concurrent.Executor p2, java.lang.Runnable p3) {}
     protected StatusBarManager() {}
     public static final class DisableInfo {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public DisableInfo() {}
         public DisableInfo(int p0, int p1) {}
         public boolean areAllComponentsDisabled() { return false; }
         public boolean areAllComponentsEnabled() { return false; }
         public boolean areNotificationIconsDisabled() { return false; }
         public boolean areSystemIconsDisabled() { return false; }
-        public boolean isClockDisabled() { return (huskProps.get("ClockDisabled") instanceof Boolean ? (Boolean) huskProps.get("ClockDisabled") : false); }
-        public boolean isNavigateToHomeDisabled() { return (huskProps.get("NavigateToHomeDisabled") instanceof Boolean ? (Boolean) huskProps.get("NavigateToHomeDisabled") : false); }
-        public boolean isNotificationPeekingDisabled() { return (huskProps.get("NotificationPeekingDisabled") instanceof Boolean ? (Boolean) huskProps.get("NotificationPeekingDisabled") : false); }
-        public boolean isQuickSettingsDisabled() { return (huskProps.get("QuickSettingsDisabled") instanceof Boolean ? (Boolean) huskProps.get("QuickSettingsDisabled") : false); }
-        public boolean isRecentsDisabled() { return (huskProps.get("RecentsDisabled") instanceof Boolean ? (Boolean) huskProps.get("RecentsDisabled") : false); }
-        public boolean isRotationSuggestionDisabled() { return (huskProps.get("RotationSuggestionDisabled") instanceof Boolean ? (Boolean) huskProps.get("RotationSuggestionDisabled") : false); }
-        public boolean isSearchDisabled() { return (huskProps.get("SearchDisabled") instanceof Boolean ? (Boolean) huskProps.get("SearchDisabled") : false); }
-        public boolean isStatusBarExpansionDisabled() { return (huskProps.get("StatusBarExpansionDisabled") instanceof Boolean ? (Boolean) huskProps.get("StatusBarExpansionDisabled") : false); }
-        public void setClockDisabled(boolean p0) { huskProps.put("ClockDisabled", Boolean.valueOf(p0)); }
+        public boolean isClockDisabled() { return (appleDroidProps.get("ClockDisabled") instanceof Boolean ? (Boolean) appleDroidProps.get("ClockDisabled") : false); }
+        public boolean isNavigateToHomeDisabled() { return (appleDroidProps.get("NavigateToHomeDisabled") instanceof Boolean ? (Boolean) appleDroidProps.get("NavigateToHomeDisabled") : false); }
+        public boolean isNotificationPeekingDisabled() { return (appleDroidProps.get("NotificationPeekingDisabled") instanceof Boolean ? (Boolean) appleDroidProps.get("NotificationPeekingDisabled") : false); }
+        public boolean isQuickSettingsDisabled() { return (appleDroidProps.get("QuickSettingsDisabled") instanceof Boolean ? (Boolean) appleDroidProps.get("QuickSettingsDisabled") : false); }
+        public boolean isRecentsDisabled() { return (appleDroidProps.get("RecentsDisabled") instanceof Boolean ? (Boolean) appleDroidProps.get("RecentsDisabled") : false); }
+        public boolean isRotationSuggestionDisabled() { return (appleDroidProps.get("RotationSuggestionDisabled") instanceof Boolean ? (Boolean) appleDroidProps.get("RotationSuggestionDisabled") : false); }
+        public boolean isSearchDisabled() { return (appleDroidProps.get("SearchDisabled") instanceof Boolean ? (Boolean) appleDroidProps.get("SearchDisabled") : false); }
+        public boolean isStatusBarExpansionDisabled() { return (appleDroidProps.get("StatusBarExpansionDisabled") instanceof Boolean ? (Boolean) appleDroidProps.get("StatusBarExpansionDisabled") : false); }
+        public void setClockDisabled(boolean p0) { appleDroidProps.put("ClockDisabled", Boolean.valueOf(p0)); }
         public void setDisableAll() {}
         public void setEnableAll() {}
-        public void setNagivationHomeDisabled(boolean p0) { huskProps.put("NagivationHomeDisabled", Boolean.valueOf(p0)); }
-        public void setNotificationIconsDisabled(boolean p0) { huskProps.put("NotificationIconsDisabled", Boolean.valueOf(p0)); }
-        public void setNotificationPeekingDisabled(boolean p0) { huskProps.put("NotificationPeekingDisabled", Boolean.valueOf(p0)); }
-        public void setQuickSettingsDisabled(boolean p0) { huskProps.put("QuickSettingsDisabled", Boolean.valueOf(p0)); }
-        public void setRecentsDisabled(boolean p0) { huskProps.put("RecentsDisabled", Boolean.valueOf(p0)); }
-        public void setSearchDisabled(boolean p0) { huskProps.put("SearchDisabled", Boolean.valueOf(p0)); }
-        public void setStatusBarExpansionDisabled(boolean p0) { huskProps.put("StatusBarExpansionDisabled", Boolean.valueOf(p0)); }
-        public void setSystemIconsDisabled(boolean p0) { huskProps.put("SystemIconsDisabled", Boolean.valueOf(p0)); }
+        public void setNagivationHomeDisabled(boolean p0) { appleDroidProps.put("NagivationHomeDisabled", Boolean.valueOf(p0)); }
+        public void setNotificationIconsDisabled(boolean p0) { appleDroidProps.put("NotificationIconsDisabled", Boolean.valueOf(p0)); }
+        public void setNotificationPeekingDisabled(boolean p0) { appleDroidProps.put("NotificationPeekingDisabled", Boolean.valueOf(p0)); }
+        public void setQuickSettingsDisabled(boolean p0) { appleDroidProps.put("QuickSettingsDisabled", Boolean.valueOf(p0)); }
+        public void setRecentsDisabled(boolean p0) { appleDroidProps.put("RecentsDisabled", Boolean.valueOf(p0)); }
+        public void setSearchDisabled(boolean p0) { appleDroidProps.put("SearchDisabled", Boolean.valueOf(p0)); }
+        public void setStatusBarExpansionDisabled(boolean p0) { appleDroidProps.put("StatusBarExpansionDisabled", Boolean.valueOf(p0)); }
+        public void setSystemIconsDisabled(boolean p0) { appleDroidProps.put("SystemIconsDisabled", Boolean.valueOf(p0)); }
         public android.util.Pair toFlags() { return null; }
     }
 }

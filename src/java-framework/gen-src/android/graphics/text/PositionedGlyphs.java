@@ -3,12 +3,12 @@ package android.graphics.text;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PositionedGlyphs {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final float NO_OVERRIDE = 1.401298464324817e-45f;
     public PositionedGlyphs(long p0, float p1, float p2) {}
-    public float getAdvance() { return (huskProps.get("Advance") instanceof Float ? (Float) huskProps.get("Advance") : 0f); }
-    public float getAscent() { return (huskProps.get("Ascent") instanceof Float ? (Float) huskProps.get("Ascent") : 0f); }
-    public float getDescent() { return (huskProps.get("Descent") instanceof Float ? (Float) huskProps.get("Descent") : 0f); }
+    public float getAdvance() { return (appleDroidProps.get("Advance") instanceof Float ? (Float) appleDroidProps.get("Advance") : 0f); }
+    public float getAscent() { return (appleDroidProps.get("Ascent") instanceof Float ? (Float) appleDroidProps.get("Ascent") : 0f); }
+    public float getDescent() { return (appleDroidProps.get("Descent") instanceof Float ? (Float) appleDroidProps.get("Descent") : 0f); }
     public boolean getFakeBold(int p0) { return false; }
     public boolean getFakeItalic(int p0) { return false; }
     public android.graphics.fonts.Font getFont(int p0) { return null; }
@@ -16,8 +16,8 @@ public final class PositionedGlyphs {
     public float getGlyphX(int p0) { return 0f; }
     public float getGlyphY(int p0) { return 0f; }
     public float getItalicOverride(int p0) { return 0f; }
-    public float getOffsetX() { return (huskProps.get("OffsetX") instanceof Float ? (Float) huskProps.get("OffsetX") : 0f); }
-    public float getOffsetY() { return (huskProps.get("OffsetY") instanceof Float ? (Float) huskProps.get("OffsetY") : 0f); }
+    public float getOffsetX() { return (appleDroidProps.get("OffsetX") instanceof Float ? (Float) appleDroidProps.get("OffsetX") : 0f); }
+    public float getOffsetY() { return (appleDroidProps.get("OffsetY") instanceof Float ? (Float) appleDroidProps.get("OffsetY") : 0f); }
     public float getWeightOverride(int p0) { return 0f; }
     public int glyphCount() { return 0; }
     PositionedGlyphs() { this((long) 0L, (float) 0f, (float) 0f); }

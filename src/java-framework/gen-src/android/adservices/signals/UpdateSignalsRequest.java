@@ -3,14 +3,14 @@ package android.adservices.signals;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class UpdateSignalsRequest {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public android.net.Uri getUpdateUri() { return (android.net.Uri) huskProps.get("UpdateUri"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public android.net.Uri getUpdateUri() { return (android.net.Uri) appleDroidProps.get("UpdateUri"); }
     protected UpdateSignalsRequest() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.net.Uri p0) {}
-        public android.adservices.signals.UpdateSignalsRequest build() { android.adservices.signals.UpdateSignalsRequest x = new android.adservices.signals.UpdateSignalsRequest(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.signals.UpdateSignalsRequest.Builder setUpdateUri(android.net.Uri p0) { huskProps.put("UpdateUri", p0); return this; }
+        public android.adservices.signals.UpdateSignalsRequest build() { android.adservices.signals.UpdateSignalsRequest x = new android.adservices.signals.UpdateSignalsRequest(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.signals.UpdateSignalsRequest.Builder setUpdateUri(android.net.Uri p0) { appleDroidProps.put("UpdateUri", p0); return this; }
         Builder() { this((android.net.Uri) null); }
     }
 }

@@ -3,9 +3,9 @@ package android.content.om;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class OverlayInfo implements android.content.om.CriticalOverlayInfo, android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String CATEGORY_THEME = "android.theme";
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(OverlayInfo.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(OverlayInfo.class);
     public static final int STATE_DISABLED = 2;
     public static final int STATE_ENABLED = 3;
     public static final int STATE_ENABLED_IMMUTABLE = 6;
@@ -34,17 +34,17 @@ public final class OverlayInfo implements android.content.om.CriticalOverlayInfo
     public OverlayInfo(java.lang.String p0, java.lang.String p1, java.lang.String p2, java.lang.String p3, java.lang.String p4, java.lang.String p5, int p6, int p7, int p8, boolean p9, boolean p10, java.util.List p11) {}
     public static java.lang.String stateToString(int p0) { return null; }
     public int describeContents() { return 0; }
-    public java.lang.String getBaseCodePath() { return (java.lang.String) huskProps.get("BaseCodePath"); }
-    public java.lang.String getCategory() { return (java.lang.String) huskProps.get("Category"); }
-    public java.util.List getConstraints() { return (huskProps.get("Constraints") != null ? (java.util.List) huskProps.get("Constraints") : new java.util.ArrayList()); }
-    public android.content.om.OverlayIdentifier getOverlayIdentifier() { return (android.content.om.OverlayIdentifier) huskProps.get("OverlayIdentifier"); }
-    public java.lang.String getOverlayName() { return (java.lang.String) huskProps.get("OverlayName"); }
-    public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
-    public java.lang.String getTargetOverlayableName() { return (java.lang.String) huskProps.get("TargetOverlayableName"); }
-    public java.lang.String getTargetPackageName() { return (java.lang.String) huskProps.get("TargetPackageName"); }
-    public int getUserId() { return (huskProps.get("UserId") instanceof Integer ? (Integer) huskProps.get("UserId") : 0); }
-    public boolean isEnabled() { return (huskProps.get("Enabled") instanceof Boolean ? (Boolean) huskProps.get("Enabled") : false); }
-    public boolean isFabricated() { return (huskProps.get("Fabricated") instanceof Boolean ? (Boolean) huskProps.get("Fabricated") : false); }
+    public java.lang.String getBaseCodePath() { return (java.lang.String) appleDroidProps.get("BaseCodePath"); }
+    public java.lang.String getCategory() { return (java.lang.String) appleDroidProps.get("Category"); }
+    public java.util.List getConstraints() { return (appleDroidProps.get("Constraints") != null ? (java.util.List) appleDroidProps.get("Constraints") : new java.util.ArrayList()); }
+    public android.content.om.OverlayIdentifier getOverlayIdentifier() { return (android.content.om.OverlayIdentifier) appleDroidProps.get("OverlayIdentifier"); }
+    public java.lang.String getOverlayName() { return (java.lang.String) appleDroidProps.get("OverlayName"); }
+    public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
+    public java.lang.String getTargetOverlayableName() { return (java.lang.String) appleDroidProps.get("TargetOverlayableName"); }
+    public java.lang.String getTargetPackageName() { return (java.lang.String) appleDroidProps.get("TargetPackageName"); }
+    public int getUserId() { return (appleDroidProps.get("UserId") instanceof Integer ? (Integer) appleDroidProps.get("UserId") : 0); }
+    public boolean isEnabled() { return (appleDroidProps.get("Enabled") instanceof Boolean ? (Boolean) appleDroidProps.get("Enabled") : false); }
+    public boolean isFabricated() { return (appleDroidProps.get("Fabricated") instanceof Boolean ? (Boolean) appleDroidProps.get("Fabricated") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     OverlayInfo() { this((android.os.Parcel) null); }
 }

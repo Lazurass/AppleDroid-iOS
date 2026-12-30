@@ -3,13 +3,13 @@ package android.drm;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class DrmInfo {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public DrmInfo(int p0, java.lang.String p1, java.lang.String p2) {}
     public DrmInfo(int p0, byte[] p1, java.lang.String p2) {}
     public java.lang.Object get(java.lang.String p0) { return null; }
-    public byte[] getData() { return (byte[]) huskProps.get("Data"); }
-    public int getInfoType() { return (huskProps.get("InfoType") instanceof Integer ? (Integer) huskProps.get("InfoType") : 0); }
-    public java.lang.String getMimeType() { return (java.lang.String) huskProps.get("MimeType"); }
+    public byte[] getData() { return (byte[]) appleDroidProps.get("Data"); }
+    public int getInfoType() { return (appleDroidProps.get("InfoType") instanceof Integer ? (Integer) appleDroidProps.get("InfoType") : 0); }
+    public java.lang.String getMimeType() { return (java.lang.String) appleDroidProps.get("MimeType"); }
     public java.util.Iterator iterator() { return null; }
     public java.util.Iterator keyIterator() { return null; }
     public void put(java.lang.String p0, java.lang.Object p1) {}

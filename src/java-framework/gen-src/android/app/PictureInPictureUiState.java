@@ -3,19 +3,19 @@ package android.app;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PictureInPictureUiState implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(PictureInPictureUiState.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(PictureInPictureUiState.class);
     public PictureInPictureUiState(boolean p0) {}
     public int describeContents() { return 0; }
-    public boolean isStashed() { return (huskProps.get("Stashed") instanceof Boolean ? (Boolean) huskProps.get("Stashed") : false); }
-    public boolean isTransitioningToPip() { return (huskProps.get("TransitioningToPip") instanceof Boolean ? (Boolean) huskProps.get("TransitioningToPip") : false); }
+    public boolean isStashed() { return (appleDroidProps.get("Stashed") instanceof Boolean ? (Boolean) appleDroidProps.get("Stashed") : false); }
+    public boolean isTransitioningToPip() { return (appleDroidProps.get("TransitioningToPip") instanceof Boolean ? (Boolean) appleDroidProps.get("TransitioningToPip") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     PictureInPictureUiState() { this((boolean) false); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.app.PictureInPictureUiState build() { android.app.PictureInPictureUiState x = new android.app.PictureInPictureUiState(); x.huskProps.putAll(huskProps); return x; }
-        public android.app.PictureInPictureUiState.Builder setStashed(boolean p0) { huskProps.put("Stashed", Boolean.valueOf(p0)); return this; }
-        public android.app.PictureInPictureUiState.Builder setTransitioningToPip(boolean p0) { huskProps.put("TransitioningToPip", Boolean.valueOf(p0)); return this; }
+        public android.app.PictureInPictureUiState build() { android.app.PictureInPictureUiState x = new android.app.PictureInPictureUiState(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.app.PictureInPictureUiState.Builder setStashed(boolean p0) { appleDroidProps.put("Stashed", Boolean.valueOf(p0)); return this; }
+        public android.app.PictureInPictureUiState.Builder setTransitioningToPip(boolean p0) { appleDroidProps.put("TransitioningToPip", Boolean.valueOf(p0)); return this; }
     }
 }

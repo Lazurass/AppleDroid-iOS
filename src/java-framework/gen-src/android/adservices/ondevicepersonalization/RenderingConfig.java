@@ -3,17 +3,17 @@ package android.adservices.ondevicepersonalization;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class RenderingConfig implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(RenderingConfig.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(RenderingConfig.class);
     public int describeContents() { return 0; }
-    public java.util.List getKeys() { return (huskProps.get("Keys") != null ? (java.util.List) huskProps.get("Keys") : new java.util.ArrayList()); }
+    public java.util.List getKeys() { return (appleDroidProps.get("Keys") != null ? (java.util.List) appleDroidProps.get("Keys") : new java.util.ArrayList()); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected RenderingConfig() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public android.adservices.ondevicepersonalization.RenderingConfig.Builder addKey(java.lang.String p0) { return this; }
-        public android.adservices.ondevicepersonalization.RenderingConfig build() { android.adservices.ondevicepersonalization.RenderingConfig x = new android.adservices.ondevicepersonalization.RenderingConfig(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.ondevicepersonalization.RenderingConfig.Builder setKeys(java.util.List p0) { huskProps.put("Keys", p0); return this; }
+        public android.adservices.ondevicepersonalization.RenderingConfig build() { android.adservices.ondevicepersonalization.RenderingConfig x = new android.adservices.ondevicepersonalization.RenderingConfig(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.ondevicepersonalization.RenderingConfig.Builder setKeys(java.util.List p0) { appleDroidProps.put("Keys", p0); return this; }
     }
 }

@@ -3,16 +3,16 @@ package android.app;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SyncNotedAppOp implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SyncNotedAppOp.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SyncNotedAppOp.class);
     public SyncNotedAppOp(int p0, int p1, java.lang.String p2, java.lang.String p3) {}
     public SyncNotedAppOp(int p0, java.lang.String p1) {}
     public SyncNotedAppOp(int p0, java.lang.String p1, java.lang.String p2) {}
     public int describeContents() { return 0; }
-    public java.lang.String getAttributionTag() { return (java.lang.String) huskProps.get("AttributionTag"); }
-    public java.lang.String getOp() { return (java.lang.String) huskProps.get("Op"); }
-    public int getOpMode() { return (huskProps.get("OpMode") instanceof Integer ? (Integer) huskProps.get("OpMode") : 0); }
-    public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
+    public java.lang.String getAttributionTag() { return (java.lang.String) appleDroidProps.get("AttributionTag"); }
+    public java.lang.String getOp() { return (java.lang.String) appleDroidProps.get("Op"); }
+    public int getOpMode() { return (appleDroidProps.get("OpMode") instanceof Integer ? (Integer) appleDroidProps.get("OpMode") : 0); }
+    public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     SyncNotedAppOp() { this((int) 0, (java.lang.String) null); }
 }

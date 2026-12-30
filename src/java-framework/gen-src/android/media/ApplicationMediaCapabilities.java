@@ -3,28 +3,28 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ApplicationMediaCapabilities implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ApplicationMediaCapabilities.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ApplicationMediaCapabilities.class);
     public static android.media.ApplicationMediaCapabilities createFromXml(org.xmlpull.v1.XmlPullParser p0) { return new ApplicationMediaCapabilities(); }
     public int describeContents() { return 0; }
-    public java.util.List getSupportedHdrTypes() { return (huskProps.get("SupportedHdrTypes") != null ? (java.util.List) huskProps.get("SupportedHdrTypes") : new java.util.ArrayList()); }
-    public java.util.List getSupportedVideoMimeTypes() { return (huskProps.get("SupportedVideoMimeTypes") != null ? (java.util.List) huskProps.get("SupportedVideoMimeTypes") : new java.util.ArrayList()); }
-    public java.util.List getUnsupportedHdrTypes() { return (huskProps.get("UnsupportedHdrTypes") != null ? (java.util.List) huskProps.get("UnsupportedHdrTypes") : new java.util.ArrayList()); }
-    public java.util.List getUnsupportedVideoMimeTypes() { return (huskProps.get("UnsupportedVideoMimeTypes") != null ? (java.util.List) huskProps.get("UnsupportedVideoMimeTypes") : new java.util.ArrayList()); }
+    public java.util.List getSupportedHdrTypes() { return (appleDroidProps.get("SupportedHdrTypes") != null ? (java.util.List) appleDroidProps.get("SupportedHdrTypes") : new java.util.ArrayList()); }
+    public java.util.List getSupportedVideoMimeTypes() { return (appleDroidProps.get("SupportedVideoMimeTypes") != null ? (java.util.List) appleDroidProps.get("SupportedVideoMimeTypes") : new java.util.ArrayList()); }
+    public java.util.List getUnsupportedHdrTypes() { return (appleDroidProps.get("UnsupportedHdrTypes") != null ? (java.util.List) appleDroidProps.get("UnsupportedHdrTypes") : new java.util.ArrayList()); }
+    public java.util.List getUnsupportedVideoMimeTypes() { return (appleDroidProps.get("UnsupportedVideoMimeTypes") != null ? (java.util.List) appleDroidProps.get("UnsupportedVideoMimeTypes") : new java.util.ArrayList()); }
     public boolean isFormatSpecified(java.lang.String p0) { return false; }
     public boolean isHdrTypeSupported(java.lang.String p0) { return false; }
-    public boolean isSlowMotionSupported() { return (huskProps.get("SlowMotionSupported") instanceof Boolean ? (Boolean) huskProps.get("SlowMotionSupported") : false); }
+    public boolean isSlowMotionSupported() { return (appleDroidProps.get("SlowMotionSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("SlowMotionSupported") : false); }
     public boolean isVideoMimeTypeSupported(java.lang.String p0) { return false; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected ApplicationMediaCapabilities() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public android.media.ApplicationMediaCapabilities.Builder addSupportedHdrType(java.lang.String p0) { return this; }
         public android.media.ApplicationMediaCapabilities.Builder addSupportedVideoMimeType(java.lang.String p0) { return this; }
         public android.media.ApplicationMediaCapabilities.Builder addUnsupportedHdrType(java.lang.String p0) { return this; }
         public android.media.ApplicationMediaCapabilities.Builder addUnsupportedVideoMimeType(java.lang.String p0) { return this; }
-        public android.media.ApplicationMediaCapabilities build() { android.media.ApplicationMediaCapabilities x = new android.media.ApplicationMediaCapabilities(); x.huskProps.putAll(huskProps); return x; }
-        public android.media.ApplicationMediaCapabilities.Builder setSlowMotionSupported(boolean p0) { huskProps.put("SlowMotionSupported", Boolean.valueOf(p0)); return this; }
+        public android.media.ApplicationMediaCapabilities build() { android.media.ApplicationMediaCapabilities x = new android.media.ApplicationMediaCapabilities(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.media.ApplicationMediaCapabilities.Builder setSlowMotionSupported(boolean p0) { appleDroidProps.put("SlowMotionSupported", Boolean.valueOf(p0)); return this; }
     }
 }

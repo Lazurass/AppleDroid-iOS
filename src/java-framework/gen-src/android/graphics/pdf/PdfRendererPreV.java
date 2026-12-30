@@ -3,7 +3,7 @@ package android.graphics.pdf;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PdfRendererPreV implements java.lang.AutoCloseable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int DOCUMENT_LINEARIZED_TYPE_LINEARIZED = 1;
     public static final int DOCUMENT_LINEARIZED_TYPE_NON_LINEARIZED = 0;
     public static final int PDF_FORM_TYPE_ACRO_FORM = 1;
@@ -14,14 +14,14 @@ public final class PdfRendererPreV implements java.lang.AutoCloseable {
     public PdfRendererPreV(android.os.ParcelFileDescriptor p0, android.graphics.pdf.LoadParams p1) {}
     public void close() {}
     protected void finalize() {}
-    public int getDocumentLinearizationType() { return (huskProps.get("DocumentLinearizationType") instanceof Integer ? (Integer) huskProps.get("DocumentLinearizationType") : 0); }
-    public int getPageCount() { return (huskProps.get("PageCount") instanceof Integer ? (Integer) huskProps.get("PageCount") : 0); }
-    public int getPdfFormType() { return (huskProps.get("PdfFormType") instanceof Integer ? (Integer) huskProps.get("PdfFormType") : 0); }
+    public int getDocumentLinearizationType() { return (appleDroidProps.get("DocumentLinearizationType") instanceof Integer ? (Integer) appleDroidProps.get("DocumentLinearizationType") : 0); }
+    public int getPageCount() { return (appleDroidProps.get("PageCount") instanceof Integer ? (Integer) appleDroidProps.get("PageCount") : 0); }
+    public int getPdfFormType() { return (appleDroidProps.get("PdfFormType") instanceof Integer ? (Integer) appleDroidProps.get("PdfFormType") : 0); }
     public android.graphics.pdf.PdfRendererPreV.Page openPage(int p0) { return null; }
     public void write(android.os.ParcelFileDescriptor p0, boolean p1) {}
     PdfRendererPreV() { this((android.os.ParcelFileDescriptor) null); }
     public static final class Page implements java.lang.AutoCloseable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public int addPageAnnotation(android.graphics.pdf.component.PdfAnnotation p0) { return 0; }
         public int addPageObject(android.graphics.pdf.component.PdfPageObject p0) { return 0; }
         public java.util.List applyEdit(android.graphics.pdf.models.FormEditRecord p0) { return new java.util.ArrayList(); }
@@ -29,18 +29,18 @@ public final class PdfRendererPreV implements java.lang.AutoCloseable {
         protected void finalize() {}
         public android.graphics.pdf.models.FormWidgetInfo getFormWidgetInfoAtIndex(int p0) { return null; }
         public android.graphics.pdf.models.FormWidgetInfo getFormWidgetInfoAtPosition(int p0, int p1) { return null; }
-        public java.util.List getFormWidgetInfos() { return (huskProps.get("FormWidgetInfos") != null ? (java.util.List) huskProps.get("FormWidgetInfos") : new java.util.ArrayList()); }
+        public java.util.List getFormWidgetInfos() { return (appleDroidProps.get("FormWidgetInfos") != null ? (java.util.List) appleDroidProps.get("FormWidgetInfos") : new java.util.ArrayList()); }
         public java.util.List getFormWidgetInfos(int[] p0) { return new java.util.ArrayList(); }
-        public java.util.List getGotoLinks() { return (huskProps.get("GotoLinks") != null ? (java.util.List) huskProps.get("GotoLinks") : new java.util.ArrayList()); }
-        public int getHeight() { return (huskProps.get("Height") instanceof Integer ? (Integer) huskProps.get("Height") : 0); }
-        public java.util.List getImageContents() { return (huskProps.get("ImageContents") != null ? (java.util.List) huskProps.get("ImageContents") : new java.util.ArrayList()); }
-        public int getIndex() { return (huskProps.get("Index") instanceof Integer ? (Integer) huskProps.get("Index") : 0); }
-        public java.util.List getLinkContents() { return (huskProps.get("LinkContents") != null ? (java.util.List) huskProps.get("LinkContents") : new java.util.ArrayList()); }
-        public java.util.List getPageAnnotations() { return (huskProps.get("PageAnnotations") != null ? (java.util.List) huskProps.get("PageAnnotations") : new java.util.ArrayList()); }
-        public java.util.List getPageObjects() { return (huskProps.get("PageObjects") != null ? (java.util.List) huskProps.get("PageObjects") : new java.util.ArrayList()); }
-        public java.util.List getTextContents() { return (huskProps.get("TextContents") != null ? (java.util.List) huskProps.get("TextContents") : new java.util.ArrayList()); }
+        public java.util.List getGotoLinks() { return (appleDroidProps.get("GotoLinks") != null ? (java.util.List) appleDroidProps.get("GotoLinks") : new java.util.ArrayList()); }
+        public int getHeight() { return (appleDroidProps.get("Height") instanceof Integer ? (Integer) appleDroidProps.get("Height") : 0); }
+        public java.util.List getImageContents() { return (appleDroidProps.get("ImageContents") != null ? (java.util.List) appleDroidProps.get("ImageContents") : new java.util.ArrayList()); }
+        public int getIndex() { return (appleDroidProps.get("Index") instanceof Integer ? (Integer) appleDroidProps.get("Index") : 0); }
+        public java.util.List getLinkContents() { return (appleDroidProps.get("LinkContents") != null ? (java.util.List) appleDroidProps.get("LinkContents") : new java.util.ArrayList()); }
+        public java.util.List getPageAnnotations() { return (appleDroidProps.get("PageAnnotations") != null ? (java.util.List) appleDroidProps.get("PageAnnotations") : new java.util.ArrayList()); }
+        public java.util.List getPageObjects() { return (appleDroidProps.get("PageObjects") != null ? (java.util.List) appleDroidProps.get("PageObjects") : new java.util.ArrayList()); }
+        public java.util.List getTextContents() { return (appleDroidProps.get("TextContents") != null ? (java.util.List) appleDroidProps.get("TextContents") : new java.util.ArrayList()); }
         public android.util.Pair getTopPageObjectAtPosition(android.graphics.PointF p0, int[] p1) { return null; }
-        public int getWidth() { return (huskProps.get("Width") instanceof Integer ? (Integer) huskProps.get("Width") : 0); }
+        public int getWidth() { return (appleDroidProps.get("Width") instanceof Integer ? (Integer) appleDroidProps.get("Width") : 0); }
         public void removePageAnnotation(int p0) {}
         public void removePageObject(int p0) {}
         public void render(android.graphics.Bitmap p0, android.graphics.Rect p1, android.graphics.Matrix p2, android.graphics.pdf.RenderParams p3) {}

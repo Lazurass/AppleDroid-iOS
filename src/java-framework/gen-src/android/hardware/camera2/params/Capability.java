@@ -3,11 +3,11 @@ package android.hardware.camera2.params;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Capability {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int COUNT = 3;
     public Capability(int p0, android.util.Size p1, android.util.Range p2) {}
-    public android.util.Size getMaxStreamingSize() { return (android.util.Size) huskProps.get("MaxStreamingSize"); }
-    public int getMode() { return (huskProps.get("Mode") instanceof Integer ? (Integer) huskProps.get("Mode") : 0); }
-    public android.util.Range getZoomRatioRange() { return (android.util.Range) huskProps.get("ZoomRatioRange"); }
+    public android.util.Size getMaxStreamingSize() { return (android.util.Size) appleDroidProps.get("MaxStreamingSize"); }
+    public int getMode() { return (appleDroidProps.get("Mode") instanceof Integer ? (Integer) appleDroidProps.get("Mode") : 0); }
+    public android.util.Range getZoomRatioRange() { return (android.util.Range) appleDroidProps.get("ZoomRatioRange"); }
     Capability() { this((int) 0, (android.util.Size) null, (android.util.Range) null); }
 }

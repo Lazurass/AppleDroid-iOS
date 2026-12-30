@@ -3,7 +3,7 @@ package android.app;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class BroadcastOptions extends android.app.ComponentOptions {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final long CHANGE_ALWAYS_DISABLED = 210856463L;
     public static final long CHANGE_ALWAYS_ENABLED = 209888056L;
     public static final long CHANGE_INVALID = -9223372036854775808L;
@@ -30,55 +30,55 @@ public abstract class BroadcastOptions extends android.app.ComponentOptions {
     public void clearDeliveryGroupMatchingKey() {}
     public void clearDeliveryGroupPolicy() {}
     public void clearRequireCompatChange() {}
-    public java.lang.String getDebugReason() { return (java.lang.String) huskProps.get("DebugReason"); }
-    public int getDeferralPolicy() { return (huskProps.get("DeferralPolicy") instanceof Integer ? (Integer) huskProps.get("DeferralPolicy") : 0); }
-    public android.os.BundleMerger getDeliveryGroupExtrasMerger() { return (android.os.BundleMerger) huskProps.get("DeliveryGroupExtrasMerger"); }
-    public android.content.IntentFilter getDeliveryGroupMatchingFilter() { return (android.content.IntentFilter) huskProps.get("DeliveryGroupMatchingFilter"); }
-    public java.lang.String getDeliveryGroupMatchingKey() { return (java.lang.String) huskProps.get("DeliveryGroupMatchingKey"); }
-    public java.lang.String getDeliveryGroupMatchingKeyFragment() { return (java.lang.String) huskProps.get("DeliveryGroupMatchingKeyFragment"); }
-    public java.lang.String getDeliveryGroupMatchingNamespaceFragment() { return (java.lang.String) huskProps.get("DeliveryGroupMatchingNamespaceFragment"); }
-    public int getDeliveryGroupPolicy() { return (huskProps.get("DeliveryGroupPolicy") instanceof Integer ? (Integer) huskProps.get("DeliveryGroupPolicy") : 0); }
-    public long getIdForResponseEvent() { return (huskProps.get("IdForResponseEvent") instanceof Long ? (Long) huskProps.get("IdForResponseEvent") : 0L); }
-    public java.lang.String[] getIncludedPackages() { return (java.lang.String[]) huskProps.get("IncludedPackages"); }
-    public int getMaxManifestReceiverApiLevel() { return (huskProps.get("MaxManifestReceiverApiLevel") instanceof Integer ? (Integer) huskProps.get("MaxManifestReceiverApiLevel") : 0); }
-    public int getMinManifestReceiverApiLevel() { return (huskProps.get("MinManifestReceiverApiLevel") instanceof Integer ? (Integer) huskProps.get("MinManifestReceiverApiLevel") : 0); }
-    public int getPendingIntentBackgroundActivityStartMode() { return (huskProps.get("PendingIntentBackgroundActivityStartMode") instanceof Integer ? (Integer) huskProps.get("PendingIntentBackgroundActivityStartMode") : 0); }
-    public long getRequireCompatChangeId() { return (huskProps.get("RequireCompatChangeId") instanceof Long ? (Long) huskProps.get("RequireCompatChangeId") : 0L); }
-    public long getTemporaryAppAllowlistDuration() { return (huskProps.get("TemporaryAppAllowlistDuration") instanceof Long ? (Long) huskProps.get("TemporaryAppAllowlistDuration") : 0L); }
-    public java.lang.String getTemporaryAppAllowlistReason() { return (java.lang.String) huskProps.get("TemporaryAppAllowlistReason"); }
-    public int getTemporaryAppAllowlistReasonCode() { return (huskProps.get("TemporaryAppAllowlistReasonCode") instanceof Integer ? (Integer) huskProps.get("TemporaryAppAllowlistReasonCode") : 0); }
-    public int getTemporaryAppAllowlistType() { return (huskProps.get("TemporaryAppAllowlistType") instanceof Integer ? (Integer) huskProps.get("TemporaryAppAllowlistType") : 0); }
-    public boolean isAlarmBroadcast() { return (huskProps.get("AlarmBroadcast") instanceof Boolean ? (Boolean) huskProps.get("AlarmBroadcast") : false); }
-    public boolean isDebugLogEnabled() { return (huskProps.get("DebugLogEnabled") instanceof Boolean ? (Boolean) huskProps.get("DebugLogEnabled") : false); }
-    public boolean isDontSendToRestrictedApps() { return (huskProps.get("DontSendToRestrictedApps") instanceof Boolean ? (Boolean) huskProps.get("DontSendToRestrictedApps") : false); }
-    public boolean isInteractive() { return (huskProps.get("Interactive") instanceof Boolean ? (Boolean) huskProps.get("Interactive") : false); }
-    public boolean isPendingIntentBackgroundActivityLaunchAllowed() { return (huskProps.get("PendingIntentBackgroundActivityLaunchAllowed") instanceof Boolean ? (Boolean) huskProps.get("PendingIntentBackgroundActivityLaunchAllowed") : false); }
-    public boolean isPushMessagingBroadcast() { return (huskProps.get("PushMessagingBroadcast") instanceof Boolean ? (Boolean) huskProps.get("PushMessagingBroadcast") : false); }
-    public boolean isPushMessagingOverQuotaBroadcast() { return (huskProps.get("PushMessagingOverQuotaBroadcast") instanceof Boolean ? (Boolean) huskProps.get("PushMessagingOverQuotaBroadcast") : false); }
-    public boolean isShareIdentityEnabled() { return (huskProps.get("ShareIdentityEnabled") instanceof Boolean ? (Boolean) huskProps.get("ShareIdentityEnabled") : false); }
+    public java.lang.String getDebugReason() { return (java.lang.String) appleDroidProps.get("DebugReason"); }
+    public int getDeferralPolicy() { return (appleDroidProps.get("DeferralPolicy") instanceof Integer ? (Integer) appleDroidProps.get("DeferralPolicy") : 0); }
+    public android.os.BundleMerger getDeliveryGroupExtrasMerger() { return (android.os.BundleMerger) appleDroidProps.get("DeliveryGroupExtrasMerger"); }
+    public android.content.IntentFilter getDeliveryGroupMatchingFilter() { return (android.content.IntentFilter) appleDroidProps.get("DeliveryGroupMatchingFilter"); }
+    public java.lang.String getDeliveryGroupMatchingKey() { return (java.lang.String) appleDroidProps.get("DeliveryGroupMatchingKey"); }
+    public java.lang.String getDeliveryGroupMatchingKeyFragment() { return (java.lang.String) appleDroidProps.get("DeliveryGroupMatchingKeyFragment"); }
+    public java.lang.String getDeliveryGroupMatchingNamespaceFragment() { return (java.lang.String) appleDroidProps.get("DeliveryGroupMatchingNamespaceFragment"); }
+    public int getDeliveryGroupPolicy() { return (appleDroidProps.get("DeliveryGroupPolicy") instanceof Integer ? (Integer) appleDroidProps.get("DeliveryGroupPolicy") : 0); }
+    public long getIdForResponseEvent() { return (appleDroidProps.get("IdForResponseEvent") instanceof Long ? (Long) appleDroidProps.get("IdForResponseEvent") : 0L); }
+    public java.lang.String[] getIncludedPackages() { return (java.lang.String[]) appleDroidProps.get("IncludedPackages"); }
+    public int getMaxManifestReceiverApiLevel() { return (appleDroidProps.get("MaxManifestReceiverApiLevel") instanceof Integer ? (Integer) appleDroidProps.get("MaxManifestReceiverApiLevel") : 0); }
+    public int getMinManifestReceiverApiLevel() { return (appleDroidProps.get("MinManifestReceiverApiLevel") instanceof Integer ? (Integer) appleDroidProps.get("MinManifestReceiverApiLevel") : 0); }
+    public int getPendingIntentBackgroundActivityStartMode() { return (appleDroidProps.get("PendingIntentBackgroundActivityStartMode") instanceof Integer ? (Integer) appleDroidProps.get("PendingIntentBackgroundActivityStartMode") : 0); }
+    public long getRequireCompatChangeId() { return (appleDroidProps.get("RequireCompatChangeId") instanceof Long ? (Long) appleDroidProps.get("RequireCompatChangeId") : 0L); }
+    public long getTemporaryAppAllowlistDuration() { return (appleDroidProps.get("TemporaryAppAllowlistDuration") instanceof Long ? (Long) appleDroidProps.get("TemporaryAppAllowlistDuration") : 0L); }
+    public java.lang.String getTemporaryAppAllowlistReason() { return (java.lang.String) appleDroidProps.get("TemporaryAppAllowlistReason"); }
+    public int getTemporaryAppAllowlistReasonCode() { return (appleDroidProps.get("TemporaryAppAllowlistReasonCode") instanceof Integer ? (Integer) appleDroidProps.get("TemporaryAppAllowlistReasonCode") : 0); }
+    public int getTemporaryAppAllowlistType() { return (appleDroidProps.get("TemporaryAppAllowlistType") instanceof Integer ? (Integer) appleDroidProps.get("TemporaryAppAllowlistType") : 0); }
+    public boolean isAlarmBroadcast() { return (appleDroidProps.get("AlarmBroadcast") instanceof Boolean ? (Boolean) appleDroidProps.get("AlarmBroadcast") : false); }
+    public boolean isDebugLogEnabled() { return (appleDroidProps.get("DebugLogEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("DebugLogEnabled") : false); }
+    public boolean isDontSendToRestrictedApps() { return (appleDroidProps.get("DontSendToRestrictedApps") instanceof Boolean ? (Boolean) appleDroidProps.get("DontSendToRestrictedApps") : false); }
+    public boolean isInteractive() { return (appleDroidProps.get("Interactive") instanceof Boolean ? (Boolean) appleDroidProps.get("Interactive") : false); }
+    public boolean isPendingIntentBackgroundActivityLaunchAllowed() { return (appleDroidProps.get("PendingIntentBackgroundActivityLaunchAllowed") instanceof Boolean ? (Boolean) appleDroidProps.get("PendingIntentBackgroundActivityLaunchAllowed") : false); }
+    public boolean isPushMessagingBroadcast() { return (appleDroidProps.get("PushMessagingBroadcast") instanceof Boolean ? (Boolean) appleDroidProps.get("PushMessagingBroadcast") : false); }
+    public boolean isPushMessagingOverQuotaBroadcast() { return (appleDroidProps.get("PushMessagingOverQuotaBroadcast") instanceof Boolean ? (Boolean) appleDroidProps.get("PushMessagingOverQuotaBroadcast") : false); }
+    public boolean isShareIdentityEnabled() { return (appleDroidProps.get("ShareIdentityEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("ShareIdentityEnabled") : false); }
     public void recordResponseEventWhileInBackground(long p0) {}
-    public void setAlarmBroadcast(boolean p0) { huskProps.put("AlarmBroadcast", Boolean.valueOf(p0)); }
-    public void setBackgroundActivityStartsAllowed(boolean p0) { huskProps.put("BackgroundActivityStartsAllowed", Boolean.valueOf(p0)); }
-    public android.app.BroadcastOptions setDebugLogEnabled(boolean p0) { huskProps.put("DebugLogEnabled", Boolean.valueOf(p0)); return this; }
-    public android.app.BroadcastOptions setDebugReason(java.lang.String p0) { huskProps.put("DebugReason", p0); return this; }
-    public android.app.BroadcastOptions setDeferralPolicy(int p0) { huskProps.put("DeferralPolicy", Integer.valueOf(p0)); return this; }
-    public android.app.BroadcastOptions setDeliveryGroupExtrasMerger(android.os.BundleMerger p0) { huskProps.put("DeliveryGroupExtrasMerger", p0); return this; }
-    public android.app.BroadcastOptions setDeliveryGroupMatchingFilter(android.content.IntentFilter p0) { huskProps.put("DeliveryGroupMatchingFilter", p0); return this; }
+    public void setAlarmBroadcast(boolean p0) { appleDroidProps.put("AlarmBroadcast", Boolean.valueOf(p0)); }
+    public void setBackgroundActivityStartsAllowed(boolean p0) { appleDroidProps.put("BackgroundActivityStartsAllowed", Boolean.valueOf(p0)); }
+    public android.app.BroadcastOptions setDebugLogEnabled(boolean p0) { appleDroidProps.put("DebugLogEnabled", Boolean.valueOf(p0)); return this; }
+    public android.app.BroadcastOptions setDebugReason(java.lang.String p0) { appleDroidProps.put("DebugReason", p0); return this; }
+    public android.app.BroadcastOptions setDeferralPolicy(int p0) { appleDroidProps.put("DeferralPolicy", Integer.valueOf(p0)); return this; }
+    public android.app.BroadcastOptions setDeliveryGroupExtrasMerger(android.os.BundleMerger p0) { appleDroidProps.put("DeliveryGroupExtrasMerger", p0); return this; }
+    public android.app.BroadcastOptions setDeliveryGroupMatchingFilter(android.content.IntentFilter p0) { appleDroidProps.put("DeliveryGroupMatchingFilter", p0); return this; }
     public android.app.BroadcastOptions setDeliveryGroupMatchingKey(java.lang.String p0, java.lang.String p1) { return this; }
-    public android.app.BroadcastOptions setDeliveryGroupPolicy(int p0) { huskProps.put("DeliveryGroupPolicy", Integer.valueOf(p0)); return this; }
-    public void setDontSendToRestrictedApps(boolean p0) { huskProps.put("DontSendToRestrictedApps", Boolean.valueOf(p0)); }
-    public android.app.BroadcastOptions setIncludedPackages(java.lang.String[] p0) { huskProps.put("IncludedPackages", p0); return this; }
-    public android.app.BroadcastOptions setInteractive(boolean p0) { huskProps.put("Interactive", Boolean.valueOf(p0)); return this; }
-    public void setMaxManifestReceiverApiLevel(int p0) { huskProps.put("MaxManifestReceiverApiLevel", Integer.valueOf(p0)); }
-    public void setMinManifestReceiverApiLevel(int p0) { huskProps.put("MinManifestReceiverApiLevel", Integer.valueOf(p0)); }
-    public void setPendingIntentBackgroundActivityLaunchAllowed(boolean p0) { huskProps.put("PendingIntentBackgroundActivityLaunchAllowed", Boolean.valueOf(p0)); }
-    public android.app.BroadcastOptions setPendingIntentBackgroundActivityStartMode(int p0) { huskProps.put("PendingIntentBackgroundActivityStartMode", Integer.valueOf(p0)); return this; }
-    public void setRequireAllOfPermissions(java.lang.String[] p0) { huskProps.put("RequireAllOfPermissions", p0); }
+    public android.app.BroadcastOptions setDeliveryGroupPolicy(int p0) { appleDroidProps.put("DeliveryGroupPolicy", Integer.valueOf(p0)); return this; }
+    public void setDontSendToRestrictedApps(boolean p0) { appleDroidProps.put("DontSendToRestrictedApps", Boolean.valueOf(p0)); }
+    public android.app.BroadcastOptions setIncludedPackages(java.lang.String[] p0) { appleDroidProps.put("IncludedPackages", p0); return this; }
+    public android.app.BroadcastOptions setInteractive(boolean p0) { appleDroidProps.put("Interactive", Boolean.valueOf(p0)); return this; }
+    public void setMaxManifestReceiverApiLevel(int p0) { appleDroidProps.put("MaxManifestReceiverApiLevel", Integer.valueOf(p0)); }
+    public void setMinManifestReceiverApiLevel(int p0) { appleDroidProps.put("MinManifestReceiverApiLevel", Integer.valueOf(p0)); }
+    public void setPendingIntentBackgroundActivityLaunchAllowed(boolean p0) { appleDroidProps.put("PendingIntentBackgroundActivityLaunchAllowed", Boolean.valueOf(p0)); }
+    public android.app.BroadcastOptions setPendingIntentBackgroundActivityStartMode(int p0) { appleDroidProps.put("PendingIntentBackgroundActivityStartMode", Integer.valueOf(p0)); return this; }
+    public void setRequireAllOfPermissions(java.lang.String[] p0) { appleDroidProps.put("RequireAllOfPermissions", p0); }
     public void setRequireCompatChange(long p0, boolean p1) {}
-    public void setRequireNoneOfPermissions(java.lang.String[] p0) { huskProps.put("RequireNoneOfPermissions", p0); }
-    public android.app.BroadcastOptions setShareIdentityEnabled(boolean p0) { huskProps.put("ShareIdentityEnabled", Boolean.valueOf(p0)); return this; }
+    public void setRequireNoneOfPermissions(java.lang.String[] p0) { appleDroidProps.put("RequireNoneOfPermissions", p0); }
+    public android.app.BroadcastOptions setShareIdentityEnabled(boolean p0) { appleDroidProps.put("ShareIdentityEnabled", Boolean.valueOf(p0)); return this; }
     public void setTemporaryAppAllowlist(long p0, int p1, int p2, java.lang.String p3) {}
-    public void setTemporaryAppWhitelistDuration(long p0) { huskProps.put("TemporaryAppWhitelistDuration", Long.valueOf(p0)); }
+    public void setTemporaryAppWhitelistDuration(long p0) { appleDroidProps.put("TemporaryAppWhitelistDuration", Long.valueOf(p0)); }
     public boolean testRequireCompatChange(int p0) { return false; }
     public android.os.Bundle toBundle() { return null; }
 }

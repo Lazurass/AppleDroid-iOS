@@ -3,8 +3,8 @@ package android.app.admin;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class DeviceAdminInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(DeviceAdminInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(DeviceAdminInfo.class);
     public static final int HEADLESS_DEVICE_OWNER_MODE_AFFILIATED = 1;
     public static final int HEADLESS_DEVICE_OWNER_MODE_SINGLE_USER = 2;
     public static final int HEADLESS_DEVICE_OWNER_MODE_UNSUPPORTED = 0;
@@ -22,14 +22,14 @@ public final class DeviceAdminInfo implements android.os.Parcelable {
     public DeviceAdminInfo(android.content.Context p0, android.content.pm.ResolveInfo p1) {}
     public int describeContents() { return 0; }
     public void dump(android.util.Printer p0, java.lang.String p1) {}
-    public android.content.pm.ActivityInfo getActivityInfo() { return (android.content.pm.ActivityInfo) huskProps.get("ActivityInfo"); }
-    public android.content.ComponentName getComponent() { return (android.content.ComponentName) huskProps.get("Component"); }
-    public int getHeadlessDeviceOwnerMode() { return (huskProps.get("HeadlessDeviceOwnerMode") instanceof Integer ? (Integer) huskProps.get("HeadlessDeviceOwnerMode") : 0); }
-    public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
-    public java.lang.String getReceiverName() { return (java.lang.String) huskProps.get("ReceiverName"); }
+    public android.content.pm.ActivityInfo getActivityInfo() { return (android.content.pm.ActivityInfo) appleDroidProps.get("ActivityInfo"); }
+    public android.content.ComponentName getComponent() { return (android.content.ComponentName) appleDroidProps.get("Component"); }
+    public int getHeadlessDeviceOwnerMode() { return (appleDroidProps.get("HeadlessDeviceOwnerMode") instanceof Integer ? (Integer) appleDroidProps.get("HeadlessDeviceOwnerMode") : 0); }
+    public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
+    public java.lang.String getReceiverName() { return (java.lang.String) appleDroidProps.get("ReceiverName"); }
     public java.lang.String getTagForPolicy(int p0) { return null; }
-    public java.util.ArrayList getUsedPolicies() { return (huskProps.get("UsedPolicies") != null ? (java.util.ArrayList) huskProps.get("UsedPolicies") : new java.util.ArrayList()); }
-    public boolean isVisible() { return (huskProps.get("Visible") instanceof Boolean ? (Boolean) huskProps.get("Visible") : false); }
+    public java.util.ArrayList getUsedPolicies() { return (appleDroidProps.get("UsedPolicies") != null ? (java.util.ArrayList) appleDroidProps.get("UsedPolicies") : new java.util.ArrayList()); }
+    public boolean isVisible() { return (appleDroidProps.get("Visible") instanceof Boolean ? (Boolean) appleDroidProps.get("Visible") : false); }
     public java.lang.CharSequence loadDescription(android.content.pm.PackageManager p0) { return null; }
     public android.graphics.drawable.Drawable loadIcon(android.content.pm.PackageManager p0) { return null; }
     public java.lang.CharSequence loadLabel(android.content.pm.PackageManager p0) { return null; }
@@ -38,7 +38,7 @@ public final class DeviceAdminInfo implements android.os.Parcelable {
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     DeviceAdminInfo() { this((android.content.Context) null, (android.content.pm.ActivityInfo) null); }
     public static class PolicyInfo {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public int description;
         public int descriptionForSecondaryUsers;
         public int ident;

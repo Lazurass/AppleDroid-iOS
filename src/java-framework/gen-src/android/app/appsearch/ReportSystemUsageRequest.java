@@ -3,18 +3,18 @@ package android.app.appsearch;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ReportSystemUsageRequest {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.lang.String getDatabaseName() { return (java.lang.String) huskProps.get("DatabaseName"); }
-    public java.lang.String getDocumentId() { return (java.lang.String) huskProps.get("DocumentId"); }
-    public java.lang.String getNamespace() { return (java.lang.String) huskProps.get("Namespace"); }
-    public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
-    public long getUsageTimestampMillis() { return (huskProps.get("UsageTimestampMillis") instanceof Long ? (Long) huskProps.get("UsageTimestampMillis") : 0L); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.lang.String getDatabaseName() { return (java.lang.String) appleDroidProps.get("DatabaseName"); }
+    public java.lang.String getDocumentId() { return (java.lang.String) appleDroidProps.get("DocumentId"); }
+    public java.lang.String getNamespace() { return (java.lang.String) appleDroidProps.get("Namespace"); }
+    public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
+    public long getUsageTimestampMillis() { return (appleDroidProps.get("UsageTimestampMillis") instanceof Long ? (Long) appleDroidProps.get("UsageTimestampMillis") : 0L); }
     protected ReportSystemUsageRequest() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(java.lang.String p0, java.lang.String p1, java.lang.String p2, java.lang.String p3) {}
-        public android.app.appsearch.ReportSystemUsageRequest build() { android.app.appsearch.ReportSystemUsageRequest x = new android.app.appsearch.ReportSystemUsageRequest(); x.huskProps.putAll(huskProps); return x; }
-        public android.app.appsearch.ReportSystemUsageRequest.Builder setUsageTimestampMillis(long p0) { huskProps.put("UsageTimestampMillis", Long.valueOf(p0)); return this; }
+        public android.app.appsearch.ReportSystemUsageRequest build() { android.app.appsearch.ReportSystemUsageRequest x = new android.app.appsearch.ReportSystemUsageRequest(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.app.appsearch.ReportSystemUsageRequest.Builder setUsageTimestampMillis(long p0) { appleDroidProps.put("UsageTimestampMillis", Long.valueOf(p0)); return this; }
         Builder() { this((java.lang.String) null, (java.lang.String) null, (java.lang.String) null, (java.lang.String) null); }
     }
 }

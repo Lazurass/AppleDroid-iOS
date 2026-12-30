@@ -3,18 +3,18 @@ package android.adservices.customaudience;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class TrustedBiddingData implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(TrustedBiddingData.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(TrustedBiddingData.class);
     public int describeContents() { return 0; }
-    public java.util.List getTrustedBiddingKeys() { return (huskProps.get("TrustedBiddingKeys") != null ? (java.util.List) huskProps.get("TrustedBiddingKeys") : new java.util.ArrayList()); }
-    public android.net.Uri getTrustedBiddingUri() { return (android.net.Uri) huskProps.get("TrustedBiddingUri"); }
+    public java.util.List getTrustedBiddingKeys() { return (appleDroidProps.get("TrustedBiddingKeys") != null ? (java.util.List) appleDroidProps.get("TrustedBiddingKeys") : new java.util.ArrayList()); }
+    public android.net.Uri getTrustedBiddingUri() { return (android.net.Uri) appleDroidProps.get("TrustedBiddingUri"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected TrustedBiddingData() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.adservices.customaudience.TrustedBiddingData build() { android.adservices.customaudience.TrustedBiddingData x = new android.adservices.customaudience.TrustedBiddingData(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.customaudience.TrustedBiddingData.Builder setTrustedBiddingKeys(java.util.List p0) { huskProps.put("TrustedBiddingKeys", p0); return this; }
-        public android.adservices.customaudience.TrustedBiddingData.Builder setTrustedBiddingUri(android.net.Uri p0) { huskProps.put("TrustedBiddingUri", p0); return this; }
+        public android.adservices.customaudience.TrustedBiddingData build() { android.adservices.customaudience.TrustedBiddingData x = new android.adservices.customaudience.TrustedBiddingData(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.customaudience.TrustedBiddingData.Builder setTrustedBiddingKeys(java.util.List p0) { appleDroidProps.put("TrustedBiddingKeys", p0); return this; }
+        public android.adservices.customaudience.TrustedBiddingData.Builder setTrustedBiddingUri(android.net.Uri p0) { appleDroidProps.put("TrustedBiddingUri", p0); return this; }
     }
 }

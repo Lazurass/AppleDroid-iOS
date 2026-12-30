@@ -3,10 +3,10 @@ package android.hardware.camera2.params;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class OisSample {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public OisSample(long p0, float p1, float p2) {}
-    public long getTimestamp() { return (huskProps.get("Timestamp") instanceof Long ? (Long) huskProps.get("Timestamp") : 0L); }
-    public float getXshift() { return (huskProps.get("Xshift") instanceof Float ? (Float) huskProps.get("Xshift") : 0f); }
-    public float getYshift() { return (huskProps.get("Yshift") instanceof Float ? (Float) huskProps.get("Yshift") : 0f); }
+    public long getTimestamp() { return (appleDroidProps.get("Timestamp") instanceof Long ? (Long) appleDroidProps.get("Timestamp") : 0L); }
+    public float getXshift() { return (appleDroidProps.get("Xshift") instanceof Float ? (Float) appleDroidProps.get("Xshift") : 0f); }
+    public float getYshift() { return (appleDroidProps.get("Yshift") instanceof Float ? (Float) appleDroidProps.get("Yshift") : 0f); }
     OisSample() { this((long) 0L, (float) 0f, (float) 0f); }
 }

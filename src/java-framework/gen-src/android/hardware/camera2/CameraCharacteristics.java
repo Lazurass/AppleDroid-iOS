@@ -3,7 +3,7 @@ package android.hardware.camera2;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class CameraCharacteristics extends android.hardware.camera2.CameraMetadata {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static android.hardware.camera2.CameraCharacteristics.Key AUTOMOTIVE_LENS_FACING;
     public static android.hardware.camera2.CameraCharacteristics.Key AUTOMOTIVE_LOCATION;
     public static android.hardware.camera2.CameraCharacteristics.Key COLOR_CORRECTION_AVAILABLE_ABERRATION_MODES;
@@ -202,40 +202,40 @@ public final class CameraCharacteristics extends android.hardware.camera2.Camera
     public static android.hardware.camera2.CameraCharacteristics.Key TONEMAP_MAX_CURVE_POINTS;
     public CameraCharacteristics(android.hardware.camera2.impl.CameraMetadataNative p0) { super(); }
     public java.lang.Object get(android.hardware.camera2.CameraCharacteristics.Key p0) { return null; }
-    public java.util.List getAvailableCaptureRequestKeys() { return (huskProps.get("AvailableCaptureRequestKeys") != null ? (java.util.List) huskProps.get("AvailableCaptureRequestKeys") : new java.util.ArrayList()); }
-    public java.util.List getAvailableCaptureResultKeys() { return (huskProps.get("AvailableCaptureResultKeys") != null ? (java.util.List) huskProps.get("AvailableCaptureResultKeys") : new java.util.ArrayList()); }
-    public java.util.List getAvailablePhysicalCameraRequestKeys() { return (huskProps.get("AvailablePhysicalCameraRequestKeys") != null ? (java.util.List) huskProps.get("AvailablePhysicalCameraRequestKeys") : new java.util.ArrayList()); }
-    public java.util.List getAvailableSessionCharacteristicsKeys() { return (huskProps.get("AvailableSessionCharacteristicsKeys") != null ? (java.util.List) huskProps.get("AvailableSessionCharacteristicsKeys") : new java.util.ArrayList()); }
-    public java.util.List getAvailableSessionKeys() { return (huskProps.get("AvailableSessionKeys") != null ? (java.util.List) huskProps.get("AvailableSessionKeys") : new java.util.ArrayList()); }
-    public java.lang.Class getKeyClass() { return (java.lang.Class) huskProps.get("KeyClass"); }
-    public java.util.List getKeys() { return (huskProps.get("Keys") != null ? (java.util.List) huskProps.get("Keys") : new java.util.ArrayList()); }
-    public java.util.List getKeysNeedingPermission() { return (huskProps.get("KeysNeedingPermission") != null ? (java.util.List) huskProps.get("KeysNeedingPermission") : new java.util.ArrayList()); }
-    public android.hardware.camera2.impl.CameraMetadataNative getNativeCopy() { return (android.hardware.camera2.impl.CameraMetadataNative) huskProps.get("NativeCopy"); }
-    public java.util.Set getPhysicalCameraIds() { return (huskProps.get("PhysicalCameraIds") != null ? (java.util.Set) huskProps.get("PhysicalCameraIds") : new java.util.HashSet()); }
+    public java.util.List getAvailableCaptureRequestKeys() { return (appleDroidProps.get("AvailableCaptureRequestKeys") != null ? (java.util.List) appleDroidProps.get("AvailableCaptureRequestKeys") : new java.util.ArrayList()); }
+    public java.util.List getAvailableCaptureResultKeys() { return (appleDroidProps.get("AvailableCaptureResultKeys") != null ? (java.util.List) appleDroidProps.get("AvailableCaptureResultKeys") : new java.util.ArrayList()); }
+    public java.util.List getAvailablePhysicalCameraRequestKeys() { return (appleDroidProps.get("AvailablePhysicalCameraRequestKeys") != null ? (java.util.List) appleDroidProps.get("AvailablePhysicalCameraRequestKeys") : new java.util.ArrayList()); }
+    public java.util.List getAvailableSessionCharacteristicsKeys() { return (appleDroidProps.get("AvailableSessionCharacteristicsKeys") != null ? (java.util.List) appleDroidProps.get("AvailableSessionCharacteristicsKeys") : new java.util.ArrayList()); }
+    public java.util.List getAvailableSessionKeys() { return (appleDroidProps.get("AvailableSessionKeys") != null ? (java.util.List) appleDroidProps.get("AvailableSessionKeys") : new java.util.ArrayList()); }
+    public java.lang.Class getKeyClass() { return (java.lang.Class) appleDroidProps.get("KeyClass"); }
+    public java.util.List getKeys() { return (appleDroidProps.get("Keys") != null ? (java.util.List) appleDroidProps.get("Keys") : new java.util.ArrayList()); }
+    public java.util.List getKeysNeedingPermission() { return (appleDroidProps.get("KeysNeedingPermission") != null ? (java.util.List) appleDroidProps.get("KeysNeedingPermission") : new java.util.ArrayList()); }
+    public android.hardware.camera2.impl.CameraMetadataNative getNativeCopy() { return (android.hardware.camera2.impl.CameraMetadataNative) appleDroidProps.get("NativeCopy"); }
+    public java.util.Set getPhysicalCameraIds() { return (appleDroidProps.get("PhysicalCameraIds") != null ? (java.util.Set) appleDroidProps.get("PhysicalCameraIds") : new java.util.HashSet()); }
     protected java.lang.Object getProtected(android.hardware.camera2.CameraCharacteristics.Key p0) { return null; }
     public java.lang.Object getProtected(java.lang.Object p0) { return null; }
     public android.hardware.camera2.params.RecommendedStreamConfigurationMap getRecommendedStreamConfigurationMap(int p0) { return null; }
     CameraCharacteristics() { this((android.hardware.camera2.impl.CameraMetadataNative) null); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public Builder(android.hardware.camera2.CameraCharacteristics p0) {}
-        public android.hardware.camera2.CameraCharacteristics build() { android.hardware.camera2.CameraCharacteristics x = new android.hardware.camera2.CameraCharacteristics(); x.huskProps.putAll(huskProps); return x; }
+        public android.hardware.camera2.CameraCharacteristics build() { android.hardware.camera2.CameraCharacteristics x = new android.hardware.camera2.CameraCharacteristics(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.hardware.camera2.CameraCharacteristics.Builder set(android.hardware.camera2.CameraCharacteristics.Key p0, java.lang.Object p1) { return this; }
-        public android.hardware.camera2.CameraCharacteristics.Builder setAvailableCaptureRequestKeys(java.util.List p0) { huskProps.put("AvailableCaptureRequestKeys", p0); return this; }
-        public android.hardware.camera2.CameraCharacteristics.Builder setAvailableCaptureResultKeys(java.util.List p0) { huskProps.put("AvailableCaptureResultKeys", p0); return this; }
-        public android.hardware.camera2.CameraCharacteristics.Builder setAvailableCharacteristicsKeys(java.util.List p0) { huskProps.put("AvailableCharacteristicsKeys", p0); return this; }
-        public android.hardware.camera2.CameraCharacteristics.Builder setAvailableSessionKeys(java.util.List p0) { huskProps.put("AvailableSessionKeys", p0); return this; }
+        public android.hardware.camera2.CameraCharacteristics.Builder setAvailableCaptureRequestKeys(java.util.List p0) { appleDroidProps.put("AvailableCaptureRequestKeys", p0); return this; }
+        public android.hardware.camera2.CameraCharacteristics.Builder setAvailableCaptureResultKeys(java.util.List p0) { appleDroidProps.put("AvailableCaptureResultKeys", p0); return this; }
+        public android.hardware.camera2.CameraCharacteristics.Builder setAvailableCharacteristicsKeys(java.util.List p0) { appleDroidProps.put("AvailableCharacteristicsKeys", p0); return this; }
+        public android.hardware.camera2.CameraCharacteristics.Builder setAvailableSessionKeys(java.util.List p0) { appleDroidProps.put("AvailableSessionKeys", p0); return this; }
     }
     public static final class Key {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Key(java.lang.String p0, android.hardware.camera2.utils.TypeReference p1) {}
         public Key(java.lang.String p0, java.lang.Class p1) {}
         public Key(java.lang.String p0, java.lang.Class p1, long p2) {}
         public Key(java.lang.String p0, java.lang.String p1, java.lang.Class p2) {}
-        public java.lang.String getName() { return (java.lang.String) huskProps.get("Name"); }
-        public android.hardware.camera2.impl.CameraMetadataNative.Key getNativeKey() { return (android.hardware.camera2.impl.CameraMetadataNative.Key) huskProps.get("NativeKey"); }
-        public long getVendorId() { return (huskProps.get("VendorId") instanceof Long ? (Long) huskProps.get("VendorId") : 0L); }
+        public java.lang.String getName() { return (java.lang.String) appleDroidProps.get("Name"); }
+        public android.hardware.camera2.impl.CameraMetadataNative.Key getNativeKey() { return (android.hardware.camera2.impl.CameraMetadataNative.Key) appleDroidProps.get("NativeKey"); }
+        public long getVendorId() { return (appleDroidProps.get("VendorId") instanceof Long ? (Long) appleDroidProps.get("VendorId") : 0L); }
         Key() { this((java.lang.String) null, (android.hardware.camera2.utils.TypeReference) null); }
     }
 }

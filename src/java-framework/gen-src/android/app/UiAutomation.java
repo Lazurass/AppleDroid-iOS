@@ -3,7 +3,7 @@ package android.app;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class UiAutomation {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static java.util.Set ALL_PERMISSIONS;
     public static final int FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES = 1;
     public static final int FLAG_DONT_USE_ACCESSIBILITY = 2;
@@ -35,36 +35,36 @@ public final class UiAutomation {
     public android.os.ParcelFileDescriptor[] executeShellCommandRw(java.lang.String p0) { return null; }
     public android.os.ParcelFileDescriptor[] executeShellCommandRwe(java.lang.String p0) { return null; }
     public android.view.accessibility.AccessibilityNodeInfo findFocus(int p0) { return null; }
-    public java.util.Set getAdoptedShellPermissions() { return (huskProps.get("AdoptedShellPermissions") != null ? (java.util.Set) huskProps.get("AdoptedShellPermissions") : new java.util.HashSet()); }
-    public android.view.accessibility.AccessibilityCache getCache() { return (android.view.accessibility.AccessibilityCache) huskProps.get("Cache"); }
-    public int getConnectionId() { return (huskProps.get("ConnectionId") instanceof Integer ? (Integer) huskProps.get("ConnectionId") : 0); }
-    public int getDisplayId() { return (huskProps.get("DisplayId") instanceof Integer ? (Integer) huskProps.get("DisplayId") : 0); }
-    public int getFlags() { return (huskProps.get("Flags") instanceof Integer ? (Integer) huskProps.get("Flags") : 0); }
-    public android.view.accessibility.AccessibilityNodeInfo getRootInActiveWindow() { return (android.view.accessibility.AccessibilityNodeInfo) huskProps.get("RootInActiveWindow"); }
+    public java.util.Set getAdoptedShellPermissions() { return (appleDroidProps.get("AdoptedShellPermissions") != null ? (java.util.Set) appleDroidProps.get("AdoptedShellPermissions") : new java.util.HashSet()); }
+    public android.view.accessibility.AccessibilityCache getCache() { return (android.view.accessibility.AccessibilityCache) appleDroidProps.get("Cache"); }
+    public int getConnectionId() { return (appleDroidProps.get("ConnectionId") instanceof Integer ? (Integer) appleDroidProps.get("ConnectionId") : 0); }
+    public int getDisplayId() { return (appleDroidProps.get("DisplayId") instanceof Integer ? (Integer) appleDroidProps.get("DisplayId") : 0); }
+    public int getFlags() { return (appleDroidProps.get("Flags") instanceof Integer ? (Integer) appleDroidProps.get("Flags") : 0); }
+    public android.view.accessibility.AccessibilityNodeInfo getRootInActiveWindow() { return (android.view.accessibility.AccessibilityNodeInfo) appleDroidProps.get("RootInActiveWindow"); }
     public android.view.accessibility.AccessibilityNodeInfo getRootInActiveWindow(int p0) { return null; }
-    public android.accessibilityservice.AccessibilityServiceInfo getServiceInfo() { return (android.accessibilityservice.AccessibilityServiceInfo) huskProps.get("ServiceInfo"); }
-    public android.view.WindowAnimationFrameStats getWindowAnimationFrameStats() { return (android.view.WindowAnimationFrameStats) huskProps.get("WindowAnimationFrameStats"); }
+    public android.accessibilityservice.AccessibilityServiceInfo getServiceInfo() { return (android.accessibilityservice.AccessibilityServiceInfo) appleDroidProps.get("ServiceInfo"); }
+    public android.view.WindowAnimationFrameStats getWindowAnimationFrameStats() { return (android.view.WindowAnimationFrameStats) appleDroidProps.get("WindowAnimationFrameStats"); }
     public android.view.WindowContentFrameStats getWindowContentFrameStats(int p0) { return null; }
-    public java.util.List getWindows() { return (huskProps.get("Windows") != null ? (java.util.List) huskProps.get("Windows") : new java.util.ArrayList()); }
-    public android.util.SparseArray getWindowsOnAllDisplays() { return (android.util.SparseArray) huskProps.get("WindowsOnAllDisplays"); }
+    public java.util.List getWindows() { return (appleDroidProps.get("Windows") != null ? (java.util.List) appleDroidProps.get("Windows") : new java.util.ArrayList()); }
+    public android.util.SparseArray getWindowsOnAllDisplays() { return (android.util.SparseArray) appleDroidProps.get("WindowsOnAllDisplays"); }
     public void grantRuntimePermission(java.lang.String p0, java.lang.String p1) {}
     public boolean grantRuntimePermission(java.lang.String p0, java.lang.String p1, android.os.UserHandle p2) { return false; }
     public void grantRuntimePermissionAsUser(java.lang.String p0, java.lang.String p1, android.os.UserHandle p2) {}
     public boolean injectInputEvent(android.view.InputEvent p0, boolean p1) { return false; }
     public boolean injectInputEvent(android.view.InputEvent p0, boolean p1, boolean p2) { return false; }
     public void injectInputEventToInputFilter(android.view.InputEvent p0) {}
-    public boolean isDestroyed() { return (huskProps.get("Destroyed") instanceof Boolean ? (Boolean) huskProps.get("Destroyed") : false); }
+    public boolean isDestroyed() { return (appleDroidProps.get("Destroyed") instanceof Boolean ? (Boolean) appleDroidProps.get("Destroyed") : false); }
     public boolean isNodeInCache(android.view.accessibility.AccessibilityNodeInfo p0) { return false; }
     public boolean performGlobalAction(int p0) { return false; }
     public void removeOverridePermissionState(int p0, java.lang.String p1) {}
     public void revokeRuntimePermission(java.lang.String p0, java.lang.String p1) {}
     public boolean revokeRuntimePermission(java.lang.String p0, java.lang.String p1, android.os.UserHandle p2) { return false; }
     public void revokeRuntimePermissionAsUser(java.lang.String p0, java.lang.String p1, android.os.UserHandle p2) {}
-    public void setAnimationScale(float p0) { huskProps.put("AnimationScale", Float.valueOf(p0)); }
-    public void setOnAccessibilityEventListener(android.app.UiAutomation.OnAccessibilityEventListener p0) { huskProps.put("OnAccessibilityEventListener", p0); }
+    public void setAnimationScale(float p0) { appleDroidProps.put("AnimationScale", Float.valueOf(p0)); }
+    public void setOnAccessibilityEventListener(android.app.UiAutomation.OnAccessibilityEventListener p0) { appleDroidProps.put("OnAccessibilityEventListener", p0); }
     public boolean setRotation(int p0) { return false; }
-    public void setRunAsMonkey(boolean p0) { huskProps.put("RunAsMonkey", Boolean.valueOf(p0)); }
-    public void setServiceInfo(android.accessibilityservice.AccessibilityServiceInfo p0) { huskProps.put("ServiceInfo", p0); }
+    public void setRunAsMonkey(boolean p0) { appleDroidProps.put("RunAsMonkey", Boolean.valueOf(p0)); }
+    public void setServiceInfo(android.accessibilityservice.AccessibilityServiceInfo p0) { appleDroidProps.put("ServiceInfo", p0); }
     public void syncInputTransactions() {}
     public void syncInputTransactions(boolean p0) {}
     public android.graphics.Bitmap takeScreenshot() { return null; }

@@ -3,18 +3,18 @@ package android.content.pm;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ApkChecksum implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ApkChecksum.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ApkChecksum.class);
     public ApkChecksum(java.lang.String p0, int p1, byte[] p2) {}
     public ApkChecksum(java.lang.String p0, int p1, byte[] p2, java.lang.String p3, java.security.cert.Certificate p4) {}
     public ApkChecksum(java.lang.String p0, android.content.pm.Checksum p1, java.lang.String p2, byte[] p3) {}
     public int describeContents() { return 0; }
-    public java.security.cert.Certificate getInstallerCertificate() { return (java.security.cert.Certificate) huskProps.get("InstallerCertificate"); }
-    public byte[] getInstallerCertificateBytes() { return (byte[]) huskProps.get("InstallerCertificateBytes"); }
-    public java.lang.String getInstallerPackageName() { return (java.lang.String) huskProps.get("InstallerPackageName"); }
-    public java.lang.String getSplitName() { return (java.lang.String) huskProps.get("SplitName"); }
-    public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
-    public byte[] getValue() { return (byte[]) huskProps.get("Value"); }
+    public java.security.cert.Certificate getInstallerCertificate() { return (java.security.cert.Certificate) appleDroidProps.get("InstallerCertificate"); }
+    public byte[] getInstallerCertificateBytes() { return (byte[]) appleDroidProps.get("InstallerCertificateBytes"); }
+    public java.lang.String getInstallerPackageName() { return (java.lang.String) appleDroidProps.get("InstallerPackageName"); }
+    public java.lang.String getSplitName() { return (java.lang.String) appleDroidProps.get("SplitName"); }
+    public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
+    public byte[] getValue() { return (byte[]) appleDroidProps.get("Value"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     ApkChecksum() { this((java.lang.String) null, (int) 0, (byte[]) null); }
 }

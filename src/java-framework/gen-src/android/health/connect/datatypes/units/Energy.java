@@ -3,10 +3,10 @@ package android.health.connect.datatypes.units;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Energy implements java.lang.Comparable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static android.health.connect.datatypes.units.Energy fromCalories(double p0) { return new Energy(); }
     public int compareTo(android.health.connect.datatypes.units.Energy p0) { return 0; }
     public int compareTo(java.lang.Object p0) { return 0; }
-    public double getInCalories() { return (huskProps.get("InCalories") instanceof Double ? (Double) huskProps.get("InCalories") : 0d); }
+    public double getInCalories() { return (appleDroidProps.get("InCalories") instanceof Double ? (Double) appleDroidProps.get("InCalories") : 0d); }
     protected Energy() {}
 }

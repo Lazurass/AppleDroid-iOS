@@ -3,7 +3,7 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SyncParams {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int AUDIO_ADJUST_MODE_DEFAULT = 0;
     public static final int AUDIO_ADJUST_MODE_RESAMPLE = 2;
     public static final int AUDIO_ADJUST_MODE_STRETCH = 1;
@@ -13,12 +13,12 @@ public final class SyncParams {
     public static final int SYNC_SOURCE_VSYNC = 3;
     public SyncParams() {}
     public android.media.SyncParams allowDefaults() { return this; }
-    public int getAudioAdjustMode() { return (huskProps.get("AudioAdjustMode") instanceof Integer ? (Integer) huskProps.get("AudioAdjustMode") : 0); }
-    public float getFrameRate() { return (huskProps.get("FrameRate") instanceof Float ? (Float) huskProps.get("FrameRate") : 0f); }
-    public int getSyncSource() { return (huskProps.get("SyncSource") instanceof Integer ? (Integer) huskProps.get("SyncSource") : 0); }
-    public float getTolerance() { return (huskProps.get("Tolerance") instanceof Float ? (Float) huskProps.get("Tolerance") : 0f); }
-    public android.media.SyncParams setAudioAdjustMode(int p0) { huskProps.put("AudioAdjustMode", Integer.valueOf(p0)); return this; }
-    public android.media.SyncParams setFrameRate(float p0) { huskProps.put("FrameRate", Float.valueOf(p0)); return this; }
-    public android.media.SyncParams setSyncSource(int p0) { huskProps.put("SyncSource", Integer.valueOf(p0)); return this; }
-    public android.media.SyncParams setTolerance(float p0) { huskProps.put("Tolerance", Float.valueOf(p0)); return this; }
+    public int getAudioAdjustMode() { return (appleDroidProps.get("AudioAdjustMode") instanceof Integer ? (Integer) appleDroidProps.get("AudioAdjustMode") : 0); }
+    public float getFrameRate() { return (appleDroidProps.get("FrameRate") instanceof Float ? (Float) appleDroidProps.get("FrameRate") : 0f); }
+    public int getSyncSource() { return (appleDroidProps.get("SyncSource") instanceof Integer ? (Integer) appleDroidProps.get("SyncSource") : 0); }
+    public float getTolerance() { return (appleDroidProps.get("Tolerance") instanceof Float ? (Float) appleDroidProps.get("Tolerance") : 0f); }
+    public android.media.SyncParams setAudioAdjustMode(int p0) { appleDroidProps.put("AudioAdjustMode", Integer.valueOf(p0)); return this; }
+    public android.media.SyncParams setFrameRate(float p0) { appleDroidProps.put("FrameRate", Float.valueOf(p0)); return this; }
+    public android.media.SyncParams setSyncSource(int p0) { appleDroidProps.put("SyncSource", Integer.valueOf(p0)); return this; }
+    public android.media.SyncParams setTolerance(float p0) { appleDroidProps.put("Tolerance", Float.valueOf(p0)); return this; }
 }

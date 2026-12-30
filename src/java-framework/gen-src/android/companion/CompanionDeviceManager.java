@@ -3,7 +3,7 @@ package android.companion;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class CompanionDeviceManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String EXTRA_ASSOCIATION = "android.companion.extra.ASSOCIATION";
     public static final java.lang.String EXTRA_DEVICE = "android.companion.extra.DEVICE";
     public static final java.lang.String FEATURE_AIRPLANE_MODE_SYNC = "airplane_mode_sync";
@@ -52,15 +52,15 @@ public final class CompanionDeviceManager {
     public void dispatchMessage(int p0, int p1, byte[] p2) {}
     public void enablePermissionsSync(int p0) {}
     public void enableSystemDataSyncForTypes(int p0, int p1) {}
-    public java.util.List getAllAssociations() { return (huskProps.get("AllAssociations") != null ? (java.util.List) huskProps.get("AllAssociations") : new java.util.ArrayList()); }
+    public java.util.List getAllAssociations() { return (appleDroidProps.get("AllAssociations") != null ? (java.util.List) appleDroidProps.get("AllAssociations") : new java.util.ArrayList()); }
     public java.util.List getAllAssociations(int p0) { return new java.util.ArrayList(); }
-    public java.util.List getAllAssociationsWithTransports() { return (huskProps.get("AllAssociationsWithTransports") != null ? (java.util.List) huskProps.get("AllAssociationsWithTransports") : new java.util.ArrayList()); }
+    public java.util.List getAllAssociationsWithTransports() { return (appleDroidProps.get("AllAssociationsWithTransports") != null ? (java.util.List) appleDroidProps.get("AllAssociationsWithTransports") : new java.util.ArrayList()); }
     public android.companion.AssociationInfo getAssociationByDeviceId(android.companion.DeviceId p0) { return null; }
-    public java.util.List getAssociations() { return (huskProps.get("Associations") != null ? (java.util.List) huskProps.get("Associations") : new java.util.ArrayList()); }
-    public java.util.List getMyAssociations() { return (huskProps.get("MyAssociations") != null ? (java.util.List) huskProps.get("MyAssociations") : new java.util.ArrayList()); }
+    public java.util.List getAssociations() { return (appleDroidProps.get("Associations") != null ? (java.util.List) appleDroidProps.get("Associations") : new java.util.ArrayList()); }
+    public java.util.List getMyAssociations() { return (appleDroidProps.get("MyAssociations") != null ? (java.util.List) appleDroidProps.get("MyAssociations") : new java.util.ArrayList()); }
     public android.companion.datatransfer.PermissionSyncRequest getPermissionSyncRequest(int p0) { return null; }
     public boolean hasNotificationAccess(android.content.ComponentName p0) { return false; }
-    public boolean isCompanionApplicationBound() { return (huskProps.get("CompanionApplicationBound") instanceof Boolean ? (Boolean) huskProps.get("CompanionApplicationBound") : false); }
+    public boolean isCompanionApplicationBound() { return (appleDroidProps.get("CompanionApplicationBound") instanceof Boolean ? (Boolean) appleDroidProps.get("CompanionApplicationBound") : false); }
     public boolean isDeviceAssociatedForWifiConnection(java.lang.String p0, android.net.MacAddress p1, android.os.UserHandle p2) { return false; }
     public boolean isPermissionTransferUserConsented(int p0) { return false; }
     public void notifyActionResult(int p0, android.companion.ActionResult p1) {}
@@ -90,7 +90,7 @@ public final class CompanionDeviceManager {
     public void stopObservingDevicePresence(java.lang.String p0) {}
     CompanionDeviceManager() { this((android.companion.ICompanionDeviceManager) null, (android.content.Context) null); }
     public static abstract class Callback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Callback() {}
         public void onAssociationCreated(android.companion.AssociationInfo p0) {}
         public void onAssociationPending(android.content.IntentSender p0) {}

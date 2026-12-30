@@ -3,16 +3,16 @@ package android.adservices.ondevicepersonalization;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class InferenceOutput {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public byte[] getData() { return (byte[]) huskProps.get("Data"); }
-    public java.util.Map getDataOutputs() { return (huskProps.get("DataOutputs") != null ? (java.util.Map) huskProps.get("DataOutputs") : new java.util.HashMap()); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public byte[] getData() { return (byte[]) appleDroidProps.get("Data"); }
+    public java.util.Map getDataOutputs() { return (appleDroidProps.get("DataOutputs") != null ? (java.util.Map) appleDroidProps.get("DataOutputs") : new java.util.HashMap()); }
     protected InferenceOutput() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public android.adservices.ondevicepersonalization.InferenceOutput.Builder addDataOutput(int p0, java.lang.Object p1) { return this; }
-        public android.adservices.ondevicepersonalization.InferenceOutput build() { android.adservices.ondevicepersonalization.InferenceOutput x = new android.adservices.ondevicepersonalization.InferenceOutput(); x.huskProps.putAll(huskProps); return x; }
-        public android.adservices.ondevicepersonalization.InferenceOutput.Builder setData(byte[] p0) { huskProps.put("Data", p0); return this; }
-        public android.adservices.ondevicepersonalization.InferenceOutput.Builder setDataOutputs(java.util.Map p0) { huskProps.put("DataOutputs", p0); return this; }
+        public android.adservices.ondevicepersonalization.InferenceOutput build() { android.adservices.ondevicepersonalization.InferenceOutput x = new android.adservices.ondevicepersonalization.InferenceOutput(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.adservices.ondevicepersonalization.InferenceOutput.Builder setData(byte[] p0) { appleDroidProps.put("Data", p0); return this; }
+        public android.adservices.ondevicepersonalization.InferenceOutput.Builder setDataOutputs(java.util.Map p0) { appleDroidProps.put("DataOutputs", p0); return this; }
     }
 }

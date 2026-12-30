@@ -3,8 +3,8 @@ package android.bluetooth;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class BluetoothClass implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(BluetoothClass.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(BluetoothClass.class);
     public static final int ERROR = -16777216;
     public static final int PROFILE_A2DP = 1;
     public static final int PROFILE_A2DP_SINK = 6;
@@ -16,14 +16,14 @@ public final class BluetoothClass implements android.os.Parcelable {
     public BluetoothClass(int p0) {}
     public int describeContents() { return 0; }
     public boolean doesClassMatch(int p0) { return false; }
-    public int getClassOfDevice() { return (huskProps.get("ClassOfDevice") instanceof Integer ? (Integer) huskProps.get("ClassOfDevice") : 0); }
-    public int getDeviceClass() { return (huskProps.get("DeviceClass") instanceof Integer ? (Integer) huskProps.get("DeviceClass") : 0); }
-    public int getMajorDeviceClass() { return (huskProps.get("MajorDeviceClass") instanceof Integer ? (Integer) huskProps.get("MajorDeviceClass") : 0); }
+    public int getClassOfDevice() { return (appleDroidProps.get("ClassOfDevice") instanceof Integer ? (Integer) appleDroidProps.get("ClassOfDevice") : 0); }
+    public int getDeviceClass() { return (appleDroidProps.get("DeviceClass") instanceof Integer ? (Integer) appleDroidProps.get("DeviceClass") : 0); }
+    public int getMajorDeviceClass() { return (appleDroidProps.get("MajorDeviceClass") instanceof Integer ? (Integer) appleDroidProps.get("MajorDeviceClass") : 0); }
     public boolean hasService(int p0) { return false; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     BluetoothClass() { this((int) 0); }
     public static class Device {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int AUDIO_VIDEO_CAMCORDER = 1076;
         public static final int AUDIO_VIDEO_CAR_AUDIO = 1056;
         public static final int AUDIO_VIDEO_HANDSFREE = 1032;
@@ -80,7 +80,7 @@ public final class BluetoothClass implements android.os.Parcelable {
         public static final int WEARABLE_WRIST_WATCH = 1796;
         public Device() {}
         public static class Major {
-            private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+            private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
             public static final int AUDIO_VIDEO = 1024;
             public static final int COMPUTER = 256;
             public static final int HEALTH = 2304;
@@ -96,7 +96,7 @@ public final class BluetoothClass implements android.os.Parcelable {
         }
     }
     public static final class Service {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int AUDIO = 2097152;
         public static final int CAPTURE = 524288;
         public static final int INFORMATION = 8388608;

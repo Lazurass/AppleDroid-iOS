@@ -3,8 +3,8 @@ package android.location;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class Location implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(Location.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(Location.class);
     public static final java.lang.String EXTRA_NO_GPS_LOCATION = "noGPSLocation";
     public static final int FORMAT_DEGREES = 0;
     public static final int FORMAT_MINUTES = 1;
@@ -38,25 +38,25 @@ public class Location implements android.os.Parcelable {
     public int describeContents() { return 0; }
     public float distanceTo(android.location.Location p0) { return 0f; }
     public void dump(android.util.Printer p0, java.lang.String p1) {}
-    public float getAccuracy() { return (huskProps.get("Accuracy") instanceof Float ? (Float) huskProps.get("Accuracy") : 0f); }
-    public double getAltitude() { return (huskProps.get("Altitude") instanceof Double ? (Double) huskProps.get("Altitude") : 0d); }
-    public float getBearing() { return (huskProps.get("Bearing") instanceof Float ? (Float) huskProps.get("Bearing") : 0f); }
-    public float getBearingAccuracyDegrees() { return (huskProps.get("BearingAccuracyDegrees") instanceof Float ? (Float) huskProps.get("BearingAccuracyDegrees") : 0f); }
-    public long getElapsedRealtimeAgeMillis() { return (huskProps.get("ElapsedRealtimeAgeMillis") instanceof Long ? (Long) huskProps.get("ElapsedRealtimeAgeMillis") : 0L); }
+    public float getAccuracy() { return (appleDroidProps.get("Accuracy") instanceof Float ? (Float) appleDroidProps.get("Accuracy") : 0f); }
+    public double getAltitude() { return (appleDroidProps.get("Altitude") instanceof Double ? (Double) appleDroidProps.get("Altitude") : 0d); }
+    public float getBearing() { return (appleDroidProps.get("Bearing") instanceof Float ? (Float) appleDroidProps.get("Bearing") : 0f); }
+    public float getBearingAccuracyDegrees() { return (appleDroidProps.get("BearingAccuracyDegrees") instanceof Float ? (Float) appleDroidProps.get("BearingAccuracyDegrees") : 0f); }
+    public long getElapsedRealtimeAgeMillis() { return (appleDroidProps.get("ElapsedRealtimeAgeMillis") instanceof Long ? (Long) appleDroidProps.get("ElapsedRealtimeAgeMillis") : 0L); }
     public long getElapsedRealtimeAgeMillis(long p0) { return 0L; }
-    public long getElapsedRealtimeMillis() { return (huskProps.get("ElapsedRealtimeMillis") instanceof Long ? (Long) huskProps.get("ElapsedRealtimeMillis") : 0L); }
-    public long getElapsedRealtimeNanos() { return (huskProps.get("ElapsedRealtimeNanos") instanceof Long ? (Long) huskProps.get("ElapsedRealtimeNanos") : 0L); }
-    public double getElapsedRealtimeUncertaintyNanos() { return (huskProps.get("ElapsedRealtimeUncertaintyNanos") instanceof Double ? (Double) huskProps.get("ElapsedRealtimeUncertaintyNanos") : 0d); }
-    public android.os.Bundle getExtras() { return (android.os.Bundle) huskProps.get("Extras"); }
-    public double getLatitude() { return (huskProps.get("Latitude") instanceof Double ? (Double) huskProps.get("Latitude") : 0d); }
-    public double getLongitude() { return (huskProps.get("Longitude") instanceof Double ? (Double) huskProps.get("Longitude") : 0d); }
-    public float getMslAltitudeAccuracyMeters() { return (huskProps.get("MslAltitudeAccuracyMeters") instanceof Float ? (Float) huskProps.get("MslAltitudeAccuracyMeters") : 0f); }
-    public double getMslAltitudeMeters() { return (huskProps.get("MslAltitudeMeters") instanceof Double ? (Double) huskProps.get("MslAltitudeMeters") : 0d); }
-    public java.lang.String getProvider() { return (java.lang.String) huskProps.get("Provider"); }
-    public float getSpeed() { return (huskProps.get("Speed") instanceof Float ? (Float) huskProps.get("Speed") : 0f); }
-    public float getSpeedAccuracyMetersPerSecond() { return (huskProps.get("SpeedAccuracyMetersPerSecond") instanceof Float ? (Float) huskProps.get("SpeedAccuracyMetersPerSecond") : 0f); }
-    public long getTime() { return (huskProps.get("Time") instanceof Long ? (Long) huskProps.get("Time") : 0L); }
-    public float getVerticalAccuracyMeters() { return (huskProps.get("VerticalAccuracyMeters") instanceof Float ? (Float) huskProps.get("VerticalAccuracyMeters") : 0f); }
+    public long getElapsedRealtimeMillis() { return (appleDroidProps.get("ElapsedRealtimeMillis") instanceof Long ? (Long) appleDroidProps.get("ElapsedRealtimeMillis") : 0L); }
+    public long getElapsedRealtimeNanos() { return (appleDroidProps.get("ElapsedRealtimeNanos") instanceof Long ? (Long) appleDroidProps.get("ElapsedRealtimeNanos") : 0L); }
+    public double getElapsedRealtimeUncertaintyNanos() { return (appleDroidProps.get("ElapsedRealtimeUncertaintyNanos") instanceof Double ? (Double) appleDroidProps.get("ElapsedRealtimeUncertaintyNanos") : 0d); }
+    public android.os.Bundle getExtras() { return (android.os.Bundle) appleDroidProps.get("Extras"); }
+    public double getLatitude() { return (appleDroidProps.get("Latitude") instanceof Double ? (Double) appleDroidProps.get("Latitude") : 0d); }
+    public double getLongitude() { return (appleDroidProps.get("Longitude") instanceof Double ? (Double) appleDroidProps.get("Longitude") : 0d); }
+    public float getMslAltitudeAccuracyMeters() { return (appleDroidProps.get("MslAltitudeAccuracyMeters") instanceof Float ? (Float) appleDroidProps.get("MslAltitudeAccuracyMeters") : 0f); }
+    public double getMslAltitudeMeters() { return (appleDroidProps.get("MslAltitudeMeters") instanceof Double ? (Double) appleDroidProps.get("MslAltitudeMeters") : 0d); }
+    public java.lang.String getProvider() { return (java.lang.String) appleDroidProps.get("Provider"); }
+    public float getSpeed() { return (appleDroidProps.get("Speed") instanceof Float ? (Float) appleDroidProps.get("Speed") : 0f); }
+    public float getSpeedAccuracyMetersPerSecond() { return (appleDroidProps.get("SpeedAccuracyMetersPerSecond") instanceof Float ? (Float) appleDroidProps.get("SpeedAccuracyMetersPerSecond") : 0f); }
+    public long getTime() { return (appleDroidProps.get("Time") instanceof Long ? (Long) appleDroidProps.get("Time") : 0L); }
+    public float getVerticalAccuracyMeters() { return (appleDroidProps.get("VerticalAccuracyMeters") instanceof Float ? (Float) appleDroidProps.get("VerticalAccuracyMeters") : 0f); }
     public boolean hasAccuracy() { return false; }
     public boolean hasAltitude() { return false; }
     public boolean hasBearing() { return false; }
@@ -67,9 +67,9 @@ public class Location implements android.os.Parcelable {
     public boolean hasSpeed() { return false; }
     public boolean hasSpeedAccuracy() { return false; }
     public boolean hasVerticalAccuracy() { return false; }
-    public boolean isComplete() { return (huskProps.get("Complete") instanceof Boolean ? (Boolean) huskProps.get("Complete") : false); }
-    public boolean isFromMockProvider() { return (huskProps.get("FromMockProvider") instanceof Boolean ? (Boolean) huskProps.get("FromMockProvider") : false); }
-    public boolean isMock() { return (huskProps.get("Mock") instanceof Boolean ? (Boolean) huskProps.get("Mock") : false); }
+    public boolean isComplete() { return (appleDroidProps.get("Complete") instanceof Boolean ? (Boolean) appleDroidProps.get("Complete") : false); }
+    public boolean isFromMockProvider() { return (appleDroidProps.get("FromMockProvider") instanceof Boolean ? (Boolean) appleDroidProps.get("FromMockProvider") : false); }
+    public boolean isMock() { return (appleDroidProps.get("Mock") instanceof Boolean ? (Boolean) appleDroidProps.get("Mock") : false); }
     public void makeComplete() {}
     public void removeAccuracy() {}
     public void removeAltitude() {}
@@ -83,24 +83,24 @@ public class Location implements android.os.Parcelable {
     public void removeVerticalAccuracy() {}
     public void reset() {}
     public void set(android.location.Location p0) {}
-    public void setAccuracy(float p0) { huskProps.put("Accuracy", Float.valueOf(p0)); }
-    public void setAltitude(double p0) { huskProps.put("Altitude", Double.valueOf(p0)); }
-    public void setBearing(float p0) { huskProps.put("Bearing", Float.valueOf(p0)); }
-    public void setBearingAccuracyDegrees(float p0) { huskProps.put("BearingAccuracyDegrees", Float.valueOf(p0)); }
-    public void setElapsedRealtimeNanos(long p0) { huskProps.put("ElapsedRealtimeNanos", Long.valueOf(p0)); }
-    public void setElapsedRealtimeUncertaintyNanos(double p0) { huskProps.put("ElapsedRealtimeUncertaintyNanos", Double.valueOf(p0)); }
-    public void setExtras(android.os.Bundle p0) { huskProps.put("Extras", p0); }
-    public void setIsFromMockProvider(boolean p0) { huskProps.put("IsFromMockProvider", Boolean.valueOf(p0)); }
-    public void setLatitude(double p0) { huskProps.put("Latitude", Double.valueOf(p0)); }
-    public void setLongitude(double p0) { huskProps.put("Longitude", Double.valueOf(p0)); }
-    public void setMock(boolean p0) { huskProps.put("Mock", Boolean.valueOf(p0)); }
-    public void setMslAltitudeAccuracyMeters(float p0) { huskProps.put("MslAltitudeAccuracyMeters", Float.valueOf(p0)); }
-    public void setMslAltitudeMeters(double p0) { huskProps.put("MslAltitudeMeters", Double.valueOf(p0)); }
-    public void setProvider(java.lang.String p0) { huskProps.put("Provider", p0); }
-    public void setSpeed(float p0) { huskProps.put("Speed", Float.valueOf(p0)); }
-    public void setSpeedAccuracyMetersPerSecond(float p0) { huskProps.put("SpeedAccuracyMetersPerSecond", Float.valueOf(p0)); }
-    public void setTime(long p0) { huskProps.put("Time", Long.valueOf(p0)); }
-    public void setVerticalAccuracyMeters(float p0) { huskProps.put("VerticalAccuracyMeters", Float.valueOf(p0)); }
+    public void setAccuracy(float p0) { appleDroidProps.put("Accuracy", Float.valueOf(p0)); }
+    public void setAltitude(double p0) { appleDroidProps.put("Altitude", Double.valueOf(p0)); }
+    public void setBearing(float p0) { appleDroidProps.put("Bearing", Float.valueOf(p0)); }
+    public void setBearingAccuracyDegrees(float p0) { appleDroidProps.put("BearingAccuracyDegrees", Float.valueOf(p0)); }
+    public void setElapsedRealtimeNanos(long p0) { appleDroidProps.put("ElapsedRealtimeNanos", Long.valueOf(p0)); }
+    public void setElapsedRealtimeUncertaintyNanos(double p0) { appleDroidProps.put("ElapsedRealtimeUncertaintyNanos", Double.valueOf(p0)); }
+    public void setExtras(android.os.Bundle p0) { appleDroidProps.put("Extras", p0); }
+    public void setIsFromMockProvider(boolean p0) { appleDroidProps.put("IsFromMockProvider", Boolean.valueOf(p0)); }
+    public void setLatitude(double p0) { appleDroidProps.put("Latitude", Double.valueOf(p0)); }
+    public void setLongitude(double p0) { appleDroidProps.put("Longitude", Double.valueOf(p0)); }
+    public void setMock(boolean p0) { appleDroidProps.put("Mock", Boolean.valueOf(p0)); }
+    public void setMslAltitudeAccuracyMeters(float p0) { appleDroidProps.put("MslAltitudeAccuracyMeters", Float.valueOf(p0)); }
+    public void setMslAltitudeMeters(double p0) { appleDroidProps.put("MslAltitudeMeters", Double.valueOf(p0)); }
+    public void setProvider(java.lang.String p0) { appleDroidProps.put("Provider", p0); }
+    public void setSpeed(float p0) { appleDroidProps.put("Speed", Float.valueOf(p0)); }
+    public void setSpeedAccuracyMetersPerSecond(float p0) { appleDroidProps.put("SpeedAccuracyMetersPerSecond", Float.valueOf(p0)); }
+    public void setTime(long p0) { appleDroidProps.put("Time", Long.valueOf(p0)); }
+    public void setVerticalAccuracyMeters(float p0) { appleDroidProps.put("VerticalAccuracyMeters", Float.valueOf(p0)); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     Location() { this((android.location.Location) null); }
 }

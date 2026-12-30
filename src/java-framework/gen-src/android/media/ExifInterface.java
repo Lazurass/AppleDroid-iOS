@@ -3,7 +3,7 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class ExifInterface {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int ORIENTATION_FLIP_HORIZONTAL = 2;
     public static final int ORIENTATION_FLIP_VERTICAL = 4;
     public static final int ORIENTATION_NORMAL = 1;
@@ -173,18 +173,18 @@ public class ExifInterface {
     public double getAttributeDouble(java.lang.String p0, double p1) { return 0d; }
     public int getAttributeInt(java.lang.String p0, int p1) { return 0; }
     public long[] getAttributeRange(java.lang.String p0) { return null; }
-    public long getDateTime() { return (huskProps.get("DateTime") instanceof Long ? (Long) huskProps.get("DateTime") : 0L); }
-    public long getDateTimeDigitized() { return (huskProps.get("DateTimeDigitized") instanceof Long ? (Long) huskProps.get("DateTimeDigitized") : 0L); }
-    public long getDateTimeOriginal() { return (huskProps.get("DateTimeOriginal") instanceof Long ? (Long) huskProps.get("DateTimeOriginal") : 0L); }
-    public long getGpsDateTime() { return (huskProps.get("GpsDateTime") instanceof Long ? (Long) huskProps.get("GpsDateTime") : 0L); }
+    public long getDateTime() { return (appleDroidProps.get("DateTime") instanceof Long ? (Long) appleDroidProps.get("DateTime") : 0L); }
+    public long getDateTimeDigitized() { return (appleDroidProps.get("DateTimeDigitized") instanceof Long ? (Long) appleDroidProps.get("DateTimeDigitized") : 0L); }
+    public long getDateTimeOriginal() { return (appleDroidProps.get("DateTimeOriginal") instanceof Long ? (Long) appleDroidProps.get("DateTimeOriginal") : 0L); }
+    public long getGpsDateTime() { return (appleDroidProps.get("GpsDateTime") instanceof Long ? (Long) appleDroidProps.get("GpsDateTime") : 0L); }
     public boolean getLatLong(float[] p0) { return false; }
-    public byte[] getThumbnail() { return (byte[]) huskProps.get("Thumbnail"); }
-    public android.graphics.Bitmap getThumbnailBitmap() { return (android.graphics.Bitmap) huskProps.get("ThumbnailBitmap"); }
-    public byte[] getThumbnailBytes() { return (byte[]) huskProps.get("ThumbnailBytes"); }
-    public long[] getThumbnailRange() { return (long[]) huskProps.get("ThumbnailRange"); }
+    public byte[] getThumbnail() { return (byte[]) appleDroidProps.get("Thumbnail"); }
+    public android.graphics.Bitmap getThumbnailBitmap() { return (android.graphics.Bitmap) appleDroidProps.get("ThumbnailBitmap"); }
+    public byte[] getThumbnailBytes() { return (byte[]) appleDroidProps.get("ThumbnailBytes"); }
+    public long[] getThumbnailRange() { return (long[]) appleDroidProps.get("ThumbnailRange"); }
     public boolean hasAttribute(java.lang.String p0) { return false; }
     public boolean hasThumbnail() { return false; }
-    public boolean isThumbnailCompressed() { return (huskProps.get("ThumbnailCompressed") instanceof Boolean ? (Boolean) huskProps.get("ThumbnailCompressed") : false); }
+    public boolean isThumbnailCompressed() { return (appleDroidProps.get("ThumbnailCompressed") instanceof Boolean ? (Boolean) appleDroidProps.get("ThumbnailCompressed") : false); }
     public void saveAttributes() {}
     public void setAttribute(java.lang.String p0, java.lang.String p1) {}
     ExifInterface() { this((java.io.File) null); }

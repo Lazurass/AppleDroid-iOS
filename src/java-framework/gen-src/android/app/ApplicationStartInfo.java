@@ -3,8 +3,8 @@ package android.app;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ApplicationStartInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ApplicationStartInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ApplicationStartInfo.class);
     public static final int LAUNCH_MODE_SINGLE_INSTANCE = 2;
     public static final int LAUNCH_MODE_SINGLE_INSTANCE_PER_TASK = 4;
     public static final int LAUNCH_MODE_SINGLE_TASK = 3;
@@ -50,33 +50,33 @@ public final class ApplicationStartInfo implements android.os.Parcelable {
     public ApplicationStartInfo(android.os.Parcel p0) {}
     public void addStartupTimestamp(int p0, long p1) {}
     public int describeContents() { return 0; }
-    public int getDefiningUid() { return (huskProps.get("DefiningUid") instanceof Integer ? (Integer) huskProps.get("DefiningUid") : 0); }
-    public android.content.Intent getIntent() { return (android.content.Intent) huskProps.get("Intent"); }
-    public int getLaunchMode() { return (huskProps.get("LaunchMode") instanceof Integer ? (Integer) huskProps.get("LaunchMode") : 0); }
-    public long getMonotonicCreationTimeMs() { return (huskProps.get("MonotonicCreationTimeMs") instanceof Long ? (Long) huskProps.get("MonotonicCreationTimeMs") : 0L); }
-    public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
-    public int getPackageUid() { return (huskProps.get("PackageUid") instanceof Integer ? (Integer) huskProps.get("PackageUid") : 0); }
-    public int getPid() { return (huskProps.get("Pid") instanceof Integer ? (Integer) huskProps.get("Pid") : 0); }
-    public java.lang.String getProcessName() { return (java.lang.String) huskProps.get("ProcessName"); }
-    public int getRealUid() { return (huskProps.get("RealUid") instanceof Integer ? (Integer) huskProps.get("RealUid") : 0); }
-    public int getReason() { return (huskProps.get("Reason") instanceof Integer ? (Integer) huskProps.get("Reason") : 0); }
-    public int getStartComponent() { return (huskProps.get("StartComponent") instanceof Integer ? (Integer) huskProps.get("StartComponent") : 0); }
-    public int getStartType() { return (huskProps.get("StartType") instanceof Integer ? (Integer) huskProps.get("StartType") : 0); }
-    public int getStartupState() { return (huskProps.get("StartupState") instanceof Integer ? (Integer) huskProps.get("StartupState") : 0); }
-    public java.util.Map getStartupTimestamps() { return (huskProps.get("StartupTimestamps") != null ? (java.util.Map) huskProps.get("StartupTimestamps") : new java.util.HashMap()); }
-    public void setDefiningUid(int p0) { huskProps.put("DefiningUid", Integer.valueOf(p0)); }
-    public void setForceStopped(boolean p0) { huskProps.put("ForceStopped", Boolean.valueOf(p0)); }
-    public void setIntent(android.content.Intent p0) { huskProps.put("Intent", p0); }
-    public void setLaunchMode(int p0) { huskProps.put("LaunchMode", Integer.valueOf(p0)); }
-    public void setPackageName(java.lang.String p0) { huskProps.put("PackageName", p0); }
-    public void setPackageUid(int p0) { huskProps.put("PackageUid", Integer.valueOf(p0)); }
-    public void setPid(int p0) { huskProps.put("Pid", Integer.valueOf(p0)); }
-    public void setProcessName(java.lang.String p0) { huskProps.put("ProcessName", p0); }
-    public void setRealUid(int p0) { huskProps.put("RealUid", Integer.valueOf(p0)); }
-    public void setReason(int p0) { huskProps.put("Reason", Integer.valueOf(p0)); }
-    public void setStartComponent(int p0) { huskProps.put("StartComponent", Integer.valueOf(p0)); }
-    public void setStartType(int p0) { huskProps.put("StartType", Integer.valueOf(p0)); }
-    public void setStartupState(int p0) { huskProps.put("StartupState", Integer.valueOf(p0)); }
+    public int getDefiningUid() { return (appleDroidProps.get("DefiningUid") instanceof Integer ? (Integer) appleDroidProps.get("DefiningUid") : 0); }
+    public android.content.Intent getIntent() { return (android.content.Intent) appleDroidProps.get("Intent"); }
+    public int getLaunchMode() { return (appleDroidProps.get("LaunchMode") instanceof Integer ? (Integer) appleDroidProps.get("LaunchMode") : 0); }
+    public long getMonotonicCreationTimeMs() { return (appleDroidProps.get("MonotonicCreationTimeMs") instanceof Long ? (Long) appleDroidProps.get("MonotonicCreationTimeMs") : 0L); }
+    public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
+    public int getPackageUid() { return (appleDroidProps.get("PackageUid") instanceof Integer ? (Integer) appleDroidProps.get("PackageUid") : 0); }
+    public int getPid() { return (appleDroidProps.get("Pid") instanceof Integer ? (Integer) appleDroidProps.get("Pid") : 0); }
+    public java.lang.String getProcessName() { return (java.lang.String) appleDroidProps.get("ProcessName"); }
+    public int getRealUid() { return (appleDroidProps.get("RealUid") instanceof Integer ? (Integer) appleDroidProps.get("RealUid") : 0); }
+    public int getReason() { return (appleDroidProps.get("Reason") instanceof Integer ? (Integer) appleDroidProps.get("Reason") : 0); }
+    public int getStartComponent() { return (appleDroidProps.get("StartComponent") instanceof Integer ? (Integer) appleDroidProps.get("StartComponent") : 0); }
+    public int getStartType() { return (appleDroidProps.get("StartType") instanceof Integer ? (Integer) appleDroidProps.get("StartType") : 0); }
+    public int getStartupState() { return (appleDroidProps.get("StartupState") instanceof Integer ? (Integer) appleDroidProps.get("StartupState") : 0); }
+    public java.util.Map getStartupTimestamps() { return (appleDroidProps.get("StartupTimestamps") != null ? (java.util.Map) appleDroidProps.get("StartupTimestamps") : new java.util.HashMap()); }
+    public void setDefiningUid(int p0) { appleDroidProps.put("DefiningUid", Integer.valueOf(p0)); }
+    public void setForceStopped(boolean p0) { appleDroidProps.put("ForceStopped", Boolean.valueOf(p0)); }
+    public void setIntent(android.content.Intent p0) { appleDroidProps.put("Intent", p0); }
+    public void setLaunchMode(int p0) { appleDroidProps.put("LaunchMode", Integer.valueOf(p0)); }
+    public void setPackageName(java.lang.String p0) { appleDroidProps.put("PackageName", p0); }
+    public void setPackageUid(int p0) { appleDroidProps.put("PackageUid", Integer.valueOf(p0)); }
+    public void setPid(int p0) { appleDroidProps.put("Pid", Integer.valueOf(p0)); }
+    public void setProcessName(java.lang.String p0) { appleDroidProps.put("ProcessName", p0); }
+    public void setRealUid(int p0) { appleDroidProps.put("RealUid", Integer.valueOf(p0)); }
+    public void setReason(int p0) { appleDroidProps.put("Reason", Integer.valueOf(p0)); }
+    public void setStartComponent(int p0) { appleDroidProps.put("StartComponent", Integer.valueOf(p0)); }
+    public void setStartType(int p0) { appleDroidProps.put("StartType", Integer.valueOf(p0)); }
+    public void setStartupState(int p0) { appleDroidProps.put("StartupState", Integer.valueOf(p0)); }
     public boolean wasForceStopped() { return false; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     ApplicationStartInfo() { this((long) 0L); }

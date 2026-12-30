@@ -3,17 +3,17 @@ package android.app.appsearch;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PutDocumentsRequest {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.util.List getGenericDocuments() { return (huskProps.get("GenericDocuments") != null ? (java.util.List) huskProps.get("GenericDocuments") : new java.util.ArrayList()); }
-    public java.util.List getTakenActionGenericDocuments() { return (huskProps.get("TakenActionGenericDocuments") != null ? (java.util.List) huskProps.get("TakenActionGenericDocuments") : new java.util.ArrayList()); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.util.List getGenericDocuments() { return (appleDroidProps.get("GenericDocuments") != null ? (java.util.List) appleDroidProps.get("GenericDocuments") : new java.util.ArrayList()); }
+    public java.util.List getTakenActionGenericDocuments() { return (appleDroidProps.get("TakenActionGenericDocuments") != null ? (java.util.List) appleDroidProps.get("TakenActionGenericDocuments") : new java.util.ArrayList()); }
     protected PutDocumentsRequest() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public android.app.appsearch.PutDocumentsRequest.Builder addGenericDocuments(java.util.Collection p0) { return this; }
         public android.app.appsearch.PutDocumentsRequest.Builder addGenericDocuments(android.app.appsearch.GenericDocument[] p0) { return this; }
         public android.app.appsearch.PutDocumentsRequest.Builder addTakenActionGenericDocuments(java.util.Collection p0) { return this; }
         public android.app.appsearch.PutDocumentsRequest.Builder addTakenActionGenericDocuments(android.app.appsearch.GenericDocument[] p0) { return this; }
-        public android.app.appsearch.PutDocumentsRequest build() { android.app.appsearch.PutDocumentsRequest x = new android.app.appsearch.PutDocumentsRequest(); x.huskProps.putAll(huskProps); return x; }
+        public android.app.appsearch.PutDocumentsRequest build() { android.app.appsearch.PutDocumentsRequest x = new android.app.appsearch.PutDocumentsRequest(); x.appleDroidProps.putAll(appleDroidProps); return x; }
     }
 }

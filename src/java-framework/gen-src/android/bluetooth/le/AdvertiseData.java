@@ -3,28 +3,28 @@ package android.bluetooth.le;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AdvertiseData implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AdvertiseData.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AdvertiseData.class);
     public int describeContents() { return 0; }
-    public boolean getIncludeDeviceName() { return (huskProps.get("IncludeDeviceName") instanceof Boolean ? (Boolean) huskProps.get("IncludeDeviceName") : false); }
-    public boolean getIncludeTxPowerLevel() { return (huskProps.get("IncludeTxPowerLevel") instanceof Boolean ? (Boolean) huskProps.get("IncludeTxPowerLevel") : false); }
-    public android.util.SparseArray getManufacturerSpecificData() { return (android.util.SparseArray) huskProps.get("ManufacturerSpecificData"); }
-    public java.util.Map getServiceData() { return (huskProps.get("ServiceData") != null ? (java.util.Map) huskProps.get("ServiceData") : new java.util.HashMap()); }
-    public java.util.List getServiceSolicitationUuids() { return (huskProps.get("ServiceSolicitationUuids") != null ? (java.util.List) huskProps.get("ServiceSolicitationUuids") : new java.util.ArrayList()); }
-    public java.util.List getServiceUuids() { return (huskProps.get("ServiceUuids") != null ? (java.util.List) huskProps.get("ServiceUuids") : new java.util.ArrayList()); }
-    public java.util.List getTransportDiscoveryData() { return (huskProps.get("TransportDiscoveryData") != null ? (java.util.List) huskProps.get("TransportDiscoveryData") : new java.util.ArrayList()); }
+    public boolean getIncludeDeviceName() { return (appleDroidProps.get("IncludeDeviceName") instanceof Boolean ? (Boolean) appleDroidProps.get("IncludeDeviceName") : false); }
+    public boolean getIncludeTxPowerLevel() { return (appleDroidProps.get("IncludeTxPowerLevel") instanceof Boolean ? (Boolean) appleDroidProps.get("IncludeTxPowerLevel") : false); }
+    public android.util.SparseArray getManufacturerSpecificData() { return (android.util.SparseArray) appleDroidProps.get("ManufacturerSpecificData"); }
+    public java.util.Map getServiceData() { return (appleDroidProps.get("ServiceData") != null ? (java.util.Map) appleDroidProps.get("ServiceData") : new java.util.HashMap()); }
+    public java.util.List getServiceSolicitationUuids() { return (appleDroidProps.get("ServiceSolicitationUuids") != null ? (java.util.List) appleDroidProps.get("ServiceSolicitationUuids") : new java.util.ArrayList()); }
+    public java.util.List getServiceUuids() { return (appleDroidProps.get("ServiceUuids") != null ? (java.util.List) appleDroidProps.get("ServiceUuids") : new java.util.ArrayList()); }
+    public java.util.List getTransportDiscoveryData() { return (appleDroidProps.get("TransportDiscoveryData") != null ? (java.util.List) appleDroidProps.get("TransportDiscoveryData") : new java.util.ArrayList()); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected AdvertiseData() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public android.bluetooth.le.AdvertiseData.Builder addManufacturerData(int p0, byte[] p1) { return this; }
         public android.bluetooth.le.AdvertiseData.Builder addServiceData(android.os.ParcelUuid p0, byte[] p1) { return this; }
         public android.bluetooth.le.AdvertiseData.Builder addServiceSolicitationUuid(android.os.ParcelUuid p0) { return this; }
         public android.bluetooth.le.AdvertiseData.Builder addServiceUuid(android.os.ParcelUuid p0) { return this; }
         public android.bluetooth.le.AdvertiseData.Builder addTransportDiscoveryData(android.bluetooth.le.TransportDiscoveryData p0) { return this; }
-        public android.bluetooth.le.AdvertiseData build() { android.bluetooth.le.AdvertiseData x = new android.bluetooth.le.AdvertiseData(); x.huskProps.putAll(huskProps); return x; }
-        public android.bluetooth.le.AdvertiseData.Builder setIncludeDeviceName(boolean p0) { huskProps.put("IncludeDeviceName", Boolean.valueOf(p0)); return this; }
-        public android.bluetooth.le.AdvertiseData.Builder setIncludeTxPowerLevel(boolean p0) { huskProps.put("IncludeTxPowerLevel", Boolean.valueOf(p0)); return this; }
+        public android.bluetooth.le.AdvertiseData build() { android.bluetooth.le.AdvertiseData x = new android.bluetooth.le.AdvertiseData(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.bluetooth.le.AdvertiseData.Builder setIncludeDeviceName(boolean p0) { appleDroidProps.put("IncludeDeviceName", Boolean.valueOf(p0)); return this; }
+        public android.bluetooth.le.AdvertiseData.Builder setIncludeTxPowerLevel(boolean p0) { appleDroidProps.put("IncludeTxPowerLevel", Boolean.valueOf(p0)); return this; }
     }
 }

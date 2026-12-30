@@ -3,10 +3,10 @@ package android.adservices.adselection;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class ReportImpressionRequest {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public ReportImpressionRequest(long p0) {}
     public ReportImpressionRequest(long p0, android.adservices.adselection.AdSelectionConfig p1) {}
-    public android.adservices.adselection.AdSelectionConfig getAdSelectionConfig() { return (android.adservices.adselection.AdSelectionConfig) huskProps.get("AdSelectionConfig"); }
-    public long getAdSelectionId() { return (huskProps.get("AdSelectionId") instanceof Long ? (Long) huskProps.get("AdSelectionId") : 0L); }
+    public android.adservices.adselection.AdSelectionConfig getAdSelectionConfig() { return (android.adservices.adselection.AdSelectionConfig) appleDroidProps.get("AdSelectionConfig"); }
+    public long getAdSelectionId() { return (appleDroidProps.get("AdSelectionId") instanceof Long ? (Long) appleDroidProps.get("AdSelectionId") : 0L); }
     ReportImpressionRequest() { this((long) 0L); }
 }

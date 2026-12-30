@@ -3,7 +3,7 @@ package android.app.people;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ConversationStatus implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int ACTIVITY_ANNIVERSARY = 2;
     public static final int ACTIVITY_AUDIO = 4;
     public static final int ACTIVITY_BIRTHDAY = 1;
@@ -17,26 +17,26 @@ public final class ConversationStatus implements android.os.Parcelable {
     public static final int AVAILABILITY_BUSY = 1;
     public static final int AVAILABILITY_OFFLINE = 2;
     public static final int AVAILABILITY_UNKNOWN = -1;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ConversationStatus.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ConversationStatus.class);
     public int describeContents() { return 0; }
-    public int getActivity() { return (huskProps.get("Activity") instanceof Integer ? (Integer) huskProps.get("Activity") : 0); }
-    public int getAvailability() { return (huskProps.get("Availability") instanceof Integer ? (Integer) huskProps.get("Availability") : 0); }
-    public java.lang.CharSequence getDescription() { return (java.lang.CharSequence) huskProps.get("Description"); }
-    public long getEndTimeMillis() { return (huskProps.get("EndTimeMillis") instanceof Long ? (Long) huskProps.get("EndTimeMillis") : 0L); }
-    public android.graphics.drawable.Icon getIcon() { return (android.graphics.drawable.Icon) huskProps.get("Icon"); }
-    public java.lang.String getId() { return (java.lang.String) huskProps.get("Id"); }
-    public long getStartTimeMillis() { return (huskProps.get("StartTimeMillis") instanceof Long ? (Long) huskProps.get("StartTimeMillis") : 0L); }
+    public int getActivity() { return (appleDroidProps.get("Activity") instanceof Integer ? (Integer) appleDroidProps.get("Activity") : 0); }
+    public int getAvailability() { return (appleDroidProps.get("Availability") instanceof Integer ? (Integer) appleDroidProps.get("Availability") : 0); }
+    public java.lang.CharSequence getDescription() { return (java.lang.CharSequence) appleDroidProps.get("Description"); }
+    public long getEndTimeMillis() { return (appleDroidProps.get("EndTimeMillis") instanceof Long ? (Long) appleDroidProps.get("EndTimeMillis") : 0L); }
+    public android.graphics.drawable.Icon getIcon() { return (android.graphics.drawable.Icon) appleDroidProps.get("Icon"); }
+    public java.lang.String getId() { return (java.lang.String) appleDroidProps.get("Id"); }
+    public long getStartTimeMillis() { return (appleDroidProps.get("StartTimeMillis") instanceof Long ? (Long) appleDroidProps.get("StartTimeMillis") : 0L); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected ConversationStatus() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(java.lang.String p0, int p1) {}
-        public android.app.people.ConversationStatus build() { android.app.people.ConversationStatus x = new android.app.people.ConversationStatus(); x.huskProps.putAll(huskProps); return x; }
-        public android.app.people.ConversationStatus.Builder setAvailability(int p0) { huskProps.put("Availability", Integer.valueOf(p0)); return this; }
-        public android.app.people.ConversationStatus.Builder setDescription(java.lang.CharSequence p0) { huskProps.put("Description", p0); return this; }
-        public android.app.people.ConversationStatus.Builder setEndTimeMillis(long p0) { huskProps.put("EndTimeMillis", Long.valueOf(p0)); return this; }
-        public android.app.people.ConversationStatus.Builder setIcon(android.graphics.drawable.Icon p0) { huskProps.put("Icon", p0); return this; }
-        public android.app.people.ConversationStatus.Builder setStartTimeMillis(long p0) { huskProps.put("StartTimeMillis", Long.valueOf(p0)); return this; }
+        public android.app.people.ConversationStatus build() { android.app.people.ConversationStatus x = new android.app.people.ConversationStatus(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.app.people.ConversationStatus.Builder setAvailability(int p0) { appleDroidProps.put("Availability", Integer.valueOf(p0)); return this; }
+        public android.app.people.ConversationStatus.Builder setDescription(java.lang.CharSequence p0) { appleDroidProps.put("Description", p0); return this; }
+        public android.app.people.ConversationStatus.Builder setEndTimeMillis(long p0) { appleDroidProps.put("EndTimeMillis", Long.valueOf(p0)); return this; }
+        public android.app.people.ConversationStatus.Builder setIcon(android.graphics.drawable.Icon p0) { appleDroidProps.put("Icon", p0); return this; }
+        public android.app.people.ConversationStatus.Builder setStartTimeMillis(long p0) { appleDroidProps.put("StartTimeMillis", Long.valueOf(p0)); return this; }
         Builder() { this((java.lang.String) null, (int) 0); }
     }
 }

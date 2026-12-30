@@ -3,16 +3,16 @@ package android.health.connect;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class LocalTimeRangeFilter implements android.health.connect.TimeRangeFilter {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.time.LocalDateTime getEndTime() { return (java.time.LocalDateTime) huskProps.get("EndTime"); }
-    public java.time.LocalDateTime getStartTime() { return (java.time.LocalDateTime) huskProps.get("StartTime"); }
-    public boolean isBounded() { return (huskProps.get("Bounded") instanceof Boolean ? (Boolean) huskProps.get("Bounded") : false); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.time.LocalDateTime getEndTime() { return (java.time.LocalDateTime) appleDroidProps.get("EndTime"); }
+    public java.time.LocalDateTime getStartTime() { return (java.time.LocalDateTime) appleDroidProps.get("StartTime"); }
+    public boolean isBounded() { return (appleDroidProps.get("Bounded") instanceof Boolean ? (Boolean) appleDroidProps.get("Bounded") : false); }
     protected LocalTimeRangeFilter() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.health.connect.LocalTimeRangeFilter build() { android.health.connect.LocalTimeRangeFilter x = new android.health.connect.LocalTimeRangeFilter(); x.huskProps.putAll(huskProps); return x; }
-        public android.health.connect.LocalTimeRangeFilter.Builder setEndTime(java.time.LocalDateTime p0) { huskProps.put("EndTime", p0); return this; }
-        public android.health.connect.LocalTimeRangeFilter.Builder setStartTime(java.time.LocalDateTime p0) { huskProps.put("StartTime", p0); return this; }
+        public android.health.connect.LocalTimeRangeFilter build() { android.health.connect.LocalTimeRangeFilter x = new android.health.connect.LocalTimeRangeFilter(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.health.connect.LocalTimeRangeFilter.Builder setEndTime(java.time.LocalDateTime p0) { appleDroidProps.put("EndTime", p0); return this; }
+        public android.health.connect.LocalTimeRangeFilter.Builder setStartTime(java.time.LocalDateTime p0) { appleDroidProps.put("StartTime", p0); return this; }
     }
 }

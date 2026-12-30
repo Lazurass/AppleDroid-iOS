@@ -3,16 +3,16 @@ package android.health.connect.datatypes;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AggregationType {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int AVG = 2;
     public static final int COUNT = 4;
     public static final int MAX = 0;
     public static final int MIN = 1;
     public static java.util.Set OPERATION_VALID_TYPES;
     public static final int SUM = 3;
-    public int getAggregateOperationType() { return (huskProps.get("AggregateOperationType") instanceof Integer ? (Integer) huskProps.get("AggregateOperationType") : 0); }
-    public java.lang.Class getAggregateResultClass() { return (java.lang.Class) huskProps.get("AggregateResultClass"); }
-    public int getAggregationTypeIdentifier() { return (huskProps.get("AggregationTypeIdentifier") instanceof Integer ? (Integer) huskProps.get("AggregationTypeIdentifier") : 0); }
-    public int getApplicableRecordTypeId() { return (huskProps.get("ApplicableRecordTypeId") instanceof Integer ? (Integer) huskProps.get("ApplicableRecordTypeId") : 0); }
+    public int getAggregateOperationType() { return (appleDroidProps.get("AggregateOperationType") instanceof Integer ? (Integer) appleDroidProps.get("AggregateOperationType") : 0); }
+    public java.lang.Class getAggregateResultClass() { return (java.lang.Class) appleDroidProps.get("AggregateResultClass"); }
+    public int getAggregationTypeIdentifier() { return (appleDroidProps.get("AggregationTypeIdentifier") instanceof Integer ? (Integer) appleDroidProps.get("AggregationTypeIdentifier") : 0); }
+    public int getApplicableRecordTypeId() { return (appleDroidProps.get("ApplicableRecordTypeId") instanceof Integer ? (Integer) appleDroidProps.get("ApplicableRecordTypeId") : 0); }
     protected AggregationType() {}
 }

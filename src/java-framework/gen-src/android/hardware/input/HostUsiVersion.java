@@ -3,13 +3,13 @@ package android.hardware.input;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class HostUsiVersion implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(HostUsiVersion.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(HostUsiVersion.class);
     public HostUsiVersion(int p0, int p1) {}
     public int describeContents() { return 0; }
-    public int getMajorVersion() { return (huskProps.get("MajorVersion") instanceof Integer ? (Integer) huskProps.get("MajorVersion") : 0); }
-    public int getMinorVersion() { return (huskProps.get("MinorVersion") instanceof Integer ? (Integer) huskProps.get("MinorVersion") : 0); }
-    public boolean isValid() { return (huskProps.get("Valid") instanceof Boolean ? (Boolean) huskProps.get("Valid") : false); }
+    public int getMajorVersion() { return (appleDroidProps.get("MajorVersion") instanceof Integer ? (Integer) appleDroidProps.get("MajorVersion") : 0); }
+    public int getMinorVersion() { return (appleDroidProps.get("MinorVersion") instanceof Integer ? (Integer) appleDroidProps.get("MinorVersion") : 0); }
+    public boolean isValid() { return (appleDroidProps.get("Valid") instanceof Boolean ? (Boolean) appleDroidProps.get("Valid") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     HostUsiVersion() { this((int) 0, (int) 0); }
 }

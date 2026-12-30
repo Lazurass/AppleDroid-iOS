@@ -3,14 +3,14 @@ package android.app.slice;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SliceSpec implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SliceSpec.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SliceSpec.class);
     public SliceSpec(android.os.Parcel p0) {}
     public SliceSpec(java.lang.String p0, int p1) {}
     public boolean canRender(android.app.slice.SliceSpec p0) { return false; }
     public int describeContents() { return 0; }
-    public int getRevision() { return (huskProps.get("Revision") instanceof Integer ? (Integer) huskProps.get("Revision") : 0); }
-    public java.lang.String getType() { return (java.lang.String) huskProps.get("Type"); }
+    public int getRevision() { return (appleDroidProps.get("Revision") instanceof Integer ? (Integer) appleDroidProps.get("Revision") : 0); }
+    public java.lang.String getType() { return (java.lang.String) appleDroidProps.get("Type"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     SliceSpec() { this((android.os.Parcel) null); }
 }

@@ -3,7 +3,7 @@ package android.hardware.camera2.params;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class MeteringRectangle {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int METERING_WEIGHT_DONT_CARE = 0;
     public static final int METERING_WEIGHT_MAX = 1000;
     public static int METERING_WEIGHT_MIN;
@@ -11,13 +11,13 @@ public final class MeteringRectangle {
     public MeteringRectangle(android.graphics.Point p0, android.util.Size p1, int p2) {}
     public MeteringRectangle(android.graphics.Rect p0, int p1) {}
     public boolean equals(android.hardware.camera2.params.MeteringRectangle p0) { return false; }
-    public int getHeight() { return (huskProps.get("Height") instanceof Integer ? (Integer) huskProps.get("Height") : 0); }
-    public int getMeteringWeight() { return (huskProps.get("MeteringWeight") instanceof Integer ? (Integer) huskProps.get("MeteringWeight") : 0); }
-    public android.graphics.Rect getRect() { return (android.graphics.Rect) huskProps.get("Rect"); }
-    public android.util.Size getSize() { return (android.util.Size) huskProps.get("Size"); }
-    public android.graphics.Point getUpperLeftPoint() { return (android.graphics.Point) huskProps.get("UpperLeftPoint"); }
-    public int getWidth() { return (huskProps.get("Width") instanceof Integer ? (Integer) huskProps.get("Width") : 0); }
-    public int getX() { return (huskProps.get("X") instanceof Integer ? (Integer) huskProps.get("X") : 0); }
-    public int getY() { return (huskProps.get("Y") instanceof Integer ? (Integer) huskProps.get("Y") : 0); }
+    public int getHeight() { return (appleDroidProps.get("Height") instanceof Integer ? (Integer) appleDroidProps.get("Height") : 0); }
+    public int getMeteringWeight() { return (appleDroidProps.get("MeteringWeight") instanceof Integer ? (Integer) appleDroidProps.get("MeteringWeight") : 0); }
+    public android.graphics.Rect getRect() { return (android.graphics.Rect) appleDroidProps.get("Rect"); }
+    public android.util.Size getSize() { return (android.util.Size) appleDroidProps.get("Size"); }
+    public android.graphics.Point getUpperLeftPoint() { return (android.graphics.Point) appleDroidProps.get("UpperLeftPoint"); }
+    public int getWidth() { return (appleDroidProps.get("Width") instanceof Integer ? (Integer) appleDroidProps.get("Width") : 0); }
+    public int getX() { return (appleDroidProps.get("X") instanceof Integer ? (Integer) appleDroidProps.get("X") : 0); }
+    public int getY() { return (appleDroidProps.get("Y") instanceof Integer ? (Integer) appleDroidProps.get("Y") : 0); }
     MeteringRectangle() { this((android.graphics.Rect) null, (int) 0); }
 }

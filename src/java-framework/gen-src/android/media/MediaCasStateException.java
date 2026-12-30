@@ -3,8 +3,8 @@ package android.media;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class MediaCasStateException extends java.lang.IllegalStateException {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.lang.String getDiagnosticInfo() { return (java.lang.String) huskProps.get("DiagnosticInfo"); }
-    public int getErrorCode() { return (huskProps.get("ErrorCode") instanceof Integer ? (Integer) huskProps.get("ErrorCode") : 0); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.lang.String getDiagnosticInfo() { return (java.lang.String) appleDroidProps.get("DiagnosticInfo"); }
+    public int getErrorCode() { return (appleDroidProps.get("ErrorCode") instanceof Integer ? (Integer) appleDroidProps.get("ErrorCode") : 0); }
     protected MediaCasStateException() { super(); }
 }

@@ -3,16 +3,16 @@ package android.companion.virtual;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class VirtualDevice implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(VirtualDevice.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(VirtualDevice.class);
     public VirtualDevice(android.companion.virtual.IVirtualDevice p0, int p1, java.lang.String p2, java.lang.String p3) {}
     public VirtualDevice(android.companion.virtual.IVirtualDevice p0, int p1, java.lang.String p2, java.lang.String p3, java.lang.CharSequence p4) {}
     public int describeContents() { return 0; }
-    public int getDeviceId() { return (huskProps.get("DeviceId") instanceof Integer ? (Integer) huskProps.get("DeviceId") : 0); }
-    public int[] getDisplayIds() { return (int[]) huskProps.get("DisplayIds"); }
-    public java.lang.CharSequence getDisplayName() { return (java.lang.CharSequence) huskProps.get("DisplayName"); }
-    public java.lang.String getName() { return (java.lang.String) huskProps.get("Name"); }
-    public java.lang.String getPersistentDeviceId() { return (java.lang.String) huskProps.get("PersistentDeviceId"); }
+    public int getDeviceId() { return (appleDroidProps.get("DeviceId") instanceof Integer ? (Integer) appleDroidProps.get("DeviceId") : 0); }
+    public int[] getDisplayIds() { return (int[]) appleDroidProps.get("DisplayIds"); }
+    public java.lang.CharSequence getDisplayName() { return (java.lang.CharSequence) appleDroidProps.get("DisplayName"); }
+    public java.lang.String getName() { return (java.lang.String) appleDroidProps.get("Name"); }
+    public java.lang.String getPersistentDeviceId() { return (java.lang.String) appleDroidProps.get("PersistentDeviceId"); }
     public boolean hasCustomAudioInputSupport() { return false; }
     public boolean hasCustomCameraSupport() { return false; }
     public boolean hasCustomSensorSupport() { return false; }

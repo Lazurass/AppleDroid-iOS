@@ -3,8 +3,8 @@ package android.content.pm;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Checksum implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(Checksum.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(Checksum.class);
     public static final int MAX_CHECKSUM_SIZE_BYTES = 64;
     public static final int TYPE_PARTIAL_MERKLE_ROOT_1M_SHA256 = 32;
     public static final int TYPE_PARTIAL_MERKLE_ROOT_1M_SHA512 = 64;
@@ -17,8 +17,8 @@ public final class Checksum implements android.os.Parcelable {
     public static android.content.pm.Checksum readFromStream(java.io.DataInputStream p0) { return new Checksum(); }
     public static void writeToStream(java.io.DataOutputStream p0, android.content.pm.Checksum p1) {}
     public int describeContents() { return 0; }
-    public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
-    public byte[] getValue() { return (byte[]) huskProps.get("Value"); }
+    public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
+    public byte[] getValue() { return (byte[]) appleDroidProps.get("Value"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     Checksum() { this((int) 0, (byte[]) null); }
 }

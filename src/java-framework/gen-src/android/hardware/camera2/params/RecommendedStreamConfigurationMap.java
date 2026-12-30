@@ -3,7 +3,7 @@ package android.hardware.camera2.params;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class RecommendedStreamConfigurationMap {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int MAX_USECASE_COUNT = 32;
     public static final int USECASE_10BIT_OUTPUT = 8;
     public static final int USECASE_LOW_LATENCY_SNAPSHOT = 6;
@@ -16,20 +16,20 @@ public final class RecommendedStreamConfigurationMap {
     public static final int USECASE_ZSL = 4;
     public RecommendedStreamConfigurationMap(android.hardware.camera2.params.StreamConfigurationMap p0, int p1, boolean p2) {}
     public java.util.Set getHighResolutionOutputSizes(int p0) { return new java.util.HashSet(); }
-    public java.util.Set getHighSpeedVideoFpsRanges() { return (huskProps.get("HighSpeedVideoFpsRanges") != null ? (java.util.Set) huskProps.get("HighSpeedVideoFpsRanges") : new java.util.HashSet()); }
+    public java.util.Set getHighSpeedVideoFpsRanges() { return (appleDroidProps.get("HighSpeedVideoFpsRanges") != null ? (java.util.Set) appleDroidProps.get("HighSpeedVideoFpsRanges") : new java.util.HashSet()); }
     public java.util.Set getHighSpeedVideoFpsRangesFor(android.util.Size p0) { return new java.util.HashSet(); }
-    public java.util.Set getHighSpeedVideoSizes() { return (huskProps.get("HighSpeedVideoSizes") != null ? (java.util.Set) huskProps.get("HighSpeedVideoSizes") : new java.util.HashSet()); }
+    public java.util.Set getHighSpeedVideoSizes() { return (appleDroidProps.get("HighSpeedVideoSizes") != null ? (java.util.Set) appleDroidProps.get("HighSpeedVideoSizes") : new java.util.HashSet()); }
     public java.util.Set getHighSpeedVideoSizesFor(android.util.Range p0) { return new java.util.HashSet(); }
-    public java.util.Set getInputFormats() { return (huskProps.get("InputFormats") != null ? (java.util.Set) huskProps.get("InputFormats") : new java.util.HashSet()); }
+    public java.util.Set getInputFormats() { return (appleDroidProps.get("InputFormats") != null ? (java.util.Set) appleDroidProps.get("InputFormats") : new java.util.HashSet()); }
     public java.util.Set getInputSizes(int p0) { return new java.util.HashSet(); }
-    public java.util.Set getOutputFormats() { return (huskProps.get("OutputFormats") != null ? (java.util.Set) huskProps.get("OutputFormats") : new java.util.HashSet()); }
+    public java.util.Set getOutputFormats() { return (appleDroidProps.get("OutputFormats") != null ? (java.util.Set) appleDroidProps.get("OutputFormats") : new java.util.HashSet()); }
     public long getOutputMinFrameDuration(int p0, android.util.Size p1) { return 0L; }
     public long getOutputMinFrameDuration(java.lang.Class p0, android.util.Size p1) { return 0L; }
     public java.util.Set getOutputSizes(int p0) { return new java.util.HashSet(); }
     public java.util.Set getOutputSizes(java.lang.Class p0) { return new java.util.HashSet(); }
     public long getOutputStallDuration(int p0, android.util.Size p1) { return 0L; }
     public long getOutputStallDuration(java.lang.Class p0, android.util.Size p1) { return 0L; }
-    public int getRecommendedUseCase() { return (huskProps.get("RecommendedUseCase") instanceof Integer ? (Integer) huskProps.get("RecommendedUseCase") : 0); }
+    public int getRecommendedUseCase() { return (appleDroidProps.get("RecommendedUseCase") instanceof Integer ? (Integer) appleDroidProps.get("RecommendedUseCase") : 0); }
     public java.util.Set getValidOutputFormatsForInput(int p0) { return new java.util.HashSet(); }
     public boolean isOutputSupportedFor(int p0) { return false; }
     public boolean isOutputSupportedFor(android.view.Surface p0) { return false; }

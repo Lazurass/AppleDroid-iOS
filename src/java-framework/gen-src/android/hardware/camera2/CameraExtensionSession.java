@@ -3,16 +3,16 @@ package android.hardware.camera2;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class CameraExtensionSession implements java.lang.AutoCloseable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public CameraExtensionSession() {}
     public int capture(android.hardware.camera2.CaptureRequest p0, java.util.concurrent.Executor p1, android.hardware.camera2.CameraExtensionSession.ExtensionCaptureCallback p2) { return 0; }
     public void close() {}
-    public android.hardware.camera2.CameraDevice getDevice() { return (android.hardware.camera2.CameraDevice) huskProps.get("Device"); }
-    public android.hardware.camera2.CameraExtensionSession.StillCaptureLatency getRealtimeStillCaptureLatency() { return (android.hardware.camera2.CameraExtensionSession.StillCaptureLatency) huskProps.get("RealtimeStillCaptureLatency"); }
+    public android.hardware.camera2.CameraDevice getDevice() { return (android.hardware.camera2.CameraDevice) appleDroidProps.get("Device"); }
+    public android.hardware.camera2.CameraExtensionSession.StillCaptureLatency getRealtimeStillCaptureLatency() { return (android.hardware.camera2.CameraExtensionSession.StillCaptureLatency) appleDroidProps.get("RealtimeStillCaptureLatency"); }
     public int setRepeatingRequest(android.hardware.camera2.CaptureRequest p0, java.util.concurrent.Executor p1, android.hardware.camera2.CameraExtensionSession.ExtensionCaptureCallback p2) { return 0; }
     public void stopRepeating() {}
     public static abstract class ExtensionCaptureCallback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public ExtensionCaptureCallback() {}
         public void onCaptureFailed(android.hardware.camera2.CameraExtensionSession p0, android.hardware.camera2.CaptureRequest p1) {}
         public void onCaptureFailed(android.hardware.camera2.CameraExtensionSession p0, android.hardware.camera2.CaptureRequest p1, int p2) {}
@@ -27,10 +27,10 @@ public abstract class CameraExtensionSession implements java.lang.AutoCloseable 
         protected StateCallback() {}
     }
     public static final class StillCaptureLatency {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public StillCaptureLatency(long p0, long p1) {}
-        public long getCaptureLatency() { return (huskProps.get("CaptureLatency") instanceof Long ? (Long) huskProps.get("CaptureLatency") : 0L); }
-        public long getProcessingLatency() { return (huskProps.get("ProcessingLatency") instanceof Long ? (Long) huskProps.get("ProcessingLatency") : 0L); }
+        public long getCaptureLatency() { return (appleDroidProps.get("CaptureLatency") instanceof Long ? (Long) appleDroidProps.get("CaptureLatency") : 0L); }
+        public long getProcessingLatency() { return (appleDroidProps.get("ProcessingLatency") instanceof Long ? (Long) appleDroidProps.get("ProcessingLatency") : 0L); }
         StillCaptureLatency() { this((long) 0L, (long) 0L); }
     }
 }

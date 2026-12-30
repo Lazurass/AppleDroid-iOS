@@ -3,14 +3,14 @@ package android.content;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Entity {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public Entity(android.content.ContentValues p0) {}
     public void addSubValue(android.net.Uri p0, android.content.ContentValues p1) {}
-    public android.content.ContentValues getEntityValues() { return (android.content.ContentValues) huskProps.get("EntityValues"); }
-    public java.util.ArrayList getSubValues() { return (huskProps.get("SubValues") != null ? (java.util.ArrayList) huskProps.get("SubValues") : new java.util.ArrayList()); }
+    public android.content.ContentValues getEntityValues() { return (android.content.ContentValues) appleDroidProps.get("EntityValues"); }
+    public java.util.ArrayList getSubValues() { return (appleDroidProps.get("SubValues") != null ? (java.util.ArrayList) appleDroidProps.get("SubValues") : new java.util.ArrayList()); }
     Entity() { this((android.content.ContentValues) null); }
     public static class NamedContentValues {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public android.net.Uri uri;
         public android.content.ContentValues values;
         public NamedContentValues(android.net.Uri p0, android.content.ContentValues p1) {}
