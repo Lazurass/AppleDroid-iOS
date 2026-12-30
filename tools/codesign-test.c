@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /*
- * codesign-test: Test harness for Husk on-device Mach-O codesigner.
+ * codesign-test: Test harness for AppleDroid on-device Mach-O codesigner.
  *
  * Usage:
  *   tools/codesign-test <dylib> <p12> <password>  -- Signs dylib with developer certificate
@@ -16,7 +16,7 @@
 #include <stdarg.h>
 #include <time.h>
 
-#include "husk-tl-codesign.h"
+#include "appledroid-tl-codesign.h"
 
 void tl_log_line(const char *fmt, ...)
 {
@@ -72,11 +72,11 @@ int main(int argc, char **argv) {
         double not_after_epoch = 0;
         char err[512] = {0};
 
-        bool ok = husk_p12_info(p12_data, p12_len, argv[3], team_id, sizeof(team_id), &not_after_epoch, err, sizeof(err));
+        bool ok = appledroid_p12_info(p12_data, p12_len, argv[3], team_id, sizeof(team_id), &not_after_epoch, err, sizeof(err));
         free(p12_data);
 
         if (!ok) {
-            fprintf(stderr, "husk_p12_info failed: %s\n", err);
+            fprintf(stderr, "appledroid_p12_info failed: %s\n", err);
             return 1;
         }
 
@@ -99,9 +99,9 @@ int main(int argc, char **argv) {
         }
         const char *dylib_path = argv[2];
         char err[512] = {0};
-        bool ok = husk_codesign_dylib(dylib_path, NULL, 0, NULL, NULL, err, sizeof(err));
+        bool ok = appledroid_codesign_dylib(dylib_path, NULL, 0, NULL, NULL, err, sizeof(err));
         if (!ok) {
-            fprintf(stderr, "husk_codesign_dylib (ad-hoc) failed: %s\n", err);
+            fprintf(stderr, "appledroid_codesign_dylib (ad-hoc) failed: %s\n", err);
             return 1;
         }
         printf("Successfully ad-hoc signed %s\n", dylib_path);
@@ -125,11 +125,11 @@ int main(int argc, char **argv) {
     }
 
     char err[512] = {0};
-    bool ok = husk_codesign_dylib(dylib_path, p12_data, p12_len, password, getenv("TL_SIGN_IDENT"), err, sizeof(err));
+    bool ok = appledroid_codesign_dylib(dylib_path, p12_data, p12_len, password, getenv("TL_SIGN_IDENT"), err, sizeof(err));
     free(p12_data);
 
     if (!ok) {
-        fprintf(stderr, "husk_codesign_dylib failed: %s\n", err);
+        fprintf(stderr, "appledroid_codesign_dylib failed: %s\n", err);
         return 1;
     }
 

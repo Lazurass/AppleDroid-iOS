@@ -41,7 +41,7 @@ class ApkTestHarness:
     @classmethod
     def setUpClass(cls):
         cls.temp=tempfile.TemporaryDirectory();cls.work=pathlib.Path(cls.temp.name)
-        cls.jdk=pathlib.Path(os.environ.get('HUSK_JDK','/opt/homebrew/opt/openjdk@17'))/'bin'
+        cls.jdk=pathlib.Path(os.environ.get('APPLEDROID_JDK','/opt/homebrew/opt/openjdk@17'))/'bin'
         w=cls.work;framework=ROOT/'src/java-framework'
         for n in ('stubs','framework','api/androidx/activity','api-classes','classes','dex'):(w/n).mkdir(parents=True)
         cls.run_command([cls.jdk/'javac','--release','8','-nowarn','-d',w/'stubs',*sorted((framework/'stubs').rglob('*.java'))])
@@ -53,7 +53,7 @@ class ApkTestHarness:
         fixtures=pathlib.Path(__file__).parent/'fixtures'
         cls.run_command([cls.jdk/'javac','--release','8','-cp',cp,'-d',w/'classes',*[fixtures/name for name in cls.fixture_names]])
         cls.run_command([cls.jdk/'jar','cf',w/'probe.jar','-C',w/'classes','.'])
-        cls.run_command([cls.jdk/'java','-cp',os.environ.get('HUSK_D8','/opt/homebrew/share/android-commandlinetools/cmdline-tools/latest/lib/r8.jar'),'com.android.tools.r8.D8','--min-api','26','--output',w/'dex',w/'probe.jar'])
+        cls.run_command([cls.jdk/'java','-cp',os.environ.get('APPLEDROID_D8','/opt/homebrew/share/android-commandlinetools/cmdline-tools/latest/lib/r8.jar'),'com.android.tools.r8.D8','--min-api','26','--output',w/'dex',w/'probe.jar'])
 
     @classmethod
     def run_command(cls,args,**kwargs):
@@ -67,15 +67,15 @@ class ApkTestHarness:
     def probe(self,name,activity,commands,cancel=False):
         output=self.work/name;output.mkdir();ctl=output/'run.ctl';ctl.write_text(commands.replace('{out}',str(output)))
         env=os.environ.copy()
-        env.update(TL_FRAMEWORK=env['HUSK_FRAMEWORK'],TL_TMP=str(output),TL_DATA=str(output/'data'),TL_CTL=str(ctl),
+        env.update(TL_FRAMEWORK=env['APPLEDROID_FRAMEWORK'],TL_TMP=str(output),TL_DATA=str(output/'data'),TL_CTL=str(ctl),
                    TL_PACKAGE='com.yandex.maps.mrcpublic',TL_APPLICATION='probe.'+activity+'$App',TL_ACTIVITY='probe.'+activity,
                    TL_EXTRA_DEX=str(self.work/'dex/classes.dex'),TL_CAMERA_TEST_PATTERN='1',TL_AUDIO_MUTE='1')
         if cancel:env['TL_CAMERA_TEST_PHOTO_CANCEL']='1'
         else:env.pop('TL_CAMERA_TEST_PHOTO_CANCEL',None)
-        result=self.run_command([env['HUSK_JAVAAPP_TEST'],env['HUSK_CAMERA_APK'],'35'],env=env)
+        result=self.run_command([env['APPLEDROID_JAVAAPP_TEST'],env['APPLEDROID_CAMERA_APK'],'35'],env=env)
         log=result.stdout+result.stderr;(output/'run.log').write_text(log)
-        if os.environ.get('HUSK_CAMERA_OUTPUT'):
-            destination=pathlib.Path(os.environ['HUSK_CAMERA_OUTPUT'])/name
+        if os.environ.get('APPLEDROID_CAMERA_OUTPUT'):
+            destination=pathlib.Path(os.environ['APPLEDROID_CAMERA_OUTPUT'])/name
             destination.parent.mkdir(parents=True,exist_ok=True)
             shutil.copytree(output,destination,dirs_exist_ok=True)
         self.assertNotIn("the app's main thread ended",log)

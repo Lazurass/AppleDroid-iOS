@@ -5,7 +5,7 @@
 #include <unistd.h>
 #include <sys/mman.h>
 #include <mach/mach.h>
-#include "husk-tl.h"
+#include "appledroid-tl.h"
 
 typedef struct {
     uint8_t *rw_addr;
@@ -15,7 +15,7 @@ typedef struct {
 
 static tl_dual_mapping g_cli_dual = {0};
 
-tl_dual_mapping *husk_ios_jit_get_mapping(void)
+tl_dual_mapping *appledroid_ios_jit_get_mapping(void)
 {
     return g_cli_dual.rx_addr ? &g_cli_dual : NULL;
 }
@@ -74,18 +74,18 @@ int main(int argc, char **argv)
     }
 
     const char *apks[] = { apk_path };
-    printf("=== Starting Husk Translation Layer Attempt ===\n");
+    printf("=== Starting AppleDroid Translation Layer Attempt ===\n");
     printf("Target APK: %s\n", apk_path);
 
-    int rc = husk_tl_attempt_start(apks, 1, 5);
+    int rc = appledroid_tl_attempt_start(apks, 1, 5);
     if (rc != 0) {
-        fprintf(stderr, "Error: husk_tl_attempt_start failed (%d)\n", rc);
+        fprintf(stderr, "Error: appledroid_tl_attempt_start failed (%d)\n", rc);
         return 1;
     }
 
     int exit_code = 0;
-    while (!husk_tl_attempt_done(&exit_code)) {
-        char *log = husk_tl_attempt_log();
+    while (!appledroid_tl_attempt_done(&exit_code)) {
+        char *log = appledroid_tl_attempt_log();
         if (log && *log) {
             fputs(log, stdout);
             fflush(stdout);
@@ -93,14 +93,14 @@ int main(int argc, char **argv)
         usleep(50 * 1000);
     }
 
-    char *log = husk_tl_attempt_log();
+    char *log = appledroid_tl_attempt_log();
     if (log && *log) {
         fputs(log, stdout);
         fflush(stdout);
     }
 
     printf("=== Attempt finished (exit_code=%d, frames=%d) ===\n",
-           exit_code, husk_tl_attempt_frames());
-    husk_tl_attempt_reset();
+           exit_code, appledroid_tl_attempt_frames());
+    appledroid_tl_attempt_reset();
     return 0;
 }

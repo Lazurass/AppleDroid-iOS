@@ -6,8 +6,8 @@
 #include <stdarg.h>
 #include <time.h>
 #include <unistd.h>
-#include "husk-tl-unity-app.h"
-#include "husk-tl-ld.h"
+#include "appledroid-tl-unity-app.h"
+#include "appledroid-tl-ld.h"
 
 extern int tl_log_sink_fd;
 void tl_log_line(const char *fmt, ...)
@@ -52,12 +52,12 @@ int main(int argc, char **argv)
         layer.contentsScale = 2;
         layer.bounds = CGRectMake(0, 0, 402, 744);
         layer.drawableSize = CGSizeMake(804, 1488);
-        NSString *data = [NSTemporaryDirectory() stringByAppendingPathComponent:@"husk-unity-layer-data"];
+        NSString *data = [NSTemporaryDirectory() stringByAppendingPathComponent:@"appledroid-unity-layer-data"];
         [[NSFileManager defaultManager] createDirectoryAtPath:data withIntermediateDirectories:YES attributes:nil error:nil];
-        if (!husk_unity_launch(argv[1], data.UTF8String, (__bridge void *)layer, 804, 1488, argv[3], argv[2])) { fprintf(stderr, "launch refused\n"); return 1; }
+        if (!appledroid_unity_launch(argv[1], data.UTF8String, (__bridge void *)layer, 804, 1488, argv[3], argv[2])) { fprintf(stderr, "launch refused\n"); return 1; }
         if (getenv("TL_X21_PROBES")) { pthread_t pt; pthread_create(&pt, NULL, probe_installer, NULL); }
         for (int i = 0; i < secs; i++) { [[NSRunLoop currentRunLoop] runUntilDate:[NSDate dateWithTimeIntervalSinceNow:1]]; }
-        fprintf(stderr, "main: state %d, %lu frames\n", husk_unity_state(), husk_unity_frames());
+        fprintf(stderr, "main: state %d, %lu frames\n", appledroid_unity_state(), appledroid_unity_frames());
     }
     return 0;
 }

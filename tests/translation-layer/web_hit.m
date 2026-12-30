@@ -7,7 +7,7 @@
  *   -framework AppKit -framework QuartzCore -o build/web-hit-test
  * build/web-hit-test
  */
-#include "../../src/translation-layer-next/husk-tl-dvm-web.m"
+#include "../../src/translation-layer-next/appledroid-tl-dvm-web.m"
 #include <assert.h>
 void tl_log_line(const char *fmt, ...) { (void)fmt; }
 

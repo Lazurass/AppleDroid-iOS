@@ -12,7 +12,7 @@
  *
  * Build (from the repo root):
  *   clang -arch arm64 -o /tmp/attempt_host tests/translation-layer/attempt_host.c \
- *       src/translation-layer/{husk-tl-load,husk-tl-shim,husk-tl-elf,husk-tl-zip,husk-tl-json,husk-tl-scan,husk-tl-probe}.c \
+ *       src/translation-layer/{appledroid-tl-load,appledroid-tl-shim,appledroid-tl-elf,appledroid-tl-zip,appledroid-tl-json,appledroid-tl-scan,appledroid-tl-probe}.c \
  *       -I src/translation-layer -lz -framework Foundation
  *
  * Exit code: 0 refused, 1 loaded, 2 drew -- the same numbers the attempt
@@ -24,7 +24,7 @@
 #include <string.h>
 #include <time.h>
 
-#include "husk-tl.h"
+#include "appledroid-tl.h"
 
 static int ends_with(const char *s, const char *suffix)
 {
@@ -71,23 +71,23 @@ int main(int argc, char **argv)
         paths[i] = apks[i];
     }
 
-    int rc = husk_tl_attempt_start(paths, n, seconds);
+    int rc = appledroid_tl_attempt_start(paths, n, seconds);
     if (rc != 0) {
         fprintf(stderr, "attempt could not start\n");
         return 2;
     }
-    while (!husk_tl_attempt_done(NULL)) {
+    while (!appledroid_tl_attempt_done(NULL)) {
         struct timespec t = { 0, 100 * 1000000 };
         nanosleep(&t, NULL);
     }
     int code = 0;
-    husk_tl_attempt_done(&code);
+    appledroid_tl_attempt_done(&code);
 
-    char *log = husk_tl_attempt_log();
+    char *log = appledroid_tl_attempt_log();
     fputs(log, stdout);
     free(log);
-    printf("\nframes: %d, exit: %d\n", husk_tl_attempt_frames(), code);
+    printf("\nframes: %d, exit: %d\n", appledroid_tl_attempt_frames(), code);
     printf("%s\n", code == 2 ? "== DREW ==" : code == 1 ? "== LOADED ==" : "== REFUSED ==");
-    husk_tl_attempt_reset();
+    appledroid_tl_attempt_reset();
     return code;
 }

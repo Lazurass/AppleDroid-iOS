@@ -20,11 +20,11 @@
 #include <time.h>
 #include <unistd.h>
 
-#include "husk-tl-audio.h"
-#include "husk-tl-cocos.h"
-#include "husk-tl-geode.h"
-#include "husk-tl-jni.h"
-#include "husk-tl-ld.h"
+#include "appledroid-tl-audio.h"
+#include "appledroid-tl-cocos.h"
+#include "appledroid-tl-geode.h"
+#include "appledroid-tl-jni.h"
+#include "appledroid-tl-ld.h"
 
 void tl_log_line(const char *fmt, ...)
 {
@@ -396,7 +396,7 @@ static void ec_bisect2(void)
 
 static void *start_thread(void *arg)
 {
-    pthread_setname_np("husk-native-start");
+    pthread_setname_np("appledroid-native-start");
     if (!tl_cocos_start(arg) || !tl_cocos_run()) { fprintf(stderr, "cocos: start failed\n"); return NULL; }
     if (getenv("TL_START_THREAD_KEEP")) for (;;) pause();     /* what the app does now */
     return NULL;
@@ -415,12 +415,12 @@ int main(int argc, char **argv)
 
     tl_ld_set_verbosity(getenv("TL_VERBOSE") ? atoi(getenv("TL_VERBOSE")) : 1);
     tl_jni_set_trace(getenv("TL_JNI_TRACE") ? atoi(getenv("TL_JNI_TRACE")) : 1);
-    char tmp[600] = "/Volumes/GTAV/husk2/tmp/husk-cocos-XXXXXX";
+    char tmp[600] = "/Volumes/GTAV/appledroid2/tmp/appledroid-cocos-XXXXXX";
     if (getenv("TL_DATA")) { snprintf(tmp, sizeof(tmp), "%s", getenv("TL_DATA")); mkdir(tmp, 0755); }   /* kept between runs */
     else mkdtemp(tmp);
     const char *cef = "/Users/davi/Library/Application Support/Steam/Steam.AppBundle/Steam/Contents/MacOS/Frameworks/Chromium Embedded Framework.framework/Versions/A/Libraries";
     char egl[600], gles[600]; snprintf(egl, sizeof(egl), "%s/libEGL.dylib", cef); snprintf(gles, sizeof(gles), "%s/libGLESv2.dylib", cef);
-    char frames[] = "/Volumes/GTAV/husk2/tmp/husk-cframes-XXXXXX"; mkdtemp(frames);
+    char frames[] = "/Volumes/GTAV/appledroid2/tmp/appledroid-cframes-XXXXXX"; mkdtemp(frames);
     fprintf(stderr, "frames: %s\ndata: %s\n", frames, tmp);
     int w = argc > 4 ? atoi(argv[3]) : 1200, h = argc > 4 ? atoi(argv[4]) : 552;
     /* TL_SPLITS: the app's split APKs, colon-separated (a Google Play install keeps libraries and asset packs in their own APKs) */

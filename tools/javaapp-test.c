@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /*
- * Host harness for Java apps on Husk's Dalvik runtime: runs an APK's launcher activity on a Mac, off-screen.
+ * Host harness for Java apps on AppleDroid's Dalvik runtime: runs an APK's launcher activity on a Mac, off-screen.
  *
  *   javaapp-test <apk> [seconds] [width height]
  *
@@ -26,11 +26,11 @@
 #include <time.h>
 #include <unistd.h>
 
-#include "husk-tl-audio.h"
-#include "husk-tl-dvm.h"
-#include "husk-tl-dvm-javaapp.h"
-#include "husk-tl-jni.h"
-#include "husk-tl-ld.h"
+#include "appledroid-tl-audio.h"
+#include "appledroid-tl-dvm.h"
+#include "appledroid-tl-dvm-javaapp.h"
+#include "appledroid-tl-jni.h"
+#include "appledroid-tl-ld.h"
 
 void tl_log_line(const char *fmt, ...)
 {
@@ -213,18 +213,18 @@ static void *run(void *p)
 {
     job *j = p; char **argv = j->argv; int argc = j->argc;
     { stack_t ss = { .ss_sp = malloc(64 << 10), .ss_size = 64 << 10, .ss_flags = 0 }; sigaltstack(&ss, NULL); }   /* a crash here is reported even when the stack is spent */
-    const char *art = getenv("TL_ART") ? getenv("TL_ART") : "/Volumes/GTAV/husk2/root/apex/com.android.art";
+    const char *art = getenv("TL_ART") ? getenv("TL_ART") : "/Volumes/GTAV/appledroid2/root/apex/com.android.art";
     static const char *const jars[] = { "core-oj", "core-libart", "okhttp", "bouncycastle", "apache-xml" };
     static char paths[10][700]; const char *boot[10]; int nb = 0;
     for (int i = 0; i < 5; i++) { snprintf(paths[nb], sizeof(paths[nb]), "%s/javalib/%s.jar", art, jars[i]); boot[nb] = paths[nb]; nb++; }
     snprintf(paths[nb], sizeof(paths[nb]), "%s/../com.android.i18n/javalib/core-icu4j.jar", art); boot[nb] = paths[nb]; nb++;
     snprintf(paths[nb], sizeof(paths[nb]), "%s/../com.android.conscrypt/javalib/conscrypt.jar", art); boot[nb] = paths[nb]; nb++;
-    /* TL_AOSP=<dir with framework.jar>: the app's 3.3 boot path (husk-tl-aosp.c), husk-framework-core.dex then AOSP's jars */
+    /* TL_AOSP=<dir with framework.jar>: the app's 3.3 boot path (appledroid-tl-aosp.c), appledroid-framework-core.dex then AOSP's jars */
     const char *aosp = getenv("TL_AOSP");
-    /* TL_AOSP_FAT=1: the full husk-framework.dex (generated stubs included) first, so AOSP only fills classes Husk has no copy of */
+    /* TL_AOSP_FAT=1: the full appledroid-framework.dex (generated stubs included) first, so AOSP only fills classes AppleDroid has no copy of */
     if (aosp) {
-        if (getenv("TL_AOSP_FAT")) snprintf(paths[nb], sizeof(paths[nb]), "%s", getenv("TL_FRAMEWORK") ? getenv("TL_FRAMEWORK") : "/Volumes/GTAV/husk2/java/husk-framework.dex");
-        else snprintf(paths[nb], sizeof(paths[nb]), "%s", getenv("TL_FRAMEWORK_CORE") ? getenv("TL_FRAMEWORK_CORE") : "/Volumes/GTAV/husk2/java/husk-framework-core.dex");
+        if (getenv("TL_AOSP_FAT")) snprintf(paths[nb], sizeof(paths[nb]), "%s", getenv("TL_FRAMEWORK") ? getenv("TL_FRAMEWORK") : "/Volumes/GTAV/appledroid2/java/appledroid-framework.dex");
+        else snprintf(paths[nb], sizeof(paths[nb]), "%s", getenv("TL_FRAMEWORK_CORE") ? getenv("TL_FRAMEWORK_CORE") : "/Volumes/GTAV/appledroid2/java/appledroid-framework-core.dex");
         boot[nb] = paths[nb]; nb++;
         static const char *const fw[] = { "framework.jar", "ext.jar" };
         for (int i = 0; i < 2; i++) {
@@ -232,10 +232,10 @@ static void *run(void *p)
             if (access(paths[nb], R_OK) == 0) { boot[nb] = paths[nb]; nb++; }
         }
     } else {
-        snprintf(paths[nb], sizeof(paths[nb]), "%s", getenv("TL_FRAMEWORK") ? getenv("TL_FRAMEWORK") : "/Volumes/GTAV/husk2/java/husk-framework.dex"); boot[nb] = paths[nb]; nb++;
+        snprintf(paths[nb], sizeof(paths[nb]), "%s", getenv("TL_FRAMEWORK") ? getenv("TL_FRAMEWORK") : "/Volumes/GTAV/appledroid2/java/appledroid-framework.dex"); boot[nb] = paths[nb]; nb++;
     }
-    snprintf(paths[nb], sizeof(paths[nb]), "%s", getenv("TL_HTTP_LEGACY") ? getenv("TL_HTTP_LEGACY") : "/Volumes/GTAV/husk2/modules/jars/org.apache.http.legacy.jar"); boot[nb] = paths[nb]; nb++;
-    if (aosp) { void husk_aosp_start_system(void); husk_aosp_start_system(); }
+    snprintf(paths[nb], sizeof(paths[nb]), "%s", getenv("TL_HTTP_LEGACY") ? getenv("TL_HTTP_LEGACY") : "/Volumes/GTAV/appledroid2/modules/jars/org.apache.http.legacy.jar"); boot[nb] = paths[nb]; nb++;
+    if (aosp) { void appledroid_aosp_start_system(void); appledroid_aosp_start_system(); }
     { char v[800];
       snprintf(v, sizeof(v), "%s", art); setenv("ANDROID_ART_ROOT", v, 0);
       snprintf(v, sizeof(v), "%s/../com.android.i18n", art); setenv("ANDROID_I18N_ROOT", v, 0);
@@ -246,16 +246,16 @@ static void *run(void *p)
     { char d[800]; snprintf(d, sizeof(d), "%s/../com.android.i18n/lib64", art); tl_ld_add_search_dir(d); }
     { char d[800]; snprintf(d, sizeof(d), "%s/../com.android.conscrypt/lib64", art); tl_ld_add_search_dir(d); }
     /* the system's fonts and their list (/system/fonts, fonts.xml), as the app ships them: Qt and Skia read them by path */
-    { void tl_set_system_fonts_dir(const char *); tl_set_system_fonts_dir(getenv("TL_SYSFONTS") ? getenv("TL_SYSFONTS") : "/Volumes/GTAV/husk2/root/system"); }
+    { void tl_set_system_fonts_dir(const char *); tl_set_system_fonts_dir(getenv("TL_SYSFONTS") ? getenv("TL_SYSFONTS") : "/Volumes/GTAV/appledroid2/root/system"); }
     { void tl_set_cacerts_dir(const char *); static char d[800]; snprintf(d, sizeof(d), "%s/../com.android.conscrypt/cacerts", art); tl_set_cacerts_dir(getenv("TL_CACERTS") ? getenv("TL_CACERTS") : d); }   /* the trusted roots, as the app ships them */
     { char d[800]; snprintf(d, sizeof(d), "%s/lib64", art); tl_dvm_load_natives(d); }
     /* scratch (data, frames) under TL_TMP: by default the work folder on the big drive, not the GTAV drive, which drops under load */
-    const char *scratch = getenv("TL_TMP") ? getenv("TL_TMP") : "/Users/davi/husk-work/tmp";
-    char tmp[600]; snprintf(tmp, sizeof(tmp), "%s/husk-javaapp-XXXXXX", scratch);
+    const char *scratch = getenv("TL_TMP") ? getenv("TL_TMP") : "/Users/davi/appledroid-work/tmp";
+    char tmp[600]; snprintf(tmp, sizeof(tmp), "%s/appledroid-javaapp-XXXXXX", scratch);
     if (getenv("TL_DATA")) { snprintf(tmp, sizeof(tmp), "%s", getenv("TL_DATA")); mkdir(tmp, 0755); } else mkdtemp(tmp);
     const char *cef = "/Users/davi/Library/Application Support/Steam/Steam.AppBundle/Steam/Contents/MacOS/Frameworks/Chromium Embedded Framework.framework/Versions/A/Libraries";
     static char egl[700], gles[700]; snprintf(egl, sizeof(egl), "%s/libEGL.dylib", cef); snprintf(gles, sizeof(gles), "%s/libGLESv2.dylib", cef);
-    static char frames[600]; snprintf(frames, sizeof(frames), "%s/husk-jframes-XXXXXX", scratch); mkdtemp(frames);
+    static char frames[600]; snprintf(frames, sizeof(frames), "%s/appledroid-jframes-XXXXXX", scratch); mkdtemp(frames);
     g_frame_dir = frames;
     fprintf(stderr, "frames: %s\ndata: %s\n", frames, tmp);
     int w = argc > 4 ? atoi(argv[3]) : 804, h = argc > 4 ? atoi(argv[4]) : 1748;
@@ -282,7 +282,7 @@ static void *run(void *p)
                               .activity_class = getenv("TL_ACTIVITY"), .application_class = getenv("TL_APPLICATION"), .extra_dex = getenv("TL_EXTRA_DEX"),
                               .angle_egl = getenv("TL_ANGLE_EGL") ? getenv("TL_ANGLE_EGL") : egl, .angle_gles = getenv("TL_ANGLE_GLES") ? getenv("TL_ANGLE_GLES") : gles,
                               .frame_dir = frames, .frame_every = getenv("TL_FRAMES") ? atoi(getenv("TL_FRAMES")) : -1,
-                              .framework_res = getenv("TL_FRAMEWORK_RES") ? getenv("TL_FRAMEWORK_RES") : "/Volumes/GTAV/husk2/java/framework-res.apk",
+                              .framework_res = getenv("TL_FRAMEWORK_RES") ? getenv("TL_FRAMEWORK_RES") : "/Volumes/GTAV/appledroid2/java/framework-res.apk",
                               .show_keyboard = h_keyboard, .set_clipboard = h_set_clip, .get_clipboard = h_get_clip, .share = h_share, .set_orientation = h_orientation };
     if (getenv("TL_INSETS")) sscanf(getenv("TL_INSETS"), "%d,%d,%d,%d", &cfg.insets[0], &cfg.insets[1], &cfg.insets[2], &cfg.insets[3]);
     tl_web_harness_size(w, h, cfg.density);

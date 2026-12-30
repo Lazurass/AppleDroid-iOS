@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
 """
-What an app's Java code uses of the Android framework that Husk's Java framework (husk-framework.dex) does not have.
+What an app's Java code uses of the Android framework that AppleDroid's Java framework (appledroid-framework.dex) does not have.
 
-    javagap.py <apk> [husk-framework.dex] [--all] [--from=Lcom/foo/,Lcom/badlogic/gdx/backends/android/]
+    javagap.py <apk> [appledroid-framework.dex] [--all] [--from=Lcom/foo/,Lcom/badlogic/gdx/backends/android/]
 
 --from counts only references made by code in classes under those prefixes (the app's own code and its engine's backend),
 which is what runs: a bundled library's references to every system service it might wrap are left out.
@@ -145,7 +145,7 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     show_all = '--all' in sys.argv
     apk = args[0]
-    fw_path = args[1] if len(args) > 1 else '/Volumes/GTAV/husk2/java/husk-framework.dex'
+    fw_path = args[1] if len(args) > 1 else '/Volumes/GTAV/appledroid2/java/appledroid-framework.dex'
     fw = {}
     for d in dexes(fw_path): fw.update(d.classes())
     app_dex = dexes(apk)

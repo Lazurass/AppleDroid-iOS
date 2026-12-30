@@ -23,9 +23,9 @@
 #include <sys/ucontext.h>
 #include <unistd.h>
 
-#include "husk-tl-internal.h"
-#include "husk-tl-ld.h"
-#include "husk-tl-xmem.h"
+#include "appledroid-tl-internal.h"
+#include "appledroid-tl-ld.h"
+#include "appledroid-tl-xmem.h"
 
 void tl_log_line(const char *fmt, ...)
 {
@@ -170,7 +170,7 @@ int main(int argc, char **argv)
         if (!check(env, "System.out") || !out) return 1;
         void *ps = FN(env, J_FindClass, void *(*)(void *, const char *))(env, "java/io/PrintStream");
         void *println = FN(env, J_GetMethodID, void *(*)(void *, void *, const char *, const char *))(env, ps, "println", "(Ljava/lang/String;)V");
-        jval a[1]; a[0].l = FN(env, J_NewStringUTF, void *(*)(void *, const char *))(env, "Hello from ART, running on the Husk translation layer");
+        jval a[1]; a[0].l = FN(env, J_NewStringUTF, void *(*)(void *, const char *))(env, "Hello from ART, running on the AppleDroid translation layer");
         FN(env, J_CallVoidMethodA, void (*)(void *, void *, void *, jval *))(env, out, println, a);
         check(env, "println");
     }

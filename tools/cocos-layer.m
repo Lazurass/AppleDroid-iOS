@@ -10,7 +10,7 @@
 #include <stdarg.h>
 #include <time.h>
 #include <unistd.h>
-#include "husk-tl-unity-app.h"
+#include "appledroid-tl-unity-app.h"
 
 extern int tl_log_sink_fd;
 int tl_log_sink_fd = -1;
@@ -43,20 +43,20 @@ int main(int argc, char **argv)
         layer.contentsScale = 2;
         layer.bounds = CGRectMake(0, 0, 874, 402);
         layer.drawableSize = CGSizeMake(1748, 804);
-        NSString *data = [NSTemporaryDirectory() stringByAppendingPathComponent:@"husk-cocos-layer-data"];
+        NSString *data = [NSTemporaryDirectory() stringByAppendingPathComponent:@"appledroid-cocos-layer-data"];
         [[NSFileManager defaultManager] createDirectoryAtPath:data withIntermediateDirectories:YES attributes:nil error:nil];
-        if (!husk_cocos_launch(argv[1], data.UTF8String, (__bridge void *)layer, 1748, 804, argv[3], argv[2])) { fprintf(stderr, "launch refused\n"); return 1; }
+        if (!appledroid_cocos_launch(argv[1], data.UTF8String, (__bridge void *)layer, 1748, 804, argv[3], argv[2])) { fprintf(stderr, "launch refused\n"); return 1; }
         for (int i = 0; i < secs; i++) {
             [[NSRunLoop currentRunLoop] runUntilDate:[NSDate dateWithTimeIntervalSinceNow:1]];
-            husk_unity_perf perf; husk_unity_perf_snapshot(&perf);
-            fprintf(stderr, "main: t=%ds state %d, %lu frames, %.0f fps, %.1f ms (max %.0f)\n", i + 1, husk_unity_state(), husk_unity_frames(), perf.fps, perf.mean_ms, perf.max_ms);
+            appledroid_unity_perf perf; appledroid_unity_perf_snapshot(&perf);
+            fprintf(stderr, "main: t=%ds state %d, %lu frames, %.0f fps, %.1f ms (max %.0f)\n", i + 1, appledroid_unity_state(), appledroid_unity_frames(), perf.fps, perf.mean_ms, perf.max_ms);
             /* a script that walks the menus: accept the notice, then play, then into the first level, then jump now and then */
-            if (i == 6)  { husk_unity_touch(0, 0, 1200, 804 * 0.73f); husk_unity_touch(2, 0, 1200, 804 * 0.73f); }
-            if (i == 9)  { husk_unity_touch(0, 0, 874, 804 * 0.48f);  husk_unity_touch(2, 0, 874, 804 * 0.48f); }
-            if (i == 12) { husk_unity_touch(0, 0, 874, 804 * 0.31f);  husk_unity_touch(2, 0, 874, 804 * 0.31f); }
-            if (i >= 20 && i % 2 == 0) { husk_unity_touch(0, 0, 874, 500); husk_unity_touch(2, 0, 874, 500); }
+            if (i == 6)  { appledroid_unity_touch(0, 0, 1200, 804 * 0.73f); appledroid_unity_touch(2, 0, 1200, 804 * 0.73f); }
+            if (i == 9)  { appledroid_unity_touch(0, 0, 874, 804 * 0.48f);  appledroid_unity_touch(2, 0, 874, 804 * 0.48f); }
+            if (i == 12) { appledroid_unity_touch(0, 0, 874, 804 * 0.31f);  appledroid_unity_touch(2, 0, 874, 804 * 0.31f); }
+            if (i >= 20 && i % 2 == 0) { appledroid_unity_touch(0, 0, 874, 500); appledroid_unity_touch(2, 0, 874, 500); }
         }
-        fprintf(stderr, "main: state %d, %lu frames\n", husk_unity_state(), husk_unity_frames());
+        fprintf(stderr, "main: state %d, %lu frames\n", appledroid_unity_state(), appledroid_unity_frames());
     }
     return 0;
 }

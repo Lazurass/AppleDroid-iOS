@@ -1,10 +1,10 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /*
- * Host harness for the Dalvik runtime (husk-tl-dvm.c): runs a static method from a DEX/APK on the real libcore.
+ * Host harness for the Dalvik runtime (appledroid-tl-dvm.c): runs a static method from a DEX/APK on the real libcore.
  *
  *   java-test <dex-or-apk> <class> <method> [signature]       (default signature ()Ljava/lang/String; then ()I then ()V)
  *
- * Environment: TL_ART (the ART APEX root, default /Volumes/GTAV/husk2/root/apex/com.android.art), TL_DVM_TRACE=1|2,
+ * Environment: TL_ART (the ART APEX root, default /Volumes/GTAV/appledroid2/root/apex/com.android.art), TL_DVM_TRACE=1|2,
  * TL_JNI_TRACE, TL_VERBOSE.
  */
 #include <mach/mach.h>
@@ -18,9 +18,9 @@
 #include <time.h>
 #include <unistd.h>
 
-#include "husk-tl-dvm.h"
-#include "husk-tl-jni.h"
-#include "husk-tl-ld.h"
+#include "appledroid-tl-dvm.h"
+#include "appledroid-tl-jni.h"
+#include "appledroid-tl-ld.h"
 
 void tl_log_line(const char *fmt, ...)
 {
@@ -68,7 +68,7 @@ static void *run(void *p)
 {
     job *j = p;
     char **argv = j->argv;
-    const char *art = getenv("TL_ART") ? getenv("TL_ART") : "/Volumes/GTAV/husk2/root/apex/com.android.art";
+    const char *art = getenv("TL_ART") ? getenv("TL_ART") : "/Volumes/GTAV/appledroid2/root/apex/com.android.art";
     /* the boot class path, in BOOTCLASSPATH's order */
     static const char *const jars[] = { "core-oj", "core-libart", "okhttp", "bouncycastle", "apache-xml" };
     char paths[8][600], lib[600];

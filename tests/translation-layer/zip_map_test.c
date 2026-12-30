@@ -40,7 +40,7 @@ static int test_munmap(void *addr, size_t len)
 }
 #define mmap test_mmap
 #define munmap test_munmap
-#include "../../src/translation-layer/husk-tl-zip.c"
+#include "../../src/translation-layer/appledroid-tl-zip.c"
 #undef mmap
 #undef munmap
 

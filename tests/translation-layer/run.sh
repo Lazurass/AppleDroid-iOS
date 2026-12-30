@@ -21,13 +21,13 @@ mkdir -p "$OUT"
 CFLAGS="-std=gnu11 -O2 -g -Wall -Wextra -Werror -I$SRC"
 
 echo "== page planner"
-cc $CFLAGS -o "$OUT/plan_test" "$HERE/plan_test.c" "$SRC/husk-tl-elf.c"
+cc $CFLAGS -o "$OUT/plan_test" "$HERE/plan_test.c" "$SRC/appledroid-tl-elf.c"
 "$OUT/plan_test"
 
 echo "== scanner"
 cc $CFLAGS -fsanitize=address,undefined -o "$OUT/scan_cli" "$HERE/scan_cli.c" \
-    "$SRC"/husk-tl-json.c "$SRC"/husk-tl-zip.c "$SRC"/husk-tl-elf.c \
-    "$SRC"/husk-tl-scan.c "$SRC"/husk-tl-probe.c -lz -lpthread
+    "$SRC"/appledroid-tl-json.c "$SRC"/appledroid-tl-zip.c "$SRC"/appledroid-tl-elf.c \
+    "$SRC"/appledroid-tl-scan.c "$SRC"/appledroid-tl-probe.c -lz -lpthread
 python3 "$HERE/test_scan.py" "$OUT" "$OUT/scan_cli"
 
 echo "== device checks, arm64 under qemu-user"
@@ -39,13 +39,13 @@ fi
 # rather than cross-built.
 cat > "$OUT/noscan.c" <<'EOF'
 #include <stddef.h>
-char *husk_tl_scan(const char *const *p, int n) { (void)p; (void)n; return NULL; }
-void *husk_tl_read_entry(const char *a, const char *b, size_t l, size_t *o)
+char *appledroid_tl_scan(const char *const *p, int n) { (void)p; (void)n; return NULL; }
+void *appledroid_tl_read_entry(const char *a, const char *b, size_t l, size_t *o)
 { (void)a; (void)b; (void)l; *o = 0; return NULL; }
 EOF
 aarch64-linux-gnu-gcc $CFLAGS -static -o "$OUT/checks_arm64" "$HERE/scan_cli.c" \
-    "$OUT/noscan.c" "$SRC"/husk-tl-json.c "$SRC"/husk-tl-probe.c \
-    -Wl,--defsym=husk_tl_free=free -lpthread
+    "$OUT/noscan.c" "$SRC"/appledroid-tl-json.c "$SRC"/appledroid-tl-probe.c \
+    -Wl,--defsym=appledroid_tl_free=free -lpthread
 python3 - "$OUT/checks_arm64" <<'EOF'
 import json, subprocess, sys
 cli = sys.argv[1]

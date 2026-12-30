@@ -1,8 +1,8 @@
 import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-import husk.Native;
-import husk.Processes;
+import appledroid.Native;
+import appledroid.Processes;
 
 /** Runs on the actual DVM, not a host JVM: boot APIs stay shared and APK state must be private to each loader. */
 public class ProcessNamespaces {

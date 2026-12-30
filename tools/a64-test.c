@@ -1,7 +1,7 @@
 /* Reads instruction words (hex, one per line) and prints each with x18 replaced by x9, or "-" if it does not name x18. */
 #include <stdio.h>
 #include <stdlib.h>
-#include "husk-tl-a64.h"
+#include "appledroid-tl-a64.h"
 int main(void)
 {
     char line[64];

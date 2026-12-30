@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// playdl login: Google's own sign-in page in a window, as Husk's GoogleSignInSheet shows it. The page leaves an oauth_token cookie,
+// playdl login: Google's own sign-in page in a window, as AppleDroid's GoogleSignInSheet shows it. The page leaves an oauth_token cookie,
 // which is traded for the account token; the password never passes through this tool.
 import AppKit
 import WebKit
@@ -19,7 +19,7 @@ final class LoginWindow: NSObject, WKNavigationDelegate, NSWindowDelegate {
         web.customUserAgent = PlayDevice.authUserAgent
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 480, height: 720), styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
         super.init()
-        window.title = "Sign in to Google Play (Husk downloader)"
+        window.title = "Sign in to Google Play (AppleDroid downloader)"
         window.contentView = web
         window.delegate = self
         web.navigationDelegate = self

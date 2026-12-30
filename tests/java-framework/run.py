@@ -8,13 +8,13 @@ import tempfile
 
 root = Path(__file__).resolve().parents[2]
 framework = root / "src/java-framework"
-jdk = os.environ.get("HUSK_JDK") or os.environ.get("JAVA_HOME")
+jdk = os.environ.get("APPLEDROID_JDK") or os.environ.get("JAVA_HOME")
 javac = str(Path(jdk) / "bin/javac") if jdk else shutil.which("javac")
 java = str(Path(jdk) / "bin/java") if jdk else shutil.which("java")
 if not javac or not java:
-    raise SystemExit("Set HUSK_JDK to a JDK installation (JDK 21 is supported).")
+    raise SystemExit("Set APPLEDROID_JDK to a JDK installation (JDK 21 is supported).")
 
-with tempfile.TemporaryDirectory(prefix="husk-framework-tests-") as tmp:
+with tempfile.TemporaryDirectory(prefix="appledroid-framework-tests-") as tmp:
     out = Path(tmp)
     stubs, classes = out / "stubs", out / "classes"
     stubs.mkdir()

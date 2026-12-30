@@ -40,7 +40,7 @@
 #include <CoreFoundation/CoreFoundation.h>
 #include <CoreGraphics/CoreGraphics.h>
 #include <ImageIO/ImageIO.h>
-#include "husk-tl-dex.h"
+#include "appledroid-tl-dex.h"
 
 /* Write the framebuffer as a PNG, so what the game drew can be looked at
  * rather than inferred from a pixel count. */
@@ -192,7 +192,7 @@ int main(int argc, char **argv)
     const char *outdir = (argc > 2) ? argv[2] : "/tmp";
     char path[1024];
 
-    printf("=== Testing Husk DEX Interpreter & Framework Shims ===\n");
+    printf("=== Testing AppleDroid DEX Interpreter & Framework Shims ===\n");
     printf("Loading APK: %s\n", apk);
 
     int width = 540;

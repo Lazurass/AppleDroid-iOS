@@ -9,12 +9,12 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 class AppClassificationTests(unittest.TestCase):
     def test_apps_and_games(self):
-        source = (ROOT / "src/app/Husk/TranslationLayer.swift").read_text()
+        source = (ROOT / "src/app/AppleDroid/TranslationLayer.swift").read_text()
         start = source.index("struct TLApp: Identifiable {")
         end = source.index("\n// MARK: - Store", start)
         fixture = '''import Foundation
 struct TLReport { let engine: String? }
-func husk_apk_is_game(_ path: String) -> Int32 { path == "declared-game.apk" ? 1 : 0 }
+func appledroid_apk_is_game(_ path: String) -> Int32 { path == "declared-game.apk" ? 1 : 0 }
 ''' + source[start:end] + '''
 func app(_ engine: String?, declared: Bool = false) -> TLApp {
     TLApp(id: "fixture", label: "Fixture", apks: [declared ? "declared-game.apk" : "app.apk"], report: engine.map { TLReport(engine: $0) })
@@ -29,7 +29,7 @@ for engine in ["Unity", "Unity 6", "Cocos", "Minecraft", "SDL", "Unreal Engine",
 precondition(!TLApp(id: "empty", label: "Empty", apks: []).isGame)
 print("PASS: ordinary apps, declared games, known game engines and missing metadata")
 '''
-        with tempfile.TemporaryDirectory(prefix="husk-app-classification-") as directory:
+        with tempfile.TemporaryDirectory(prefix="appledroid-app-classification-") as directory:
             work = pathlib.Path(directory)
             (work / "probe.swift").write_text(fixture)
             result = subprocess.run(["xcrun", "swiftc", "-swift-version", "5", "-module-cache-path", str(work / "modules"),

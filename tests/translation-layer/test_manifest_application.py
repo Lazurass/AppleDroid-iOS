@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Run the production manifest/ApplicationInfo/provider code on a host JDK.
 
-HUSK_JDK=/path/to/jdk python3 tests/translation-layer/test_manifest_application.py
+APPLEDROID_JDK=/path/to/jdk python3 tests/translation-layer/test_manifest_application.py
 Only the native host bridge is replaced; the framework classes are compiled unchanged.
 """
 import os
@@ -43,7 +43,7 @@ def manifest(allow_backup):
 class ManifestApplicationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        jdk = os.environ.get("HUSK_JDK")
+        jdk = os.environ.get("APPLEDROID_JDK")
         cls.javac = str(pathlib.Path(jdk) / "bin/javac") if jdk else shutil.which("javac")
         cls.java = str(pathlib.Path(jdk) / "bin/java") if jdk else shutil.which("java")
         if not cls.javac or not cls.java:
@@ -53,20 +53,20 @@ class ManifestApplicationTests(unittest.TestCase):
         cls.work = pathlib.Path(cls.temp.name)
         framework = ROOT / "src/java-framework"
         stubs, classes, bridge = [cls.work / p for p in ("stubs", "classes", "bridge")]
-        for p in (stubs, classes, bridge / "husk"):
+        for p in (stubs, classes, bridge / "appledroid"):
             p.mkdir(parents=True)
         subprocess.run([cls.javac, "--release", "8", "-nowarn", "-d", str(stubs),
                         *map(str, (framework / "stubs").rglob("*.java"))], check=True)
         subprocess.run([cls.javac, "--release", "8", "-nowarn", "-cp", str(stubs), "-d", str(classes),
                         *map(str, (framework / "src").rglob("*.java")),
                         *map(str, (framework / "gen-src").rglob("*.java"))], check=True, capture_output=True)
-        native = bridge / "husk/Native.java"
-        native.write_text('''package husk;
+        native = bridge / "appledroid/Native.java"
+        native.write_text('''package appledroid;
 public final class Native {
     public static byte[] manifest;
     public static byte[] readApkFile(int split, String name) { return manifest; }
     public static String packageName() { return "test.app"; }
-    public static String dataDir() { return System.getProperty("husk.test.data", "/tmp/test-app"); }
+    public static String dataDir() { return System.getProperty("appledroid.test.data", "/tmp/test-app"); }
     public static String apkPath() { return "/tmp/test-app.apk"; }
     public static String[] splitPaths() { return null; }
     public static long uptimeNanos() { return System.nanoTime(); }
@@ -98,28 +98,28 @@ public class Probe {
         public ApplicationInfo getApplicationInfo() { return ApplicationInfo.self(); }
     }
     public static void main(String[] args) throws Exception {
-        System.setProperty("husk.test.data", args[0] + ".data");
-        husk.Native.manifest = java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(args[0]));
-        husk.Manifest.read();
+        System.setProperty("appledroid.test.data", args[0] + ".data");
+        appledroid.Native.manifest = java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(args[0]));
+        appledroid.Manifest.read();
         boolean expected = Boolean.parseBoolean(args[1]);
-        if (husk.Manifest.allowBackup != expected) throw new AssertionError("parsed allowBackup");
+        if (appledroid.Manifest.allowBackup != expected) throw new AssertionError("parsed allowBackup");
         if (((ApplicationInfo.self().flags & ApplicationInfo.FLAG_ALLOW_BACKUP) != 0) != expected)
             throw new AssertionError("ApplicationInfo backup flag");
-        husk.Manifest.reset();
-        if (!husk.Manifest.allowBackup) throw new AssertionError("reset default");
-        husk.Manifest.read();
-        if (husk.Manifest.allowBackup != expected) throw new AssertionError("read after reset");
-        husk.Manifest.providers.clear();
+        appledroid.Manifest.reset();
+        if (!appledroid.Manifest.allowBackup) throw new AssertionError("reset default");
+        appledroid.Manifest.read();
+        if (appledroid.Manifest.allowBackup != expected) throw new AssertionError("read after reset");
+        appledroid.Manifest.providers.clear();
         String[] processes = {null, "", "test.app", ":helper", "other.app"};
         for (String process : processes) {
-            husk.Manifest.Component p = new husk.Manifest.Component();
+            appledroid.Manifest.Component p = new appledroid.Manifest.Component();
             p.name = Provider.class.getName(); p.process = process;
-            husk.Manifest.providers.add(p);
+            appledroid.Manifest.providers.add(p);
         }
-        husk.Manifest.Component disabled = new husk.Manifest.Component();
+        appledroid.Manifest.Component disabled = new appledroid.Manifest.Component();
         disabled.name = Provider.class.getName(); disabled.enabled = false;
-        husk.Manifest.providers.add(disabled);
-        java.lang.reflect.Method install = husk.AppRunner.class.getDeclaredMethod("installProviders", android.app.Application.class);
+        appledroid.Manifest.providers.add(disabled);
+        java.lang.reflect.Method install = appledroid.AppRunner.class.getDeclaredMethod("installProviders", android.app.Application.class);
         install.setAccessible(true); install.invoke(null, new App());
         if (Provider.created != 3) throw new AssertionError("provider processes: " + Provider.created);
         android.accounts.AccountManager manager = android.accounts.AccountManager.get(null);
@@ -127,17 +127,17 @@ public class Probe {
         android.os.Bundle data = new android.os.Bundle(); data.putString("uid", "123");
         if (!manager.addAccountExplicitly(account, "synthetic encrypted token", data)) throw new AssertionError("add account");
         if (manager.addAccountExplicitly(account, "duplicate", null)) throw new AssertionError("duplicate account");
-        husk.Processes.State main = husk.Processes.current(), helper = husk.Processes.named("test.app:helper");
-        try (husk.Processes.Scope ignored = husk.Processes.enter(helper)) {
+        appledroid.Processes.State main = appledroid.Processes.current(), helper = appledroid.Processes.named("test.app:helper");
+        try (appledroid.Processes.Scope ignored = appledroid.Processes.enter(helper)) {
             if (!android.app.Application.getProcessName().equals("test.app:helper")) throw new AssertionError("process name");
             if (android.os.Process.myPid() == main.pid) throw new AssertionError("process pid");
             if (manager.getAccountsByType("test.account").length != 1) throw new AssertionError("shared account service");
             if (!"123".equals(manager.getUserData(account, "uid"))) throw new AssertionError("account user data");
             manager.setAuthToken(account, "test", "temporary token");
         }
-        if (husk.Processes.current() != main) throw new AssertionError("scope restoration");
+        if (appledroid.Processes.current() != main) throw new AssertionError("scope restoration");
         helper.call(() -> {
-            if (husk.Processes.current() != helper || android.os.Binder.getCallingPid() != main.pid) throw new AssertionError("Binder process identity");
+            if (appledroid.Processes.current() != helper || android.os.Binder.getCallingPid() != main.pid) throw new AssertionError("Binder process identity");
             long identity = android.os.Binder.clearCallingIdentity();
             if (android.os.Binder.getCallingPid() != helper.pid) throw new AssertionError("clear caller identity");
             android.os.Binder.restoreCallingIdentity(identity);
@@ -145,15 +145,15 @@ public class Probe {
             return null;
         });
         android.os.Looper.prepareMainLooper();
-        try (husk.Processes.Scope ignored = husk.Processes.enter(helper)) {
+        try (appledroid.Processes.Scope ignored = appledroid.Processes.enter(helper)) {
             new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
-                if (husk.Processes.current() != helper) throw new AssertionError("Handler process owner");
+                if (appledroid.Processes.current() != helper) throw new AssertionError("Handler process owner");
                 android.os.Looper.myLooper().quit();
             });
         }
         android.os.Looper.loop();
-        if (husk.Processes.current() != main) throw new AssertionError("Handler restored process");
-        java.lang.reflect.Field prefs = husk.ContextImpl.class.getDeclaredField("sPrefs"); prefs.setAccessible(true);
+        if (appledroid.Processes.current() != main) throw new AssertionError("Handler restored process");
+        java.lang.reflect.Field prefs = appledroid.ContextImpl.class.getDeclaredField("sPrefs"); prefs.setAccessible(true);
         ((java.util.Map)prefs.get(null)).clear();
         if (!"synthetic encrypted token".equals(manager.getPassword(account))) throw new AssertionError("account persisted to disk");
         if (!"temporary token".equals(manager.peekAuthToken(account, "test"))) throw new AssertionError("auth token persisted");

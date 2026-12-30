@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
 """
-fillmembers.py <src-dir> [--fw=husk-framework.dex] [--platform=framework.jar] [--only=android/os/StrictMode,...]
+fillmembers.py <src-dir> [--fw=appledroid-framework.dex] [--platform=framework.jar] [--only=android/os/StrictMode,...]
 
-The platform's public and protected members that Husk's hand-written classes (src/), and the classes nested in them, leave out,
+The platform's public and protected members that AppleDroid's hand-written classes (src/), and the classes nested in them, leave out,
 written into each class so app bytecode that names them links: methods with their exact signatures (bodies give 0, false or null
 back; a set/get pair keeps its value), static constants with the platform's values, other fields as plain fields, and constructors
-that call the class's own no-argument one. A member any of Husk's superclasses already has is inherited and left alone, so is one
+that call the class's own no-argument one. A member any of AppleDroid's superclasses already has is inherited and left alone, so is one
 the source declares by hand (same name and parameter types) and one whose types neither framework has. What is added goes in a
 marked section at the end of the class's body (a nested class's has its name in the marker), rewritten on every run:
 
@@ -105,18 +105,18 @@ def strip_section(text, nested):
 
 # the platform: framework.jar and the mainline modules' framework jars (MediaStore, connectivity, Wi-Fi, Bluetooth...)
 import glob as _glob
-PLATFORM = ','.join(['/Volumes/GTAV/husk2/aosp/fw/framework.jar'] + sorted(_glob.glob('/Volumes/GTAV/husk2/modules/jars/framework-*.jar')) + ['/Volumes/GTAV/husk2/modules/jars/android.net.ipsec.ike.jar', '/Volumes/GTAV/husk2/modules/jars/updatable-media.jar'])
+PLATFORM = ','.join(['/Volumes/GTAV/appledroid2/aosp/fw/framework.jar'] + sorted(_glob.glob('/Volumes/GTAV/appledroid2/modules/jars/framework-*.jar')) + ['/Volumes/GTAV/appledroid2/modules/jars/android.net.ipsec.ike.jar', '/Volumes/GTAV/appledroid2/modules/jars/updatable-media.jar'])
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     opts = dict(a[2:].split('=', 1) for a in sys.argv[1:] if a.startswith('--') and '=' in a)
     src = args[0]
     fw = {}
-    for d in dexes(opts.get('fw', '/Volumes/GTAV/husk2/java/husk-framework.dex')): fw.update(d.classes())
+    for d in dexes(opts.get('fw', '/Volumes/GTAV/appledroid2/java/appledroid-framework.dex')): fw.update(d.classes())
     plat = Plat(opts.get('platform', PLATFORM).split(','))
     only = set('L%s;' % o for o in opts['only'].split(',')) if 'only' in opts else None
-    art = '/Volumes/GTAV/husk2/root/apex/com.android.art/javalib/'
-    core = Plat([art + 'core-oj.jar', art + 'core-libart.jar'])       # libcore: what Husk's classes inherit from java.*
+    art = '/Volumes/GTAV/appledroid2/root/apex/com.android.art/javalib/'
+    core = Plat([art + 'core-oj.jar', art + 'core-libart.jar'])       # libcore: what AppleDroid's classes inherit from java.*
 
     def ok_type(t):
         t = base(t)
@@ -125,7 +125,7 @@ def main():
         if t.startswith(('Ljava/', 'Ljavax/')) and not t.startswith('Ljavax/microedition/'): return True
         if t.startswith('Lorg/xmlpull/v1/'): return True                         # libcore's, with stubs to compile against
         return t in fw
-    # what earlier runs added does not count as Husk's own: read back from the generated sections
+    # what earlier runs added does not count as AppleDroid's own: read back from the generated sections
     PR = {'int': 'I', 'long': 'J', 'float': 'F', 'double': 'D', 'boolean': 'Z', 'byte': 'B', 'char': 'C', 'short': 'S', 'void': 'V'}
     def to_desc(t):
         dims = 0
@@ -159,8 +159,8 @@ def main():
             for mm in re.finditer(r'^\s+(?:public |protected |static |final )*[\w.\[\]<>]+ (\w+)( = [^;]*)?;', sec, re.M):
                 keys.add('field:' + mm.group(1))
             generated[c] = keys
-    def husk_has(c, key, field=False):
-        """the member on c or any of Husk's superclasses / superinterfaces"""
+    def appledroid_has(c, key, field=False):
+        """the member on c or any of AppleDroid's superclasses / superinterfaces"""
         seen, todo = set(), [c]
         while todo:
             k = todo.pop()
@@ -180,10 +180,10 @@ def main():
             if field and key in fs and 'field:' + key not in gen_k: return True
             if not field:
                 n, ps = key[:key.index('(')], key[key.index('('):key.index(')') + 1]
-                if n + ps not in gen_k and any(m.startswith(n + ps) for m in ms): return True      # Husk's own (another return too)
+                if n + ps not in gen_k and any(m.startswith(n + ps) for m in ms): return True      # AppleDroid's own (another return too)
             todo.append(sup); todo += ifs
         return False
-    # what Husk's subclasses declare themselves (maybe package-private): a public one added above them would clash
+    # what AppleDroid's subclasses declare themselves (maybe package-private): a public one added above them would clash
     below = {}
     for k, (sup, ifs, ms, fs) in fw.items():
         params = {m[:m.index(')') + 1] for m in ms} - generated.get(k, set())
@@ -202,7 +202,7 @@ def main():
         lines, have_names = [], set()
         for n, ty, af, v in fields:
             if not af & 5 or af & 0x1000 or af & 0x4000 or not ok_type(ty) or '$' in n: continue
-            if husk_has(c, n, field=True) or n in have_names: continue
+            if appledroid_has(c, n, field=True) or n in have_names: continue
             if re.search(r'\b%s\b\s*[=;,]' % re.escape(n), body_text): continue    # declared some way the dex lost (constant folding)
             have_names.add(n)
             lit = literal(ty, v) if af & 8 and af & 0x10 else None
@@ -231,7 +231,7 @@ def main():
             ps, r = split_params(sig)
             if not all(ok_type(x) for x in ps + [r]): continue
             key = n + sig
-            if key in added or husk_has(c, key): continue
+            if key in added or appledroid_has(c, key): continue
             if n != '<init>' and n + sig[:sig.index(')') + 1] in below.get(c, ()): continue
             if n != '<init>' and (n, tuple(jtype(t).rsplit('.', 1)[-1] for t in ps)) in declared: continue
             if n + sig[:sig.index(')') + 1] in {a[:a.index(')') + 1] for a in added}: continue
@@ -250,14 +250,14 @@ def main():
             if not af & 8 and r == c: body = ' return this; '                          # a builder's setter chains
             if not af & 8 and not is_if:
                 if n.startswith('set') and len(n) > 3 and len(ps) == 1 and r == 'V' and ('get' + n[3:] in names or 'is' + n[3:] in names):
-                    body = ' huskFill.put("%s", %s); ' % (n[3:], box(ps[0], 'p0')); holder = True
+                    body = ' appleDroidFill.put("%s", %s); ' % (n[3:], box(ps[0], 'p0')); holder = True
                 elif (n.startswith('get') and len(n) > 3 or n.startswith('is') and len(n) > 2) and not ps and r != 'V' and 'set' + (n[3:] if n.startswith('get') else n[2:]) in names:
-                    body = ' return %s; ' % unbox(r, 'huskFill.get("%s")' % (n[3:] if n.startswith('get') else n[2:])); holder = True
+                    body = ' return %s; ' % unbox(r, 'appleDroidFill.get("%s")' % (n[3:] if n.startswith('get') else n[2:])); holder = True
             if is_if:
                 lines.append('%s%s %s(%s) {%s}' % ('static ' if af & 8 else 'default ', jtype(r), n, params, body))
             else:
                 lines.append('%s%s %s(%s) {%s}' % (m, jtype(r), n, params, body))
-        if holder: lines.insert(0, 'private final java.util.HashMap<String, Object> huskFill = new java.util.HashMap<>();')
+        if holder: lines.insert(0, 'private final java.util.HashMap<String, Object> appleDroidFill = new java.util.HashMap<>();')
         # a class that had only Java's implicit constructor loses it to the ones added: it is written out
         if any(l.startswith('public %s(' % simple) or l.startswith('protected %s(' % simple) for l in lines) \
                 and not re.search(r'(?m)(^|[;{}])\s*((public|protected|private)\s+)?%s\s*\(' % re.escape(simple), body_text):
@@ -270,7 +270,7 @@ def main():
         text = open(path).read()
         if text.startswith('// Generated by'): continue                     # a generator's output (GLES*): its generator's business
         if top not in fw: continue
-        # the class and the classes nested in it that Husk declares, outermost first
+        # the class and the classes nested in it that AppleDroid declares, outermost first
         targets = [top] + sorted((k for k in fw if k.startswith(top[:-1] + '$') and not re.search(r'\$\d', k)), key=lambda k: k.count('$'))
         orig, total = text, 0
         for c in targets:

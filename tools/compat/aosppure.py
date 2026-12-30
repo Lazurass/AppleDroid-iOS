@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
 """
-Which of Husk's generated stand-in classes can be taken from AOSP's framework.jar instead (Husk 3.3, B5).
+Which of AppleDroid's generated stand-in classes can be taken from AOSP's framework.jar instead (AppleDroid 3.3, B5).
 
-    aosppure.py <husk-framework.dex> <husk-framework-core.dex> <framework.jar> [more AOSP jars] [--out list.txt] [--why CLASS]
+    aosppure.py <appledroid-framework.dex> <appledroid-framework-core.dex> <framework.jar> [more AOSP jars] [--out list.txt] [--why CLASS]
 
 The generated stand-ins (gen-src) have every public signature but no behaviour: a static helper returns null, a builder keeps
 nothing. Many of those classes are plain Java in AOSP (DocumentsContract's URI builders, a Builder, a Parcelable), and AOSP's
-bytecode would just work -- but AOSP code also calls hidden members of the classes Husk writes by hand (Context, View), and some
-of it is native (libandroid_runtime, which Husk does not have).
+bytecode would just work -- but AOSP code also calls hidden members of the classes AppleDroid writes by hand (Context, View), and some
+of it is native (libandroid_runtime, which AppleDroid does not have).
 
 So a stand-in is replaced by AOSP's class only when that class has no native methods and every method and field its code
-names resolves: in Husk's hand-written classes (with the member really there), in a stand-in that stays (only its public
+names resolves: in AppleDroid's hand-written classes (with the member really there), in a stand-in that stays (only its public
 members), in another AOSP class that is taken, or in libcore. Classes only AOSP has (com.android.internal.*) are held to the
 same test. A class failing it drops out and the test runs again, until nothing changes. The classes left are written to
 --out, one descriptor per line: build.sh leaves their stand-ins out of the core dex.
@@ -54,7 +54,7 @@ def main():
             for c, (ms, fs, ts) in d.refs_by_class().items():
                 if c in refs: continue
                 refs[c] = ([d.method(i) for i in ms], [d.field(i) for i in fs], [d.t(i).lstrip('[') for i in ts])
-    # candidates: every AOSP class Husk does not write by hand (stand-ins and AOSP-only classes alike)
+    # candidates: every AOSP class AppleDroid does not write by hand (stand-ins and AOSP-only classes alike)
     taken = {c for c in aosp if c not in core and c not in nat}
     why = {}
 
@@ -94,7 +94,7 @@ def main():
             if not has(fc, n, True): return 'needs %s.%s' % (fc, n)
         return True
 
-    # what Husk's hand-written classes call on other classes: a stand-in AOSP replaces must still have it
+    # what AppleDroid's hand-written classes call on other classes: a stand-in AOSP replaces must still have it
     core_refs = []
     for d in dexes(core_p):
         for c, (ms, fs, ts) in d.refs_by_class().items():
@@ -109,9 +109,9 @@ def main():
                 taken.discard(c); why[c] = r; changed = True
         for (tc, n, sig), field in core_refs:
             if tc in taken and tc in stubs and not has(tc, n if field else n + sig, field):
-                taken.discard(tc); why[tc] = 'is called by Husk for %s%s' % (n, '' if field else sig); changed = True
+                taken.discard(tc); why[tc] = 'is called by AppleDroid for %s%s' % (n, '' if field else sig); changed = True
     replaced = sorted(c for c in taken if c in stubs)
-    print('%d AOSP classes usable; %d of Husk\'s %d stand-ins replaced; %d AOSP classes with natives' %
+    print('%d AOSP classes usable; %d of AppleDroid\'s %d stand-ins replaced; %d AOSP classes with natives' %
           (len(taken), len(replaced), len(stubs), len(nat)), file=sys.stderr)
     top = collections.Counter(r.split('.')[0].split('(')[0] for r in why.values())
     for t, n in top.most_common(15): print('  %5d  dropped because it %s' % (n, t), file=sys.stderr)

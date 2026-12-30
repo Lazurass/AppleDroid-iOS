@@ -14,7 +14,7 @@ static void check(const char *path, const char *expected) {
     if (strcmp(actual, expected)) { fprintf(stderr, "%s -> %s, expected %s\n", path, actual, expected); exit(1); }
 }
 int main(void) {
-    char root[] = "/tmp/husk-font-paths-XXXXXX", fonts[1024], extra[1024], file[2048];
+    char root[] = "/tmp/appledroid-font-paths-XXXXXX", fonts[1024], extra[1024], file[2048];
     assert(mkdtemp(root));
     snprintf(fonts, sizeof(fonts), "%s/fonts", root); assert(!mkdir(fonts, 0700));
     snprintf(extra, sizeof(extra), "%s/extra", root); assert(!mkdir(extra, 0700));
@@ -36,8 +36,8 @@ int main(void) {
     tl_set_system_fonts_dir(NULL);
     check("/runtime/java-data/fonts/CJK.ttc","/runtime/java-data/fonts/CJK.ttc");
     /* the host's own system folder is hidden: Python (and Ren'Py with it) takes SystemVersion.plist to mean a Mac */
-    check("/System/Library/CoreServices/SystemVersion.plist", "/husk-not-on-android/System/Library/CoreServices/SystemVersion.plist");
-    check("/System/Library", "/husk-not-on-android/System/Library");
+    check("/System/Library/CoreServices/SystemVersion.plist", "/appledroid-not-on-android/System/Library/CoreServices/SystemVersion.plist");
+    check("/System/Library", "/appledroid-not-on-android/System/Library");
     check("/System/LibraryOther", "/System/LibraryOther");
     { char b[1024]; assert(access(tl_path_resolve("/System/Library/CoreServices/SystemVersion.plist", b, sizeof(b)), F_OK) != 0); }
     snprintf(file,sizeof(file),"%s/Latin.ttf",fonts);unlink(file);rmdir(fonts);rmdir(extra);rmdir(root);

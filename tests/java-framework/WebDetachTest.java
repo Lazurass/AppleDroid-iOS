@@ -1,7 +1,7 @@
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.WebView;
-import husk.ViewRoot;
+import appledroid.ViewRoot;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import sun.misc.Unsafe;
@@ -30,7 +30,7 @@ public class WebDetachTest {
     static void bridge(Runnable action) {
         try { action.run(); }
         catch (UnsatisfiedLinkError error) {
-            if (!error.getMessage().contains("husk.Web.frame(")) throw error;
+            if (!error.getMessage().contains("appledroid.Web.frame(")) throw error;
         }
     }
     static Field field(Class<?> owner, String name) throws Exception {
@@ -62,7 +62,7 @@ public class WebDetachTest {
             check(page, false, "window hidden before attachment is cleared");
             page.windowVisibility(View.VISIBLE);
             check(page, true, "window visible again");
-            page.huskDetach();
+            page.appleDroidDetach();
             if (!page.attachedDuringDetach || page.isAttachedToWindow())
                 throw new AssertionError("test must exercise attachment clearing after the detach callback");
             check(page, false, "removed page");
