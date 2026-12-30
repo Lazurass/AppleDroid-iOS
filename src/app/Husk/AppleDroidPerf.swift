@@ -27,26 +27,36 @@ enum AppleDroidPerf {
         UserDefaults.standard.bool(forKey: batterySaverKey)
     }
 
-    /// The cap that actually applies: battery saver never lets a game present faster than 30.
+    /// The cap that actually applies: battery saver never lets a game present faster than 30,
+    /// and a phone already thermal-throttling (serious/critical) is capped the same way so a
+    /// long session degrades to a steady 30 instead of oscillating. This only paces our own
+    /// presentation; it does not touch GPU clocks or iOS thermal policy.
     static var effectiveCap: Int {
         let cap = fpsCap
-        if batterySaver { return cap == 0 ? 30 : min(cap, 30) }
+        let hot = ProcessInfo.processInfo.thermalState == .serious
+            || ProcessInfo.processInfo.thermalState == .critical
+        if batterySaver || hot { return cap == 0 ? 30 : min(cap, 30) }
         return cap
     }
 
-    /// Display-link range for a cap. Unlimited keeps the classic screen's long-standing
-    /// 30-60 range (the guest's own rate); 120 lets a ProMotion screen refresh faster.
+    /// Display-link range for a cap. Unlimited (0) must not silently keep a
+    /// 60 ceiling: it asks for the fastest the panel offers (the system
+    /// clamps to the real refresh rate). 60 is an explicit cap.
     static func frameRateRange(cap: Int) -> CAFrameRateRange {
         switch cap {
         case 30: return CAFrameRateRange(minimum: 30, maximum: 30, preferred: 30)
+        case 60: return CAFrameRateRange(minimum: 30, maximum: 60, preferred: 60)
         case 120: return CAFrameRateRange(minimum: 60, maximum: 120, preferred: 120)
-        default: return CAFrameRateRange(minimum: 30, maximum: 60, preferred: 60)
+        default: return CAFrameRateRange(minimum: 30, maximum: 120, preferred: 120)
         }
     }
 
     /// Resolution scale with battery saver applied: never more than 1.5 pixels per point.
+    /// A thermal-throttling phone gets the same ceiling at next launch.
     static func effectiveScale(_ scale: CGFloat) -> CGFloat {
-        batterySaver ? min(scale, 1.5) : scale
+        let hot = ProcessInfo.processInfo.thermalState == .serious
+            || ProcessInfo.processInfo.thermalState == .critical
+        return (batterySaver || hot) ? min(scale, 1.5) : scale
     }
 }
 

@@ -32,7 +32,13 @@ final class TLScreenUIView: UIView {
     /// Three fingers tapped at once: the way back to the interface while it is hidden.
     var onThreeFingerTap: (() -> Void)?
     /// The frame-rate readout in the corner.
-    var showsStats = true { didSet { stats.isHidden = !showsStats } }
+    var showsStats = true { didSet { stats.isHidden = !showsStats; syncStatsTimer() } }
+
+    /// Created once, not per frame: CGColorSpaceCreateDeviceRGB in refresh()
+    /// allocated a fresh color space for every guest frame.
+    private static let colorSpace = CGColorSpaceCreateDeviceRGB()
+    private static let bitmapInfo = CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue
+                                                      | CGBitmapInfo.byteOrder32Big.rawValue)
     /// The one finger the game is following; a second or third finger is only for the three-finger tap.
     private var primary: UITouch?
 
@@ -70,6 +76,7 @@ final class TLScreenUIView: UIView {
     deinit {
         link?.invalidate()
         statsTimer?.invalidate()
+        NotificationCenter.default.removeObserver(self)
     }
 
     // MARK: layout
@@ -92,6 +99,7 @@ final class TLScreenUIView: UIView {
 
     override func didMoveToWindow() {
         super.didMoveToWindow()
+        NotificationCenter.default.removeObserver(self, name: ProcessInfo.thermalStateDidChangeNotification, object: nil)
         link?.invalidate()
         link = nil
         statsTimer?.invalidate()
@@ -106,9 +114,31 @@ final class TLScreenUIView: UIView {
         l.add(to: .main, forMode: .common)
         link = l
 
-        statsTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
+        syncStatsTimer()
+        // Re-pace live when the phone heats up or cools down: effectiveCap
+        // folds thermal state in, but the display link only read it once.
+        NotificationCenter.default.addObserver(self, selector: #selector(thermalChanged),
+                                               name: ProcessInfo.thermalStateDidChangeNotification,
+                                               object: nil)
+    }
+
+    @objc private func thermalChanged() {
+        link?.preferredFrameRateRange = AppleDroidPerf.frameRateRange(cap: AppleDroidPerf.effectiveCap)
+    }
+
+    /// The 1 Hz readout timer only runs while the readout is on screen and
+    /// the view is in a window; tolerance lets the system coalesce it.
+    private func syncStatsTimer() {
+        statsTimer?.invalidate()
+        statsTimer = nil
+        guard showsStats, window != nil else { return }
+        statsSince = CACurrentMediaTime()
+        shown = 0
+        let t = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
             self?.updateStats()
         }
+        t.tolerance = 0.2
+        statsTimer = t
     }
 
     @objc private func refresh() {
@@ -139,11 +169,9 @@ final class TLScreenUIView: UIView {
 
         // The alpha byte is ignored: the guest's frame is opaque, and telling
         // Core Animation so is what lets it skip blending.
-        let bitmap = CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue
-                                          | CGBitmapInfo.byteOrder32Big.rawValue)
         guard let image = CGImage(width: Int(w), height: Int(h), bitsPerComponent: 8,
                                   bitsPerPixel: 32, bytesPerRow: bytesPerRow,
-                                  space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: bitmap,
+                                  space: Self.colorSpace, bitmapInfo: Self.bitmapInfo,
                                   provider: provider, decode: nil, shouldInterpolate: false,
                                   intent: .defaultIntent) else { return }
 

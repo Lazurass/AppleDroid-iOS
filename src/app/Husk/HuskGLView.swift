@@ -80,9 +80,11 @@ final class HuskGLView: UIView {
     override func layoutSubviews() {
         super.layoutSubviews()
         let scale = window?.screen.scale ?? UIScreen.main.scale
-        metalLayer.contentsScale = scale
-        metalLayer.drawableSize = CGSize(width: bounds.width * scale,
-                                         height: bounds.height * scale)
+        if metalLayer.contentsScale != scale { metalLayer.contentsScale = scale }
+        // Setting drawableSize to the same value still invalidates the
+        // drawable pool; layoutSubviews runs far more often than size changes.
+        let drawable = CGSize(width: bounds.width * scale, height: bounds.height * scale)
+        if metalLayer.drawableSize != drawable { metalLayer.drawableSize = drawable }
         HuskMetalPresenter.shared.attach(layer: metalLayer)
 
         // Nothing here reacts to the device orientation any more.

@@ -260,7 +260,10 @@ final class TLUnityUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate {
         let h = Int((bounds.height * contentScaleFactor).rounded())
         // An Unreal game draws with MoltenVK, which sizes this layer itself to the swapchain it made; sizing it back here on every layout would leave the layer and the
         // swapchain disagreeing from then on.
-        if !(engine == .ue4 && launched) { (layer as? CAMetalLayer)?.drawableSize = CGSize(width: w, height: h) }
+        if !(engine == .ue4 && launched), let metal = layer as? CAMetalLayer {
+            let drawable = CGSize(width: w, height: h)
+            if metal.drawableSize != drawable { metal.drawableSize = drawable }
+        }
         // Flutter lays itself out again at any size, as an Android view does when its window changes: a window being resized, the
         // screen turning.
         if engine == .flutter, launched { husk_flutter_resize(Int32(w), Int32(h)) }
@@ -290,7 +293,9 @@ final class TLUnityUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate {
                 husk_java_set_frame_sync(TLAppSettings.load(id).frameSync ? 1 : 0)
             }
             husk_unity_set_paused(false)
-            statsTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in self?.updateStats() }
+            let t = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in self?.updateStats() }
+            t.tolerance = 0.2
+            statsTimer = t
         } else {
             husk_unity_set_paused(true)
             if isFirstResponder { resignFirstResponder() }
@@ -327,6 +332,12 @@ final class TLUnityUIView: UIView, UIKeyInput, UIGestureRecognizerDelegate {
         // Splits and the asset pack are part of the app, whatever its engine; the game's libraries and data may be in any of
         // them (a Google Play install keeps a Unity game's libraries in one split and its data in an asset pack).
         JITLess.prepareLaunch()
+        // Per-game persistent ANGLE shader/program blob cache (see
+        // husk-tl-egl.c). Inside the game's own data dir, so deleting the
+        // game deletes its cache; versioned folder = safe invalidation.
+        let shaderCache = (dataDir as NSString).appendingPathComponent("angle-cache-v1")
+        try? FileManager.default.createDirectory(atPath: shaderCache, withIntermediateDirectories: true)
+        setenv("APPLEDROID_SHADER_CACHE_DIR", shaderCache, 1)
         for extra in extraApks.prefix(15) { husk_native_add_package(extra) }
         // Android's shared storage, one folder for every game: a game that keeps its data in a folder of its own on /sdcard finds it
         // in Husk's "Shared Storage", which can be filled from Files or Finder.

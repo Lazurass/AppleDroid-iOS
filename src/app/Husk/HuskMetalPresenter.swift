@@ -32,6 +32,18 @@ final class HuskMetalPresenter {
     private var pipeline: MTLRenderPipelineState?
     private var sampler: MTLSamplerState?
     private let lock = NSLock()
+    /// Serializes present() itself. The state lock above is only held for a
+    /// snapshot now, so without this two guest threads could race
+    /// nextDrawable() and the reused pass descriptor below. attach() and
+    /// setRotated() do not take this lock, so they still never wait behind
+    /// drawable acquisition or command encoding.
+    private let presentLock = NSLock()
+    /// Reused every frame instead of allocating a descriptor per present.
+    /// Only touched under presentLock; the encoder copies what it needs.
+    private let pass = MTLRenderPassDescriptor()
+    /// The pixel format the pipeline was built for. A re-attached layer with
+    /// a different format must rebuild it, not reuse a mismatched pipeline.
+    private var pipelineFormat: MTLPixelFormat?
     private var complained = false
     private var presented: UInt64 = 0
 
@@ -48,7 +60,9 @@ final class HuskMetalPresenter {
 
     func attach(layer: CAMetalLayer) {
         lock.lock()
-        self.layer = layer
+        // layoutSubviews calls this on every layout; re-attaching the same
+        // layer is a no-op and should not churn the lock.
+        if self.layer !== layer { self.layer = layer }
         lock.unlock()
     }
 
@@ -59,7 +73,7 @@ final class HuskMetalPresenter {
     /// not us. On a single-GPU phone these are the same object, but relying on
     /// that would be relying on a coincidence.
     private func prepare(for texture: MTLTexture, _ layer: CAMetalLayer) -> Bool {
-        if pipeline != nil, device === texture.device { return true }
+        if pipeline != nil, device === texture.device, pipelineFormat == layer.pixelFormat { return true }
 
         let dev = texture.device
         device = dev
@@ -118,9 +132,11 @@ final class HuskMetalPresenter {
             desc.fragmentFunction = library.makeFunction(name: "husk_fragment")
             desc.colorAttachments[0].pixelFormat = layer.pixelFormat
             pipeline = try dev.makeRenderPipelineState(descriptor: desc)
+            pipelineFormat = layer.pixelFormat
         } catch {
             HuskLog.log("gl", "metal: could not build the present pipeline: \(error)")
             pipeline = nil
+            pipelineFormat = nil
             return false
         }
 
@@ -144,6 +160,8 @@ final class HuskMetalPresenter {
     /// them outside the lock prevents view attachment/orientation updates from
     /// waiting behind the GPU submission path.
     func present(texture: MTLTexture, flip: Bool) {
+        presentLock.lock()
+        defer { presentLock.unlock() }
         lock.lock()
         guard let layer,
               prepare(for: texture, layer),
@@ -151,29 +169,27 @@ final class HuskMetalPresenter {
             lock.unlock()
             return
         }
+        // Snapshot everything the encode below reads, including the drawable
+        // size, so no presenter/layer state is touched outside the lock.
+        // The strong locals keep layer/queue/pipeline/sampler alive for the
+        // whole present even if attach() swaps the layer mid-frame.
         let shouldRotate = rotated
+        let drawableSize = layer.drawableSize
         lock.unlock()
 
         // Do not hold the presenter lock across nextDrawable(). It may wait
         // for the drawable pool, and no shared presenter state is needed below.
         guard let drawable = layer.nextDrawable() else { return }
 
-        let pass = MTLRenderPassDescriptor()
-        pass.colorAttachments[0].texture = drawable.texture
-        pass.colorAttachments[0].loadAction = .clear
-        pass.colorAttachments[0].clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
-        pass.colorAttachments[0].storeAction = .store
-
-        guard let buffer = queue.makeCommandBuffer(),
-              let encoder = buffer.makeRenderCommandEncoder(descriptor: pass) else { return }
+        guard let buffer = queue.makeCommandBuffer() else { return }
 
         // Letterbox rather than stretch. The guest occupies effW x effH on
         // screen once any turn is applied; whichever axis runs out first sets
         // the scale, and the other is inset.
         let effW = Float(shouldRotate ? texture.height : texture.width)
         let effH = Float(shouldRotate ? texture.width  : texture.height)
-        let layerW = Float(layer.drawableSize.width)
-        let layerH = Float(layer.drawableSize.height)
+        let layerW = Float(drawableSize.width)
+        let layerH = Float(drawableSize.height)
         var sx: Float = 1, sy: Float = 1
         if effW > 0, effH > 0, layerW > 0, layerH > 0 {
             let guestAspect = effW / effH
@@ -181,6 +197,17 @@ final class HuskMetalPresenter {
             if guestAspect > layerAspect { sy = layerAspect / guestAspect }
             else                         { sx = guestAspect / layerAspect }
         }
+
+        // Full-cover frames overwrite every pixel, so clearing first is a
+        // wasted full-screen fill; letterboxed frames still clear the bars.
+        pass.colorAttachments[0].texture = drawable.texture
+        pass.colorAttachments[0].loadAction = (sx >= 1 && sy >= 1) ? .dontCare : .clear
+        pass.colorAttachments[0].clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
+        pass.colorAttachments[0].storeAction = .store
+        guard let encoder = buffer.makeRenderCommandEncoder(descriptor: pass) else { return }
+        // The command buffer retains the drawable texture via the encoder;
+        // drop our reference so the descriptor never pins a stale drawable.
+        pass.colorAttachments[0].texture = nil
 
         var params = (flip: Float(flip ? 1 : 0), rotate: Float(shouldRotate ? 1 : 0),
                       sx: sx, sy: sy)

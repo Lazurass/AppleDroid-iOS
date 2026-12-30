@@ -16,7 +16,12 @@ final class IconCache: @unchecked Sendable {
     private let cache = NSCache<NSString, UIImage>()
     private let queue = DispatchQueue(label: "husk.icons", qos: .userInitiated, attributes: .concurrent)
 
-    private init() { cache.countLimit = 400 }
+    private init() {
+        cache.countLimit = 400
+        // Bound decoded pixels too, not just count: 400 large tiles could
+        // otherwise pin well over 100 MB. ~32 MB of icons is plenty.
+        cache.totalCostLimit = 32 << 20
+    }
 
     /// When the file last changed: part of the key, so an icon drawn again replaces the old one.
     static func stamp(_ path: String?) -> TimeInterval {
@@ -26,23 +31,43 @@ final class IconCache: @unchecked Sendable {
     }
 
     private func key(_ path: String, _ pixels: Int) -> NSString {
-        "\(path)|\(pixels)|\(Self.stamp(path))" as NSString
+        "\(path)|\(pixels)" as NSString
     }
 
-    /// Already decoded at this size: drawn at once, with no fade.
+    /// Already decoded at this size: drawn at once, with no fade. No stat
+    /// syscall here -- this runs from view bodies on the main thread, and
+    /// stamping every icon on every redraw was a filesystem hit per tile.
+    /// Freshness is verified in load(), off the main thread.
     func cached(_ path: String, pixels: Int) -> UIImage? { cache.object(forKey: key(path, pixels)) }
 
     func load(_ path: String, pixels: Int) async -> UIImage? {
         let k = key(path, pixels)
-        if let hit = cache.object(forKey: k) { return hit }
         return await withCheckedContinuation { done in
             queue.async {
+                // A replaced icon file must not serve the stale decode.
+                let stamp = Self.stamp(path)
+                self.stampLock.lock()
+                let known = self.stamps[k as String]
+                if known != stamp { self.stamps[k as String] = stamp }
+                self.stampLock.unlock()
+                if known == stamp, let hit = self.cache.object(forKey: k) {
+                    done.resume(returning: hit)
+                    return
+                }
                 let image = Self.decode(path, pixels: pixels)
-                if let image { self.cache.setObject(image, forKey: k) }
+                if let image {
+                    let cost = Int(image.size.width * image.size.height * 4)
+                    self.cache.setObject(image, forKey: k, cost: max(cost, 1))
+                } else {
+                    self.cache.removeObject(forKey: k)
+                }
                 done.resume(returning: image)
             }
         }
     }
+
+    private let stampLock = NSLock()
+    private var stamps: [String: TimeInterval] = [:]
 
     private static func decode(_ path: String, pixels: Int) -> UIImage? {
         let url = URL(fileURLWithPath: path) as CFURL
@@ -86,7 +111,7 @@ struct AppIcon: View {
         }
         .frame(width: size, height: size)
         .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
-        .task(id: "\(path ?? "")|\(pixels)|\(IconCache.stamp(path))") { await load() }
+        .task(id: "\(path ?? "")|\(pixels)") { await load() }
     }
 
     /// Quiet, so a grid still arriving does not read as broken: the surface an icon sits on, and a faint glyph.

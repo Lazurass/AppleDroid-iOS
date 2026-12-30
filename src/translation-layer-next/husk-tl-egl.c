@@ -9,6 +9,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <dirent.h>
+#include <sys/stat.h>
+#include <unistd.h>
 
 #include "husk-tl-bionic.h"
 #include "husk-tl-ld.h"
@@ -129,7 +132,154 @@ static EGLDisplay w_eglGetDisplay(void *native)
 }
 
 #define PASS_BOOL(name, params, args) static EGLBoolean w_##name params { return a_##name args; }
-PASS_BOOL(eglInitialize, (EGLDisplay d, EGLint *a, EGLint *b), (d, a, b))
+
+/* ------------------------------------------------- ANGLE shader blob cache
+ * EGL_ANDROID_blob_cache is ANGLE's supported persistent cache hook: ANGLE
+ * hands us opaque key/value blobs (compiled program/pipeline data) and asks
+ * for them back on later launches, so identical shaders are not recompiled
+ * every session. Keys are ANGLE-generated and already cover shader source
+ * and driver version; our directory is versioned (angle-cache-v1, set by the
+ * app per game) so a format change invalidates by moving to a new folder.
+ * Everything here is best-effort: no extension, no env var, or any IO error
+ * simply means no cache, never a failed launch. Capped at 64 MB per game;
+ * oldest entries are pruned when the cap is exceeded. */
+#define BLOB_CACHE_CAP (64u << 20)
+static char g_blob_dir[700];
+static pthread_mutex_t g_blob_lock = PTHREAD_MUTEX_INITIALIZER;
+static bool g_blob_installed;
+
+typedef void (*blob_set_fn)(const void *key, long key_size, const void *value, long value_size);
+typedef long (*blob_get_fn)(const void *key, long key_size, void *value, long value_size);
+static void (*a_eglSetBlobCacheFuncsANDROID)(EGLDisplay, blob_set_fn, blob_get_fn);
+
+/* FNV-1a over the key: the filename only needs to be stable and collision-
+ * resistant enough that a collision costs one recompile, not correctness --
+ * the stored file also carries the full key and is verified on read. */
+static uint64_t blob_hash(const void *key, long n)
+{
+    const uint8_t *b = key; uint64_t h = 1469598103934665603ull;
+    for (long i = 0; i < n; i++) { h ^= b[i]; h *= 1099511628211ull; }
+    return h;
+}
+static void blob_path(char *out, size_t cap, const void *key, long n)
+{
+    snprintf(out, cap, "%s/%016llx.blob", g_blob_dir, (unsigned long long)blob_hash(key, n));
+}
+static void blob_prune_locked(void)
+{
+    DIR *d = opendir(g_blob_dir);
+    if (!d) return;
+    long long total = 0; int count = 0;
+    struct dirent *e;
+    while ((e = readdir(d)) != NULL) {
+        if (!strstr(e->d_name, ".blob")) continue;
+        char path[760]; snprintf(path, sizeof(path), "%s/%s", g_blob_dir, e->d_name);
+        struct stat st; if (stat(path, &st) == 0) { total += st.st_size; count++; }
+    }
+    closedir(d);
+    if (total <= BLOB_CACHE_CAP) return;
+    /* Over cap: drop the oldest half by mtime. Simple, bounded, and a
+     * pruned entry only costs one recompile. */
+    d = opendir(g_blob_dir);
+    if (!d) return;
+    char (*names)[256] = calloc(count > 0 ? count : 1, sizeof(*names));
+    time_t *times = calloc(count > 0 ? count : 1, sizeof(time_t));
+    if (!names || !times) { free(names); free(times); closedir(d); return; }
+    int m = 0;
+    while ((e = readdir(d)) != NULL && m < count) {
+        if (!strstr(e->d_name, ".blob")) continue;
+        char path[760]; snprintf(path, sizeof(path), "%s/%s", g_blob_dir, e->d_name);
+        struct stat st; if (stat(path, &st) != 0) continue;
+        snprintf(names[m], 256, "%s", e->d_name); times[m] = st.st_mtime; m++;
+    }
+    closedir(d);
+    for (int i = 0; i < m; i++)
+        for (int j = i + 1; j < m; j++)
+            if (times[j] < times[i]) {
+                time_t t = times[i]; times[i] = times[j]; times[j] = t;
+                char tmp[256]; memcpy(tmp, names[i], 256); memcpy(names[i], names[j], 256); memcpy(names[j], tmp, 256);
+            }
+    for (int i = 0; i < m / 2; i++) {
+        char path[760]; snprintf(path, sizeof(path), "%s/%s", g_blob_dir, names[i]);
+        unlink(path);
+    }
+    free(names); free(times);
+}
+/* File format: u32 key_size, u32 value_size, key bytes, value bytes. */
+static void blob_set(const void *key, long key_size, const void *value, long value_size)
+{
+    if (!g_blob_dir[0] || key_size <= 0 || value_size <= 0) return;
+    if (key_size > (1 << 20) || value_size > (16 << 20)) return;
+    pthread_mutex_lock(&g_blob_lock);
+    char path[760], tmp[780];
+    blob_path(path, sizeof(path), key, key_size);
+    snprintf(tmp, sizeof(tmp), "%s.tmp%ld", path, (long)getpid());
+    FILE *f = fopen(tmp, "wb");
+    if (f) {
+        uint32_t hdr[2] = { (uint32_t)key_size, (uint32_t)value_size };
+        bool ok = fwrite(hdr, 4, 2, f) == 2
+               && fwrite(key, 1, key_size, f) == (size_t)key_size
+               && fwrite(value, 1, value_size, f) == (size_t)value_size;
+        if (fclose(f) == 0 && ok) { rename(tmp, path); blob_prune_locked(); }
+        else unlink(tmp);
+    }
+    pthread_mutex_unlock(&g_blob_lock);
+}
+static long blob_get(const void *key, long key_size, void *value, long value_size)
+{
+    if (!g_blob_dir[0] || key_size <= 0) return 0;
+    pthread_mutex_lock(&g_blob_lock);
+    char path[760]; blob_path(path, sizeof(path), key, key_size);
+    long result = 0;
+    FILE *f = fopen(path, "rb");
+    if (f) {
+        uint32_t hdr[2];
+        if (fread(hdr, 4, 2, f) == 2 && hdr[0] == (uint32_t)key_size
+            && hdr[1] > 0 && hdr[1] <= (16u << 20)) {
+            void *stored_key = malloc(hdr[0]);
+            if (stored_key && fread(stored_key, 1, hdr[0], f) == hdr[0]
+                && memcmp(stored_key, key, key_size) == 0) {
+                if (!value || value_size < (long)hdr[1]) result = hdr[1];
+                else if (fread(value, 1, hdr[1], f) == hdr[1]) result = hdr[1];
+            }
+            free(stored_key);
+        }
+        fclose(f);
+        if (result == 0) unlink(path);   /* corrupt or foreign entry: drop it */
+    }
+    pthread_mutex_unlock(&g_blob_lock);
+    return result;
+}
+static void blob_cache_install(EGLDisplay d)
+{
+    pthread_mutex_lock(&g_blob_lock);
+    bool done = g_blob_installed;
+    pthread_mutex_unlock(&g_blob_lock);
+    if (done || !a_eglGetProcAddress || !a_eglQueryString) return;
+    const char *dir = getenv("APPLEDROID_SHADER_CACHE_DIR");
+    if (!dir || !dir[0]) return;
+    const char *ext = a_eglQueryString(d, 0x3055 /* EGL_EXTENSIONS */);
+    if (!ext || !strstr(ext, "EGL_ANDROID_blob_cache")) {
+        tl_log_line("egl: ANGLE has no EGL_ANDROID_blob_cache; shader cache off");
+        return;
+    }
+    a_eglSetBlobCacheFuncsANDROID = a_eglGetProcAddress("eglSetBlobCacheFuncsANDROID");
+    if (!a_eglSetBlobCacheFuncsANDROID) return;
+    pthread_mutex_lock(&g_blob_lock);
+    snprintf(g_blob_dir, sizeof(g_blob_dir), "%s", dir);
+    mkdir(g_blob_dir, 0755);
+    g_blob_installed = true;
+    pthread_mutex_unlock(&g_blob_lock);
+    a_eglSetBlobCacheFuncsANDROID(d, blob_set, blob_get);
+    tl_log_line("egl: persistent shader blob cache on (%s)", g_blob_dir);
+}
+
+static EGLBoolean w_eglInitialize(EGLDisplay d, EGLint *a, EGLint *b)
+{
+    EGLBoolean ok = a_eglInitialize(d, a, b);
+    if (ok) blob_cache_install(d);
+    return ok;
+}
 /* eglTerminate of the display everything here shares (the app's GL, Husk's own render thread): Android's counts initializations and
  * tears down at the last; here Husk holds one for as long as it runs, so a library terminating its own use (Castle's GPU probe in X)
  * leaves the display, and everyone else's surfaces, standing */
