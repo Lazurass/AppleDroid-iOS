@@ -3,7 +3,7 @@ package android.view.accessibility;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class AccessibilityNodeInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int ACTION_ACCESSIBILITY_FOCUS = 64;
     public static final java.lang.String ACTION_ARGUMENT_ACCESSIBLE_CLICKABLE_SPAN = "android.view.accessibility.action.ACTION_ARGUMENT_ACCESSIBLE_CLICKABLE_SPAN";
     public static final java.lang.String ACTION_ARGUMENT_COLUMN_INT = "android.view.accessibility.action.ARGUMENT_COLUMN_INT";
@@ -45,7 +45,7 @@ public class AccessibilityNodeInfo implements android.os.Parcelable {
     public static final int CHECKED_STATE_FALSE = 0;
     public static final int CHECKED_STATE_PARTIAL = 2;
     public static final int CHECKED_STATE_TRUE = 1;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AccessibilityNodeInfo.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AccessibilityNodeInfo.class);
     public static final int EXPANDED_STATE_COLLAPSED = 1;
     public static final int EXPANDED_STATE_FULL = 3;
     public static final int EXPANDED_STATE_PARTIAL = 2;
@@ -114,93 +114,93 @@ public class AccessibilityNodeInfo implements android.os.Parcelable {
     public java.util.List findAccessibilityNodeInfosByViewId(java.lang.String p0) { return new java.util.ArrayList(); }
     public android.view.accessibility.AccessibilityNodeInfo findFocus(int p0) { return this; }
     public android.view.accessibility.AccessibilityNodeInfo focusSearch(int p0) { return this; }
-    public java.util.List getActionList() { return (huskProps.get("ActionList") != null ? (java.util.List) huskProps.get("ActionList") : new java.util.ArrayList()); }
-    public int getActions() { return (huskProps.get("Actions") instanceof Integer ? (Integer) huskProps.get("Actions") : 0); }
-    public java.util.List getAvailableExtraData() { return (huskProps.get("AvailableExtraData") != null ? (java.util.List) huskProps.get("AvailableExtraData") : new java.util.ArrayList()); }
+    public java.util.List getActionList() { return (appleDroidProps.get("ActionList") != null ? (java.util.List) appleDroidProps.get("ActionList") : new java.util.ArrayList()); }
+    public int getActions() { return (appleDroidProps.get("Actions") instanceof Integer ? (Integer) appleDroidProps.get("Actions") : 0); }
+    public java.util.List getAvailableExtraData() { return (appleDroidProps.get("AvailableExtraData") != null ? (java.util.List) appleDroidProps.get("AvailableExtraData") : new java.util.ArrayList()); }
     public void getBoundsInParent(android.graphics.Rect p0) {}
-    public android.graphics.Rect getBoundsInScreen() { return (android.graphics.Rect) huskProps.get("BoundsInScreen"); }
+    public android.graphics.Rect getBoundsInScreen() { return (android.graphics.Rect) appleDroidProps.get("BoundsInScreen"); }
     public void getBoundsInScreen(android.graphics.Rect p0) {}
-    public android.graphics.Rect getBoundsInWindow() { return (android.graphics.Rect) huskProps.get("BoundsInWindow"); }
+    public android.graphics.Rect getBoundsInWindow() { return (android.graphics.Rect) appleDroidProps.get("BoundsInWindow"); }
     public void getBoundsInWindow(android.graphics.Rect p0) {}
-    public int getChecked() { return (huskProps.get("Checked") instanceof Integer ? (Integer) huskProps.get("Checked") : 0); }
+    public int getChecked() { return (appleDroidProps.get("Checked") instanceof Integer ? (Integer) appleDroidProps.get("Checked") : 0); }
     public android.view.accessibility.AccessibilityNodeInfo getChild(int p0) { return this; }
     public android.view.accessibility.AccessibilityNodeInfo getChild(int p0, int p1) { return this; }
-    public int getChildCount() { return (huskProps.get("ChildCount") instanceof Integer ? (Integer) huskProps.get("ChildCount") : 0); }
+    public int getChildCount() { return (appleDroidProps.get("ChildCount") instanceof Integer ? (Integer) appleDroidProps.get("ChildCount") : 0); }
     public long getChildId(int p0) { return 0L; }
-    public android.util.LongArray getChildNodeIds() { return (android.util.LongArray) huskProps.get("ChildNodeIds"); }
-    public java.lang.CharSequence getClassName() { return (java.lang.CharSequence) huskProps.get("ClassName"); }
-    public android.view.accessibility.AccessibilityNodeInfo.CollectionInfo getCollectionInfo() { return (android.view.accessibility.AccessibilityNodeInfo.CollectionInfo) huskProps.get("CollectionInfo"); }
-    public android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo getCollectionItemInfo() { return (android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo) huskProps.get("CollectionItemInfo"); }
-    public int getConnectionId() { return (huskProps.get("ConnectionId") instanceof Integer ? (Integer) huskProps.get("ConnectionId") : 0); }
-    public java.lang.CharSequence getContainerTitle() { return (java.lang.CharSequence) huskProps.get("ContainerTitle"); }
-    public java.lang.CharSequence getContentDescription() { return (java.lang.CharSequence) huskProps.get("ContentDescription"); }
-    public int getDrawingOrder() { return (huskProps.get("DrawingOrder") instanceof Integer ? (Integer) huskProps.get("DrawingOrder") : 0); }
-    public java.lang.CharSequence getError() { return (java.lang.CharSequence) huskProps.get("Error"); }
-    public int getExpandedState() { return (huskProps.get("ExpandedState") instanceof Integer ? (Integer) huskProps.get("ExpandedState") : 0); }
-    public android.view.accessibility.AccessibilityNodeInfo.ExtraRenderingInfo getExtraRenderingInfo() { return (android.view.accessibility.AccessibilityNodeInfo.ExtraRenderingInfo) huskProps.get("ExtraRenderingInfo"); }
-    public android.os.Bundle getExtras() { return (android.os.Bundle) huskProps.get("Extras"); }
-    public java.lang.CharSequence getHintText() { return (java.lang.CharSequence) huskProps.get("HintText"); }
-    public int getInputType() { return (huskProps.get("InputType") instanceof Integer ? (Integer) huskProps.get("InputType") : 0); }
-    public android.view.accessibility.AccessibilityNodeInfo getLabelFor() { return (android.view.accessibility.AccessibilityNodeInfo) huskProps.get("LabelFor"); }
-    public android.view.accessibility.AccessibilityNodeInfo getLabeledBy() { return (android.view.accessibility.AccessibilityNodeInfo) huskProps.get("LabeledBy"); }
-    public java.util.List getLabeledByList() { return (huskProps.get("LabeledByList") != null ? (java.util.List) huskProps.get("LabeledByList") : new java.util.ArrayList()); }
-    public android.os.IBinder getLeashedParent() { return (android.os.IBinder) huskProps.get("LeashedParent"); }
-    public long getLeashedParentNodeId() { return (huskProps.get("LeashedParentNodeId") instanceof Long ? (Long) huskProps.get("LeashedParentNodeId") : 0L); }
-    public int getLiveRegion() { return (huskProps.get("LiveRegion") instanceof Integer ? (Integer) huskProps.get("LiveRegion") : 0); }
-    public int getMaxTextLength() { return (huskProps.get("MaxTextLength") instanceof Integer ? (Integer) huskProps.get("MaxTextLength") : 0); }
-    public java.time.Duration getMinDurationBetweenContentChanges() { return (java.time.Duration) huskProps.get("MinDurationBetweenContentChanges"); }
-    public int getMovementGranularities() { return (huskProps.get("MovementGranularities") instanceof Integer ? (Integer) huskProps.get("MovementGranularities") : 0); }
-    public java.lang.CharSequence getOriginalText() { return (java.lang.CharSequence) huskProps.get("OriginalText"); }
-    public java.lang.CharSequence getPackageName() { return (java.lang.CharSequence) huskProps.get("PackageName"); }
-    public java.lang.CharSequence getPaneTitle() { return (java.lang.CharSequence) huskProps.get("PaneTitle"); }
-    public android.view.accessibility.AccessibilityNodeInfo getParent() { return (android.view.accessibility.AccessibilityNodeInfo) huskProps.get("Parent"); }
+    public android.util.LongArray getChildNodeIds() { return (android.util.LongArray) appleDroidProps.get("ChildNodeIds"); }
+    public java.lang.CharSequence getClassName() { return (java.lang.CharSequence) appleDroidProps.get("ClassName"); }
+    public android.view.accessibility.AccessibilityNodeInfo.CollectionInfo getCollectionInfo() { return (android.view.accessibility.AccessibilityNodeInfo.CollectionInfo) appleDroidProps.get("CollectionInfo"); }
+    public android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo getCollectionItemInfo() { return (android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo) appleDroidProps.get("CollectionItemInfo"); }
+    public int getConnectionId() { return (appleDroidProps.get("ConnectionId") instanceof Integer ? (Integer) appleDroidProps.get("ConnectionId") : 0); }
+    public java.lang.CharSequence getContainerTitle() { return (java.lang.CharSequence) appleDroidProps.get("ContainerTitle"); }
+    public java.lang.CharSequence getContentDescription() { return (java.lang.CharSequence) appleDroidProps.get("ContentDescription"); }
+    public int getDrawingOrder() { return (appleDroidProps.get("DrawingOrder") instanceof Integer ? (Integer) appleDroidProps.get("DrawingOrder") : 0); }
+    public java.lang.CharSequence getError() { return (java.lang.CharSequence) appleDroidProps.get("Error"); }
+    public int getExpandedState() { return (appleDroidProps.get("ExpandedState") instanceof Integer ? (Integer) appleDroidProps.get("ExpandedState") : 0); }
+    public android.view.accessibility.AccessibilityNodeInfo.ExtraRenderingInfo getExtraRenderingInfo() { return (android.view.accessibility.AccessibilityNodeInfo.ExtraRenderingInfo) appleDroidProps.get("ExtraRenderingInfo"); }
+    public android.os.Bundle getExtras() { return (android.os.Bundle) appleDroidProps.get("Extras"); }
+    public java.lang.CharSequence getHintText() { return (java.lang.CharSequence) appleDroidProps.get("HintText"); }
+    public int getInputType() { return (appleDroidProps.get("InputType") instanceof Integer ? (Integer) appleDroidProps.get("InputType") : 0); }
+    public android.view.accessibility.AccessibilityNodeInfo getLabelFor() { return (android.view.accessibility.AccessibilityNodeInfo) appleDroidProps.get("LabelFor"); }
+    public android.view.accessibility.AccessibilityNodeInfo getLabeledBy() { return (android.view.accessibility.AccessibilityNodeInfo) appleDroidProps.get("LabeledBy"); }
+    public java.util.List getLabeledByList() { return (appleDroidProps.get("LabeledByList") != null ? (java.util.List) appleDroidProps.get("LabeledByList") : new java.util.ArrayList()); }
+    public android.os.IBinder getLeashedParent() { return (android.os.IBinder) appleDroidProps.get("LeashedParent"); }
+    public long getLeashedParentNodeId() { return (appleDroidProps.get("LeashedParentNodeId") instanceof Long ? (Long) appleDroidProps.get("LeashedParentNodeId") : 0L); }
+    public int getLiveRegion() { return (appleDroidProps.get("LiveRegion") instanceof Integer ? (Integer) appleDroidProps.get("LiveRegion") : 0); }
+    public int getMaxTextLength() { return (appleDroidProps.get("MaxTextLength") instanceof Integer ? (Integer) appleDroidProps.get("MaxTextLength") : 0); }
+    public java.time.Duration getMinDurationBetweenContentChanges() { return (java.time.Duration) appleDroidProps.get("MinDurationBetweenContentChanges"); }
+    public int getMovementGranularities() { return (appleDroidProps.get("MovementGranularities") instanceof Integer ? (Integer) appleDroidProps.get("MovementGranularities") : 0); }
+    public java.lang.CharSequence getOriginalText() { return (java.lang.CharSequence) appleDroidProps.get("OriginalText"); }
+    public java.lang.CharSequence getPackageName() { return (java.lang.CharSequence) appleDroidProps.get("PackageName"); }
+    public java.lang.CharSequence getPaneTitle() { return (java.lang.CharSequence) appleDroidProps.get("PaneTitle"); }
+    public android.view.accessibility.AccessibilityNodeInfo getParent() { return (android.view.accessibility.AccessibilityNodeInfo) appleDroidProps.get("Parent"); }
     public android.view.accessibility.AccessibilityNodeInfo getParent(int p0) { return this; }
-    public long getParentNodeId() { return (huskProps.get("ParentNodeId") instanceof Long ? (Long) huskProps.get("ParentNodeId") : 0L); }
-    public android.view.accessibility.AccessibilityNodeInfo.RangeInfo getRangeInfo() { return (android.view.accessibility.AccessibilityNodeInfo.RangeInfo) huskProps.get("RangeInfo"); }
-    public android.view.accessibility.AccessibilityNodeInfo.Selection getSelection() { return (android.view.accessibility.AccessibilityNodeInfo.Selection) huskProps.get("Selection"); }
-    public long getSourceNodeId() { return (huskProps.get("SourceNodeId") instanceof Long ? (Long) huskProps.get("SourceNodeId") : 0L); }
-    public java.lang.CharSequence getStateDescription() { return (java.lang.CharSequence) huskProps.get("StateDescription"); }
-    public java.lang.CharSequence getSupplementalDescription() { return (java.lang.CharSequence) huskProps.get("SupplementalDescription"); }
-    public java.lang.CharSequence getText() { return (java.lang.CharSequence) huskProps.get("Text"); }
-    public int getTextSelectionEnd() { return (huskProps.get("TextSelectionEnd") instanceof Integer ? (Integer) huskProps.get("TextSelectionEnd") : 0); }
-    public int getTextSelectionStart() { return (huskProps.get("TextSelectionStart") instanceof Integer ? (Integer) huskProps.get("TextSelectionStart") : 0); }
-    public java.lang.CharSequence getTooltipText() { return (java.lang.CharSequence) huskProps.get("TooltipText"); }
-    public android.view.accessibility.AccessibilityNodeInfo.TouchDelegateInfo getTouchDelegateInfo() { return (android.view.accessibility.AccessibilityNodeInfo.TouchDelegateInfo) huskProps.get("TouchDelegateInfo"); }
-    public android.view.accessibility.AccessibilityNodeInfo getTraversalAfter() { return (android.view.accessibility.AccessibilityNodeInfo) huskProps.get("TraversalAfter"); }
-    public android.view.accessibility.AccessibilityNodeInfo getTraversalBefore() { return (android.view.accessibility.AccessibilityNodeInfo) huskProps.get("TraversalBefore"); }
-    public java.lang.String getUniqueId() { return (java.lang.String) huskProps.get("UniqueId"); }
-    public java.lang.String getViewIdResourceName() { return (java.lang.String) huskProps.get("ViewIdResourceName"); }
-    public android.view.accessibility.AccessibilityWindowInfo getWindow() { return (android.view.accessibility.AccessibilityWindowInfo) huskProps.get("Window"); }
-    public int getWindowId() { return (huskProps.get("WindowId") instanceof Integer ? (Integer) huskProps.get("WindowId") : 0); }
+    public long getParentNodeId() { return (appleDroidProps.get("ParentNodeId") instanceof Long ? (Long) appleDroidProps.get("ParentNodeId") : 0L); }
+    public android.view.accessibility.AccessibilityNodeInfo.RangeInfo getRangeInfo() { return (android.view.accessibility.AccessibilityNodeInfo.RangeInfo) appleDroidProps.get("RangeInfo"); }
+    public android.view.accessibility.AccessibilityNodeInfo.Selection getSelection() { return (android.view.accessibility.AccessibilityNodeInfo.Selection) appleDroidProps.get("Selection"); }
+    public long getSourceNodeId() { return (appleDroidProps.get("SourceNodeId") instanceof Long ? (Long) appleDroidProps.get("SourceNodeId") : 0L); }
+    public java.lang.CharSequence getStateDescription() { return (java.lang.CharSequence) appleDroidProps.get("StateDescription"); }
+    public java.lang.CharSequence getSupplementalDescription() { return (java.lang.CharSequence) appleDroidProps.get("SupplementalDescription"); }
+    public java.lang.CharSequence getText() { return (java.lang.CharSequence) appleDroidProps.get("Text"); }
+    public int getTextSelectionEnd() { return (appleDroidProps.get("TextSelectionEnd") instanceof Integer ? (Integer) appleDroidProps.get("TextSelectionEnd") : 0); }
+    public int getTextSelectionStart() { return (appleDroidProps.get("TextSelectionStart") instanceof Integer ? (Integer) appleDroidProps.get("TextSelectionStart") : 0); }
+    public java.lang.CharSequence getTooltipText() { return (java.lang.CharSequence) appleDroidProps.get("TooltipText"); }
+    public android.view.accessibility.AccessibilityNodeInfo.TouchDelegateInfo getTouchDelegateInfo() { return (android.view.accessibility.AccessibilityNodeInfo.TouchDelegateInfo) appleDroidProps.get("TouchDelegateInfo"); }
+    public android.view.accessibility.AccessibilityNodeInfo getTraversalAfter() { return (android.view.accessibility.AccessibilityNodeInfo) appleDroidProps.get("TraversalAfter"); }
+    public android.view.accessibility.AccessibilityNodeInfo getTraversalBefore() { return (android.view.accessibility.AccessibilityNodeInfo) appleDroidProps.get("TraversalBefore"); }
+    public java.lang.String getUniqueId() { return (java.lang.String) appleDroidProps.get("UniqueId"); }
+    public java.lang.String getViewIdResourceName() { return (java.lang.String) appleDroidProps.get("ViewIdResourceName"); }
+    public android.view.accessibility.AccessibilityWindowInfo getWindow() { return (android.view.accessibility.AccessibilityWindowInfo) appleDroidProps.get("Window"); }
+    public int getWindowId() { return (appleDroidProps.get("WindowId") instanceof Integer ? (Integer) appleDroidProps.get("WindowId") : 0); }
     public boolean hasExtras() { return false; }
     public boolean hasRequestInitialAccessibilityFocus() { return false; }
-    public boolean isAccessibilityDataSensitive() { return (huskProps.get("AccessibilityDataSensitive") instanceof Boolean ? (Boolean) huskProps.get("AccessibilityDataSensitive") : false); }
-    public boolean isAccessibilityFocused() { return (huskProps.get("AccessibilityFocused") instanceof Boolean ? (Boolean) huskProps.get("AccessibilityFocused") : false); }
-    public boolean isCheckable() { return (huskProps.get("Checkable") instanceof Boolean ? (Boolean) huskProps.get("Checkable") : false); }
-    public boolean isChecked() { return (huskProps.get("Checked") instanceof Boolean ? (Boolean) huskProps.get("Checked") : false); }
-    public boolean isClickable() { return (huskProps.get("Clickable") instanceof Boolean ? (Boolean) huskProps.get("Clickable") : false); }
-    public boolean isContentInvalid() { return (huskProps.get("ContentInvalid") instanceof Boolean ? (Boolean) huskProps.get("ContentInvalid") : false); }
-    public boolean isContextClickable() { return (huskProps.get("ContextClickable") instanceof Boolean ? (Boolean) huskProps.get("ContextClickable") : false); }
-    public boolean isDismissable() { return (huskProps.get("Dismissable") instanceof Boolean ? (Boolean) huskProps.get("Dismissable") : false); }
-    public boolean isEditable() { return (huskProps.get("Editable") instanceof Boolean ? (Boolean) huskProps.get("Editable") : false); }
-    public boolean isEnabled() { return (huskProps.get("Enabled") instanceof Boolean ? (Boolean) huskProps.get("Enabled") : false); }
-    public boolean isFieldRequired() { return (huskProps.get("FieldRequired") instanceof Boolean ? (Boolean) huskProps.get("FieldRequired") : false); }
-    public boolean isFocusable() { return (huskProps.get("Focusable") instanceof Boolean ? (Boolean) huskProps.get("Focusable") : false); }
-    public boolean isFocused() { return (huskProps.get("Focused") instanceof Boolean ? (Boolean) huskProps.get("Focused") : false); }
-    public boolean isGranularScrollingSupported() { return (huskProps.get("GranularScrollingSupported") instanceof Boolean ? (Boolean) huskProps.get("GranularScrollingSupported") : false); }
-    public boolean isHeading() { return (huskProps.get("Heading") instanceof Boolean ? (Boolean) huskProps.get("Heading") : false); }
-    public boolean isImportantForAccessibility() { return (huskProps.get("ImportantForAccessibility") instanceof Boolean ? (Boolean) huskProps.get("ImportantForAccessibility") : false); }
-    public boolean isLongClickable() { return (huskProps.get("LongClickable") instanceof Boolean ? (Boolean) huskProps.get("LongClickable") : false); }
-    public boolean isMultiLine() { return (huskProps.get("MultiLine") instanceof Boolean ? (Boolean) huskProps.get("MultiLine") : false); }
-    public boolean isPassword() { return (huskProps.get("Password") instanceof Boolean ? (Boolean) huskProps.get("Password") : false); }
-    public boolean isScreenReaderFocusable() { return (huskProps.get("ScreenReaderFocusable") instanceof Boolean ? (Boolean) huskProps.get("ScreenReaderFocusable") : false); }
-    public boolean isScrollable() { return (huskProps.get("Scrollable") instanceof Boolean ? (Boolean) huskProps.get("Scrollable") : false); }
-    public boolean isSealed() { return (huskProps.get("Sealed") instanceof Boolean ? (Boolean) huskProps.get("Sealed") : false); }
-    public boolean isSelected() { return (huskProps.get("Selected") instanceof Boolean ? (Boolean) huskProps.get("Selected") : false); }
-    public boolean isShowingHintText() { return (huskProps.get("ShowingHintText") instanceof Boolean ? (Boolean) huskProps.get("ShowingHintText") : false); }
-    public boolean isTextEntryKey() { return (huskProps.get("TextEntryKey") instanceof Boolean ? (Boolean) huskProps.get("TextEntryKey") : false); }
-    public boolean isTextSelectable() { return (huskProps.get("TextSelectable") instanceof Boolean ? (Boolean) huskProps.get("TextSelectable") : false); }
-    public boolean isVisibleToUser() { return (huskProps.get("VisibleToUser") instanceof Boolean ? (Boolean) huskProps.get("VisibleToUser") : false); }
+    public boolean isAccessibilityDataSensitive() { return (appleDroidProps.get("AccessibilityDataSensitive") instanceof Boolean ? (Boolean) appleDroidProps.get("AccessibilityDataSensitive") : false); }
+    public boolean isAccessibilityFocused() { return (appleDroidProps.get("AccessibilityFocused") instanceof Boolean ? (Boolean) appleDroidProps.get("AccessibilityFocused") : false); }
+    public boolean isCheckable() { return (appleDroidProps.get("Checkable") instanceof Boolean ? (Boolean) appleDroidProps.get("Checkable") : false); }
+    public boolean isChecked() { return (appleDroidProps.get("Checked") instanceof Boolean ? (Boolean) appleDroidProps.get("Checked") : false); }
+    public boolean isClickable() { return (appleDroidProps.get("Clickable") instanceof Boolean ? (Boolean) appleDroidProps.get("Clickable") : false); }
+    public boolean isContentInvalid() { return (appleDroidProps.get("ContentInvalid") instanceof Boolean ? (Boolean) appleDroidProps.get("ContentInvalid") : false); }
+    public boolean isContextClickable() { return (appleDroidProps.get("ContextClickable") instanceof Boolean ? (Boolean) appleDroidProps.get("ContextClickable") : false); }
+    public boolean isDismissable() { return (appleDroidProps.get("Dismissable") instanceof Boolean ? (Boolean) appleDroidProps.get("Dismissable") : false); }
+    public boolean isEditable() { return (appleDroidProps.get("Editable") instanceof Boolean ? (Boolean) appleDroidProps.get("Editable") : false); }
+    public boolean isEnabled() { return (appleDroidProps.get("Enabled") instanceof Boolean ? (Boolean) appleDroidProps.get("Enabled") : false); }
+    public boolean isFieldRequired() { return (appleDroidProps.get("FieldRequired") instanceof Boolean ? (Boolean) appleDroidProps.get("FieldRequired") : false); }
+    public boolean isFocusable() { return (appleDroidProps.get("Focusable") instanceof Boolean ? (Boolean) appleDroidProps.get("Focusable") : false); }
+    public boolean isFocused() { return (appleDroidProps.get("Focused") instanceof Boolean ? (Boolean) appleDroidProps.get("Focused") : false); }
+    public boolean isGranularScrollingSupported() { return (appleDroidProps.get("GranularScrollingSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("GranularScrollingSupported") : false); }
+    public boolean isHeading() { return (appleDroidProps.get("Heading") instanceof Boolean ? (Boolean) appleDroidProps.get("Heading") : false); }
+    public boolean isImportantForAccessibility() { return (appleDroidProps.get("ImportantForAccessibility") instanceof Boolean ? (Boolean) appleDroidProps.get("ImportantForAccessibility") : false); }
+    public boolean isLongClickable() { return (appleDroidProps.get("LongClickable") instanceof Boolean ? (Boolean) appleDroidProps.get("LongClickable") : false); }
+    public boolean isMultiLine() { return (appleDroidProps.get("MultiLine") instanceof Boolean ? (Boolean) appleDroidProps.get("MultiLine") : false); }
+    public boolean isPassword() { return (appleDroidProps.get("Password") instanceof Boolean ? (Boolean) appleDroidProps.get("Password") : false); }
+    public boolean isScreenReaderFocusable() { return (appleDroidProps.get("ScreenReaderFocusable") instanceof Boolean ? (Boolean) appleDroidProps.get("ScreenReaderFocusable") : false); }
+    public boolean isScrollable() { return (appleDroidProps.get("Scrollable") instanceof Boolean ? (Boolean) appleDroidProps.get("Scrollable") : false); }
+    public boolean isSealed() { return (appleDroidProps.get("Sealed") instanceof Boolean ? (Boolean) appleDroidProps.get("Sealed") : false); }
+    public boolean isSelected() { return (appleDroidProps.get("Selected") instanceof Boolean ? (Boolean) appleDroidProps.get("Selected") : false); }
+    public boolean isShowingHintText() { return (appleDroidProps.get("ShowingHintText") instanceof Boolean ? (Boolean) appleDroidProps.get("ShowingHintText") : false); }
+    public boolean isTextEntryKey() { return (appleDroidProps.get("TextEntryKey") instanceof Boolean ? (Boolean) appleDroidProps.get("TextEntryKey") : false); }
+    public boolean isTextSelectable() { return (appleDroidProps.get("TextSelectable") instanceof Boolean ? (Boolean) appleDroidProps.get("TextSelectable") : false); }
+    public boolean isVisibleToUser() { return (appleDroidProps.get("VisibleToUser") instanceof Boolean ? (Boolean) appleDroidProps.get("VisibleToUser") : false); }
     public boolean performAction(int p0) { return false; }
     public boolean performAction(int p0, android.os.Bundle p1) { return false; }
     public void recycle() {}
@@ -215,87 +215,87 @@ public class AccessibilityNodeInfo implements android.os.Parcelable {
     public boolean removeChild(android.view.View p0, int p1) { return false; }
     public boolean removeLabeledBy(android.view.View p0) { return false; }
     public boolean removeLabeledBy(android.view.View p0, int p1) { return false; }
-    public void setAccessibilityDataSensitive(boolean p0) { huskProps.put("AccessibilityDataSensitive", Boolean.valueOf(p0)); }
-    public void setAccessibilityFocused(boolean p0) { huskProps.put("AccessibilityFocused", Boolean.valueOf(p0)); }
-    public void setAvailableExtraData(java.util.List p0) { huskProps.put("AvailableExtraData", p0); }
-    public void setBoundsInParent(android.graphics.Rect p0) { huskProps.put("BoundsInParent", p0); }
-    public void setBoundsInScreen(android.graphics.Rect p0) { huskProps.put("BoundsInScreen", p0); }
-    public void setBoundsInWindow(android.graphics.Rect p0) { huskProps.put("BoundsInWindow", p0); }
-    public void setCanOpenPopup(boolean p0) { huskProps.put("CanOpenPopup", Boolean.valueOf(p0)); }
-    public void setCheckable(boolean p0) { huskProps.put("Checkable", Boolean.valueOf(p0)); }
-    public void setChecked(int p0) { huskProps.put("Checked", Integer.valueOf(p0)); }
-    public void setChecked(boolean p0) { huskProps.put("Checked", Boolean.valueOf(p0)); }
-    public void setClassName(java.lang.CharSequence p0) { huskProps.put("ClassName", p0); }
-    public void setClickable(boolean p0) { huskProps.put("Clickable", Boolean.valueOf(p0)); }
-    public void setCollectionInfo(android.view.accessibility.AccessibilityNodeInfo.CollectionInfo p0) { huskProps.put("CollectionInfo", p0); }
-    public void setCollectionItemInfo(android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo p0) { huskProps.put("CollectionItemInfo", p0); }
-    public void setConnectionId(int p0) { huskProps.put("ConnectionId", Integer.valueOf(p0)); }
-    public void setContainerTitle(java.lang.CharSequence p0) { huskProps.put("ContainerTitle", p0); }
-    public void setContentDescription(java.lang.CharSequence p0) { huskProps.put("ContentDescription", p0); }
-    public void setContentInvalid(boolean p0) { huskProps.put("ContentInvalid", Boolean.valueOf(p0)); }
-    public void setContextClickable(boolean p0) { huskProps.put("ContextClickable", Boolean.valueOf(p0)); }
-    public void setDismissable(boolean p0) { huskProps.put("Dismissable", Boolean.valueOf(p0)); }
-    public void setDrawingOrder(int p0) { huskProps.put("DrawingOrder", Integer.valueOf(p0)); }
-    public void setEditable(boolean p0) { huskProps.put("Editable", Boolean.valueOf(p0)); }
-    public void setEnabled(boolean p0) { huskProps.put("Enabled", Boolean.valueOf(p0)); }
-    public void setError(java.lang.CharSequence p0) { huskProps.put("Error", p0); }
-    public void setExpandedState(int p0) { huskProps.put("ExpandedState", Integer.valueOf(p0)); }
-    public void setExtraRenderingInfo(android.view.accessibility.AccessibilityNodeInfo.ExtraRenderingInfo p0) { huskProps.put("ExtraRenderingInfo", p0); }
-    public void setFieldRequired(boolean p0) { huskProps.put("FieldRequired", Boolean.valueOf(p0)); }
-    public void setFocusable(boolean p0) { huskProps.put("Focusable", Boolean.valueOf(p0)); }
-    public void setFocused(boolean p0) { huskProps.put("Focused", Boolean.valueOf(p0)); }
-    public void setGranularScrollingSupported(boolean p0) { huskProps.put("GranularScrollingSupported", Boolean.valueOf(p0)); }
-    public void setHeading(boolean p0) { huskProps.put("Heading", Boolean.valueOf(p0)); }
-    public void setHintText(java.lang.CharSequence p0) { huskProps.put("HintText", p0); }
-    public void setImportantForAccessibility(boolean p0) { huskProps.put("ImportantForAccessibility", Boolean.valueOf(p0)); }
-    public void setInputType(int p0) { huskProps.put("InputType", Integer.valueOf(p0)); }
-    public void setLabelFor(android.view.View p0) { huskProps.put("LabelFor", p0); }
+    public void setAccessibilityDataSensitive(boolean p0) { appleDroidProps.put("AccessibilityDataSensitive", Boolean.valueOf(p0)); }
+    public void setAccessibilityFocused(boolean p0) { appleDroidProps.put("AccessibilityFocused", Boolean.valueOf(p0)); }
+    public void setAvailableExtraData(java.util.List p0) { appleDroidProps.put("AvailableExtraData", p0); }
+    public void setBoundsInParent(android.graphics.Rect p0) { appleDroidProps.put("BoundsInParent", p0); }
+    public void setBoundsInScreen(android.graphics.Rect p0) { appleDroidProps.put("BoundsInScreen", p0); }
+    public void setBoundsInWindow(android.graphics.Rect p0) { appleDroidProps.put("BoundsInWindow", p0); }
+    public void setCanOpenPopup(boolean p0) { appleDroidProps.put("CanOpenPopup", Boolean.valueOf(p0)); }
+    public void setCheckable(boolean p0) { appleDroidProps.put("Checkable", Boolean.valueOf(p0)); }
+    public void setChecked(int p0) { appleDroidProps.put("Checked", Integer.valueOf(p0)); }
+    public void setChecked(boolean p0) { appleDroidProps.put("Checked", Boolean.valueOf(p0)); }
+    public void setClassName(java.lang.CharSequence p0) { appleDroidProps.put("ClassName", p0); }
+    public void setClickable(boolean p0) { appleDroidProps.put("Clickable", Boolean.valueOf(p0)); }
+    public void setCollectionInfo(android.view.accessibility.AccessibilityNodeInfo.CollectionInfo p0) { appleDroidProps.put("CollectionInfo", p0); }
+    public void setCollectionItemInfo(android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo p0) { appleDroidProps.put("CollectionItemInfo", p0); }
+    public void setConnectionId(int p0) { appleDroidProps.put("ConnectionId", Integer.valueOf(p0)); }
+    public void setContainerTitle(java.lang.CharSequence p0) { appleDroidProps.put("ContainerTitle", p0); }
+    public void setContentDescription(java.lang.CharSequence p0) { appleDroidProps.put("ContentDescription", p0); }
+    public void setContentInvalid(boolean p0) { appleDroidProps.put("ContentInvalid", Boolean.valueOf(p0)); }
+    public void setContextClickable(boolean p0) { appleDroidProps.put("ContextClickable", Boolean.valueOf(p0)); }
+    public void setDismissable(boolean p0) { appleDroidProps.put("Dismissable", Boolean.valueOf(p0)); }
+    public void setDrawingOrder(int p0) { appleDroidProps.put("DrawingOrder", Integer.valueOf(p0)); }
+    public void setEditable(boolean p0) { appleDroidProps.put("Editable", Boolean.valueOf(p0)); }
+    public void setEnabled(boolean p0) { appleDroidProps.put("Enabled", Boolean.valueOf(p0)); }
+    public void setError(java.lang.CharSequence p0) { appleDroidProps.put("Error", p0); }
+    public void setExpandedState(int p0) { appleDroidProps.put("ExpandedState", Integer.valueOf(p0)); }
+    public void setExtraRenderingInfo(android.view.accessibility.AccessibilityNodeInfo.ExtraRenderingInfo p0) { appleDroidProps.put("ExtraRenderingInfo", p0); }
+    public void setFieldRequired(boolean p0) { appleDroidProps.put("FieldRequired", Boolean.valueOf(p0)); }
+    public void setFocusable(boolean p0) { appleDroidProps.put("Focusable", Boolean.valueOf(p0)); }
+    public void setFocused(boolean p0) { appleDroidProps.put("Focused", Boolean.valueOf(p0)); }
+    public void setGranularScrollingSupported(boolean p0) { appleDroidProps.put("GranularScrollingSupported", Boolean.valueOf(p0)); }
+    public void setHeading(boolean p0) { appleDroidProps.put("Heading", Boolean.valueOf(p0)); }
+    public void setHintText(java.lang.CharSequence p0) { appleDroidProps.put("HintText", p0); }
+    public void setImportantForAccessibility(boolean p0) { appleDroidProps.put("ImportantForAccessibility", Boolean.valueOf(p0)); }
+    public void setInputType(int p0) { appleDroidProps.put("InputType", Integer.valueOf(p0)); }
+    public void setLabelFor(android.view.View p0) { appleDroidProps.put("LabelFor", p0); }
     public void setLabelFor(android.view.View p0, int p1) {}
-    public void setLabeledBy(android.view.View p0) { huskProps.put("LabeledBy", p0); }
+    public void setLabeledBy(android.view.View p0) { appleDroidProps.put("LabeledBy", p0); }
     public void setLabeledBy(android.view.View p0, int p1) {}
     public void setLeashedParent(android.os.IBinder p0, int p1) {}
-    public void setLiveRegion(int p0) { huskProps.put("LiveRegion", Integer.valueOf(p0)); }
-    public void setLongClickable(boolean p0) { huskProps.put("LongClickable", Boolean.valueOf(p0)); }
-    public void setMaxTextLength(int p0) { huskProps.put("MaxTextLength", Integer.valueOf(p0)); }
-    public void setMinDurationBetweenContentChanges(java.time.Duration p0) { huskProps.put("MinDurationBetweenContentChanges", p0); }
-    public void setMovementGranularities(int p0) { huskProps.put("MovementGranularities", Integer.valueOf(p0)); }
-    public void setMultiLine(boolean p0) { huskProps.put("MultiLine", Boolean.valueOf(p0)); }
-    public void setPackageName(java.lang.CharSequence p0) { huskProps.put("PackageName", p0); }
-    public void setPaneTitle(java.lang.CharSequence p0) { huskProps.put("PaneTitle", p0); }
-    public void setParent(android.view.View p0) { huskProps.put("Parent", p0); }
+    public void setLiveRegion(int p0) { appleDroidProps.put("LiveRegion", Integer.valueOf(p0)); }
+    public void setLongClickable(boolean p0) { appleDroidProps.put("LongClickable", Boolean.valueOf(p0)); }
+    public void setMaxTextLength(int p0) { appleDroidProps.put("MaxTextLength", Integer.valueOf(p0)); }
+    public void setMinDurationBetweenContentChanges(java.time.Duration p0) { appleDroidProps.put("MinDurationBetweenContentChanges", p0); }
+    public void setMovementGranularities(int p0) { appleDroidProps.put("MovementGranularities", Integer.valueOf(p0)); }
+    public void setMultiLine(boolean p0) { appleDroidProps.put("MultiLine", Boolean.valueOf(p0)); }
+    public void setPackageName(java.lang.CharSequence p0) { appleDroidProps.put("PackageName", p0); }
+    public void setPaneTitle(java.lang.CharSequence p0) { appleDroidProps.put("PaneTitle", p0); }
+    public void setParent(android.view.View p0) { appleDroidProps.put("Parent", p0); }
     public void setParent(android.view.View p0, int p1) {}
-    public void setPassword(boolean p0) { huskProps.put("Password", Boolean.valueOf(p0)); }
+    public void setPassword(boolean p0) { appleDroidProps.put("Password", Boolean.valueOf(p0)); }
     public void setQueryFromAppProcessEnabled(android.view.View p0, boolean p1) {}
-    public void setRangeInfo(android.view.accessibility.AccessibilityNodeInfo.RangeInfo p0) { huskProps.put("RangeInfo", p0); }
-    public void setRequestInitialAccessibilityFocus(boolean p0) { huskProps.put("RequestInitialAccessibilityFocus", Boolean.valueOf(p0)); }
-    public void setScreenReaderFocusable(boolean p0) { huskProps.put("ScreenReaderFocusable", Boolean.valueOf(p0)); }
-    public void setScrollable(boolean p0) { huskProps.put("Scrollable", Boolean.valueOf(p0)); }
-    public void setSealed(boolean p0) { huskProps.put("Sealed", Boolean.valueOf(p0)); }
-    public void setSelected(boolean p0) { huskProps.put("Selected", Boolean.valueOf(p0)); }
-    public void setSelection(android.view.accessibility.AccessibilityNodeInfo.Selection p0) { huskProps.put("Selection", p0); }
-    public void setShowingHintText(boolean p0) { huskProps.put("ShowingHintText", Boolean.valueOf(p0)); }
-    public void setSource(android.view.View p0) { huskProps.put("Source", p0); }
+    public void setRangeInfo(android.view.accessibility.AccessibilityNodeInfo.RangeInfo p0) { appleDroidProps.put("RangeInfo", p0); }
+    public void setRequestInitialAccessibilityFocus(boolean p0) { appleDroidProps.put("RequestInitialAccessibilityFocus", Boolean.valueOf(p0)); }
+    public void setScreenReaderFocusable(boolean p0) { appleDroidProps.put("ScreenReaderFocusable", Boolean.valueOf(p0)); }
+    public void setScrollable(boolean p0) { appleDroidProps.put("Scrollable", Boolean.valueOf(p0)); }
+    public void setSealed(boolean p0) { appleDroidProps.put("Sealed", Boolean.valueOf(p0)); }
+    public void setSelected(boolean p0) { appleDroidProps.put("Selected", Boolean.valueOf(p0)); }
+    public void setSelection(android.view.accessibility.AccessibilityNodeInfo.Selection p0) { appleDroidProps.put("Selection", p0); }
+    public void setShowingHintText(boolean p0) { appleDroidProps.put("ShowingHintText", Boolean.valueOf(p0)); }
+    public void setSource(android.view.View p0) { appleDroidProps.put("Source", p0); }
     public void setSource(android.view.View p0, int p1) {}
     public void setSourceNodeId(long p0, int p1) {}
-    public void setStateDescription(java.lang.CharSequence p0) { huskProps.put("StateDescription", p0); }
-    public void setSupplementalDescription(java.lang.CharSequence p0) { huskProps.put("SupplementalDescription", p0); }
-    public void setText(java.lang.CharSequence p0) { huskProps.put("Text", p0); }
-    public void setTextEntryKey(boolean p0) { huskProps.put("TextEntryKey", Boolean.valueOf(p0)); }
-    public void setTextSelectable(boolean p0) { huskProps.put("TextSelectable", Boolean.valueOf(p0)); }
+    public void setStateDescription(java.lang.CharSequence p0) { appleDroidProps.put("StateDescription", p0); }
+    public void setSupplementalDescription(java.lang.CharSequence p0) { appleDroidProps.put("SupplementalDescription", p0); }
+    public void setText(java.lang.CharSequence p0) { appleDroidProps.put("Text", p0); }
+    public void setTextEntryKey(boolean p0) { appleDroidProps.put("TextEntryKey", Boolean.valueOf(p0)); }
+    public void setTextSelectable(boolean p0) { appleDroidProps.put("TextSelectable", Boolean.valueOf(p0)); }
     public void setTextSelection(int p0, int p1) {}
-    public void setTooltipText(java.lang.CharSequence p0) { huskProps.put("TooltipText", p0); }
-    public void setTouchDelegateInfo(android.view.accessibility.AccessibilityNodeInfo.TouchDelegateInfo p0) { huskProps.put("TouchDelegateInfo", p0); }
-    public void setTraversalAfter(android.view.View p0) { huskProps.put("TraversalAfter", p0); }
+    public void setTooltipText(java.lang.CharSequence p0) { appleDroidProps.put("TooltipText", p0); }
+    public void setTouchDelegateInfo(android.view.accessibility.AccessibilityNodeInfo.TouchDelegateInfo p0) { appleDroidProps.put("TouchDelegateInfo", p0); }
+    public void setTraversalAfter(android.view.View p0) { appleDroidProps.put("TraversalAfter", p0); }
     public void setTraversalAfter(android.view.View p0, int p1) {}
-    public void setTraversalBefore(android.view.View p0) { huskProps.put("TraversalBefore", p0); }
+    public void setTraversalBefore(android.view.View p0) { appleDroidProps.put("TraversalBefore", p0); }
     public void setTraversalBefore(android.view.View p0, int p1) {}
-    public void setUniqueId(java.lang.String p0) { huskProps.put("UniqueId", p0); }
-    public void setViewIdResourceName(java.lang.String p0) { huskProps.put("ViewIdResourceName", p0); }
-    public void setVisibleToUser(boolean p0) { huskProps.put("VisibleToUser", Boolean.valueOf(p0)); }
+    public void setUniqueId(java.lang.String p0) { appleDroidProps.put("UniqueId", p0); }
+    public void setViewIdResourceName(java.lang.String p0) { appleDroidProps.put("ViewIdResourceName", p0); }
+    public void setVisibleToUser(boolean p0) { appleDroidProps.put("VisibleToUser", Boolean.valueOf(p0)); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     public void writeToParcelNoRecycle(android.os.Parcel p0, int p1) {}
     public static final class AccessibilityAction implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction ACTION_ACCESSIBILITY_FOCUS;
         public static android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction ACTION_CLEAR_ACCESSIBILITY_FOCUS;
         public static android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction ACTION_CLEAR_FOCUS;
@@ -341,18 +341,18 @@ public class AccessibilityNodeInfo implements android.os.Parcelable {
         public static android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction ACTION_SHOW_ON_SCREEN;
         public static android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction ACTION_SHOW_TEXT_SUGGESTIONS;
         public static android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction ACTION_SHOW_TOOLTIP;
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AccessibilityAction.class);
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AccessibilityAction.class);
         public static android.util.ArraySet sStandardActions;
         public long mSerializationFlag;
         public AccessibilityAction(int p0, java.lang.CharSequence p1) {}
         public int describeContents() { return 0; }
-        public int getId() { return (huskProps.get("Id") instanceof Integer ? (Integer) huskProps.get("Id") : 0); }
-        public java.lang.CharSequence getLabel() { return (java.lang.CharSequence) huskProps.get("Label"); }
+        public int getId() { return (appleDroidProps.get("Id") instanceof Integer ? (Integer) appleDroidProps.get("Id") : 0); }
+        public java.lang.CharSequence getLabel() { return (java.lang.CharSequence) appleDroidProps.get("Label"); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         AccessibilityAction() { this((int) 0, (java.lang.CharSequence) null); }
     }
     public static final class CollectionInfo {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int SELECTION_MODE_MULTIPLE = 2;
         public static final int SELECTION_MODE_NONE = 0;
         public static final int SELECTION_MODE_SINGLE = 1;
@@ -363,27 +363,27 @@ public class AccessibilityNodeInfo implements android.os.Parcelable {
         public static android.view.accessibility.AccessibilityNodeInfo.CollectionInfo obtain(int p0, int p1, boolean p2) { return new CollectionInfo(); }
         public static android.view.accessibility.AccessibilityNodeInfo.CollectionInfo obtain(int p0, int p1, boolean p2, int p3) { return new CollectionInfo(); }
         public static android.view.accessibility.AccessibilityNodeInfo.CollectionInfo obtain(android.view.accessibility.AccessibilityNodeInfo.CollectionInfo p0) { return new CollectionInfo(); }
-        public int getColumnCount() { return (huskProps.get("ColumnCount") instanceof Integer ? (Integer) huskProps.get("ColumnCount") : 0); }
-        public int getImportantForAccessibilityItemCount() { return (huskProps.get("ImportantForAccessibilityItemCount") instanceof Integer ? (Integer) huskProps.get("ImportantForAccessibilityItemCount") : 0); }
-        public int getItemCount() { return (huskProps.get("ItemCount") instanceof Integer ? (Integer) huskProps.get("ItemCount") : 0); }
-        public int getRowCount() { return (huskProps.get("RowCount") instanceof Integer ? (Integer) huskProps.get("RowCount") : 0); }
-        public int getSelectionMode() { return (huskProps.get("SelectionMode") instanceof Integer ? (Integer) huskProps.get("SelectionMode") : 0); }
-        public boolean isHierarchical() { return (huskProps.get("Hierarchical") instanceof Boolean ? (Boolean) huskProps.get("Hierarchical") : false); }
+        public int getColumnCount() { return (appleDroidProps.get("ColumnCount") instanceof Integer ? (Integer) appleDroidProps.get("ColumnCount") : 0); }
+        public int getImportantForAccessibilityItemCount() { return (appleDroidProps.get("ImportantForAccessibilityItemCount") instanceof Integer ? (Integer) appleDroidProps.get("ImportantForAccessibilityItemCount") : 0); }
+        public int getItemCount() { return (appleDroidProps.get("ItemCount") instanceof Integer ? (Integer) appleDroidProps.get("ItemCount") : 0); }
+        public int getRowCount() { return (appleDroidProps.get("RowCount") instanceof Integer ? (Integer) appleDroidProps.get("RowCount") : 0); }
+        public int getSelectionMode() { return (appleDroidProps.get("SelectionMode") instanceof Integer ? (Integer) appleDroidProps.get("SelectionMode") : 0); }
+        public boolean isHierarchical() { return (appleDroidProps.get("Hierarchical") instanceof Boolean ? (Boolean) appleDroidProps.get("Hierarchical") : false); }
         CollectionInfo() { this((int) 0, (int) 0, (boolean) false); }
         public static final class Builder {
-            private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+            private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
             public Builder() {}
-            public android.view.accessibility.AccessibilityNodeInfo.CollectionInfo build() { android.view.accessibility.AccessibilityNodeInfo.CollectionInfo x = new android.view.accessibility.AccessibilityNodeInfo.CollectionInfo(); x.huskProps.putAll(huskProps); return x; }
-            public android.view.accessibility.AccessibilityNodeInfo.CollectionInfo.Builder setColumnCount(int p0) { huskProps.put("ColumnCount", Integer.valueOf(p0)); return this; }
-            public android.view.accessibility.AccessibilityNodeInfo.CollectionInfo.Builder setHierarchical(boolean p0) { huskProps.put("Hierarchical", Boolean.valueOf(p0)); return this; }
-            public android.view.accessibility.AccessibilityNodeInfo.CollectionInfo.Builder setImportantForAccessibilityItemCount(int p0) { huskProps.put("ImportantForAccessibilityItemCount", Integer.valueOf(p0)); return this; }
-            public android.view.accessibility.AccessibilityNodeInfo.CollectionInfo.Builder setItemCount(int p0) { huskProps.put("ItemCount", Integer.valueOf(p0)); return this; }
-            public android.view.accessibility.AccessibilityNodeInfo.CollectionInfo.Builder setRowCount(int p0) { huskProps.put("RowCount", Integer.valueOf(p0)); return this; }
-            public android.view.accessibility.AccessibilityNodeInfo.CollectionInfo.Builder setSelectionMode(int p0) { huskProps.put("SelectionMode", Integer.valueOf(p0)); return this; }
+            public android.view.accessibility.AccessibilityNodeInfo.CollectionInfo build() { android.view.accessibility.AccessibilityNodeInfo.CollectionInfo x = new android.view.accessibility.AccessibilityNodeInfo.CollectionInfo(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+            public android.view.accessibility.AccessibilityNodeInfo.CollectionInfo.Builder setColumnCount(int p0) { appleDroidProps.put("ColumnCount", Integer.valueOf(p0)); return this; }
+            public android.view.accessibility.AccessibilityNodeInfo.CollectionInfo.Builder setHierarchical(boolean p0) { appleDroidProps.put("Hierarchical", Boolean.valueOf(p0)); return this; }
+            public android.view.accessibility.AccessibilityNodeInfo.CollectionInfo.Builder setImportantForAccessibilityItemCount(int p0) { appleDroidProps.put("ImportantForAccessibilityItemCount", Integer.valueOf(p0)); return this; }
+            public android.view.accessibility.AccessibilityNodeInfo.CollectionInfo.Builder setItemCount(int p0) { appleDroidProps.put("ItemCount", Integer.valueOf(p0)); return this; }
+            public android.view.accessibility.AccessibilityNodeInfo.CollectionInfo.Builder setRowCount(int p0) { appleDroidProps.put("RowCount", Integer.valueOf(p0)); return this; }
+            public android.view.accessibility.AccessibilityNodeInfo.CollectionInfo.Builder setSelectionMode(int p0) { appleDroidProps.put("SelectionMode", Integer.valueOf(p0)); return this; }
         }
     }
     public static final class CollectionItemInfo {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int SORT_DIRECTION_ASCENDING = 1;
         public static final int SORT_DIRECTION_DESCENDING = 2;
         public static final int SORT_DIRECTION_NONE = 0;
@@ -396,44 +396,44 @@ public class AccessibilityNodeInfo implements android.os.Parcelable {
         public static android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo obtain(int p0, int p1, int p2, int p3, boolean p4, boolean p5) { return new CollectionItemInfo(); }
         public static android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo obtain(android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo p0) { return new CollectionItemInfo(); }
         public static android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo obtain(java.lang.String p0, int p1, int p2, java.lang.String p3, int p4, int p5, boolean p6, boolean p7) { return new CollectionItemInfo(); }
-        public int getColumnIndex() { return (huskProps.get("ColumnIndex") instanceof Integer ? (Integer) huskProps.get("ColumnIndex") : 0); }
-        public int getColumnSpan() { return (huskProps.get("ColumnSpan") instanceof Integer ? (Integer) huskProps.get("ColumnSpan") : 0); }
-        public java.lang.String getColumnTitle() { return (java.lang.String) huskProps.get("ColumnTitle"); }
-        public int getRowIndex() { return (huskProps.get("RowIndex") instanceof Integer ? (Integer) huskProps.get("RowIndex") : 0); }
-        public int getRowSpan() { return (huskProps.get("RowSpan") instanceof Integer ? (Integer) huskProps.get("RowSpan") : 0); }
-        public java.lang.String getRowTitle() { return (java.lang.String) huskProps.get("RowTitle"); }
-        public int getSortDirection() { return (huskProps.get("SortDirection") instanceof Integer ? (Integer) huskProps.get("SortDirection") : 0); }
-        public boolean isHeading() { return (huskProps.get("Heading") instanceof Boolean ? (Boolean) huskProps.get("Heading") : false); }
-        public boolean isSelected() { return (huskProps.get("Selected") instanceof Boolean ? (Boolean) huskProps.get("Selected") : false); }
+        public int getColumnIndex() { return (appleDroidProps.get("ColumnIndex") instanceof Integer ? (Integer) appleDroidProps.get("ColumnIndex") : 0); }
+        public int getColumnSpan() { return (appleDroidProps.get("ColumnSpan") instanceof Integer ? (Integer) appleDroidProps.get("ColumnSpan") : 0); }
+        public java.lang.String getColumnTitle() { return (java.lang.String) appleDroidProps.get("ColumnTitle"); }
+        public int getRowIndex() { return (appleDroidProps.get("RowIndex") instanceof Integer ? (Integer) appleDroidProps.get("RowIndex") : 0); }
+        public int getRowSpan() { return (appleDroidProps.get("RowSpan") instanceof Integer ? (Integer) appleDroidProps.get("RowSpan") : 0); }
+        public java.lang.String getRowTitle() { return (java.lang.String) appleDroidProps.get("RowTitle"); }
+        public int getSortDirection() { return (appleDroidProps.get("SortDirection") instanceof Integer ? (Integer) appleDroidProps.get("SortDirection") : 0); }
+        public boolean isHeading() { return (appleDroidProps.get("Heading") instanceof Boolean ? (Boolean) appleDroidProps.get("Heading") : false); }
+        public boolean isSelected() { return (appleDroidProps.get("Selected") instanceof Boolean ? (Boolean) appleDroidProps.get("Selected") : false); }
         CollectionItemInfo() { this((int) 0, (int) 0, (int) 0, (int) 0, (boolean) false); }
         public static final class Builder {
-            private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+            private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
             public Builder() {}
-            public android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo build() { android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo x = new android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo(); x.huskProps.putAll(huskProps); return x; }
-            public android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo.Builder setColumnIndex(int p0) { huskProps.put("ColumnIndex", Integer.valueOf(p0)); return this; }
-            public android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo.Builder setColumnSpan(int p0) { huskProps.put("ColumnSpan", Integer.valueOf(p0)); return this; }
-            public android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo.Builder setColumnTitle(java.lang.String p0) { huskProps.put("ColumnTitle", p0); return this; }
-            public android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo.Builder setHeading(boolean p0) { huskProps.put("Heading", Boolean.valueOf(p0)); return this; }
-            public android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo.Builder setRowIndex(int p0) { huskProps.put("RowIndex", Integer.valueOf(p0)); return this; }
-            public android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo.Builder setRowSpan(int p0) { huskProps.put("RowSpan", Integer.valueOf(p0)); return this; }
-            public android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo.Builder setRowTitle(java.lang.String p0) { huskProps.put("RowTitle", p0); return this; }
-            public android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo.Builder setSelected(boolean p0) { huskProps.put("Selected", Boolean.valueOf(p0)); return this; }
-            public android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo.Builder setSortDirection(int p0) { huskProps.put("SortDirection", Integer.valueOf(p0)); return this; }
+            public android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo build() { android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo x = new android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+            public android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo.Builder setColumnIndex(int p0) { appleDroidProps.put("ColumnIndex", Integer.valueOf(p0)); return this; }
+            public android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo.Builder setColumnSpan(int p0) { appleDroidProps.put("ColumnSpan", Integer.valueOf(p0)); return this; }
+            public android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo.Builder setColumnTitle(java.lang.String p0) { appleDroidProps.put("ColumnTitle", p0); return this; }
+            public android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo.Builder setHeading(boolean p0) { appleDroidProps.put("Heading", Boolean.valueOf(p0)); return this; }
+            public android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo.Builder setRowIndex(int p0) { appleDroidProps.put("RowIndex", Integer.valueOf(p0)); return this; }
+            public android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo.Builder setRowSpan(int p0) { appleDroidProps.put("RowSpan", Integer.valueOf(p0)); return this; }
+            public android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo.Builder setRowTitle(java.lang.String p0) { appleDroidProps.put("RowTitle", p0); return this; }
+            public android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo.Builder setSelected(boolean p0) { appleDroidProps.put("Selected", Boolean.valueOf(p0)); return this; }
+            public android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo.Builder setSortDirection(int p0) { appleDroidProps.put("SortDirection", Integer.valueOf(p0)); return this; }
         }
     }
     public static final class ExtraRenderingInfo {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static android.view.accessibility.AccessibilityNodeInfo.ExtraRenderingInfo obtain() { return new ExtraRenderingInfo(); }
-        public android.util.Size getLayoutSize() { return (android.util.Size) huskProps.get("LayoutSize"); }
-        public float getTextSizeInPx() { return (huskProps.get("TextSizeInPx") instanceof Float ? (Float) huskProps.get("TextSizeInPx") : 0f); }
-        public int getTextSizeUnit() { return (huskProps.get("TextSizeUnit") instanceof Integer ? (Integer) huskProps.get("TextSizeUnit") : 0); }
+        public android.util.Size getLayoutSize() { return (android.util.Size) appleDroidProps.get("LayoutSize"); }
+        public float getTextSizeInPx() { return (appleDroidProps.get("TextSizeInPx") instanceof Float ? (Float) appleDroidProps.get("TextSizeInPx") : 0f); }
+        public int getTextSizeUnit() { return (appleDroidProps.get("TextSizeUnit") instanceof Integer ? (Integer) appleDroidProps.get("TextSizeUnit") : 0); }
         public void setLayoutSize(int p0, int p1) {}
-        public void setTextSizeInPx(float p0) { huskProps.put("TextSizeInPx", Float.valueOf(p0)); }
-        public void setTextSizeUnit(int p0) { huskProps.put("TextSizeUnit", Integer.valueOf(p0)); }
+        public void setTextSizeInPx(float p0) { appleDroidProps.put("TextSizeInPx", Float.valueOf(p0)); }
+        public void setTextSizeUnit(int p0) { appleDroidProps.put("TextSizeUnit", Integer.valueOf(p0)); }
         protected ExtraRenderingInfo() {}
     }
     public static final class RangeInfo {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static android.view.accessibility.AccessibilityNodeInfo.RangeInfo INDETERMINATE;
         public static final int RANGE_TYPE_FLOAT = 1;
         public static final int RANGE_TYPE_INDETERMINATE = 3;
@@ -441,42 +441,42 @@ public class AccessibilityNodeInfo implements android.os.Parcelable {
         public static final int RANGE_TYPE_PERCENT = 2;
         public RangeInfo(int p0, float p1, float p2, float p3) {}
         public static android.view.accessibility.AccessibilityNodeInfo.RangeInfo obtain(int p0, float p1, float p2, float p3) { return new RangeInfo(); }
-        public float getCurrent() { return (huskProps.get("Current") instanceof Float ? (Float) huskProps.get("Current") : 0f); }
-        public float getMax() { return (huskProps.get("Max") instanceof Float ? (Float) huskProps.get("Max") : 0f); }
-        public float getMin() { return (huskProps.get("Min") instanceof Float ? (Float) huskProps.get("Min") : 0f); }
-        public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
+        public float getCurrent() { return (appleDroidProps.get("Current") instanceof Float ? (Float) appleDroidProps.get("Current") : 0f); }
+        public float getMax() { return (appleDroidProps.get("Max") instanceof Float ? (Float) appleDroidProps.get("Max") : 0f); }
+        public float getMin() { return (appleDroidProps.get("Min") instanceof Float ? (Float) appleDroidProps.get("Min") : 0f); }
+        public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
         RangeInfo() { this((int) 0, (float) 0f, (float) 0f, (float) 0f); }
     }
     public static final class Selection implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(Selection.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(Selection.class);
         public Selection(android.view.accessibility.AccessibilityNodeInfo.SelectionPosition p0, android.view.accessibility.AccessibilityNodeInfo.SelectionPosition p1) {}
         public int describeContents() { return 0; }
-        public android.view.accessibility.AccessibilityNodeInfo.SelectionPosition getEnd() { return (android.view.accessibility.AccessibilityNodeInfo.SelectionPosition) huskProps.get("End"); }
-        public android.view.accessibility.AccessibilityNodeInfo.SelectionPosition getStart() { return (android.view.accessibility.AccessibilityNodeInfo.SelectionPosition) huskProps.get("Start"); }
+        public android.view.accessibility.AccessibilityNodeInfo.SelectionPosition getEnd() { return (android.view.accessibility.AccessibilityNodeInfo.SelectionPosition) appleDroidProps.get("End"); }
+        public android.view.accessibility.AccessibilityNodeInfo.SelectionPosition getStart() { return (android.view.accessibility.AccessibilityNodeInfo.SelectionPosition) appleDroidProps.get("Start"); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         Selection() { this((android.view.accessibility.AccessibilityNodeInfo.SelectionPosition) null, (android.view.accessibility.AccessibilityNodeInfo.SelectionPosition) null); }
     }
     public static final class SelectionPosition implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SelectionPosition.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SelectionPosition.class);
         public SelectionPosition(android.view.View p0, int p1) {}
         public SelectionPosition(android.view.View p0, int p1, int p2) {}
         public SelectionPosition(android.view.accessibility.AccessibilityNodeInfo p0, int p1) {}
         public int describeContents() { return 0; }
-        public android.view.accessibility.AccessibilityNodeInfo getNode() { return (android.view.accessibility.AccessibilityNodeInfo) huskProps.get("Node"); }
-        public int getOffset() { return (huskProps.get("Offset") instanceof Integer ? (Integer) huskProps.get("Offset") : 0); }
+        public android.view.accessibility.AccessibilityNodeInfo getNode() { return (android.view.accessibility.AccessibilityNodeInfo) appleDroidProps.get("Node"); }
+        public int getOffset() { return (appleDroidProps.get("Offset") instanceof Integer ? (Integer) appleDroidProps.get("Offset") : 0); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         SelectionPosition() { this((android.view.View) null, (int) 0); }
     }
     public static final class TouchDelegateInfo implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(TouchDelegateInfo.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(TouchDelegateInfo.class);
         public TouchDelegateInfo(java.util.Map p0) {}
         public int describeContents() { return 0; }
         public long getAccessibilityIdForRegion(android.graphics.Region p0) { return 0L; }
         public android.graphics.Region getRegionAt(int p0) { return null; }
-        public int getRegionCount() { return (huskProps.get("RegionCount") instanceof Integer ? (Integer) huskProps.get("RegionCount") : 0); }
+        public int getRegionCount() { return (appleDroidProps.get("RegionCount") instanceof Integer ? (Integer) appleDroidProps.get("RegionCount") : 0); }
         public android.view.accessibility.AccessibilityNodeInfo getTargetForRegion(android.graphics.Region p0) { return null; }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         TouchDelegateInfo() { this((java.util.Map) null); }

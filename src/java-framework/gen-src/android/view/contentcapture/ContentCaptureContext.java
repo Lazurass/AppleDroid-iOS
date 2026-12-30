@@ -3,8 +3,8 @@ package android.view.contentcapture;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ContentCaptureContext implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ContentCaptureContext.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ContentCaptureContext.class);
     public static final int FLAG_DISABLED_BY_APP = 1;
     public static final int FLAG_DISABLED_BY_FLAG_SECURE = 2;
     public static final int FLAG_DISABLED_FLUSH_FOR_VIEW_TREE_APPEARING = 8;
@@ -14,23 +14,23 @@ public final class ContentCaptureContext implements android.os.Parcelable {
     public static android.view.contentcapture.ContentCaptureContext forLocusId(java.lang.String p0) { return new ContentCaptureContext(); }
     public int describeContents() { return 0; }
     public void dump(java.io.PrintWriter p0) {}
-    public android.content.ComponentName getActivityComponent() { return (android.content.ComponentName) huskProps.get("ActivityComponent"); }
-    public android.app.assist.ActivityId getActivityId() { return (android.app.assist.ActivityId) huskProps.get("ActivityId"); }
-    public int getDisplayId() { return (huskProps.get("DisplayId") instanceof Integer ? (Integer) huskProps.get("DisplayId") : 0); }
-    public android.os.Bundle getExtras() { return (android.os.Bundle) huskProps.get("Extras"); }
-    public int getFlags() { return (huskProps.get("Flags") instanceof Integer ? (Integer) huskProps.get("Flags") : 0); }
-    public android.content.LocusId getLocusId() { return (android.content.LocusId) huskProps.get("LocusId"); }
-    public android.view.contentcapture.ContentCaptureSessionId getParentSessionId() { return (android.view.contentcapture.ContentCaptureSessionId) huskProps.get("ParentSessionId"); }
-    public int getTaskId() { return (huskProps.get("TaskId") instanceof Integer ? (Integer) huskProps.get("TaskId") : 0); }
-    public android.os.IBinder getWindowToken() { return (android.os.IBinder) huskProps.get("WindowToken"); }
-    public void setParentSessionId(int p0) { huskProps.put("ParentSessionId", Integer.valueOf(p0)); }
+    public android.content.ComponentName getActivityComponent() { return (android.content.ComponentName) appleDroidProps.get("ActivityComponent"); }
+    public android.app.assist.ActivityId getActivityId() { return (android.app.assist.ActivityId) appleDroidProps.get("ActivityId"); }
+    public int getDisplayId() { return (appleDroidProps.get("DisplayId") instanceof Integer ? (Integer) appleDroidProps.get("DisplayId") : 0); }
+    public android.os.Bundle getExtras() { return (android.os.Bundle) appleDroidProps.get("Extras"); }
+    public int getFlags() { return (appleDroidProps.get("Flags") instanceof Integer ? (Integer) appleDroidProps.get("Flags") : 0); }
+    public android.content.LocusId getLocusId() { return (android.content.LocusId) appleDroidProps.get("LocusId"); }
+    public android.view.contentcapture.ContentCaptureSessionId getParentSessionId() { return (android.view.contentcapture.ContentCaptureSessionId) appleDroidProps.get("ParentSessionId"); }
+    public int getTaskId() { return (appleDroidProps.get("TaskId") instanceof Integer ? (Integer) appleDroidProps.get("TaskId") : 0); }
+    public android.os.IBinder getWindowToken() { return (android.os.IBinder) appleDroidProps.get("WindowToken"); }
+    public void setParentSessionId(int p0) { appleDroidProps.put("ParentSessionId", Integer.valueOf(p0)); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     ContentCaptureContext() { this((android.view.contentcapture.ContentCaptureContext) null, (int) 0); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.content.LocusId p0) {}
-        public android.view.contentcapture.ContentCaptureContext build() { android.view.contentcapture.ContentCaptureContext x = new android.view.contentcapture.ContentCaptureContext(); x.huskProps.putAll(huskProps); return x; }
-        public android.view.contentcapture.ContentCaptureContext.Builder setExtras(android.os.Bundle p0) { huskProps.put("Extras", p0); return this; }
+        public android.view.contentcapture.ContentCaptureContext build() { android.view.contentcapture.ContentCaptureContext x = new android.view.contentcapture.ContentCaptureContext(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.view.contentcapture.ContentCaptureContext.Builder setExtras(android.os.Bundle p0) { appleDroidProps.put("Extras", p0); return this; }
         Builder() { this((android.content.LocusId) null); }
     }
 }

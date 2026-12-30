@@ -3,18 +3,18 @@ package android.view.inputmethod;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class TextAttribute implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(TextAttribute.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(TextAttribute.class);
     public int describeContents() { return 0; }
-    public android.os.PersistableBundle getExtras() { return (android.os.PersistableBundle) huskProps.get("Extras"); }
-    public java.util.List getTextConversionSuggestions() { return (huskProps.get("TextConversionSuggestions") != null ? (java.util.List) huskProps.get("TextConversionSuggestions") : new java.util.ArrayList()); }
+    public android.os.PersistableBundle getExtras() { return (android.os.PersistableBundle) appleDroidProps.get("Extras"); }
+    public java.util.List getTextConversionSuggestions() { return (appleDroidProps.get("TextConversionSuggestions") != null ? (java.util.List) appleDroidProps.get("TextConversionSuggestions") : new java.util.ArrayList()); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected TextAttribute() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.view.inputmethod.TextAttribute build() { android.view.inputmethod.TextAttribute x = new android.view.inputmethod.TextAttribute(); x.huskProps.putAll(huskProps); return x; }
-        public android.view.inputmethod.TextAttribute.Builder setExtras(android.os.PersistableBundle p0) { huskProps.put("Extras", p0); return this; }
-        public android.view.inputmethod.TextAttribute.Builder setTextConversionSuggestions(java.util.List p0) { huskProps.put("TextConversionSuggestions", p0); return this; }
+        public android.view.inputmethod.TextAttribute build() { android.view.inputmethod.TextAttribute x = new android.view.inputmethod.TextAttribute(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.view.inputmethod.TextAttribute.Builder setExtras(android.os.PersistableBundle p0) { appleDroidProps.put("Extras", p0); return this; }
+        public android.view.inputmethod.TextAttribute.Builder setTextConversionSuggestions(java.util.List p0) { appleDroidProps.put("TextConversionSuggestions", p0); return this; }
     }
 }

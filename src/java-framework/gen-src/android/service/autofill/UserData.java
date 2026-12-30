@@ -3,8 +3,8 @@ package android.service.autofill;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class UserData implements android.service.autofill.FieldClassificationUserData, android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(UserData.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(UserData.class);
     public static void dumpConstraints(java.lang.String p0, java.io.PrintWriter p1) {}
     public static int getMaxCategoryCount() { return 0; }
     public static int getMaxFieldClassificationIdsSize() { return 0; }
@@ -13,21 +13,21 @@ public final class UserData implements android.service.autofill.FieldClassificat
     public static int getMinValueLength() { return 0; }
     public int describeContents() { return 0; }
     public void dump(java.lang.String p0, java.io.PrintWriter p1) {}
-    public java.lang.String[] getCategoryIds() { return (java.lang.String[]) huskProps.get("CategoryIds"); }
-    public android.os.Bundle getDefaultFieldClassificationArgs() { return (android.os.Bundle) huskProps.get("DefaultFieldClassificationArgs"); }
-    public java.lang.String getFieldClassificationAlgorithm() { return (java.lang.String) huskProps.get("FieldClassificationAlgorithm"); }
+    public java.lang.String[] getCategoryIds() { return (java.lang.String[]) appleDroidProps.get("CategoryIds"); }
+    public android.os.Bundle getDefaultFieldClassificationArgs() { return (android.os.Bundle) appleDroidProps.get("DefaultFieldClassificationArgs"); }
+    public java.lang.String getFieldClassificationAlgorithm() { return (java.lang.String) appleDroidProps.get("FieldClassificationAlgorithm"); }
     public java.lang.String getFieldClassificationAlgorithmForCategory(java.lang.String p0) { return null; }
-    public android.util.ArrayMap getFieldClassificationAlgorithms() { return (android.util.ArrayMap) huskProps.get("FieldClassificationAlgorithms"); }
-    public android.util.ArrayMap getFieldClassificationArgs() { return (android.util.ArrayMap) huskProps.get("FieldClassificationArgs"); }
-    public java.lang.String getId() { return (java.lang.String) huskProps.get("Id"); }
-    public java.lang.String[] getValues() { return (java.lang.String[]) huskProps.get("Values"); }
+    public android.util.ArrayMap getFieldClassificationAlgorithms() { return (android.util.ArrayMap) appleDroidProps.get("FieldClassificationAlgorithms"); }
+    public android.util.ArrayMap getFieldClassificationArgs() { return (android.util.ArrayMap) appleDroidProps.get("FieldClassificationArgs"); }
+    public java.lang.String getId() { return (java.lang.String) appleDroidProps.get("Id"); }
+    public java.lang.String[] getValues() { return (java.lang.String[]) appleDroidProps.get("Values"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected UserData() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(java.lang.String p0, java.lang.String p1, java.lang.String p2) {}
         public android.service.autofill.UserData.Builder add(java.lang.String p0, java.lang.String p1) { return this; }
-        public android.service.autofill.UserData build() { android.service.autofill.UserData x = new android.service.autofill.UserData(); x.huskProps.putAll(huskProps); return x; }
+        public android.service.autofill.UserData build() { android.service.autofill.UserData x = new android.service.autofill.UserData(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.service.autofill.UserData.Builder setFieldClassificationAlgorithm(java.lang.String p0, android.os.Bundle p1) { return this; }
         public android.service.autofill.UserData.Builder setFieldClassificationAlgorithmForCategory(java.lang.String p0, java.lang.String p1, android.os.Bundle p2) { return this; }
         Builder() { this((java.lang.String) null, (java.lang.String) null, (java.lang.String) null); }

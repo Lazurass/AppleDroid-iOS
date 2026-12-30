@@ -3,19 +3,19 @@ package android.view;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class SurfaceControlViewHost {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public SurfaceControlViewHost(android.content.Context p0, android.view.Display p1, android.os.IBinder p2) {}
     public SurfaceControlViewHost(android.content.Context p0, android.view.Display p1, android.view.WindowlessWindowManager p2, java.lang.String p3) {}
     public SurfaceControlViewHost(android.content.Context p0, android.view.Display p1, android.window.InputTransferToken p2) {}
     public SurfaceControlViewHost(android.content.Context p0, android.view.Display p1, android.window.InputTransferToken p2, java.lang.String p3) {}
     protected void finalize() {}
-    public android.window.InputTransferToken getInputTransferToken() { return (android.window.InputTransferToken) huskProps.get("InputTransferToken"); }
-    public android.view.SurfaceControlViewHost.LayoutParams getLayoutParams() { return (android.view.SurfaceControlViewHost.LayoutParams) huskProps.get("LayoutParams"); }
-    public android.view.AttachedSurfaceControl getRootSurfaceControl() { return (android.view.AttachedSurfaceControl) huskProps.get("RootSurfaceControl"); }
-    public android.view.SurfaceControlViewHost.SurfacePackage getSurfacePackage() { return (android.view.SurfaceControlViewHost.SurfacePackage) huskProps.get("SurfacePackage"); }
-    public android.view.View getView() { return (android.view.View) huskProps.get("View"); }
-    public android.view.IWindow getWindowToken() { return (android.view.IWindow) huskProps.get("WindowToken"); }
-    public android.view.WindowlessWindowManager getWindowlessWM() { return (android.view.WindowlessWindowManager) huskProps.get("WindowlessWM"); }
+    public android.window.InputTransferToken getInputTransferToken() { return (android.window.InputTransferToken) appleDroidProps.get("InputTransferToken"); }
+    public android.view.SurfaceControlViewHost.LayoutParams getLayoutParams() { return (android.view.SurfaceControlViewHost.LayoutParams) appleDroidProps.get("LayoutParams"); }
+    public android.view.AttachedSurfaceControl getRootSurfaceControl() { return (android.view.AttachedSurfaceControl) appleDroidProps.get("RootSurfaceControl"); }
+    public android.view.SurfaceControlViewHost.SurfacePackage getSurfacePackage() { return (android.view.SurfaceControlViewHost.SurfacePackage) appleDroidProps.get("SurfacePackage"); }
+    public android.view.View getView() { return (android.view.View) appleDroidProps.get("View"); }
+    public android.view.IWindow getWindowToken() { return (android.view.IWindow) appleDroidProps.get("WindowToken"); }
+    public android.view.WindowlessWindowManager getWindowlessWM() { return (android.view.WindowlessWindowManager) appleDroidProps.get("WindowlessWM"); }
     public void relayout(int p0, int p1) {}
     public void relayout(android.view.SurfaceControlViewHost.LayoutParams p0) {}
     public void relayout(android.view.WindowManager.LayoutParams p0) {}
@@ -28,11 +28,11 @@ public class SurfaceControlViewHost {
     public boolean transferTouchGestureToHost() { return false; }
     SurfaceControlViewHost() { this((android.content.Context) null, (android.view.Display) null, (android.os.IBinder) null); }
     public static class LayoutParams {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public LayoutParams(int p0, int p1, boolean p2) {}
-        public int getHeight() { return (huskProps.get("Height") instanceof Integer ? (Integer) huskProps.get("Height") : 0); }
-        public int getWidth() { return (huskProps.get("Width") instanceof Integer ? (Integer) huskProps.get("Width") : 0); }
-        public boolean isFocusable() { return (huskProps.get("Focusable") instanceof Boolean ? (Boolean) huskProps.get("Focusable") : false); }
+        public int getHeight() { return (appleDroidProps.get("Height") instanceof Integer ? (Integer) appleDroidProps.get("Height") : 0); }
+        public int getWidth() { return (appleDroidProps.get("Width") instanceof Integer ? (Integer) appleDroidProps.get("Width") : 0); }
+        public boolean isFocusable() { return (appleDroidProps.get("Focusable") instanceof Boolean ? (Boolean) appleDroidProps.get("Focusable") : false); }
         LayoutParams() { this((int) 0, (int) 0, (boolean) false); }
     }
     public static abstract class SurfacePackage implements android.os.Parcelable {

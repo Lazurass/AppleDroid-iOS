@@ -3,15 +3,15 @@ package android.os;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class MemoryFile {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public MemoryFile(java.lang.String p0, int p1) {}
     public static int getSize(java.io.FileDescriptor p0) { return 0; }
     public boolean allowPurging(boolean p0) { return false; }
     public void close() {}
-    public java.io.FileDescriptor getFileDescriptor() { return (java.io.FileDescriptor) huskProps.get("FileDescriptor"); }
-    public java.io.InputStream getInputStream() { return (java.io.InputStream) huskProps.get("InputStream"); }
-    public java.io.OutputStream getOutputStream() { return (java.io.OutputStream) huskProps.get("OutputStream"); }
-    public boolean isPurgingAllowed() { return (huskProps.get("PurgingAllowed") instanceof Boolean ? (Boolean) huskProps.get("PurgingAllowed") : false); }
+    public java.io.FileDescriptor getFileDescriptor() { return (java.io.FileDescriptor) appleDroidProps.get("FileDescriptor"); }
+    public java.io.InputStream getInputStream() { return (java.io.InputStream) appleDroidProps.get("InputStream"); }
+    public java.io.OutputStream getOutputStream() { return (java.io.OutputStream) appleDroidProps.get("OutputStream"); }
+    public boolean isPurgingAllowed() { return (appleDroidProps.get("PurgingAllowed") instanceof Boolean ? (Boolean) appleDroidProps.get("PurgingAllowed") : false); }
     public int length() { return 0; }
     public int readBytes(byte[] p0, int p1, int p2, int p3) { return 0; }
     public void writeBytes(byte[] p0, int p1, int p2, int p3) {}

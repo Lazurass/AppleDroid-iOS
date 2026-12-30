@@ -3,8 +3,8 @@ package android.media.tv;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AdResponse implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AdResponse.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AdResponse.class);
     public static final int RESPONSE_TYPE_BUFFERING = 5;
     public static final int RESPONSE_TYPE_ERROR = 4;
     public static final int RESPONSE_TYPE_FINISHED = 2;
@@ -12,9 +12,9 @@ public final class AdResponse implements android.os.Parcelable {
     public static final int RESPONSE_TYPE_STOPPED = 3;
     public AdResponse(int p0, int p1, long p2) {}
     public int describeContents() { return 0; }
-    public long getElapsedTimeMillis() { return (huskProps.get("ElapsedTimeMillis") instanceof Long ? (Long) huskProps.get("ElapsedTimeMillis") : 0L); }
-    public int getId() { return (huskProps.get("Id") instanceof Integer ? (Integer) huskProps.get("Id") : 0); }
-    public int getResponseType() { return (huskProps.get("ResponseType") instanceof Integer ? (Integer) huskProps.get("ResponseType") : 0); }
+    public long getElapsedTimeMillis() { return (appleDroidProps.get("ElapsedTimeMillis") instanceof Long ? (Long) appleDroidProps.get("ElapsedTimeMillis") : 0L); }
+    public int getId() { return (appleDroidProps.get("Id") instanceof Integer ? (Integer) appleDroidProps.get("Id") : 0); }
+    public int getResponseType() { return (appleDroidProps.get("ResponseType") instanceof Integer ? (Integer) appleDroidProps.get("ResponseType") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     AdResponse() { this((int) 0, (int) 0, (long) 0L); }
 }

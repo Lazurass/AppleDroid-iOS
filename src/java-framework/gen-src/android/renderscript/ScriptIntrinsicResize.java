@@ -3,12 +3,12 @@ package android.renderscript;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ScriptIntrinsicResize extends android.renderscript.ScriptIntrinsic {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static android.renderscript.ScriptIntrinsicResize create(android.renderscript.RenderScript p0) { return new ScriptIntrinsicResize(); }
     public void forEach_bicubic(android.renderscript.Allocation p0) {}
     public void forEach_bicubic(android.renderscript.Allocation p0, android.renderscript.Script.LaunchOptions p1) {}
-    public android.renderscript.Script.FieldID getFieldID_Input() { return (android.renderscript.Script.FieldID) huskProps.get("FieldID_Input"); }
-    public android.renderscript.Script.KernelID getKernelID_bicubic() { return (android.renderscript.Script.KernelID) huskProps.get("KernelID_bicubic"); }
-    public void setInput(android.renderscript.Allocation p0) { huskProps.put("Input", p0); }
+    public android.renderscript.Script.FieldID getFieldID_Input() { return (android.renderscript.Script.FieldID) appleDroidProps.get("FieldID_Input"); }
+    public android.renderscript.Script.KernelID getKernelID_bicubic() { return (android.renderscript.Script.KernelID) appleDroidProps.get("KernelID_bicubic"); }
+    public void setInput(android.renderscript.Allocation p0) { appleDroidProps.put("Input", p0); }
     protected ScriptIntrinsicResize() { super(); }
 }

@@ -3,22 +3,22 @@ package android.nfc.tech;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class IsoDep extends android.nfc.tech.BasicTagTechnology {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String EXTRA_HIST_BYTES = "histbytes";
     public static final java.lang.String EXTRA_HI_LAYER_RESP = "hiresp";
     public IsoDep(android.nfc.Tag p0) { super(); }
     public static android.nfc.tech.IsoDep get(android.nfc.Tag p0) { return null; }
     public void close() {}
     public void connect() {}
-    public byte[] getHiLayerResponse() { return (byte[]) huskProps.get("HiLayerResponse"); }
-    public byte[] getHistoricalBytes() { return (byte[]) huskProps.get("HistoricalBytes"); }
-    public int getMaxTransceiveLength() { return (huskProps.get("MaxTransceiveLength") instanceof Integer ? (Integer) huskProps.get("MaxTransceiveLength") : 0); }
-    public android.nfc.Tag getTag() { return (android.nfc.Tag) huskProps.get("Tag"); }
-    public int getTimeout() { return (huskProps.get("Timeout") instanceof Integer ? (Integer) huskProps.get("Timeout") : 0); }
-    public boolean isConnected() { return (huskProps.get("Connected") instanceof Boolean ? (Boolean) huskProps.get("Connected") : false); }
-    public boolean isExtendedLengthApduSupported() { return (huskProps.get("ExtendedLengthApduSupported") instanceof Boolean ? (Boolean) huskProps.get("ExtendedLengthApduSupported") : false); }
+    public byte[] getHiLayerResponse() { return (byte[]) appleDroidProps.get("HiLayerResponse"); }
+    public byte[] getHistoricalBytes() { return (byte[]) appleDroidProps.get("HistoricalBytes"); }
+    public int getMaxTransceiveLength() { return (appleDroidProps.get("MaxTransceiveLength") instanceof Integer ? (Integer) appleDroidProps.get("MaxTransceiveLength") : 0); }
+    public android.nfc.Tag getTag() { return (android.nfc.Tag) appleDroidProps.get("Tag"); }
+    public int getTimeout() { return (appleDroidProps.get("Timeout") instanceof Integer ? (Integer) appleDroidProps.get("Timeout") : 0); }
+    public boolean isConnected() { return (appleDroidProps.get("Connected") instanceof Boolean ? (Boolean) appleDroidProps.get("Connected") : false); }
+    public boolean isExtendedLengthApduSupported() { return (appleDroidProps.get("ExtendedLengthApduSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("ExtendedLengthApduSupported") : false); }
     public void reconnect() {}
-    public void setTimeout(int p0) { huskProps.put("Timeout", Integer.valueOf(p0)); }
+    public void setTimeout(int p0) { appleDroidProps.put("Timeout", Integer.valueOf(p0)); }
     public byte[] transceive(byte[] p0) { return null; }
     IsoDep() { this((android.nfc.Tag) null); }
 }

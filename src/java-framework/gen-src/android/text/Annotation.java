@@ -3,14 +3,14 @@ package android.text;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class Annotation implements android.text.ParcelableSpan {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public Annotation(android.os.Parcel p0) {}
     public Annotation(java.lang.String p0, java.lang.String p1) {}
     public int describeContents() { return 0; }
-    public java.lang.String getKey() { return (java.lang.String) huskProps.get("Key"); }
-    public int getSpanTypeId() { return (huskProps.get("SpanTypeId") instanceof Integer ? (Integer) huskProps.get("SpanTypeId") : 0); }
-    public int getSpanTypeIdInternal() { return (huskProps.get("SpanTypeIdInternal") instanceof Integer ? (Integer) huskProps.get("SpanTypeIdInternal") : 0); }
-    public java.lang.String getValue() { return (java.lang.String) huskProps.get("Value"); }
+    public java.lang.String getKey() { return (java.lang.String) appleDroidProps.get("Key"); }
+    public int getSpanTypeId() { return (appleDroidProps.get("SpanTypeId") instanceof Integer ? (Integer) appleDroidProps.get("SpanTypeId") : 0); }
+    public int getSpanTypeIdInternal() { return (appleDroidProps.get("SpanTypeIdInternal") instanceof Integer ? (Integer) appleDroidProps.get("SpanTypeIdInternal") : 0); }
+    public java.lang.String getValue() { return (java.lang.String) appleDroidProps.get("Value"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     public void writeToParcelInternal(android.os.Parcel p0, int p1) {}
     Annotation() { this((android.os.Parcel) null); }

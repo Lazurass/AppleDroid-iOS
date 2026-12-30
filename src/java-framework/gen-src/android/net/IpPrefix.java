@@ -3,8 +3,8 @@ package android.net;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class IpPrefix implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(IpPrefix.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(IpPrefix.class);
     public IpPrefix(java.lang.String p0) {}
     public IpPrefix(java.net.InetAddress p0, int p1) {}
     public IpPrefix(byte[] p0, int p1) {}
@@ -12,11 +12,11 @@ public final class IpPrefix implements android.os.Parcelable {
     public boolean contains(java.net.InetAddress p0) { return false; }
     public boolean containsPrefix(android.net.IpPrefix p0) { return false; }
     public int describeContents() { return 0; }
-    public java.net.InetAddress getAddress() { return (java.net.InetAddress) huskProps.get("Address"); }
-    public int getPrefixLength() { return (huskProps.get("PrefixLength") instanceof Integer ? (Integer) huskProps.get("PrefixLength") : 0); }
-    public byte[] getRawAddress() { return (byte[]) huskProps.get("RawAddress"); }
-    public boolean isIPv4() { return (huskProps.get("IPv4") instanceof Boolean ? (Boolean) huskProps.get("IPv4") : false); }
-    public boolean isIPv6() { return (huskProps.get("IPv6") instanceof Boolean ? (Boolean) huskProps.get("IPv6") : false); }
+    public java.net.InetAddress getAddress() { return (java.net.InetAddress) appleDroidProps.get("Address"); }
+    public int getPrefixLength() { return (appleDroidProps.get("PrefixLength") instanceof Integer ? (Integer) appleDroidProps.get("PrefixLength") : 0); }
+    public byte[] getRawAddress() { return (byte[]) appleDroidProps.get("RawAddress"); }
+    public boolean isIPv4() { return (appleDroidProps.get("IPv4") instanceof Boolean ? (Boolean) appleDroidProps.get("IPv4") : false); }
+    public boolean isIPv6() { return (appleDroidProps.get("IPv6") instanceof Boolean ? (Boolean) appleDroidProps.get("IPv6") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     IpPrefix() { this((java.lang.String) null); }
 }

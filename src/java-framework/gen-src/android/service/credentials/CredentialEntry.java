@@ -3,15 +3,15 @@ package android.service.credentials;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class CredentialEntry implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(CredentialEntry.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(CredentialEntry.class);
     public CredentialEntry(android.service.credentials.BeginGetCredentialOption p0, android.app.slice.Slice p1) {}
     public CredentialEntry(java.lang.String p0, android.app.slice.Slice p1) {}
     public CredentialEntry(java.lang.String p0, java.lang.String p1, android.app.slice.Slice p2) {}
     public int describeContents() { return 0; }
-    public java.lang.String getBeginGetCredentialOptionId() { return (java.lang.String) huskProps.get("BeginGetCredentialOptionId"); }
-    public android.app.slice.Slice getSlice() { return (android.app.slice.Slice) huskProps.get("Slice"); }
-    public java.lang.String getType() { return (java.lang.String) huskProps.get("Type"); }
+    public java.lang.String getBeginGetCredentialOptionId() { return (java.lang.String) appleDroidProps.get("BeginGetCredentialOptionId"); }
+    public android.app.slice.Slice getSlice() { return (android.app.slice.Slice) appleDroidProps.get("Slice"); }
+    public java.lang.String getType() { return (java.lang.String) appleDroidProps.get("Type"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     CredentialEntry() { this((android.service.credentials.BeginGetCredentialOption) null, (android.app.slice.Slice) null); }
 }

@@ -3,7 +3,7 @@ package android.renderscript;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class Script extends android.renderscript.BaseObj {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public void bindAllocation(android.renderscript.Allocation p0, int p1) {}
     protected android.renderscript.Script.FieldID createFieldID(int p0, android.renderscript.Element p1) { return null; }
     protected android.renderscript.Script.InvokeID createInvokeID(int p0) { return null; }
@@ -21,7 +21,7 @@ public class Script extends android.renderscript.BaseObj {
     protected void invoke(int p0) {}
     protected void invoke(int p0, android.renderscript.FieldPacker p1) {}
     protected void reduce(int p0, android.renderscript.Allocation[] p1, android.renderscript.Allocation p2, android.renderscript.Script.LaunchOptions p3) {}
-    public void setTimeZone(java.lang.String p0) { huskProps.put("TimeZone", p0); }
+    public void setTimeZone(java.lang.String p0) { appleDroidProps.put("TimeZone", p0); }
     public void setVar(int p0, double p1) {}
     public void setVar(int p0, float p1) {}
     public void setVar(int p0, int p1) {}
@@ -32,41 +32,41 @@ public class Script extends android.renderscript.BaseObj {
     public void setVar(int p0, boolean p1) {}
     protected Script() { super(); }
     public static class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         protected Builder() {}
     }
     public static class FieldBase {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         protected android.renderscript.Allocation mAllocation;
         protected android.renderscript.Element mElement;
         protected FieldBase() {}
-        public android.renderscript.Allocation getAllocation() { return (android.renderscript.Allocation) huskProps.get("Allocation"); }
-        public android.renderscript.Element getElement() { return (android.renderscript.Element) huskProps.get("Element"); }
-        public android.renderscript.Type getType() { return (android.renderscript.Type) huskProps.get("Type"); }
+        public android.renderscript.Allocation getAllocation() { return (android.renderscript.Allocation) appleDroidProps.get("Allocation"); }
+        public android.renderscript.Element getElement() { return (android.renderscript.Element) appleDroidProps.get("Element"); }
+        public android.renderscript.Type getType() { return (android.renderscript.Type) appleDroidProps.get("Type"); }
         protected void init(android.renderscript.RenderScript p0, int p1) {}
         protected void init(android.renderscript.RenderScript p0, int p1, int p2) {}
         public void updateAllocation() {}
     }
     public static final class FieldID extends android.renderscript.BaseObj {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         protected FieldID() { super(); }
     }
     public static final class InvokeID extends android.renderscript.BaseObj {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         protected InvokeID() { super(); }
     }
     public static abstract class KernelID extends android.renderscript.BaseObj {
         protected KernelID() { super(); }
     }
     public static final class LaunchOptions {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public LaunchOptions() {}
-        public int getXEnd() { return (huskProps.get("XEnd") instanceof Integer ? (Integer) huskProps.get("XEnd") : 0); }
-        public int getXStart() { return (huskProps.get("XStart") instanceof Integer ? (Integer) huskProps.get("XStart") : 0); }
-        public int getYEnd() { return (huskProps.get("YEnd") instanceof Integer ? (Integer) huskProps.get("YEnd") : 0); }
-        public int getYStart() { return (huskProps.get("YStart") instanceof Integer ? (Integer) huskProps.get("YStart") : 0); }
-        public int getZEnd() { return (huskProps.get("ZEnd") instanceof Integer ? (Integer) huskProps.get("ZEnd") : 0); }
-        public int getZStart() { return (huskProps.get("ZStart") instanceof Integer ? (Integer) huskProps.get("ZStart") : 0); }
+        public int getXEnd() { return (appleDroidProps.get("XEnd") instanceof Integer ? (Integer) appleDroidProps.get("XEnd") : 0); }
+        public int getXStart() { return (appleDroidProps.get("XStart") instanceof Integer ? (Integer) appleDroidProps.get("XStart") : 0); }
+        public int getYEnd() { return (appleDroidProps.get("YEnd") instanceof Integer ? (Integer) appleDroidProps.get("YEnd") : 0); }
+        public int getYStart() { return (appleDroidProps.get("YStart") instanceof Integer ? (Integer) appleDroidProps.get("YStart") : 0); }
+        public int getZEnd() { return (appleDroidProps.get("ZEnd") instanceof Integer ? (Integer) appleDroidProps.get("ZEnd") : 0); }
+        public int getZStart() { return (appleDroidProps.get("ZStart") instanceof Integer ? (Integer) appleDroidProps.get("ZStart") : 0); }
         public android.renderscript.Script.LaunchOptions setX(int p0, int p1) { return this; }
         public android.renderscript.Script.LaunchOptions setY(int p0, int p1) { return this; }
         public android.renderscript.Script.LaunchOptions setZ(int p0, int p1) { return this; }

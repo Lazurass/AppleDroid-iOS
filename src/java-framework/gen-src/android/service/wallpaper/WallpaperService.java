@@ -3,7 +3,7 @@ package android.service.wallpaper;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class WallpaperService extends android.app.Service {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String SERVICE_INTERFACE = "android.service.wallpaper.WallpaperService";
     public static final java.lang.String SERVICE_META_DATA = "android.service.wallpaper";
     public static final long WEAROS_WALLPAPER_HANDLES_SCALING = 272527315L;
@@ -13,23 +13,23 @@ public abstract class WallpaperService extends android.app.Service {
     public android.service.wallpaper.WallpaperService.Engine onCreateEngine(android.app.wallpaper.WallpaperDescription p0) { return null; }
     public android.os.Looper onProvideEngineLooper() { return null; }
     public static class Engine {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Engine(android.service.wallpaper.WallpaperService p0) {}
         public Engine(android.service.wallpaper.WallpaperService p0, java.util.function.Supplier p1, android.os.Handler p2) {}
         public void addLocalColorsAreas(java.util.List p0) {}
         public void detach() {}
         public void doAmbientModeChanged(boolean p0, long p1) {}
         protected void dump(java.lang.String p0, java.io.FileDescriptor p1, java.io.PrintWriter p2, java.lang.String[] p3) {}
-        public int getDesiredMinimumHeight() { return (huskProps.get("DesiredMinimumHeight") instanceof Integer ? (Integer) huskProps.get("DesiredMinimumHeight") : 0); }
-        public int getDesiredMinimumWidth() { return (huskProps.get("DesiredMinimumWidth") instanceof Integer ? (Integer) huskProps.get("DesiredMinimumWidth") : 0); }
-        public android.content.Context getDisplayContext() { return (android.content.Context) huskProps.get("DisplayContext"); }
-        public android.view.SurfaceControl getRenderingSurfaceControl() { return (android.view.SurfaceControl) huskProps.get("RenderingSurfaceControl"); }
-        public android.view.SurfaceHolder getSurfaceHolder() { return (android.view.SurfaceHolder) huskProps.get("SurfaceHolder"); }
-        public int getWallpaperFlags() { return (huskProps.get("WallpaperFlags") instanceof Integer ? (Integer) huskProps.get("WallpaperFlags") : 0); }
-        public float getZoom() { return (huskProps.get("Zoom") instanceof Float ? (Float) huskProps.get("Zoom") : 0f); }
-        public boolean isInAmbientMode() { return (huskProps.get("InAmbientMode") instanceof Boolean ? (Boolean) huskProps.get("InAmbientMode") : false); }
-        public boolean isPreview() { return (huskProps.get("Preview") instanceof Boolean ? (Boolean) huskProps.get("Preview") : false); }
-        public boolean isVisible() { return (huskProps.get("Visible") instanceof Boolean ? (Boolean) huskProps.get("Visible") : false); }
+        public int getDesiredMinimumHeight() { return (appleDroidProps.get("DesiredMinimumHeight") instanceof Integer ? (Integer) appleDroidProps.get("DesiredMinimumHeight") : 0); }
+        public int getDesiredMinimumWidth() { return (appleDroidProps.get("DesiredMinimumWidth") instanceof Integer ? (Integer) appleDroidProps.get("DesiredMinimumWidth") : 0); }
+        public android.content.Context getDisplayContext() { return (android.content.Context) appleDroidProps.get("DisplayContext"); }
+        public android.view.SurfaceControl getRenderingSurfaceControl() { return (android.view.SurfaceControl) appleDroidProps.get("RenderingSurfaceControl"); }
+        public android.view.SurfaceHolder getSurfaceHolder() { return (android.view.SurfaceHolder) appleDroidProps.get("SurfaceHolder"); }
+        public int getWallpaperFlags() { return (appleDroidProps.get("WallpaperFlags") instanceof Integer ? (Integer) appleDroidProps.get("WallpaperFlags") : 0); }
+        public float getZoom() { return (appleDroidProps.get("Zoom") instanceof Float ? (Float) appleDroidProps.get("Zoom") : 0f); }
+        public boolean isInAmbientMode() { return (appleDroidProps.get("InAmbientMode") instanceof Boolean ? (Boolean) appleDroidProps.get("InAmbientMode") : false); }
+        public boolean isPreview() { return (appleDroidProps.get("Preview") instanceof Boolean ? (Boolean) appleDroidProps.get("Preview") : false); }
+        public boolean isVisible() { return (appleDroidProps.get("Visible") instanceof Boolean ? (Boolean) appleDroidProps.get("Visible") : false); }
         public void notifyColorsChanged() {}
         public void notifyLocalColorsChanged(java.util.List p0, java.util.List p1) {}
         public void onAmbientModeChanged(boolean p0, long p1) {}
@@ -52,12 +52,12 @@ public abstract class WallpaperService extends android.app.Service {
         public void onZoomChanged(float p0) {}
         public void removeLocalColorsAreas(java.util.List p0) {}
         public void reportEngineShown(boolean p0) {}
-        public void setCreated(boolean p0) { huskProps.put("Created", Boolean.valueOf(p0)); }
-        public void setFixedSizeAllowed(boolean p0) { huskProps.put("FixedSizeAllowed", Boolean.valueOf(p0)); }
-        public void setOffsetNotificationsEnabled(boolean p0) { huskProps.put("OffsetNotificationsEnabled", Boolean.valueOf(p0)); }
-        public void setShowForAllUsers(boolean p0) { huskProps.put("ShowForAllUsers", Boolean.valueOf(p0)); }
-        public void setTouchEventsEnabled(boolean p0) { huskProps.put("TouchEventsEnabled", Boolean.valueOf(p0)); }
-        public void setZoom(float p0) { huskProps.put("Zoom", Float.valueOf(p0)); }
+        public void setCreated(boolean p0) { appleDroidProps.put("Created", Boolean.valueOf(p0)); }
+        public void setFixedSizeAllowed(boolean p0) { appleDroidProps.put("FixedSizeAllowed", Boolean.valueOf(p0)); }
+        public void setOffsetNotificationsEnabled(boolean p0) { appleDroidProps.put("OffsetNotificationsEnabled", Boolean.valueOf(p0)); }
+        public void setShowForAllUsers(boolean p0) { appleDroidProps.put("ShowForAllUsers", Boolean.valueOf(p0)); }
+        public void setTouchEventsEnabled(boolean p0) { appleDroidProps.put("TouchEventsEnabled", Boolean.valueOf(p0)); }
+        public void setZoom(float p0) { appleDroidProps.put("Zoom", Float.valueOf(p0)); }
         public boolean shouldWaitForEngineShown() { return false; }
         public boolean shouldZoomOutWallpaper() { return false; }
         public boolean supportsLocalColorExtraction() { return false; }

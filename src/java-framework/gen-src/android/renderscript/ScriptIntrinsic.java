@@ -3,6 +3,6 @@ package android.renderscript;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class ScriptIntrinsic extends android.renderscript.Script {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     protected ScriptIntrinsic() { super(); }
 }

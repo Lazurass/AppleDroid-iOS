@@ -3,23 +3,23 @@ package android.net.nsd;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class DiscoveryRequest implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(DiscoveryRequest.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(DiscoveryRequest.class);
     public int describeContents() { return 0; }
-    public android.net.Network getNetwork() { return (android.net.Network) huskProps.get("Network"); }
-    public int getProtocolType() { return (huskProps.get("ProtocolType") instanceof Integer ? (Integer) huskProps.get("ProtocolType") : 0); }
-    public java.lang.String getServiceType() { return (java.lang.String) huskProps.get("ServiceType"); }
-    public java.lang.String getSubtype() { return (java.lang.String) huskProps.get("Subtype"); }
+    public android.net.Network getNetwork() { return (android.net.Network) appleDroidProps.get("Network"); }
+    public int getProtocolType() { return (appleDroidProps.get("ProtocolType") instanceof Integer ? (Integer) appleDroidProps.get("ProtocolType") : 0); }
+    public java.lang.String getServiceType() { return (java.lang.String) appleDroidProps.get("ServiceType"); }
+    public java.lang.String getSubtype() { return (java.lang.String) appleDroidProps.get("Subtype"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected DiscoveryRequest() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(int p0, java.lang.String p1) {}
         public Builder(java.lang.String p0) {}
-        public android.net.nsd.DiscoveryRequest build() { android.net.nsd.DiscoveryRequest x = new android.net.nsd.DiscoveryRequest(); x.huskProps.putAll(huskProps); return x; }
-        public android.net.nsd.DiscoveryRequest.Builder setNetwork(android.net.Network p0) { huskProps.put("Network", p0); return this; }
-        public android.net.nsd.DiscoveryRequest.Builder setServiceType(java.lang.String p0) { huskProps.put("ServiceType", p0); return this; }
-        public android.net.nsd.DiscoveryRequest.Builder setSubtype(java.lang.String p0) { huskProps.put("Subtype", p0); return this; }
+        public android.net.nsd.DiscoveryRequest build() { android.net.nsd.DiscoveryRequest x = new android.net.nsd.DiscoveryRequest(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.net.nsd.DiscoveryRequest.Builder setNetwork(android.net.Network p0) { appleDroidProps.put("Network", p0); return this; }
+        public android.net.nsd.DiscoveryRequest.Builder setServiceType(java.lang.String p0) { appleDroidProps.put("ServiceType", p0); return this; }
+        public android.net.nsd.DiscoveryRequest.Builder setSubtype(java.lang.String p0) { appleDroidProps.put("Subtype", p0); return this; }
         Builder() { this((java.lang.String) null); }
     }
 }

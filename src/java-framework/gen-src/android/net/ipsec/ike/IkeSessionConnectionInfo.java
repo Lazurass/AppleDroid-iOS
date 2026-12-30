@@ -3,10 +3,10 @@ package android.net.ipsec.ike;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class IkeSessionConnectionInfo {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public IkeSessionConnectionInfo(java.net.InetAddress p0, java.net.InetAddress p1, android.net.Network p2) {}
-    public java.net.InetAddress getLocalAddress() { return (java.net.InetAddress) huskProps.get("LocalAddress"); }
-    public android.net.Network getNetwork() { return (android.net.Network) huskProps.get("Network"); }
-    public java.net.InetAddress getRemoteAddress() { return (java.net.InetAddress) huskProps.get("RemoteAddress"); }
+    public java.net.InetAddress getLocalAddress() { return (java.net.InetAddress) appleDroidProps.get("LocalAddress"); }
+    public android.net.Network getNetwork() { return (android.net.Network) appleDroidProps.get("Network"); }
+    public java.net.InetAddress getRemoteAddress() { return (java.net.InetAddress) appleDroidProps.get("RemoteAddress"); }
     IkeSessionConnectionInfo() { this((java.net.InetAddress) null, (java.net.InetAddress) null, (android.net.Network) null); }
 }

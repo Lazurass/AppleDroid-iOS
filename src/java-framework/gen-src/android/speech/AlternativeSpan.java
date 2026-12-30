@@ -3,13 +3,13 @@ package android.speech;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AlternativeSpan implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AlternativeSpan.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AlternativeSpan.class);
     public AlternativeSpan(int p0, int p1, java.util.List p2) {}
     public int describeContents() { return 0; }
-    public java.util.List getAlternatives() { return (huskProps.get("Alternatives") != null ? (java.util.List) huskProps.get("Alternatives") : new java.util.ArrayList()); }
-    public int getEndPosition() { return (huskProps.get("EndPosition") instanceof Integer ? (Integer) huskProps.get("EndPosition") : 0); }
-    public int getStartPosition() { return (huskProps.get("StartPosition") instanceof Integer ? (Integer) huskProps.get("StartPosition") : 0); }
+    public java.util.List getAlternatives() { return (appleDroidProps.get("Alternatives") != null ? (java.util.List) appleDroidProps.get("Alternatives") : new java.util.ArrayList()); }
+    public int getEndPosition() { return (appleDroidProps.get("EndPosition") instanceof Integer ? (Integer) appleDroidProps.get("EndPosition") : 0); }
+    public int getStartPosition() { return (appleDroidProps.get("StartPosition") instanceof Integer ? (Integer) appleDroidProps.get("StartPosition") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     AlternativeSpan() { this((int) 0, (int) 0, (java.util.List) null); }
 }

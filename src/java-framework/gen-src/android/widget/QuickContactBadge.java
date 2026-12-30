@@ -3,7 +3,7 @@ package android.widget;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class QuickContactBadge extends android.widget.ImageView implements android.view.View.OnClickListener {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     protected java.lang.String[] mExcludeMimes;
     public QuickContactBadge(android.content.Context p0) { super(p0); }
     public QuickContactBadge(android.content.Context p0, android.util.AttributeSet p1) { super(p0, p1); }
@@ -17,10 +17,10 @@ public class QuickContactBadge extends android.widget.ImageView implements andro
     public void drawableHotspotChanged(float p0, float p1) {}
     public void onAttachedToWindow() {}
     public void onClick(android.view.View p0) {}
-    public void setExcludeMimes(java.lang.String[] p0) { huskProps.put("ExcludeMimes", p0); }
+    public void setExcludeMimes(java.lang.String[] p0) { appleDroidProps.put("ExcludeMimes", p0); }
     public void setImageToDefault() {}
-    public void setMode(int p0) { huskProps.put("Mode", Integer.valueOf(p0)); }
-    public void setOverlay(android.graphics.drawable.Drawable p0) { huskProps.put("Overlay", p0); }
-    public void setPrioritizedMimeType(java.lang.String p0) { huskProps.put("PrioritizedMimeType", p0); }
+    public void setMode(int p0) { appleDroidProps.put("Mode", Integer.valueOf(p0)); }
+    public void setOverlay(android.graphics.drawable.Drawable p0) { appleDroidProps.put("Overlay", p0); }
+    public void setPrioritizedMimeType(java.lang.String p0) { appleDroidProps.put("PrioritizedMimeType", p0); }
     QuickContactBadge() { this((android.content.Context) null); }
 }

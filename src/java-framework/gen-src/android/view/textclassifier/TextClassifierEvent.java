@@ -3,12 +3,12 @@ package android.view.textclassifier;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class TextClassifierEvent implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int CATEGORY_CONVERSATION_ACTIONS = 3;
     public static final int CATEGORY_LANGUAGE_DETECTION = 4;
     public static final int CATEGORY_LINKIFY = 2;
     public static final int CATEGORY_SELECTION = 1;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(TextClassifierEvent.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(TextClassifierEvent.class);
     public static final int TYPE_ACTIONS_GENERATED = 20;
     public static final int TYPE_ACTIONS_SHOWN = 6;
     public static final int TYPE_AUTO_SELECTION = 5;
@@ -33,81 +33,81 @@ public abstract class TextClassifierEvent implements android.os.Parcelable {
     public static final int TYPE_SMART_SELECTION_SINGLE = 3;
     public android.view.textclassifier.TextClassificationSessionId mHiddenTempSessionId;
     public int describeContents() { return 0; }
-    public int[] getActionIndices() { return (int[]) huskProps.get("ActionIndices"); }
-    public java.lang.String[] getEntityTypes() { return (java.lang.String[]) huskProps.get("EntityTypes"); }
-    public int getEventCategory() { return (huskProps.get("EventCategory") instanceof Integer ? (Integer) huskProps.get("EventCategory") : 0); }
-    public android.view.textclassifier.TextClassificationContext getEventContext() { return (android.view.textclassifier.TextClassificationContext) huskProps.get("EventContext"); }
-    public int getEventIndex() { return (huskProps.get("EventIndex") instanceof Integer ? (Integer) huskProps.get("EventIndex") : 0); }
-    public int getEventType() { return (huskProps.get("EventType") instanceof Integer ? (Integer) huskProps.get("EventType") : 0); }
-    public android.os.Bundle getExtras() { return (android.os.Bundle) huskProps.get("Extras"); }
-    public java.lang.String getModelName() { return (java.lang.String) huskProps.get("ModelName"); }
-    public java.lang.String getResultId() { return (java.lang.String) huskProps.get("ResultId"); }
-    public float[] getScores() { return (float[]) huskProps.get("Scores"); }
+    public int[] getActionIndices() { return (int[]) appleDroidProps.get("ActionIndices"); }
+    public java.lang.String[] getEntityTypes() { return (java.lang.String[]) appleDroidProps.get("EntityTypes"); }
+    public int getEventCategory() { return (appleDroidProps.get("EventCategory") instanceof Integer ? (Integer) appleDroidProps.get("EventCategory") : 0); }
+    public android.view.textclassifier.TextClassificationContext getEventContext() { return (android.view.textclassifier.TextClassificationContext) appleDroidProps.get("EventContext"); }
+    public int getEventIndex() { return (appleDroidProps.get("EventIndex") instanceof Integer ? (Integer) appleDroidProps.get("EventIndex") : 0); }
+    public int getEventType() { return (appleDroidProps.get("EventType") instanceof Integer ? (Integer) appleDroidProps.get("EventType") : 0); }
+    public android.os.Bundle getExtras() { return (android.os.Bundle) appleDroidProps.get("Extras"); }
+    public java.lang.String getModelName() { return (java.lang.String) appleDroidProps.get("ModelName"); }
+    public java.lang.String getResultId() { return (java.lang.String) appleDroidProps.get("ResultId"); }
+    public float[] getScores() { return (float[]) appleDroidProps.get("Scores"); }
     public android.view.textclassifier.SelectionEvent toSelectionEvent() { return null; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected TextClassifierEvent() {}
     public static abstract class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public android.view.textclassifier.TextClassifierEvent.Builder setActionIndices(int[] p0) { huskProps.put("ActionIndices", p0); return this; }
-        public android.view.textclassifier.TextClassifierEvent.Builder setEntityTypes(java.lang.String[] p0) { huskProps.put("EntityTypes", p0); return this; }
-        public android.view.textclassifier.TextClassifierEvent.Builder setEventContext(android.view.textclassifier.TextClassificationContext p0) { huskProps.put("EventContext", p0); return this; }
-        public android.view.textclassifier.TextClassifierEvent.Builder setEventIndex(int p0) { huskProps.put("EventIndex", Integer.valueOf(p0)); return this; }
-        public android.view.textclassifier.TextClassifierEvent.Builder setExtras(android.os.Bundle p0) { huskProps.put("Extras", p0); return this; }
-        public android.view.textclassifier.TextClassifierEvent.Builder setModelName(java.lang.String p0) { huskProps.put("ModelName", p0); return this; }
-        public android.view.textclassifier.TextClassifierEvent.Builder setResultId(java.lang.String p0) { huskProps.put("ResultId", p0); return this; }
-        public android.view.textclassifier.TextClassifierEvent.Builder setScores(float[] p0) { huskProps.put("Scores", p0); return this; }
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public android.view.textclassifier.TextClassifierEvent.Builder setActionIndices(int[] p0) { appleDroidProps.put("ActionIndices", p0); return this; }
+        public android.view.textclassifier.TextClassifierEvent.Builder setEntityTypes(java.lang.String[] p0) { appleDroidProps.put("EntityTypes", p0); return this; }
+        public android.view.textclassifier.TextClassifierEvent.Builder setEventContext(android.view.textclassifier.TextClassificationContext p0) { appleDroidProps.put("EventContext", p0); return this; }
+        public android.view.textclassifier.TextClassifierEvent.Builder setEventIndex(int p0) { appleDroidProps.put("EventIndex", Integer.valueOf(p0)); return this; }
+        public android.view.textclassifier.TextClassifierEvent.Builder setExtras(android.os.Bundle p0) { appleDroidProps.put("Extras", p0); return this; }
+        public android.view.textclassifier.TextClassifierEvent.Builder setModelName(java.lang.String p0) { appleDroidProps.put("ModelName", p0); return this; }
+        public android.view.textclassifier.TextClassifierEvent.Builder setResultId(java.lang.String p0) { appleDroidProps.put("ResultId", p0); return this; }
+        public android.view.textclassifier.TextClassifierEvent.Builder setScores(float[] p0) { appleDroidProps.put("Scores", p0); return this; }
         protected Builder() {}
     }
     public static final class ConversationActionsEvent extends android.view.textclassifier.TextClassifierEvent implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ConversationActionsEvent.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ConversationActionsEvent.class);
         protected ConversationActionsEvent() { super(); }
         public static final class Builder extends android.view.textclassifier.TextClassifierEvent.Builder {
-            private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+            private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
             public Builder(int p0) { super(); }
-            public android.view.textclassifier.TextClassifierEvent.ConversationActionsEvent build() { android.view.textclassifier.TextClassifierEvent.ConversationActionsEvent x = new android.view.textclassifier.TextClassifierEvent.ConversationActionsEvent(); x.huskProps.putAll(huskProps); return x; }
+            public android.view.textclassifier.TextClassifierEvent.ConversationActionsEvent build() { android.view.textclassifier.TextClassifierEvent.ConversationActionsEvent x = new android.view.textclassifier.TextClassifierEvent.ConversationActionsEvent(); x.appleDroidProps.putAll(appleDroidProps); return x; }
             Builder() { this((int) 0); }
         }
     }
     public static final class LanguageDetectionEvent extends android.view.textclassifier.TextClassifierEvent implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(LanguageDetectionEvent.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(LanguageDetectionEvent.class);
         protected LanguageDetectionEvent() { super(); }
         public static final class Builder extends android.view.textclassifier.TextClassifierEvent.Builder {
-            private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+            private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
             public Builder(int p0) { super(); }
-            public android.view.textclassifier.TextClassifierEvent.LanguageDetectionEvent build() { android.view.textclassifier.TextClassifierEvent.LanguageDetectionEvent x = new android.view.textclassifier.TextClassifierEvent.LanguageDetectionEvent(); x.huskProps.putAll(huskProps); return x; }
+            public android.view.textclassifier.TextClassifierEvent.LanguageDetectionEvent build() { android.view.textclassifier.TextClassifierEvent.LanguageDetectionEvent x = new android.view.textclassifier.TextClassifierEvent.LanguageDetectionEvent(); x.appleDroidProps.putAll(appleDroidProps); return x; }
             Builder() { this((int) 0); }
         }
     }
     public static final class TextLinkifyEvent extends android.view.textclassifier.TextClassifierEvent implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(TextLinkifyEvent.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(TextLinkifyEvent.class);
         protected TextLinkifyEvent() { super(); }
         public static final class Builder extends android.view.textclassifier.TextClassifierEvent.Builder {
-            private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+            private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
             public Builder(int p0) { super(); }
-            public android.view.textclassifier.TextClassifierEvent.TextLinkifyEvent build() { android.view.textclassifier.TextClassifierEvent.TextLinkifyEvent x = new android.view.textclassifier.TextClassifierEvent.TextLinkifyEvent(); x.huskProps.putAll(huskProps); return x; }
+            public android.view.textclassifier.TextClassifierEvent.TextLinkifyEvent build() { android.view.textclassifier.TextClassifierEvent.TextLinkifyEvent x = new android.view.textclassifier.TextClassifierEvent.TextLinkifyEvent(); x.appleDroidProps.putAll(appleDroidProps); return x; }
             Builder() { this((int) 0); }
         }
     }
     public static final class TextSelectionEvent extends android.view.textclassifier.TextClassifierEvent implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(TextSelectionEvent.class);
-        public int getRelativeSuggestedWordEndIndex() { return (huskProps.get("RelativeSuggestedWordEndIndex") instanceof Integer ? (Integer) huskProps.get("RelativeSuggestedWordEndIndex") : 0); }
-        public int getRelativeSuggestedWordStartIndex() { return (huskProps.get("RelativeSuggestedWordStartIndex") instanceof Integer ? (Integer) huskProps.get("RelativeSuggestedWordStartIndex") : 0); }
-        public int getRelativeWordEndIndex() { return (huskProps.get("RelativeWordEndIndex") instanceof Integer ? (Integer) huskProps.get("RelativeWordEndIndex") : 0); }
-        public int getRelativeWordStartIndex() { return (huskProps.get("RelativeWordStartIndex") instanceof Integer ? (Integer) huskProps.get("RelativeWordStartIndex") : 0); }
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(TextSelectionEvent.class);
+        public int getRelativeSuggestedWordEndIndex() { return (appleDroidProps.get("RelativeSuggestedWordEndIndex") instanceof Integer ? (Integer) appleDroidProps.get("RelativeSuggestedWordEndIndex") : 0); }
+        public int getRelativeSuggestedWordStartIndex() { return (appleDroidProps.get("RelativeSuggestedWordStartIndex") instanceof Integer ? (Integer) appleDroidProps.get("RelativeSuggestedWordStartIndex") : 0); }
+        public int getRelativeWordEndIndex() { return (appleDroidProps.get("RelativeWordEndIndex") instanceof Integer ? (Integer) appleDroidProps.get("RelativeWordEndIndex") : 0); }
+        public int getRelativeWordStartIndex() { return (appleDroidProps.get("RelativeWordStartIndex") instanceof Integer ? (Integer) appleDroidProps.get("RelativeWordStartIndex") : 0); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         protected TextSelectionEvent() { super(); }
         public static final class Builder extends android.view.textclassifier.TextClassifierEvent.Builder {
-            private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+            private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
             public Builder(int p0) { super(); }
-            public android.view.textclassifier.TextClassifierEvent.TextSelectionEvent build() { android.view.textclassifier.TextClassifierEvent.TextSelectionEvent x = new android.view.textclassifier.TextClassifierEvent.TextSelectionEvent(); x.huskProps.putAll(huskProps); return x; }
-            public android.view.textclassifier.TextClassifierEvent.TextSelectionEvent.Builder setRelativeSuggestedWordEndIndex(int p0) { huskProps.put("RelativeSuggestedWordEndIndex", Integer.valueOf(p0)); return this; }
-            public android.view.textclassifier.TextClassifierEvent.TextSelectionEvent.Builder setRelativeSuggestedWordStartIndex(int p0) { huskProps.put("RelativeSuggestedWordStartIndex", Integer.valueOf(p0)); return this; }
-            public android.view.textclassifier.TextClassifierEvent.TextSelectionEvent.Builder setRelativeWordEndIndex(int p0) { huskProps.put("RelativeWordEndIndex", Integer.valueOf(p0)); return this; }
-            public android.view.textclassifier.TextClassifierEvent.TextSelectionEvent.Builder setRelativeWordStartIndex(int p0) { huskProps.put("RelativeWordStartIndex", Integer.valueOf(p0)); return this; }
+            public android.view.textclassifier.TextClassifierEvent.TextSelectionEvent build() { android.view.textclassifier.TextClassifierEvent.TextSelectionEvent x = new android.view.textclassifier.TextClassifierEvent.TextSelectionEvent(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+            public android.view.textclassifier.TextClassifierEvent.TextSelectionEvent.Builder setRelativeSuggestedWordEndIndex(int p0) { appleDroidProps.put("RelativeSuggestedWordEndIndex", Integer.valueOf(p0)); return this; }
+            public android.view.textclassifier.TextClassifierEvent.TextSelectionEvent.Builder setRelativeSuggestedWordStartIndex(int p0) { appleDroidProps.put("RelativeSuggestedWordStartIndex", Integer.valueOf(p0)); return this; }
+            public android.view.textclassifier.TextClassifierEvent.TextSelectionEvent.Builder setRelativeWordEndIndex(int p0) { appleDroidProps.put("RelativeWordEndIndex", Integer.valueOf(p0)); return this; }
+            public android.view.textclassifier.TextClassifierEvent.TextSelectionEvent.Builder setRelativeWordStartIndex(int p0) { appleDroidProps.put("RelativeWordStartIndex", Integer.valueOf(p0)); return this; }
             Builder() { this((int) 0); }
         }
     }

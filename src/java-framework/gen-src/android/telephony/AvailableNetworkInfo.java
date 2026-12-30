@@ -3,27 +3,27 @@ package android.telephony;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AvailableNetworkInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AvailableNetworkInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AvailableNetworkInfo.class);
     public static final int PRIORITY_HIGH = 1;
     public static final int PRIORITY_LOW = 3;
     public static final int PRIORITY_MED = 2;
     public AvailableNetworkInfo(int p0, int p1, java.util.List p2, java.util.List p3) {}
     public int describeContents() { return 0; }
-    public java.util.List getBands() { return (huskProps.get("Bands") != null ? (java.util.List) huskProps.get("Bands") : new java.util.ArrayList()); }
-    public java.util.List getMccMncs() { return (huskProps.get("MccMncs") != null ? (java.util.List) huskProps.get("MccMncs") : new java.util.ArrayList()); }
-    public int getPriority() { return (huskProps.get("Priority") instanceof Integer ? (Integer) huskProps.get("Priority") : 0); }
-    public java.util.List getRadioAccessSpecifiers() { return (huskProps.get("RadioAccessSpecifiers") != null ? (java.util.List) huskProps.get("RadioAccessSpecifiers") : new java.util.ArrayList()); }
-    public int getSubId() { return (huskProps.get("SubId") instanceof Integer ? (Integer) huskProps.get("SubId") : 0); }
+    public java.util.List getBands() { return (appleDroidProps.get("Bands") != null ? (java.util.List) appleDroidProps.get("Bands") : new java.util.ArrayList()); }
+    public java.util.List getMccMncs() { return (appleDroidProps.get("MccMncs") != null ? (java.util.List) appleDroidProps.get("MccMncs") : new java.util.ArrayList()); }
+    public int getPriority() { return (appleDroidProps.get("Priority") instanceof Integer ? (Integer) appleDroidProps.get("Priority") : 0); }
+    public java.util.List getRadioAccessSpecifiers() { return (appleDroidProps.get("RadioAccessSpecifiers") != null ? (java.util.List) appleDroidProps.get("RadioAccessSpecifiers") : new java.util.ArrayList()); }
+    public int getSubId() { return (appleDroidProps.get("SubId") instanceof Integer ? (Integer) appleDroidProps.get("SubId") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     AvailableNetworkInfo() { this((int) 0, (int) 0, (java.util.List) null, (java.util.List) null); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(int p0) {}
-        public android.telephony.AvailableNetworkInfo build() { android.telephony.AvailableNetworkInfo x = new android.telephony.AvailableNetworkInfo(); x.huskProps.putAll(huskProps); return x; }
-        public android.telephony.AvailableNetworkInfo.Builder setMccMncs(java.util.List p0) { huskProps.put("MccMncs", p0); return this; }
-        public android.telephony.AvailableNetworkInfo.Builder setPriority(int p0) { huskProps.put("Priority", Integer.valueOf(p0)); return this; }
-        public android.telephony.AvailableNetworkInfo.Builder setRadioAccessSpecifiers(java.util.List p0) { huskProps.put("RadioAccessSpecifiers", p0); return this; }
+        public android.telephony.AvailableNetworkInfo build() { android.telephony.AvailableNetworkInfo x = new android.telephony.AvailableNetworkInfo(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.telephony.AvailableNetworkInfo.Builder setMccMncs(java.util.List p0) { appleDroidProps.put("MccMncs", p0); return this; }
+        public android.telephony.AvailableNetworkInfo.Builder setPriority(int p0) { appleDroidProps.put("Priority", Integer.valueOf(p0)); return this; }
+        public android.telephony.AvailableNetworkInfo.Builder setRadioAccessSpecifiers(java.util.List p0) { appleDroidProps.put("RadioAccessSpecifiers", p0); return this; }
         Builder() { this((int) 0); }
     }
 }

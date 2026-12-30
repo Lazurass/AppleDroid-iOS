@@ -3,8 +3,8 @@ package android.telecom;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class CallEndpoint implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(CallEndpoint.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(CallEndpoint.class);
     public static final int ENDPOINT_OPERATION_FAILED = 1;
     public static final int ENDPOINT_OPERATION_SUCCESS = 0;
     public static final int TYPE_BLUETOOTH = 2;
@@ -18,9 +18,9 @@ public final class CallEndpoint implements android.os.Parcelable {
     public CallEndpoint(java.lang.CharSequence p0, int p1, android.os.ParcelUuid p2) {}
     public static java.lang.String endpointTypeToString(int p0) { return null; }
     public int describeContents() { return 0; }
-    public java.lang.CharSequence getEndpointName() { return (java.lang.CharSequence) huskProps.get("EndpointName"); }
-    public int getEndpointType() { return (huskProps.get("EndpointType") instanceof Integer ? (Integer) huskProps.get("EndpointType") : 0); }
-    public android.os.ParcelUuid getIdentifier() { return (android.os.ParcelUuid) huskProps.get("Identifier"); }
+    public java.lang.CharSequence getEndpointName() { return (java.lang.CharSequence) appleDroidProps.get("EndpointName"); }
+    public int getEndpointType() { return (appleDroidProps.get("EndpointType") instanceof Integer ? (Integer) appleDroidProps.get("EndpointType") : 0); }
+    public android.os.ParcelUuid getIdentifier() { return (android.os.ParcelUuid) appleDroidProps.get("Identifier"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     CallEndpoint() { this((android.telecom.CallEndpoint) null); }
 }

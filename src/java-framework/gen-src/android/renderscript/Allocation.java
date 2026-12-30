@@ -3,7 +3,7 @@ package android.renderscript;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class Allocation extends android.renderscript.BaseObj {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int USAGE_GRAPHICS_CONSTANTS = 8;
     public static final int USAGE_GRAPHICS_RENDER_TARGET = 16;
     public static final int USAGE_GRAPHICS_TEXTURE = 2;
@@ -86,24 +86,24 @@ public class Allocation extends android.renderscript.BaseObj {
     public void destroy() {}
     public void finalize() {}
     public void generateMipmaps() {}
-    public java.nio.ByteBuffer getByteBuffer() { return (java.nio.ByteBuffer) huskProps.get("ByteBuffer"); }
-    public int getBytesSize() { return (huskProps.get("BytesSize") instanceof Integer ? (Integer) huskProps.get("BytesSize") : 0); }
-    public android.renderscript.Element getElement() { return (android.renderscript.Element) huskProps.get("Element"); }
-    public android.renderscript.Allocation.MipmapControl getMipmap() { return (android.renderscript.Allocation.MipmapControl) huskProps.get("Mipmap"); }
-    public long getStride() { return (huskProps.get("Stride") instanceof Long ? (Long) huskProps.get("Stride") : 0L); }
-    public android.view.Surface getSurface() { return (android.view.Surface) huskProps.get("Surface"); }
-    public long getTimeStamp() { return (huskProps.get("TimeStamp") instanceof Long ? (Long) huskProps.get("TimeStamp") : 0L); }
-    public android.renderscript.Type getType() { return (android.renderscript.Type) huskProps.get("Type"); }
-    public int getUsage() { return (huskProps.get("Usage") instanceof Integer ? (Integer) huskProps.get("Usage") : 0); }
+    public java.nio.ByteBuffer getByteBuffer() { return (java.nio.ByteBuffer) appleDroidProps.get("ByteBuffer"); }
+    public int getBytesSize() { return (appleDroidProps.get("BytesSize") instanceof Integer ? (Integer) appleDroidProps.get("BytesSize") : 0); }
+    public android.renderscript.Element getElement() { return (android.renderscript.Element) appleDroidProps.get("Element"); }
+    public android.renderscript.Allocation.MipmapControl getMipmap() { return (android.renderscript.Allocation.MipmapControl) appleDroidProps.get("Mipmap"); }
+    public long getStride() { return (appleDroidProps.get("Stride") instanceof Long ? (Long) appleDroidProps.get("Stride") : 0L); }
+    public android.view.Surface getSurface() { return (android.view.Surface) appleDroidProps.get("Surface"); }
+    public long getTimeStamp() { return (appleDroidProps.get("TimeStamp") instanceof Long ? (Long) appleDroidProps.get("TimeStamp") : 0L); }
+    public android.renderscript.Type getType() { return (android.renderscript.Type) appleDroidProps.get("Type"); }
+    public int getUsage() { return (appleDroidProps.get("Usage") instanceof Integer ? (Integer) appleDroidProps.get("Usage") : 0); }
     public void ioReceive() {}
     public void ioSend() {}
     public void resize(int p0) {}
-    public void setAutoPadding(boolean p0) { huskProps.put("AutoPadding", Boolean.valueOf(p0)); }
+    public void setAutoPadding(boolean p0) { appleDroidProps.put("AutoPadding", Boolean.valueOf(p0)); }
     public void setFromFieldPacker(int p0, int p1, int p2, int p3, android.renderscript.FieldPacker p4) {}
     public void setFromFieldPacker(int p0, int p1, android.renderscript.FieldPacker p2) {}
     public void setFromFieldPacker(int p0, android.renderscript.FieldPacker p1) {}
-    public void setOnBufferAvailableListener(android.renderscript.Allocation.OnBufferAvailableListener p0) { huskProps.put("OnBufferAvailableListener", p0); }
-    public void setSurface(android.view.Surface p0) { huskProps.put("Surface", p0); }
+    public void setOnBufferAvailableListener(android.renderscript.Allocation.OnBufferAvailableListener p0) { appleDroidProps.put("OnBufferAvailableListener", p0); }
+    public void setSurface(android.view.Surface p0) { appleDroidProps.put("Surface", p0); }
     public void syncAll(int p0) {}
     protected Allocation() { super(); }
     public enum MipmapControl {

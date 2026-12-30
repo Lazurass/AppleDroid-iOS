@@ -3,24 +3,24 @@ package android.media.tv;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class TableResponse extends android.media.tv.BroadcastInfoResponse implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(TableResponse.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(TableResponse.class);
     public TableResponse(int p0, int p1, int p2, android.net.Uri p3, int p4, int p5) { super(); }
     public int describeContents() { return 0; }
-    public int getSize() { return (huskProps.get("Size") instanceof Integer ? (Integer) huskProps.get("Size") : 0); }
-    public byte[] getTableByteArray() { return (byte[]) huskProps.get("TableByteArray"); }
-    public android.os.SharedMemory getTableSharedMemory() { return (android.os.SharedMemory) huskProps.get("TableSharedMemory"); }
-    public android.net.Uri getTableUri() { return (android.net.Uri) huskProps.get("TableUri"); }
-    public int getVersion() { return (huskProps.get("Version") instanceof Integer ? (Integer) huskProps.get("Version") : 0); }
+    public int getSize() { return (appleDroidProps.get("Size") instanceof Integer ? (Integer) appleDroidProps.get("Size") : 0); }
+    public byte[] getTableByteArray() { return (byte[]) appleDroidProps.get("TableByteArray"); }
+    public android.os.SharedMemory getTableSharedMemory() { return (android.os.SharedMemory) appleDroidProps.get("TableSharedMemory"); }
+    public android.net.Uri getTableUri() { return (android.net.Uri) appleDroidProps.get("TableUri"); }
+    public int getVersion() { return (appleDroidProps.get("Version") instanceof Integer ? (Integer) appleDroidProps.get("Version") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     TableResponse() { this((int) 0, (int) 0, (int) 0, (android.net.Uri) null, (int) 0, (int) 0); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(int p0, int p1, int p2, int p3, int p4) {}
-        public android.media.tv.TableResponse build() { android.media.tv.TableResponse x = new android.media.tv.TableResponse(); x.huskProps.putAll(huskProps); return x; }
-        public android.media.tv.TableResponse.Builder setTableByteArray(byte[] p0) { huskProps.put("TableByteArray", p0); return this; }
-        public android.media.tv.TableResponse.Builder setTableSharedMemory(android.os.SharedMemory p0) { huskProps.put("TableSharedMemory", p0); return this; }
-        public android.media.tv.TableResponse.Builder setTableUri(android.net.Uri p0) { huskProps.put("TableUri", p0); return this; }
+        public android.media.tv.TableResponse build() { android.media.tv.TableResponse x = new android.media.tv.TableResponse(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.media.tv.TableResponse.Builder setTableByteArray(byte[] p0) { appleDroidProps.put("TableByteArray", p0); return this; }
+        public android.media.tv.TableResponse.Builder setTableSharedMemory(android.os.SharedMemory p0) { appleDroidProps.put("TableSharedMemory", p0); return this; }
+        public android.media.tv.TableResponse.Builder setTableUri(android.net.Uri p0) { appleDroidProps.put("TableUri", p0); return this; }
         Builder() { this((int) 0, (int) 0, (int) 0, (int) 0, (int) 0); }
     }
 }

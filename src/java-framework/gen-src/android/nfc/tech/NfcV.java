@@ -3,18 +3,18 @@ package android.nfc.tech;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class NfcV extends android.nfc.tech.BasicTagTechnology {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String EXTRA_DSFID = "dsfid";
     public static final java.lang.String EXTRA_RESP_FLAGS = "respflags";
     public NfcV(android.nfc.Tag p0) { super(); }
     public static android.nfc.tech.NfcV get(android.nfc.Tag p0) { return null; }
     public void close() {}
     public void connect() {}
-    public byte getDsfId() { return (huskProps.get("DsfId") instanceof Byte ? (Byte) huskProps.get("DsfId") : (byte) 0); }
-    public int getMaxTransceiveLength() { return (huskProps.get("MaxTransceiveLength") instanceof Integer ? (Integer) huskProps.get("MaxTransceiveLength") : 0); }
-    public byte getResponseFlags() { return (huskProps.get("ResponseFlags") instanceof Byte ? (Byte) huskProps.get("ResponseFlags") : (byte) 0); }
-    public android.nfc.Tag getTag() { return (android.nfc.Tag) huskProps.get("Tag"); }
-    public boolean isConnected() { return (huskProps.get("Connected") instanceof Boolean ? (Boolean) huskProps.get("Connected") : false); }
+    public byte getDsfId() { return (appleDroidProps.get("DsfId") instanceof Byte ? (Byte) appleDroidProps.get("DsfId") : (byte) 0); }
+    public int getMaxTransceiveLength() { return (appleDroidProps.get("MaxTransceiveLength") instanceof Integer ? (Integer) appleDroidProps.get("MaxTransceiveLength") : 0); }
+    public byte getResponseFlags() { return (appleDroidProps.get("ResponseFlags") instanceof Byte ? (Byte) appleDroidProps.get("ResponseFlags") : (byte) 0); }
+    public android.nfc.Tag getTag() { return (android.nfc.Tag) appleDroidProps.get("Tag"); }
+    public boolean isConnected() { return (appleDroidProps.get("Connected") instanceof Boolean ? (Boolean) appleDroidProps.get("Connected") : false); }
     public void reconnect() {}
     public byte[] transceive(byte[] p0) { return null; }
     NfcV() { this((android.nfc.Tag) null); }

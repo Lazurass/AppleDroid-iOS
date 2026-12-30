@@ -3,7 +3,7 @@ package android.telephony.euicc;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class EuiccManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String ACTION_CONVERT_TO_EMBEDDED_SUBSCRIPTION = "android.telephony.euicc.action.CONVERT_TO_EMBEDDED_SUBSCRIPTION";
     public static final java.lang.String ACTION_DELETE_SUBSCRIPTION_PRIVILEGED = "android.telephony.euicc.action.DELETE_SUBSCRIPTION_PRIVILEGED";
     public static final java.lang.String ACTION_MANAGE_EMBEDDED_SUBSCRIPTIONS = "android.telephony.euicc.action.MANAGE_EMBEDDED_SUBSCRIPTIONS";
@@ -87,22 +87,22 @@ public class EuiccManager {
     public void downloadSubscription(android.telephony.euicc.DownloadableSubscription p0, boolean p1, android.app.PendingIntent p2) {}
     public void eraseSubscriptions(int p0, android.app.PendingIntent p1) {}
     public void eraseSubscriptions(android.app.PendingIntent p0) {}
-    public long getAvailableMemoryInBytes() { return (huskProps.get("AvailableMemoryInBytes") instanceof Long ? (Long) huskProps.get("AvailableMemoryInBytes") : 0L); }
+    public long getAvailableMemoryInBytes() { return (appleDroidProps.get("AvailableMemoryInBytes") instanceof Long ? (Long) appleDroidProps.get("AvailableMemoryInBytes") : 0L); }
     public void getDefaultDownloadableSubscriptionList(android.app.PendingIntent p0) {}
     public void getDownloadableSubscriptionMetadata(android.telephony.euicc.DownloadableSubscription p0, android.app.PendingIntent p1) {}
-    public java.lang.String getEid() { return (java.lang.String) huskProps.get("Eid"); }
-    public android.telephony.euicc.EuiccInfo getEuiccInfo() { return (android.telephony.euicc.EuiccInfo) huskProps.get("EuiccInfo"); }
-    public int getOtaStatus() { return (huskProps.get("OtaStatus") instanceof Integer ? (Integer) huskProps.get("OtaStatus") : 0); }
-    public java.util.List getSupportedCountries() { return (huskProps.get("SupportedCountries") != null ? (java.util.List) huskProps.get("SupportedCountries") : new java.util.ArrayList()); }
-    public java.util.List getUnsupportedCountries() { return (huskProps.get("UnsupportedCountries") != null ? (java.util.List) huskProps.get("UnsupportedCountries") : new java.util.ArrayList()); }
-    public boolean isEnabled() { return (huskProps.get("Enabled") instanceof Boolean ? (Boolean) huskProps.get("Enabled") : false); }
+    public java.lang.String getEid() { return (java.lang.String) appleDroidProps.get("Eid"); }
+    public android.telephony.euicc.EuiccInfo getEuiccInfo() { return (android.telephony.euicc.EuiccInfo) appleDroidProps.get("EuiccInfo"); }
+    public int getOtaStatus() { return (appleDroidProps.get("OtaStatus") instanceof Integer ? (Integer) appleDroidProps.get("OtaStatus") : 0); }
+    public java.util.List getSupportedCountries() { return (appleDroidProps.get("SupportedCountries") != null ? (java.util.List) appleDroidProps.get("SupportedCountries") : new java.util.ArrayList()); }
+    public java.util.List getUnsupportedCountries() { return (appleDroidProps.get("UnsupportedCountries") != null ? (java.util.List) appleDroidProps.get("UnsupportedCountries") : new java.util.ArrayList()); }
+    public boolean isEnabled() { return (appleDroidProps.get("Enabled") instanceof Boolean ? (Boolean) appleDroidProps.get("Enabled") : false); }
     public boolean isPsimConversionSupported(int p0) { return false; }
     public boolean isSimPortAvailable(int p0) { return false; }
     public boolean isSupportedCountry(java.lang.String p0) { return false; }
     public void retainSubscriptionsForFactoryReset(android.app.PendingIntent p0) {}
-    public void setPsimConversionSupportedCarriers(java.util.Set p0) { huskProps.put("PsimConversionSupportedCarriers", p0); }
-    public void setSupportedCountries(java.util.List p0) { huskProps.put("SupportedCountries", p0); }
-    public void setUnsupportedCountries(java.util.List p0) { huskProps.put("UnsupportedCountries", p0); }
+    public void setPsimConversionSupportedCarriers(java.util.Set p0) { appleDroidProps.put("PsimConversionSupportedCarriers", p0); }
+    public void setSupportedCountries(java.util.List p0) { appleDroidProps.put("SupportedCountries", p0); }
+    public void setUnsupportedCountries(java.util.List p0) { appleDroidProps.put("UnsupportedCountries", p0); }
     public void startResolutionActivity(android.app.Activity p0, int p1, android.content.Intent p2, android.app.PendingIntent p3) {}
     public void switchToSubscription(int p0, int p1, android.app.PendingIntent p2) {}
     public void switchToSubscription(int p0, android.app.PendingIntent p1) {}

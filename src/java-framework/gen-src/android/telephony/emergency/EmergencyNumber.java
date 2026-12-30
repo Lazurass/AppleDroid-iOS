@@ -3,8 +3,8 @@ package android.telephony.emergency;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class EmergencyNumber implements android.os.Parcelable, java.lang.Comparable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(EmergencyNumber.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(EmergencyNumber.class);
     public static final int EMERGENCY_CALL_ROUTING_EMERGENCY = 1;
     public static final int EMERGENCY_CALL_ROUTING_NORMAL = 2;
     public static final int EMERGENCY_CALL_ROUTING_UNKNOWN = 0;
@@ -33,16 +33,16 @@ public final class EmergencyNumber implements android.os.Parcelable, java.lang.C
     public int compareTo(android.telephony.emergency.EmergencyNumber p0) { return 0; }
     public int compareTo(java.lang.Object p0) { return 0; }
     public int describeContents() { return 0; }
-    public java.lang.String getCountryIso() { return (java.lang.String) huskProps.get("CountryIso"); }
-    public int getEmergencyCallRouting() { return (huskProps.get("EmergencyCallRouting") instanceof Integer ? (Integer) huskProps.get("EmergencyCallRouting") : 0); }
-    public int getEmergencyNumberSourceBitmask() { return (huskProps.get("EmergencyNumberSourceBitmask") instanceof Integer ? (Integer) huskProps.get("EmergencyNumberSourceBitmask") : 0); }
-    public java.util.List getEmergencyNumberSources() { return (huskProps.get("EmergencyNumberSources") != null ? (java.util.List) huskProps.get("EmergencyNumberSources") : new java.util.ArrayList()); }
-    public java.util.List getEmergencyServiceCategories() { return (huskProps.get("EmergencyServiceCategories") != null ? (java.util.List) huskProps.get("EmergencyServiceCategories") : new java.util.ArrayList()); }
-    public int getEmergencyServiceCategoryBitmask() { return (huskProps.get("EmergencyServiceCategoryBitmask") instanceof Integer ? (Integer) huskProps.get("EmergencyServiceCategoryBitmask") : 0); }
-    public int getEmergencyServiceCategoryBitmaskInternalDial() { return (huskProps.get("EmergencyServiceCategoryBitmaskInternalDial") instanceof Integer ? (Integer) huskProps.get("EmergencyServiceCategoryBitmaskInternalDial") : 0); }
-    public java.util.List getEmergencyUrns() { return (huskProps.get("EmergencyUrns") != null ? (java.util.List) huskProps.get("EmergencyUrns") : new java.util.ArrayList()); }
-    public java.lang.String getMnc() { return (java.lang.String) huskProps.get("Mnc"); }
-    public java.lang.String getNumber() { return (java.lang.String) huskProps.get("Number"); }
+    public java.lang.String getCountryIso() { return (java.lang.String) appleDroidProps.get("CountryIso"); }
+    public int getEmergencyCallRouting() { return (appleDroidProps.get("EmergencyCallRouting") instanceof Integer ? (Integer) appleDroidProps.get("EmergencyCallRouting") : 0); }
+    public int getEmergencyNumberSourceBitmask() { return (appleDroidProps.get("EmergencyNumberSourceBitmask") instanceof Integer ? (Integer) appleDroidProps.get("EmergencyNumberSourceBitmask") : 0); }
+    public java.util.List getEmergencyNumberSources() { return (appleDroidProps.get("EmergencyNumberSources") != null ? (java.util.List) appleDroidProps.get("EmergencyNumberSources") : new java.util.ArrayList()); }
+    public java.util.List getEmergencyServiceCategories() { return (appleDroidProps.get("EmergencyServiceCategories") != null ? (java.util.List) appleDroidProps.get("EmergencyServiceCategories") : new java.util.ArrayList()); }
+    public int getEmergencyServiceCategoryBitmask() { return (appleDroidProps.get("EmergencyServiceCategoryBitmask") instanceof Integer ? (Integer) appleDroidProps.get("EmergencyServiceCategoryBitmask") : 0); }
+    public int getEmergencyServiceCategoryBitmaskInternalDial() { return (appleDroidProps.get("EmergencyServiceCategoryBitmaskInternalDial") instanceof Integer ? (Integer) appleDroidProps.get("EmergencyServiceCategoryBitmaskInternalDial") : 0); }
+    public java.util.List getEmergencyUrns() { return (appleDroidProps.get("EmergencyUrns") != null ? (java.util.List) appleDroidProps.get("EmergencyUrns") : new java.util.ArrayList()); }
+    public java.lang.String getMnc() { return (java.lang.String) appleDroidProps.get("Mnc"); }
+    public java.lang.String getNumber() { return (java.lang.String) appleDroidProps.get("Number"); }
     public boolean isFromSources(int p0) { return false; }
     public boolean isInEmergencyServiceCategories(int p0) { return false; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}

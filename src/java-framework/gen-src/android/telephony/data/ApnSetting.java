@@ -3,13 +3,13 @@ package android.telephony.data;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class ApnSetting implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int AUTH_TYPE_CHAP = 2;
     public static final int AUTH_TYPE_NONE = 0;
     public static final int AUTH_TYPE_PAP = 1;
     public static final int AUTH_TYPE_PAP_OR_CHAP = 3;
     public static final int AUTH_TYPE_UNKNOWN = -1;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ApnSetting.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ApnSetting.class);
     public static final int INFRASTRUCTURE_CELLULAR = 1;
     public static final int INFRASTRUCTURE_SATELLITE = 2;
     public static final int MVNO_TYPE_GID = 2;
@@ -82,93 +82,93 @@ public class ApnSetting implements android.os.Parcelable {
     public boolean canSupportNetworkType(int p0) { return false; }
     public int describeContents() { return 0; }
     public boolean equals(java.lang.Object p0, boolean p1) { return false; }
-    public java.lang.String getApnName() { return (java.lang.String) huskProps.get("ApnName"); }
-    public int getApnSetId() { return (huskProps.get("ApnSetId") instanceof Integer ? (Integer) huskProps.get("ApnSetId") : 0); }
-    public int getApnTypeBitmask() { return (huskProps.get("ApnTypeBitmask") instanceof Integer ? (Integer) huskProps.get("ApnTypeBitmask") : 0); }
-    public java.util.List getApnTypes() { return (huskProps.get("ApnTypes") != null ? (java.util.List) huskProps.get("ApnTypes") : new java.util.ArrayList()); }
-    public int getAuthType() { return (huskProps.get("AuthType") instanceof Integer ? (Integer) huskProps.get("AuthType") : 0); }
-    public int getCarrierId() { return (huskProps.get("CarrierId") instanceof Integer ? (Integer) huskProps.get("CarrierId") : 0); }
-    public int getEditedStatus() { return (huskProps.get("EditedStatus") instanceof Integer ? (Integer) huskProps.get("EditedStatus") : 0); }
-    public java.lang.String getEntryName() { return (java.lang.String) huskProps.get("EntryName"); }
-    public int getId() { return (huskProps.get("Id") instanceof Integer ? (Integer) huskProps.get("Id") : 0); }
-    public int getInfrastructureBitmask() { return (huskProps.get("InfrastructureBitmask") instanceof Integer ? (Integer) huskProps.get("InfrastructureBitmask") : 0); }
-    public long getLingeringNetworkTypeBitmask() { return (huskProps.get("LingeringNetworkTypeBitmask") instanceof Long ? (Long) huskProps.get("LingeringNetworkTypeBitmask") : 0L); }
-    public int getMaxConns() { return (huskProps.get("MaxConns") instanceof Integer ? (Integer) huskProps.get("MaxConns") : 0); }
-    public int getMaxConnsTime() { return (huskProps.get("MaxConnsTime") instanceof Integer ? (Integer) huskProps.get("MaxConnsTime") : 0); }
-    public java.net.InetAddress getMmsProxyAddress() { return (java.net.InetAddress) huskProps.get("MmsProxyAddress"); }
-    public java.lang.String getMmsProxyAddressAsString() { return (java.lang.String) huskProps.get("MmsProxyAddressAsString"); }
-    public int getMmsProxyPort() { return (huskProps.get("MmsProxyPort") instanceof Integer ? (Integer) huskProps.get("MmsProxyPort") : 0); }
-    public android.net.Uri getMmsc() { return (android.net.Uri) huskProps.get("Mmsc"); }
-    public int getMtuV4() { return (huskProps.get("MtuV4") instanceof Integer ? (Integer) huskProps.get("MtuV4") : 0); }
-    public int getMtuV6() { return (huskProps.get("MtuV6") instanceof Integer ? (Integer) huskProps.get("MtuV6") : 0); }
-    public java.lang.String getMvnoMatchData() { return (java.lang.String) huskProps.get("MvnoMatchData"); }
-    public int getMvnoType() { return (huskProps.get("MvnoType") instanceof Integer ? (Integer) huskProps.get("MvnoType") : 0); }
-    public int getNetworkTypeBitmask() { return (huskProps.get("NetworkTypeBitmask") instanceof Integer ? (Integer) huskProps.get("NetworkTypeBitmask") : 0); }
-    public java.lang.String getOperatorNumeric() { return (java.lang.String) huskProps.get("OperatorNumeric"); }
-    public java.lang.String getPassword() { return (java.lang.String) huskProps.get("Password"); }
-    public boolean getPermanentFailed() { return (huskProps.get("PermanentFailed") instanceof Boolean ? (Boolean) huskProps.get("PermanentFailed") : false); }
-    public int getProfileId() { return (huskProps.get("ProfileId") instanceof Integer ? (Integer) huskProps.get("ProfileId") : 0); }
-    public int getProtocol() { return (huskProps.get("Protocol") instanceof Integer ? (Integer) huskProps.get("Protocol") : 0); }
-    public java.net.InetAddress getProxyAddress() { return (java.net.InetAddress) huskProps.get("ProxyAddress"); }
-    public java.lang.String getProxyAddressAsString() { return (java.lang.String) huskProps.get("ProxyAddressAsString"); }
-    public int getProxyPort() { return (huskProps.get("ProxyPort") instanceof Integer ? (Integer) huskProps.get("ProxyPort") : 0); }
-    public int getRoamingProtocol() { return (huskProps.get("RoamingProtocol") instanceof Integer ? (Integer) huskProps.get("RoamingProtocol") : 0); }
-    public int getSkip464Xlat() { return (huskProps.get("Skip464Xlat") instanceof Integer ? (Integer) huskProps.get("Skip464Xlat") : 0); }
-    public java.lang.String getUser() { return (java.lang.String) huskProps.get("User"); }
-    public int getWaitTime() { return (huskProps.get("WaitTime") instanceof Integer ? (Integer) huskProps.get("WaitTime") : 0); }
+    public java.lang.String getApnName() { return (java.lang.String) appleDroidProps.get("ApnName"); }
+    public int getApnSetId() { return (appleDroidProps.get("ApnSetId") instanceof Integer ? (Integer) appleDroidProps.get("ApnSetId") : 0); }
+    public int getApnTypeBitmask() { return (appleDroidProps.get("ApnTypeBitmask") instanceof Integer ? (Integer) appleDroidProps.get("ApnTypeBitmask") : 0); }
+    public java.util.List getApnTypes() { return (appleDroidProps.get("ApnTypes") != null ? (java.util.List) appleDroidProps.get("ApnTypes") : new java.util.ArrayList()); }
+    public int getAuthType() { return (appleDroidProps.get("AuthType") instanceof Integer ? (Integer) appleDroidProps.get("AuthType") : 0); }
+    public int getCarrierId() { return (appleDroidProps.get("CarrierId") instanceof Integer ? (Integer) appleDroidProps.get("CarrierId") : 0); }
+    public int getEditedStatus() { return (appleDroidProps.get("EditedStatus") instanceof Integer ? (Integer) appleDroidProps.get("EditedStatus") : 0); }
+    public java.lang.String getEntryName() { return (java.lang.String) appleDroidProps.get("EntryName"); }
+    public int getId() { return (appleDroidProps.get("Id") instanceof Integer ? (Integer) appleDroidProps.get("Id") : 0); }
+    public int getInfrastructureBitmask() { return (appleDroidProps.get("InfrastructureBitmask") instanceof Integer ? (Integer) appleDroidProps.get("InfrastructureBitmask") : 0); }
+    public long getLingeringNetworkTypeBitmask() { return (appleDroidProps.get("LingeringNetworkTypeBitmask") instanceof Long ? (Long) appleDroidProps.get("LingeringNetworkTypeBitmask") : 0L); }
+    public int getMaxConns() { return (appleDroidProps.get("MaxConns") instanceof Integer ? (Integer) appleDroidProps.get("MaxConns") : 0); }
+    public int getMaxConnsTime() { return (appleDroidProps.get("MaxConnsTime") instanceof Integer ? (Integer) appleDroidProps.get("MaxConnsTime") : 0); }
+    public java.net.InetAddress getMmsProxyAddress() { return (java.net.InetAddress) appleDroidProps.get("MmsProxyAddress"); }
+    public java.lang.String getMmsProxyAddressAsString() { return (java.lang.String) appleDroidProps.get("MmsProxyAddressAsString"); }
+    public int getMmsProxyPort() { return (appleDroidProps.get("MmsProxyPort") instanceof Integer ? (Integer) appleDroidProps.get("MmsProxyPort") : 0); }
+    public android.net.Uri getMmsc() { return (android.net.Uri) appleDroidProps.get("Mmsc"); }
+    public int getMtuV4() { return (appleDroidProps.get("MtuV4") instanceof Integer ? (Integer) appleDroidProps.get("MtuV4") : 0); }
+    public int getMtuV6() { return (appleDroidProps.get("MtuV6") instanceof Integer ? (Integer) appleDroidProps.get("MtuV6") : 0); }
+    public java.lang.String getMvnoMatchData() { return (java.lang.String) appleDroidProps.get("MvnoMatchData"); }
+    public int getMvnoType() { return (appleDroidProps.get("MvnoType") instanceof Integer ? (Integer) appleDroidProps.get("MvnoType") : 0); }
+    public int getNetworkTypeBitmask() { return (appleDroidProps.get("NetworkTypeBitmask") instanceof Integer ? (Integer) appleDroidProps.get("NetworkTypeBitmask") : 0); }
+    public java.lang.String getOperatorNumeric() { return (java.lang.String) appleDroidProps.get("OperatorNumeric"); }
+    public java.lang.String getPassword() { return (java.lang.String) appleDroidProps.get("Password"); }
+    public boolean getPermanentFailed() { return (appleDroidProps.get("PermanentFailed") instanceof Boolean ? (Boolean) appleDroidProps.get("PermanentFailed") : false); }
+    public int getProfileId() { return (appleDroidProps.get("ProfileId") instanceof Integer ? (Integer) appleDroidProps.get("ProfileId") : 0); }
+    public int getProtocol() { return (appleDroidProps.get("Protocol") instanceof Integer ? (Integer) appleDroidProps.get("Protocol") : 0); }
+    public java.net.InetAddress getProxyAddress() { return (java.net.InetAddress) appleDroidProps.get("ProxyAddress"); }
+    public java.lang.String getProxyAddressAsString() { return (java.lang.String) appleDroidProps.get("ProxyAddressAsString"); }
+    public int getProxyPort() { return (appleDroidProps.get("ProxyPort") instanceof Integer ? (Integer) appleDroidProps.get("ProxyPort") : 0); }
+    public int getRoamingProtocol() { return (appleDroidProps.get("RoamingProtocol") instanceof Integer ? (Integer) appleDroidProps.get("RoamingProtocol") : 0); }
+    public int getSkip464Xlat() { return (appleDroidProps.get("Skip464Xlat") instanceof Integer ? (Integer) appleDroidProps.get("Skip464Xlat") : 0); }
+    public java.lang.String getUser() { return (java.lang.String) appleDroidProps.get("User"); }
+    public int getWaitTime() { return (appleDroidProps.get("WaitTime") instanceof Integer ? (Integer) appleDroidProps.get("WaitTime") : 0); }
     public boolean hasMvnoParams() { return false; }
-    public boolean isAlwaysOn() { return (huskProps.get("AlwaysOn") instanceof Boolean ? (Boolean) huskProps.get("AlwaysOn") : false); }
-    public boolean isEmergencyApn() { return (huskProps.get("EmergencyApn") instanceof Boolean ? (Boolean) huskProps.get("EmergencyApn") : false); }
-    public boolean isEnabled() { return (huskProps.get("Enabled") instanceof Boolean ? (Boolean) huskProps.get("Enabled") : false); }
-    public boolean isEsimBootstrapProvisioning() { return (huskProps.get("EsimBootstrapProvisioning") instanceof Boolean ? (Boolean) huskProps.get("EsimBootstrapProvisioning") : false); }
+    public boolean isAlwaysOn() { return (appleDroidProps.get("AlwaysOn") instanceof Boolean ? (Boolean) appleDroidProps.get("AlwaysOn") : false); }
+    public boolean isEmergencyApn() { return (appleDroidProps.get("EmergencyApn") instanceof Boolean ? (Boolean) appleDroidProps.get("EmergencyApn") : false); }
+    public boolean isEnabled() { return (appleDroidProps.get("Enabled") instanceof Boolean ? (Boolean) appleDroidProps.get("Enabled") : false); }
+    public boolean isEsimBootstrapProvisioning() { return (appleDroidProps.get("EsimBootstrapProvisioning") instanceof Boolean ? (Boolean) appleDroidProps.get("EsimBootstrapProvisioning") : false); }
     public boolean isForInfrastructure(int p0) { return false; }
-    public boolean isPersistent() { return (huskProps.get("Persistent") instanceof Boolean ? (Boolean) huskProps.get("Persistent") : false); }
-    public void setPermanentFailed(boolean p0) { huskProps.put("PermanentFailed", Boolean.valueOf(p0)); }
+    public boolean isPersistent() { return (appleDroidProps.get("Persistent") instanceof Boolean ? (Boolean) appleDroidProps.get("Persistent") : false); }
+    public void setPermanentFailed(boolean p0) { appleDroidProps.put("PermanentFailed", Boolean.valueOf(p0)); }
     public boolean similar(android.telephony.data.ApnSetting p0) { return false; }
     public android.content.ContentValues toContentValues() { return null; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected ApnSetting() {}
     public static class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.telephony.data.ApnSetting build() { android.telephony.data.ApnSetting x = new android.telephony.data.ApnSetting(); x.huskProps.putAll(huskProps); return x; }
+        public android.telephony.data.ApnSetting build() { android.telephony.data.ApnSetting x = new android.telephony.data.ApnSetting(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.telephony.data.ApnSetting buildWithoutCheck() { return null; }
-        public android.telephony.data.ApnSetting.Builder setAlwaysOn(boolean p0) { huskProps.put("AlwaysOn", Boolean.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setApnName(java.lang.String p0) { huskProps.put("ApnName", p0); return this; }
-        public android.telephony.data.ApnSetting.Builder setApnSetId(int p0) { huskProps.put("ApnSetId", Integer.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setApnTypeBitmask(int p0) { huskProps.put("ApnTypeBitmask", Integer.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setAuthType(int p0) { huskProps.put("AuthType", Integer.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setCarrierEnabled(boolean p0) { huskProps.put("CarrierEnabled", Boolean.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setCarrierId(int p0) { huskProps.put("CarrierId", Integer.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setEditedStatus(int p0) { huskProps.put("EditedStatus", Integer.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setEntryName(java.lang.String p0) { huskProps.put("EntryName", p0); return this; }
-        public android.telephony.data.ApnSetting.Builder setEsimBootstrapProvisioning(boolean p0) { huskProps.put("EsimBootstrapProvisioning", Boolean.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setId(int p0) { huskProps.put("Id", Integer.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setInfrastructureBitmask(int p0) { huskProps.put("InfrastructureBitmask", Integer.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setLingeringNetworkTypeBitmask(long p0) { huskProps.put("LingeringNetworkTypeBitmask", Long.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setMaxConns(int p0) { huskProps.put("MaxConns", Integer.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setMaxConnsTime(int p0) { huskProps.put("MaxConnsTime", Integer.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setMmsProxyAddress(java.lang.String p0) { huskProps.put("MmsProxyAddress", p0); return this; }
-        public android.telephony.data.ApnSetting.Builder setMmsProxyAddress(java.net.InetAddress p0) { huskProps.put("MmsProxyAddress", p0); return this; }
-        public android.telephony.data.ApnSetting.Builder setMmsProxyPort(int p0) { huskProps.put("MmsProxyPort", Integer.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setMmsc(android.net.Uri p0) { huskProps.put("Mmsc", p0); return this; }
-        public android.telephony.data.ApnSetting.Builder setModemCognitive(boolean p0) { huskProps.put("ModemCognitive", Boolean.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setMtuV4(int p0) { huskProps.put("MtuV4", Integer.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setMtuV6(int p0) { huskProps.put("MtuV6", Integer.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setMvnoMatchData(java.lang.String p0) { huskProps.put("MvnoMatchData", p0); return this; }
-        public android.telephony.data.ApnSetting.Builder setMvnoType(int p0) { huskProps.put("MvnoType", Integer.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setNetworkTypeBitmask(int p0) { huskProps.put("NetworkTypeBitmask", Integer.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setOperatorNumeric(java.lang.String p0) { huskProps.put("OperatorNumeric", p0); return this; }
-        public android.telephony.data.ApnSetting.Builder setPassword(java.lang.String p0) { huskProps.put("Password", p0); return this; }
-        public android.telephony.data.ApnSetting.Builder setPersistent(boolean p0) { huskProps.put("Persistent", Boolean.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setProfileId(int p0) { huskProps.put("ProfileId", Integer.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setProtocol(int p0) { huskProps.put("Protocol", Integer.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setProxyAddress(java.lang.String p0) { huskProps.put("ProxyAddress", p0); return this; }
-        public android.telephony.data.ApnSetting.Builder setProxyAddress(java.net.InetAddress p0) { huskProps.put("ProxyAddress", p0); return this; }
-        public android.telephony.data.ApnSetting.Builder setProxyPort(int p0) { huskProps.put("ProxyPort", Integer.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setRoamingProtocol(int p0) { huskProps.put("RoamingProtocol", Integer.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setSkip464Xlat(int p0) { huskProps.put("Skip464Xlat", Integer.valueOf(p0)); return this; }
-        public android.telephony.data.ApnSetting.Builder setUser(java.lang.String p0) { huskProps.put("User", p0); return this; }
-        public android.telephony.data.ApnSetting.Builder setWaitTime(int p0) { huskProps.put("WaitTime", Integer.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setAlwaysOn(boolean p0) { appleDroidProps.put("AlwaysOn", Boolean.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setApnName(java.lang.String p0) { appleDroidProps.put("ApnName", p0); return this; }
+        public android.telephony.data.ApnSetting.Builder setApnSetId(int p0) { appleDroidProps.put("ApnSetId", Integer.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setApnTypeBitmask(int p0) { appleDroidProps.put("ApnTypeBitmask", Integer.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setAuthType(int p0) { appleDroidProps.put("AuthType", Integer.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setCarrierEnabled(boolean p0) { appleDroidProps.put("CarrierEnabled", Boolean.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setCarrierId(int p0) { appleDroidProps.put("CarrierId", Integer.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setEditedStatus(int p0) { appleDroidProps.put("EditedStatus", Integer.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setEntryName(java.lang.String p0) { appleDroidProps.put("EntryName", p0); return this; }
+        public android.telephony.data.ApnSetting.Builder setEsimBootstrapProvisioning(boolean p0) { appleDroidProps.put("EsimBootstrapProvisioning", Boolean.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setId(int p0) { appleDroidProps.put("Id", Integer.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setInfrastructureBitmask(int p0) { appleDroidProps.put("InfrastructureBitmask", Integer.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setLingeringNetworkTypeBitmask(long p0) { appleDroidProps.put("LingeringNetworkTypeBitmask", Long.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setMaxConns(int p0) { appleDroidProps.put("MaxConns", Integer.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setMaxConnsTime(int p0) { appleDroidProps.put("MaxConnsTime", Integer.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setMmsProxyAddress(java.lang.String p0) { appleDroidProps.put("MmsProxyAddress", p0); return this; }
+        public android.telephony.data.ApnSetting.Builder setMmsProxyAddress(java.net.InetAddress p0) { appleDroidProps.put("MmsProxyAddress", p0); return this; }
+        public android.telephony.data.ApnSetting.Builder setMmsProxyPort(int p0) { appleDroidProps.put("MmsProxyPort", Integer.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setMmsc(android.net.Uri p0) { appleDroidProps.put("Mmsc", p0); return this; }
+        public android.telephony.data.ApnSetting.Builder setModemCognitive(boolean p0) { appleDroidProps.put("ModemCognitive", Boolean.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setMtuV4(int p0) { appleDroidProps.put("MtuV4", Integer.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setMtuV6(int p0) { appleDroidProps.put("MtuV6", Integer.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setMvnoMatchData(java.lang.String p0) { appleDroidProps.put("MvnoMatchData", p0); return this; }
+        public android.telephony.data.ApnSetting.Builder setMvnoType(int p0) { appleDroidProps.put("MvnoType", Integer.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setNetworkTypeBitmask(int p0) { appleDroidProps.put("NetworkTypeBitmask", Integer.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setOperatorNumeric(java.lang.String p0) { appleDroidProps.put("OperatorNumeric", p0); return this; }
+        public android.telephony.data.ApnSetting.Builder setPassword(java.lang.String p0) { appleDroidProps.put("Password", p0); return this; }
+        public android.telephony.data.ApnSetting.Builder setPersistent(boolean p0) { appleDroidProps.put("Persistent", Boolean.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setProfileId(int p0) { appleDroidProps.put("ProfileId", Integer.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setProtocol(int p0) { appleDroidProps.put("Protocol", Integer.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setProxyAddress(java.lang.String p0) { appleDroidProps.put("ProxyAddress", p0); return this; }
+        public android.telephony.data.ApnSetting.Builder setProxyAddress(java.net.InetAddress p0) { appleDroidProps.put("ProxyAddress", p0); return this; }
+        public android.telephony.data.ApnSetting.Builder setProxyPort(int p0) { appleDroidProps.put("ProxyPort", Integer.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setRoamingProtocol(int p0) { appleDroidProps.put("RoamingProtocol", Integer.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setSkip464Xlat(int p0) { appleDroidProps.put("Skip464Xlat", Integer.valueOf(p0)); return this; }
+        public android.telephony.data.ApnSetting.Builder setUser(java.lang.String p0) { appleDroidProps.put("User", p0); return this; }
+        public android.telephony.data.ApnSetting.Builder setWaitTime(int p0) { appleDroidProps.put("WaitTime", Integer.valueOf(p0)); return this; }
     }
 }

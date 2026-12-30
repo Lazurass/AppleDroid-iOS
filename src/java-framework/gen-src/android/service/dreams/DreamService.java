@@ -3,7 +3,7 @@ package android.service.dreams;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class DreamService extends android.app.Service implements android.view.Window.Callback {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String BUNDLE_KEY_ATTACH_ERROR = "android.service.dream.DreamService.attach_error";
     public static final boolean DEFAULT_SHOW_COMPLICATIONS = false;
     public static final int DREAM_CATEGORY_DEFAULT = 0;
@@ -28,18 +28,18 @@ public class DreamService extends android.app.Service implements android.view.Wi
     protected void dumpOnHandler(java.io.FileDescriptor p0, java.io.PrintWriter p1, java.lang.String[] p2) {}
     public android.view.View findViewById(int p0) { return null; }
     public void finish() {}
-    public android.app.Activity getActivity() { return (android.app.Activity) huskProps.get("Activity"); }
-    public float getDozeScreenBrightness() { return (huskProps.get("DozeScreenBrightness") instanceof Float ? (Float) huskProps.get("DozeScreenBrightness") : 0f); }
-    public int getDozeScreenState() { return (huskProps.get("DozeScreenState") instanceof Integer ? (Integer) huskProps.get("DozeScreenState") : 0); }
-    public boolean getRedirectWake() { return (huskProps.get("RedirectWake") instanceof Boolean ? (Boolean) huskProps.get("RedirectWake") : false); }
-    public boolean getUseNormalBrightnessForDoze() { return (huskProps.get("UseNormalBrightnessForDoze") instanceof Boolean ? (Boolean) huskProps.get("UseNormalBrightnessForDoze") : false); }
-    public android.view.Window getWindow() { return (android.view.Window) huskProps.get("Window"); }
-    public android.view.WindowManager getWindowManager() { return (android.view.WindowManager) huskProps.get("WindowManager"); }
-    public boolean isDozing() { return (huskProps.get("Dozing") instanceof Boolean ? (Boolean) huskProps.get("Dozing") : false); }
-    public boolean isFullscreen() { return (huskProps.get("Fullscreen") instanceof Boolean ? (Boolean) huskProps.get("Fullscreen") : false); }
-    public boolean isInteractive() { return (huskProps.get("Interactive") instanceof Boolean ? (Boolean) huskProps.get("Interactive") : false); }
-    public boolean isScreenBright() { return (huskProps.get("ScreenBright") instanceof Boolean ? (Boolean) huskProps.get("ScreenBright") : false); }
-    public boolean isWindowless() { return (huskProps.get("Windowless") instanceof Boolean ? (Boolean) huskProps.get("Windowless") : false); }
+    public android.app.Activity getActivity() { return (android.app.Activity) appleDroidProps.get("Activity"); }
+    public float getDozeScreenBrightness() { return (appleDroidProps.get("DozeScreenBrightness") instanceof Float ? (Float) appleDroidProps.get("DozeScreenBrightness") : 0f); }
+    public int getDozeScreenState() { return (appleDroidProps.get("DozeScreenState") instanceof Integer ? (Integer) appleDroidProps.get("DozeScreenState") : 0); }
+    public boolean getRedirectWake() { return (appleDroidProps.get("RedirectWake") instanceof Boolean ? (Boolean) appleDroidProps.get("RedirectWake") : false); }
+    public boolean getUseNormalBrightnessForDoze() { return (appleDroidProps.get("UseNormalBrightnessForDoze") instanceof Boolean ? (Boolean) appleDroidProps.get("UseNormalBrightnessForDoze") : false); }
+    public android.view.Window getWindow() { return (android.view.Window) appleDroidProps.get("Window"); }
+    public android.view.WindowManager getWindowManager() { return (android.view.WindowManager) appleDroidProps.get("WindowManager"); }
+    public boolean isDozing() { return (appleDroidProps.get("Dozing") instanceof Boolean ? (Boolean) appleDroidProps.get("Dozing") : false); }
+    public boolean isFullscreen() { return (appleDroidProps.get("Fullscreen") instanceof Boolean ? (Boolean) appleDroidProps.get("Fullscreen") : false); }
+    public boolean isInteractive() { return (appleDroidProps.get("Interactive") instanceof Boolean ? (Boolean) appleDroidProps.get("Interactive") : false); }
+    public boolean isScreenBright() { return (appleDroidProps.get("ScreenBright") instanceof Boolean ? (Boolean) appleDroidProps.get("ScreenBright") : false); }
+    public boolean isWindowless() { return (appleDroidProps.get("Windowless") instanceof Boolean ? (Boolean) appleDroidProps.get("Windowless") : false); }
     public void onActionModeFinished(android.view.ActionMode p0) {}
     public void onActionModeStarted(android.view.ActionMode p0) {}
     public void onAttachedToWindow() {}
@@ -62,30 +62,30 @@ public class DreamService extends android.app.Service implements android.view.Wi
     public android.view.ActionMode onWindowStartingActionMode(android.view.ActionMode.Callback p0) { return null; }
     public android.view.ActionMode onWindowStartingActionMode(android.view.ActionMode.Callback p0, int p1) { return null; }
     public android.view.View requireViewById(int p0) { return null; }
-    public void setContentView(int p0) { huskProps.put("ContentView", Integer.valueOf(p0)); }
-    public void setContentView(android.view.View p0) { huskProps.put("ContentView", p0); }
+    public void setContentView(int p0) { appleDroidProps.put("ContentView", Integer.valueOf(p0)); }
+    public void setContentView(android.view.View p0) { appleDroidProps.put("ContentView", p0); }
     public void setContentView(android.view.View p0, android.view.ViewGroup.LayoutParams p1) {}
-    public void setDebug(boolean p0) { huskProps.put("Debug", Boolean.valueOf(p0)); }
-    public void setDozeScreenBrightness(float p0) { huskProps.put("DozeScreenBrightness", Float.valueOf(p0)); }
-    public void setDozeScreenState(int p0) { huskProps.put("DozeScreenState", Integer.valueOf(p0)); }
+    public void setDebug(boolean p0) { appleDroidProps.put("Debug", Boolean.valueOf(p0)); }
+    public void setDozeScreenBrightness(float p0) { appleDroidProps.put("DozeScreenBrightness", Float.valueOf(p0)); }
+    public void setDozeScreenState(int p0) { appleDroidProps.put("DozeScreenState", Integer.valueOf(p0)); }
     public void setDozeScreenState(int p0, int p1, boolean p2) {}
-    public void setFullscreen(boolean p0) { huskProps.put("Fullscreen", Boolean.valueOf(p0)); }
-    public void setInteractive(boolean p0) { huskProps.put("Interactive", Boolean.valueOf(p0)); }
-    public void setScreenBright(boolean p0) { huskProps.put("ScreenBright", Boolean.valueOf(p0)); }
-    public void setScreenBrightness(float p0) { huskProps.put("ScreenBrightness", Float.valueOf(p0)); }
-    public void setWindowless(boolean p0) { huskProps.put("Windowless", Boolean.valueOf(p0)); }
+    public void setFullscreen(boolean p0) { appleDroidProps.put("Fullscreen", Boolean.valueOf(p0)); }
+    public void setInteractive(boolean p0) { appleDroidProps.put("Interactive", Boolean.valueOf(p0)); }
+    public void setScreenBright(boolean p0) { appleDroidProps.put("ScreenBright", Boolean.valueOf(p0)); }
+    public void setScreenBrightness(float p0) { appleDroidProps.put("ScreenBrightness", Float.valueOf(p0)); }
+    public void setWindowless(boolean p0) { appleDroidProps.put("Windowless", Boolean.valueOf(p0)); }
     public void startDozing() {}
     public void stopDozing() {}
     public void wakeUp() {}
     public static final class DreamActivityCallbacks extends android.os.Binder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public DreamActivityCallbacks(android.os.IBinder p0, java.lang.ref.WeakReference p1) { super(); }
         public void onActivityCreated(android.service.dreams.DreamActivity p0) {}
         public void onActivityDestroyed() {}
         DreamActivityCallbacks() { this((android.os.IBinder) null, (java.lang.ref.WeakReference) null); }
     }
     public static final class DreamMetadata {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public int dreamCategory;
         public android.graphics.drawable.Drawable previewImage;
         public android.content.ComponentName settingsActivity;

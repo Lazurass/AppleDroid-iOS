@@ -3,14 +3,14 @@ package android.telecom;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class GatewayInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(GatewayInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(GatewayInfo.class);
     public GatewayInfo(java.lang.String p0, android.net.Uri p1, android.net.Uri p2) {}
     public int describeContents() { return 0; }
-    public android.net.Uri getGatewayAddress() { return (android.net.Uri) huskProps.get("GatewayAddress"); }
-    public java.lang.String getGatewayProviderPackageName() { return (java.lang.String) huskProps.get("GatewayProviderPackageName"); }
-    public android.net.Uri getOriginalAddress() { return (android.net.Uri) huskProps.get("OriginalAddress"); }
-    public boolean isEmpty() { return (huskProps.get("Empty") instanceof Boolean ? (Boolean) huskProps.get("Empty") : false); }
+    public android.net.Uri getGatewayAddress() { return (android.net.Uri) appleDroidProps.get("GatewayAddress"); }
+    public java.lang.String getGatewayProviderPackageName() { return (java.lang.String) appleDroidProps.get("GatewayProviderPackageName"); }
+    public android.net.Uri getOriginalAddress() { return (android.net.Uri) appleDroidProps.get("OriginalAddress"); }
+    public boolean isEmpty() { return (appleDroidProps.get("Empty") instanceof Boolean ? (Boolean) appleDroidProps.get("Empty") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     GatewayInfo() { this((java.lang.String) null, (android.net.Uri) null, (android.net.Uri) null); }
 }

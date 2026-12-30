@@ -3,8 +3,8 @@ package android.net;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class RouteInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(RouteInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(RouteInfo.class);
     public static final int RTN_THROW = 9;
     public static final int RTN_UNICAST = 1;
     public static final int RTN_UNREACHABLE = 7;
@@ -22,25 +22,25 @@ public final class RouteInfo implements android.os.Parcelable {
     public static android.net.RouteInfo makeHostRoute(java.net.InetAddress p0, java.net.InetAddress p1, java.lang.String p2) { return new RouteInfo(); }
     public static android.net.RouteInfo selectBestRoute(java.util.Collection p0, java.net.InetAddress p1) { return new RouteInfo(); }
     public int describeContents() { return 0; }
-    public android.net.IpPrefix getDestination() { return (android.net.IpPrefix) huskProps.get("Destination"); }
-    public android.net.LinkAddress getDestinationLinkAddress() { return (android.net.LinkAddress) huskProps.get("DestinationLinkAddress"); }
-    public java.net.InetAddress getGateway() { return (java.net.InetAddress) huskProps.get("Gateway"); }
-    public java.lang.String getInterface() { return (java.lang.String) huskProps.get("Interface"); }
-    public int getMtu() { return (huskProps.get("Mtu") instanceof Integer ? (Integer) huskProps.get("Mtu") : 0); }
-    public android.net.RouteInfo.RouteKey getRouteKey() { return (android.net.RouteInfo.RouteKey) huskProps.get("RouteKey"); }
-    public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
+    public android.net.IpPrefix getDestination() { return (android.net.IpPrefix) appleDroidProps.get("Destination"); }
+    public android.net.LinkAddress getDestinationLinkAddress() { return (android.net.LinkAddress) appleDroidProps.get("DestinationLinkAddress"); }
+    public java.net.InetAddress getGateway() { return (java.net.InetAddress) appleDroidProps.get("Gateway"); }
+    public java.lang.String getInterface() { return (java.lang.String) appleDroidProps.get("Interface"); }
+    public int getMtu() { return (appleDroidProps.get("Mtu") instanceof Integer ? (Integer) appleDroidProps.get("Mtu") : 0); }
+    public android.net.RouteInfo.RouteKey getRouteKey() { return (android.net.RouteInfo.RouteKey) appleDroidProps.get("RouteKey"); }
+    public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
     public boolean hasGateway() { return false; }
-    public boolean isDefaultRoute() { return (huskProps.get("DefaultRoute") instanceof Boolean ? (Boolean) huskProps.get("DefaultRoute") : false); }
-    public boolean isHostRoute() { return (huskProps.get("HostRoute") instanceof Boolean ? (Boolean) huskProps.get("HostRoute") : false); }
-    public boolean isIPv4Default() { return (huskProps.get("IPv4Default") instanceof Boolean ? (Boolean) huskProps.get("IPv4Default") : false); }
-    public boolean isIPv4UnreachableDefault() { return (huskProps.get("IPv4UnreachableDefault") instanceof Boolean ? (Boolean) huskProps.get("IPv4UnreachableDefault") : false); }
-    public boolean isIPv6Default() { return (huskProps.get("IPv6Default") instanceof Boolean ? (Boolean) huskProps.get("IPv6Default") : false); }
-    public boolean isIPv6UnreachableDefault() { return (huskProps.get("IPv6UnreachableDefault") instanceof Boolean ? (Boolean) huskProps.get("IPv6UnreachableDefault") : false); }
+    public boolean isDefaultRoute() { return (appleDroidProps.get("DefaultRoute") instanceof Boolean ? (Boolean) appleDroidProps.get("DefaultRoute") : false); }
+    public boolean isHostRoute() { return (appleDroidProps.get("HostRoute") instanceof Boolean ? (Boolean) appleDroidProps.get("HostRoute") : false); }
+    public boolean isIPv4Default() { return (appleDroidProps.get("IPv4Default") instanceof Boolean ? (Boolean) appleDroidProps.get("IPv4Default") : false); }
+    public boolean isIPv4UnreachableDefault() { return (appleDroidProps.get("IPv4UnreachableDefault") instanceof Boolean ? (Boolean) appleDroidProps.get("IPv4UnreachableDefault") : false); }
+    public boolean isIPv6Default() { return (appleDroidProps.get("IPv6Default") instanceof Boolean ? (Boolean) appleDroidProps.get("IPv6Default") : false); }
+    public boolean isIPv6UnreachableDefault() { return (appleDroidProps.get("IPv6UnreachableDefault") instanceof Boolean ? (Boolean) appleDroidProps.get("IPv6UnreachableDefault") : false); }
     public boolean matches(java.net.InetAddress p0) { return false; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     RouteInfo() { this((android.net.IpPrefix) null); }
     public static class RouteKey {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         protected RouteKey() {}
     }
 }

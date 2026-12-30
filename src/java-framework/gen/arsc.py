@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
 """
-A reader for Android's compiled resource table (resources.arsc), for Husk's build tools: the names and ids of a package's
+A reader for Android's compiled resource table (resources.arsc), for AppleDroid's build tools: the names and ids of a package's
 resources, which of them are public, and their values in the default configuration.
 """
 import struct

@@ -11,7 +11,7 @@ import android.view.*;
 import android.view.accessibility.AccessibilityEvent;
 import java.util.ArrayList;
 
-/** An activity, run by husk.AppRunner as ActivityThread runs one: attached to a base context, its lifecycle in order, its window on screen. */
+/** An activity, run by appledroid.AppRunner as ActivityThread runs one: attached to a base context, its lifecycle in order, its window on screen. */
 public class Activity extends ContextThemeWrapper implements Window.Callback, KeyEvent.Callback, LayoutInflater.Factory2, View.OnCreateContextMenuListener,
         ComponentCallbacks2 {
     public static final int RESULT_OK = -1, RESULT_CANCELED = 0, RESULT_FIRST_USER = 1, DEFAULT_KEYS_DISABLE = 0, DEFAULT_KEYS_DIALER = 1,
@@ -34,17 +34,17 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
     private FragmentManager mFragments;
     /* how far the platform fragments may go (FragmentManager's host states): created, activity created, started, resumed */
     private int mFragmentHost;
-    final int huskFragmentHost() { return mFragmentHost; }
-    private void fragmentHost(int state) { mFragmentHost = state; if (mFragments != null) mFragments.huskHostState(state); }
+    final int appleDroidFragmentHost() { return mFragmentHost; }
+    private void fragmentHost(int state) { mFragmentHost = state; if (mFragments != null) mFragments.appleDroidHostState(state); }
     private int mRequestedOrientation = -1;
-    private husk.Manifest.Component mInfo;
+    private appledroid.Manifest.Component mInfo;
 
     public Activity() { super(null, 0); }
 
-    // ---- husk.AppRunner's side
+    // ---- appledroid.AppRunner's side
     /** As Activity.attach: the base context, the window, the intent. */
     private boolean mAttaching;
-    public final void huskAttach(Context base, Application app, Intent intent, husk.Manifest.Component info, Activity caller, int requestCode) {
+    public final void appleDroidAttach(Context base, Application app, Intent intent, appledroid.Manifest.Component info, Activity caller, int requestCode) {
         /* as Activity.attach: the window is made after attachBaseContext, so getWindow() is null in it (AppCompat's delegate
            installs itself into a window it finds there, reading the theme before the base context is set -- Todoist) */
         mAttaching = true;
@@ -55,10 +55,10 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
         mCaller = caller;
         mRequestCode = requestCode;
         mComponent = new ComponentName(getPackageName(), getClass().getName());
-        int theme = info != null && info.theme != 0 ? info.theme : husk.ContextImpl.defaultTheme();
+        int theme = info != null && info.theme != 0 ? info.theme : appledroid.ContextImpl.defaultTheme();
         setTheme(theme);
         if (info != null && info.label != 0) { try { mTitle = getResources().getText(info.label); } catch (Exception e) {} }
-        if (mTitle == null) mTitle = husk.AppRunner.appLabel(this);
+        if (mTitle == null) mTitle = appledroid.AppRunner.appLabel(this);
         if (info != null && info.screenOrientation >= 0) mRequestedOrientation = info.screenOrientation;
     }
     /* API 29's pre / post lifecycle callbacks around each step: androidx.lifecycle's ReportFragment moves every ComponentActivity's
@@ -66,7 +66,7 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
     private interface Step { void on(Application.ActivityLifecycleCallbacks c); }
     private void each(Step s) { for (Application.ActivityLifecycleCallbacks c : callbacks()) s.on(c); }
     private boolean mPostCreate; private Bundle mPostCreateState;
-    public final void huskCreate(Bundle state) {
+    public final void appleDroidCreate(Bundle state) {
         // as Activity.attach: the activity is its inflater's private factory, after any the app sets (FragmentActivity makes
         // <fragment> and FragmentContainerView there)
         getLayoutInflater().setPrivateFactory(this);
@@ -90,7 +90,7 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
         getWindow().getDecorView();
         each(c -> c.onActivityPostCreated(this, state));
     }
-    public final void huskStart() {
+    public final void appleDroidStart() {
         each(c -> c.onActivityPreStarted(this));
         mCalled = false; onStart(); mStarted = true;
         fragmentHost(FragmentManager.HOST_STARTED);
@@ -98,8 +98,8 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
         if (mPostCreate) { mPostCreate = false; if (!mFinished) onPostCreate(mPostCreateState); mPostCreateState = null; }   /* an activity that finished goes no further */
         each(c -> c.onActivityPostStarted(this));
     }
-    public final void huskRestart() { onRestart(); }
-    public final void huskResume() {
+    public final void appleDroidRestart() { onRestart(); }
+    public final void appleDroidResume() {
         each(c -> c.onActivityPreResumed(this));
         mCalled = false;
         onResume();
@@ -109,14 +109,14 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
         each(c -> c.onActivityPostResumed(this));
         if (mVisibleFromClient) makeVisible();
     }
-    public final void huskPause() {
+    public final void appleDroidPause() {
         each(c -> c.onActivityPrePaused(this));
         fragmentHost(FragmentManager.HOST_STARTED);            /* fragments pause before the activity, as performPause */
         mResumed = false; onPause();
         each(c -> c.onActivityPostPaused(this));
-        android.content.HuskSharedPreferences.flushAll();      /* as QueuedWork after onPause */
+        android.content.AppleDroidSharedPreferences.flushAll();      /* as QueuedWork after onPause */
     }
-    public final void huskStop() {
+    public final void appleDroidStop() {
         if (mStarted) {                                  /* one that finished in onCreate never started, and does not stop */
             each(c -> c.onActivityPreStopped(this));
             fragmentHost(FragmentManager.HOST_ACTIVITY_CREATED);
@@ -124,33 +124,33 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
             if (mLoaders != null) mLoaders.doStop();
             each(c -> c.onActivityPostStopped(this));
         }
-        if (mWindow != null && mWindow.peekDecorView() != null) { husk.ViewRoot r = husk.ViewRoot.of(mWindow.peekDecorView()); if (r != null) r.remove(); }
+        if (mWindow != null && mWindow.peekDecorView() != null) { appledroid.ViewRoot r = appledroid.ViewRoot.of(mWindow.peekDecorView()); if (r != null) r.remove(); }
     }
-    public final void huskDestroy() {
+    public final void appleDroidDestroy() {
         each(c -> c.onActivityPreDestroyed(this));
         fragmentHost(FragmentManager.HOST_NONE);
         mDestroyed = true; onDestroy();
         if (mLoaders != null) mLoaders.doDestroy();
         each(c -> c.onActivityPostDestroyed(this));
-        if (mWindow != null) mWindow.huskDestroy();
+        if (mWindow != null) mWindow.appleDroidDestroy();
     }
-    public final void huskBack() { onBackPressedHusk(); }
-    public final boolean huskVisible() { return mWindow != null && mWindow.peekDecorView() != null && husk.ViewRoot.of(mWindow.peekDecorView()) != null; }
-    public final Activity huskCaller() { return mCaller; }
-    public final int huskRequestCode() { return mRequestCode; }
-    public final int huskResultCode() { return mResultCode; }
-    public final Intent huskResultData() { return mResultData; }
-    public final void huskActivityResult(int request, int result, Intent data) { onActivityResult(request, result, data); }
+    public final void appleDroidBack() { onBackPressedAppleDroid(); }
+    public final boolean appleDroidVisible() { return mWindow != null && mWindow.peekDecorView() != null && appledroid.ViewRoot.of(mWindow.peekDecorView()) != null; }
+    public final Activity appleDroidCaller() { return mCaller; }
+    public final int appleDroidRequestCode() { return mRequestCode; }
+    public final int appleDroidResultCode() { return mResultCode; }
+    public final Intent appleDroidResultData() { return mResultData; }
+    public final void appleDroidActivityResult(int request, int result, Intent data) { onActivityResult(request, result, data); }
     void makeVisible() {
         View decor = getWindow().getDecorView();
-        if (husk.ViewRoot.of(decor) == null) getWindowManager().addView(decor, getWindow().getAttributes());
+        if (appledroid.ViewRoot.of(decor) == null) getWindowManager().addView(decor, getWindow().getAttributes());
         decor.setVisibility(View.VISIBLE);
     }
-    private void onBackPressedHusk() {
-        if (getWindow().huskDispatchBack()) return;
+    private void onBackPressedAppleDroid() {
+        if (getWindow().appleDroidDispatchBack()) return;
         KeyEvent down = new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BACK), up = new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_BACK);
-        if (!husk.ViewRoot.dispatchKey(down)) onKeyDown(KeyEvent.KEYCODE_BACK, down);
-        if (!husk.ViewRoot.dispatchKey(up)) onKeyUp(KeyEvent.KEYCODE_BACK, up);
+        if (!appledroid.ViewRoot.dispatchKey(down)) onKeyDown(KeyEvent.KEYCODE_BACK, down);
+        if (!appledroid.ViewRoot.dispatchKey(up)) onKeyUp(KeyEvent.KEYCODE_BACK, up);
     }
 
     // ---- lifecycle
@@ -172,11 +172,11 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
     protected void onRestoreInstanceState(Bundle state) {}
     protected void onNewIntent(Intent i) {}
     /** A new intent for this activity (singleTop, or brought back by CLEAR_TOP): as Android, paused around onNewIntent when it is up. */
-    public void huskNewIntent(Intent i) {
-        boolean up = isResumedHusk();
-        if (up) huskPause();
+    public void appleDroidNewIntent(Intent i) {
+        boolean up = isResumedAppleDroid();
+        if (up) appleDroidPause();
         onNewIntent(i);
-        if (up) huskResume();
+        if (up) appleDroidResume();
     }
     protected void onActivityResult(int request, int result, Intent data) {}
     public void onActivityReenter(int result, Intent data) {}
@@ -198,13 +198,13 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
     public Object getLastNonConfigurationInstance() { return null; }
     private ArrayList<Application.ActivityLifecycleCallbacks> callbacks() {
         ArrayList<Application.ActivityLifecycleCallbacks> r = new ArrayList<>(mLifecycleCallbacks);
-        if (mApplication != null) r.addAll(mApplication.huskLifecycleCallbacks());
+        if (mApplication != null) r.addAll(mApplication.appleDroidLifecycleCallbacks());
         return r;
     }
     public void registerActivityLifecycleCallbacks(Application.ActivityLifecycleCallbacks c) { mLifecycleCallbacks.add(c); }
     public void unregisterActivityLifecycleCallbacks(Application.ActivityLifecycleCallbacks c) { mLifecycleCallbacks.remove(c); }
     public boolean isResumed() { return mResumed; }
-    public final boolean isResumedHusk() { return mResumed; }
+    public final boolean isResumedAppleDroid() { return mResumed; }
     public boolean isFinishing() { return mFinished; }
     public boolean isDestroyed() { return mDestroyed; }
     public boolean isChangingConfigurations() { return mChangingConfigurations; }
@@ -220,7 +220,7 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
     public void setImmersive(boolean i) {}
     public boolean isLaunchedFromBubble() { return false; }
     public boolean isActivityTransitionRunning() { return false; }
-    public void recreate() { husk.AppRunner.recreate(this); }
+    public void recreate() { appledroid.AppRunner.recreate(this); }
 
     // ---- the window
     public Window getWindow() {
@@ -228,9 +228,9 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
         if (mWindow == null) {
             mWindow = new Window(this);
             mWindow.setCallback(this);
-            mWindow.huskSetActivityWindow(true);
+            mWindow.appleDroidSetActivityWindow(true);
             mWindow.setTitle(mTitle);
-            if (mRequestedOrientation >= 0) husk.Native.setOrientation(mRequestedOrientation);
+            if (mRequestedOrientation >= 0) appledroid.Native.setOrientation(mRequestedOrientation);
         }
         return mWindow;
     }
@@ -251,7 +251,7 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
     public void setContentView(View v, ViewGroup.LayoutParams p) { getWindow().setContentView(v, p); initWindowDecorActionBar(); }
     public void addContentView(View v, ViewGroup.LayoutParams p) { getWindow().addContentView(v, p); initWindowDecorActionBar(); }
     private void initWindowDecorActionBar() {
-        if (mActionBar == null && getWindow().hasFeature(Window.FEATURE_ACTION_BAR) && !getWindow().isFloating()) mActionBar = new husk.SimpleActionBar(this, (husk.DecorView) getWindow().getDecorView());
+        if (mActionBar == null && getWindow().hasFeature(Window.FEATURE_ACTION_BAR) && !getWindow().isFloating()) mActionBar = new appledroid.SimpleActionBar(this, (appledroid.DecorView) getWindow().getDecorView());
     }
     public <T extends View> T findViewById(int id) { return getWindow().findViewById(id); }
     public final <T extends View> T requireViewById(int id) { T v = findViewById(id); if (v == null) throw new IllegalArgumentException("ID does not reference a View inside this Activity"); return v; }
@@ -260,7 +260,7 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
     public MenuInflater getMenuInflater() { return new MenuInflater(this); }
     public ActionBar getActionBar() { initWindowDecorActionBar(); return mActionBar; }
     /* as AOSP: the toolbar is the action bar from now on (Bitcoin Wallet sets the up button through getActionBar() next) */
-    public void setActionBar(android.widget.Toolbar t) { mActionBar = t != null ? new husk.ToolbarActionBar(this, t) : null; }
+    public void setActionBar(android.widget.Toolbar t) { mActionBar = t != null ? new appledroid.ToolbarActionBar(this, t) : null; }
     public void setTitle(CharSequence t) { mTitle = t; onTitleChanged(t, mTitleColor); }
     public void setTitle(int id) { setTitle(getText(id)); }
     public void setTitleColor(int c) { mTitleColor = c; }
@@ -282,7 +282,7 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
         if (v) makeVisible();
         else if (mWindow != null && mWindow.peekDecorView() != null) mWindow.peekDecorView().setVisibility(View.INVISIBLE);
     }
-    public void setRequestedOrientation(int o) { mRequestedOrientation = o; husk.Native.setOrientation(o); }
+    public void setRequestedOrientation(int o) { mRequestedOrientation = o; appledroid.Native.setOrientation(o); }
     public int getRequestedOrientation() { return mRequestedOrientation; }
     public void setShowWhenLocked(boolean b) {}
     public void setTurnScreenOn(boolean b) {}
@@ -306,13 +306,13 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
     public boolean enterPictureInPictureMode(PictureInPictureParams p) { return false; }
     public void setPictureInPictureParams(PictureInPictureParams p) {}
     public android.window.OnBackInvokedDispatcher getOnBackInvokedDispatcher() { return getWindow().getOnBackInvokedDispatcher(); }
-    public android.window.SplashScreen getSplashScreen() { return husk.SplashScreens.of(this); }
-    public final boolean isTaskRootHusk() { return isTaskRoot(); }
+    public android.window.SplashScreen getSplashScreen() { return appledroid.SplashScreens.of(this); }
+    public final boolean isTaskRootAppleDroid() { return isTaskRoot(); }
 
     // ---- intents and results
     public Intent getIntent() { return mIntent; }
     public void setIntent(Intent i) { mIntent = i; }
-    public final Application getApplication() { return mApplication != null ? mApplication : Application.huskGet(); }
+    public final Application getApplication() { return mApplication != null ? mApplication : Application.appleDroidGet(); }
     public ComponentName getComponentName() { return mComponent != null ? mComponent : new ComponentName(this, getClass()); }
     public String getLocalClassName() { String p = getPackageName(), c = getClass().getName(); return c.startsWith(p + ".") ? c.substring(p.length() + 1) : c; }
     public String getCallingPackage() { return mCaller != null ? getPackageName() : null; }
@@ -324,7 +324,7 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
     @Override public void startActivity(Intent i) { startActivityForResult(i, -1); }
     @Override public void startActivity(Intent i, Bundle o) { startActivityForResult(i, -1, o); }
     public void startActivityForResult(Intent i, int request) { startActivityForResult(i, request, null); }
-    public void startActivityForResult(Intent i, int request, Bundle o) { husk.AppRunner.startActivity(this, i, request, o); }
+    public void startActivityForResult(Intent i, int request, Bundle o) { appledroid.AppRunner.startActivity(this, i, request, o); }
     public void startActivityFromChild(Activity child, Intent i, int request) { startActivityForResult(i, request); }
     public void startActivityFromFragment(Fragment f, Intent i, int request) { startActivityForResult(i, request); }
     public boolean startActivityIfNeeded(Intent i, int request) { startActivityForResult(i, request); return true; }
@@ -335,15 +335,15 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
         if (mFinished) return;
         mFinished = true;
         // the app's last activity going ends the app: say where from, which is often all a log has to explain it
-        if (husk.AppRunner.top() == this && husk.AppRunner.stackSize() == 1) android.util.Log.i("Husk", "the last activity finishes", new Throwable("finish() called from"));
-        husk.AppRunner.finish(this);
+        if (appledroid.AppRunner.top() == this && appledroid.AppRunner.stackSize() == 1) android.util.Log.i("AppleDroid", "the last activity finishes", new Throwable("finish() called from"));
+        appledroid.AppRunner.finish(this);
     }
-    public void finishAffinity() { husk.AppRunner.finishAffinity(this); }
+    public void finishAffinity() { appledroid.AppRunner.finishAffinity(this); }
     public void finishAndRemoveTask() { finishAffinity(); }
     public void finishAfterTransition() { finish(); }
     public void finishActivity(int request) {}
     public void finishFromChild(Activity child) { finish(); }
-    public boolean moveTaskToBack(boolean nonRoot) { husk.Native.exit(); return true; }
+    public boolean moveTaskToBack(boolean nonRoot) { appledroid.Native.exit(); return true; }
     public boolean navigateUpTo(Intent up) { finish(); return true; }
     public boolean navigateUpToFromChild(Activity child, Intent up) { return navigateUpTo(up); }
     public boolean onNavigateUp() { if (mInfo != null && mInfo.parentActivity != null) { finish(); return true; } return false; }
@@ -356,7 +356,7 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
     public boolean shouldShowRequestPermissionRationale(String p) { return false; }
     public SharedPreferences getPreferences(int mode) { return getSharedPreferences(getLocalClassName(), mode); }
     public void runOnUiThread(Runnable r) { if (Looper.myLooper() == Looper.getMainLooper()) r.run(); else mHandler.post(r); }
-    public final Cursor_ managedQueryHusk() { return null; }
+    public final Cursor_ managedQueryAppleDroid() { return null; }
     interface Cursor_ {}
     public FragmentManager getFragmentManager() { if (mFragments == null) mFragments = new FragmentManager(this); return mFragments; }
     public void onAttachFragment(Fragment f) {}
@@ -399,7 +399,7 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
     public boolean dispatchGenericMotionEvent(MotionEvent e) { if (getWindow().superDispatchGenericMotionEvent(e)) return true; return onGenericMotionEvent(e); }
     public boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent e) { return false; }
     public boolean onTouchEvent(MotionEvent e) {
-        if (getWindow().shouldCloseOnTouchHusk() && e.getActionMasked() == MotionEvent.ACTION_DOWN) { finish(); return true; }
+        if (getWindow().shouldCloseOnTouchAppleDroid() && e.getActionMasked() == MotionEvent.ACTION_DOWN) { finish(); return true; }
         return false;
     }
     public boolean onTrackballEvent(MotionEvent e) { return false; }
@@ -459,7 +459,7 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
     public View onCreateView(String name, Context c, android.util.AttributeSet a) { return null; }
     public View onCreateView(View parent, String name, Context c, android.util.AttributeSet a) {
         if (!"fragment".equals(name)) return onCreateView(name, c, a);
-        return getFragmentManager().huskInflateFragment(parent, c, a);
+        return getFragmentManager().appleDroidInflateFragment(parent, c, a);
     }
     public void dump(String prefix, java.io.FileDescriptor fd, java.io.PrintWriter w, String[] args) {}
     static final class SuperNotCalledException extends android.util.AndroidRuntimeException { SuperNotCalledException(String s) { super(s); } }
@@ -468,7 +468,7 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
         void onScreenCaptured();
     }
             // ---- generated by tools/compat/fillmembers.py: the platform's members this class does not write (signatures only)
-            private final java.util.HashMap<String, Object> huskFill = new java.util.HashMap<>();
+            private final java.util.HashMap<String, Object> appleDroidFill = new java.util.HashMap<>();
             public static final int DONT_FINISH_TASK_WITH_ACTIVITY = 0;
             public static final java.lang.String DUMP_ARG_AUTOFILL = "--autofill";
             public static final java.lang.String DUMP_ARG_CONTENT_CAPTURE = "--contentcapture";
@@ -499,21 +499,21 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
             public int getChangingConfigurations() { return 0; }
             public android.view.contentcapture.ContentCaptureManager.ContentCaptureClient getContentCaptureClient() { return null; }
             public android.transition.Scene getContentScene() { return null; }
-            public android.transition.TransitionManager getContentTransitionManager() { return (android.transition.TransitionManager) huskFill.get("ContentTransitionManager"); }
+            public android.transition.TransitionManager getContentTransitionManager() { return (android.transition.TransitionManager) appleDroidFill.get("ContentTransitionManager"); }
             public android.app.ComponentCaller getCurrentCaller() { return null; }
             public android.app.ComponentCaller getInitialCaller() { return null; }
             public int getLaunchedFromUid() { return 0; }
             public int getMaxNumPictureInPictureActions() { return 0; }
-            public android.media.session.MediaController getMediaController() { return (android.media.session.MediaController) huskFill.get("MediaController"); }
+            public android.media.session.MediaController getMediaController() { return (android.media.session.MediaController) appleDroidFill.get("MediaController"); }
             public int getNextAutofillId() { return 0; }
             public android.net.Uri getReferrer() { return null; }
             public android.view.SearchEvent getSearchEvent() { return null; }
             public android.os.IBinder getShareableActivityToken() { return null; }
             public android.app.VoiceInteractor getVoiceInteractor() { return null; }
             public boolean isBackgroundVisibleBehind() { return false; }
-            public boolean isHandoffEnabled() { return (huskFill.get("HandoffEnabled") instanceof Boolean ? (Boolean) huskFill.get("HandoffEnabled") : false); }
+            public boolean isHandoffEnabled() { return (appleDroidFill.get("HandoffEnabled") instanceof Boolean ? (Boolean) appleDroidFill.get("HandoffEnabled") : false); }
             public boolean isHandoffFullTaskRecreationAllowed() { return false; }
-            public boolean isOverlayWithDecorCaptionEnabled() { return (huskFill.get("OverlayWithDecorCaptionEnabled") instanceof Boolean ? (Boolean) huskFill.get("OverlayWithDecorCaptionEnabled") : false); }
+            public boolean isOverlayWithDecorCaptionEnabled() { return (appleDroidFill.get("OverlayWithDecorCaptionEnabled") instanceof Boolean ? (Boolean) appleDroidFill.get("OverlayWithDecorCaptionEnabled") : false); }
             public boolean isVisibleForAutofill() { return false; }
             public android.database.Cursor managedQuery(android.net.Uri p0, java.lang.String[] p1, java.lang.String p2, java.lang.String p3) { return null; }
             public android.database.Cursor managedQuery(android.net.Uri p0, java.lang.String[] p1, java.lang.String p2, java.lang.String[] p3, java.lang.String p4) { return null; }
@@ -548,15 +548,15 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, Ke
             public boolean requestVisibleBehind(boolean p0) { return false; }
             public void setActivityRecordInputSinkEnabled(boolean p0) {}
             public void setAllowCrossUidActivitySwitchFromBelow(boolean p0) {}
-            public void setContentTransitionManager(android.transition.TransitionManager p0) { huskFill.put("ContentTransitionManager", p0); }
+            public void setContentTransitionManager(android.transition.TransitionManager p0) { appleDroidFill.put("ContentTransitionManager", p0); }
             public void setFeatureDrawableAlpha(int p0, int p1) {}
             public void setFeatureDrawableUri(int p0, android.net.Uri p1) {}
             public void setFinishOnTouchOutside(boolean p0) {}
             public void setForceSendResultForMediaProjection() {}
             public void setHandoffEnabled(boolean p0, boolean p1) {}
             public void setIntent(android.content.Intent p0, android.app.ComponentCaller p1) {}
-            public void setMediaController(android.media.session.MediaController p0) { huskFill.put("MediaController", p0); }
-            public void setOverlayWithDecorCaptionEnabled(boolean p0) { huskFill.put("OverlayWithDecorCaptionEnabled", Boolean.valueOf(p0)); }
+            public void setMediaController(android.media.session.MediaController p0) { appleDroidFill.put("MediaController", p0); }
+            public void setOverlayWithDecorCaptionEnabled(boolean p0) { appleDroidFill.put("OverlayWithDecorCaptionEnabled", Boolean.valueOf(p0)); }
             public void setPersistent(boolean p0) {}
             public void setSecondaryProgress(int p0) {}
             public void setShouldDockBigOverlays(boolean p0) {}

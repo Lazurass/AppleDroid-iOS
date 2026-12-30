@@ -3,17 +3,17 @@ package android.security;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class ConfirmationPrompt {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static boolean isSupported(android.content.Context p0) { return false; }
     public void cancelPrompt() {}
     public void presentPrompt(java.util.concurrent.Executor p0, android.security.ConfirmationCallback p1) {}
     protected ConfirmationPrompt() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.content.Context p0) {}
-        public android.security.ConfirmationPrompt build() { android.security.ConfirmationPrompt x = new android.security.ConfirmationPrompt(); x.huskProps.putAll(huskProps); return x; }
-        public android.security.ConfirmationPrompt.Builder setExtraData(byte[] p0) { huskProps.put("ExtraData", p0); return this; }
-        public android.security.ConfirmationPrompt.Builder setPromptText(java.lang.CharSequence p0) { huskProps.put("PromptText", p0); return this; }
+        public android.security.ConfirmationPrompt build() { android.security.ConfirmationPrompt x = new android.security.ConfirmationPrompt(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.security.ConfirmationPrompt.Builder setExtraData(byte[] p0) { appleDroidProps.put("ExtraData", p0); return this; }
+        public android.security.ConfirmationPrompt.Builder setPromptText(java.lang.CharSequence p0) { appleDroidProps.put("PromptText", p0); return this; }
         Builder() { this((android.content.Context) null); }
     }
 }

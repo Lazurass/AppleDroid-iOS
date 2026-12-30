@@ -3,8 +3,8 @@ package android.nfc;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class NdefRecord implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(NdefRecord.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(NdefRecord.class);
     public static byte[] RTD_ALTERNATIVE_CARRIER;
     public static byte[] RTD_ANDROID_APP;
     public static byte[] RTD_HANDOVER_CARRIER;
@@ -31,10 +31,10 @@ public final class NdefRecord implements android.os.Parcelable {
     public static android.nfc.NdefRecord createUri(java.lang.String p0) { return new NdefRecord(); }
     public int describeContents() { return 0; }
     public void dumpDebug(android.util.proto.ProtoOutputStream p0) {}
-    public byte[] getId() { return (byte[]) huskProps.get("Id"); }
-    public byte[] getPayload() { return (byte[]) huskProps.get("Payload"); }
-    public short getTnf() { return (huskProps.get("Tnf") instanceof Short ? (Short) huskProps.get("Tnf") : (short) 0); }
-    public byte[] getType() { return (byte[]) huskProps.get("Type"); }
+    public byte[] getId() { return (byte[]) appleDroidProps.get("Id"); }
+    public byte[] getPayload() { return (byte[]) appleDroidProps.get("Payload"); }
+    public short getTnf() { return (appleDroidProps.get("Tnf") instanceof Short ? (Short) appleDroidProps.get("Tnf") : (short) 0); }
+    public byte[] getType() { return (byte[]) appleDroidProps.get("Type"); }
     public byte[] toByteArray() { return null; }
     public java.lang.String toMimeType() { return null; }
     public android.net.Uri toUri() { return null; }

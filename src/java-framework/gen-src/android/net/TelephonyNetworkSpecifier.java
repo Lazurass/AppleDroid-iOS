@@ -3,18 +3,18 @@ package android.net;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class TelephonyNetworkSpecifier extends android.net.NetworkSpecifier implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(TelephonyNetworkSpecifier.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(TelephonyNetworkSpecifier.class);
     public TelephonyNetworkSpecifier(int p0) { super(); }
     public boolean canBeSatisfiedBy(android.net.NetworkSpecifier p0) { return false; }
     public int describeContents() { return 0; }
-    public int getSubscriptionId() { return (huskProps.get("SubscriptionId") instanceof Integer ? (Integer) huskProps.get("SubscriptionId") : 0); }
+    public int getSubscriptionId() { return (appleDroidProps.get("SubscriptionId") instanceof Integer ? (Integer) appleDroidProps.get("SubscriptionId") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     TelephonyNetworkSpecifier() { this((int) 0); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.net.TelephonyNetworkSpecifier build() { android.net.TelephonyNetworkSpecifier x = new android.net.TelephonyNetworkSpecifier(); x.huskProps.putAll(huskProps); return x; }
-        public android.net.TelephonyNetworkSpecifier.Builder setSubscriptionId(int p0) { huskProps.put("SubscriptionId", Integer.valueOf(p0)); return this; }
+        public android.net.TelephonyNetworkSpecifier build() { android.net.TelephonyNetworkSpecifier x = new android.net.TelephonyNetworkSpecifier(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.net.TelephonyNetworkSpecifier.Builder setSubscriptionId(int p0) { appleDroidProps.put("SubscriptionId", Integer.valueOf(p0)); return this; }
     }
 }

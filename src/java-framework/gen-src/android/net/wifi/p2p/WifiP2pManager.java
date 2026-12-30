@@ -3,7 +3,7 @@ package android.net.wifi.p2p;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class WifiP2pManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String ACTION_WIFI_P2P_LISTEN_STATE_CHANGED = "android.net.wifi.p2p.action.WIFI_P2P_LISTEN_STATE_CHANGED";
     public static final java.lang.String ACTION_WIFI_P2P_PERSISTENT_GROUPS_CHANGED = "android.net.wifi.p2p.action.WIFI_P2P_PERSISTENT_GROUPS_CHANGED";
     public static final java.lang.String ACTION_WIFI_P2P_REQUEST_RESPONSE_CHANGED = "android.net.wifi.p2p.action.WIFI_P2P_REQUEST_RESPONSE_CHANGED";
@@ -224,16 +224,16 @@ public class WifiP2pManager {
     public void getListenState(android.net.wifi.p2p.WifiP2pManager.Channel p0, java.util.concurrent.Executor p1, java.util.function.Consumer p2) {}
     public void getNfcHandoverRequest(android.net.wifi.p2p.WifiP2pManager.Channel p0, android.net.wifi.p2p.WifiP2pManager.HandoverMessageListener p1) {}
     public void getNfcHandoverSelect(android.net.wifi.p2p.WifiP2pManager.Channel p0, android.net.wifi.p2p.WifiP2pManager.HandoverMessageListener p1) {}
-    public android.os.Messenger getP2pStateMachineMessenger() { return (android.os.Messenger) huskProps.get("P2pStateMachineMessenger"); }
+    public android.os.Messenger getP2pStateMachineMessenger() { return (android.os.Messenger) appleDroidProps.get("P2pStateMachineMessenger"); }
     public android.net.wifi.p2p.WifiP2pManager.Channel initialize(android.content.Context p0, android.os.Looper p1, android.net.wifi.p2p.WifiP2pManager.ChannelListener p2) { return null; }
     public android.net.wifi.p2p.WifiP2pManager.Channel initializeInternal(android.content.Context p0, android.os.Looper p1, android.net.wifi.p2p.WifiP2pManager.ChannelListener p2) { return null; }
     public void initiatorReportNfcHandover(android.net.wifi.p2p.WifiP2pManager.Channel p0, java.lang.String p1, android.net.wifi.p2p.WifiP2pManager.ActionListener p2) {}
-    public boolean isChannelConstrainedDiscoverySupported() { return (huskProps.get("ChannelConstrainedDiscoverySupported") instanceof Boolean ? (Boolean) huskProps.get("ChannelConstrainedDiscoverySupported") : false); }
-    public boolean isGroupClientRemovalSupported() { return (huskProps.get("GroupClientRemovalSupported") instanceof Boolean ? (Boolean) huskProps.get("GroupClientRemovalSupported") : false); }
-    public boolean isGroupOwnerIPv6LinkLocalAddressProvided() { return (huskProps.get("GroupOwnerIPv6LinkLocalAddressProvided") instanceof Boolean ? (Boolean) huskProps.get("GroupOwnerIPv6LinkLocalAddressProvided") : false); }
-    public boolean isPccModeSupported() { return (huskProps.get("PccModeSupported") instanceof Boolean ? (Boolean) huskProps.get("PccModeSupported") : false); }
-    public boolean isSetVendorElementsSupported() { return (huskProps.get("SetVendorElementsSupported") instanceof Boolean ? (Boolean) huskProps.get("SetVendorElementsSupported") : false); }
-    public boolean isWiFiDirectR2Supported() { return (huskProps.get("WiFiDirectR2Supported") instanceof Boolean ? (Boolean) huskProps.get("WiFiDirectR2Supported") : false); }
+    public boolean isChannelConstrainedDiscoverySupported() { return (appleDroidProps.get("ChannelConstrainedDiscoverySupported") instanceof Boolean ? (Boolean) appleDroidProps.get("ChannelConstrainedDiscoverySupported") : false); }
+    public boolean isGroupClientRemovalSupported() { return (appleDroidProps.get("GroupClientRemovalSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("GroupClientRemovalSupported") : false); }
+    public boolean isGroupOwnerIPv6LinkLocalAddressProvided() { return (appleDroidProps.get("GroupOwnerIPv6LinkLocalAddressProvided") instanceof Boolean ? (Boolean) appleDroidProps.get("GroupOwnerIPv6LinkLocalAddressProvided") : false); }
+    public boolean isPccModeSupported() { return (appleDroidProps.get("PccModeSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("PccModeSupported") : false); }
+    public boolean isSetVendorElementsSupported() { return (appleDroidProps.get("SetVendorElementsSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("SetVendorElementsSupported") : false); }
+    public boolean isWiFiDirectR2Supported() { return (appleDroidProps.get("WiFiDirectR2Supported") instanceof Boolean ? (Boolean) appleDroidProps.get("WiFiDirectR2Supported") : false); }
     public void registerWifiP2pListener(java.util.concurrent.Executor p0, android.net.wifi.p2p.WifiP2pManager.WifiP2pListener p1) {}
     public void removeClient(android.net.wifi.p2p.WifiP2pManager.Channel p0, android.net.MacAddress p1, android.net.wifi.p2p.WifiP2pManager.ActionListener p2) {}
     public void removeExternalApprover(android.net.wifi.p2p.WifiP2pManager.Channel p0, android.net.MacAddress p1, android.net.wifi.p2p.WifiP2pManager.ActionListener p2) {}
@@ -255,7 +255,7 @@ public class WifiP2pManager {
     public void setConnectionRequestResult(android.net.wifi.p2p.WifiP2pManager.Channel p0, android.net.MacAddress p1, int p2, java.lang.String p3, android.net.wifi.p2p.WifiP2pManager.ActionListener p4) {}
     public void setDeviceName(android.net.wifi.p2p.WifiP2pManager.Channel p0, java.lang.String p1, android.net.wifi.p2p.WifiP2pManager.ActionListener p2) {}
     public void setDnsSdResponseListeners(android.net.wifi.p2p.WifiP2pManager.Channel p0, android.net.wifi.p2p.WifiP2pManager.DnsSdServiceResponseListener p1, android.net.wifi.p2p.WifiP2pManager.DnsSdTxtRecordListener p2) {}
-    public void setMiracastMode(int p0) { huskProps.put("MiracastMode", Integer.valueOf(p0)); }
+    public void setMiracastMode(int p0) { appleDroidProps.put("MiracastMode", Integer.valueOf(p0)); }
     public void setOngoingPeerConfig(android.net.wifi.p2p.WifiP2pManager.Channel p0, android.net.wifi.p2p.WifiP2pConfig p1, android.net.wifi.p2p.WifiP2pManager.ActionListener p2) {}
     public void setServiceResponseListener(android.net.wifi.p2p.WifiP2pManager.Channel p0, android.net.wifi.p2p.WifiP2pManager.ServiceResponseListener p1) {}
     public void setUpnpServiceResponseListener(android.net.wifi.p2p.WifiP2pManager.Channel p0, android.net.wifi.p2p.WifiP2pManager.UpnpServiceResponseListener p1) {}
@@ -278,11 +278,11 @@ public class WifiP2pManager {
         void onSuccess();
     }
     public static class Channel implements java.lang.AutoCloseable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Channel(android.content.Context p0, android.os.Looper p1, android.net.wifi.p2p.WifiP2pManager.ChannelListener p2, android.os.Binder p3, android.net.wifi.p2p.WifiP2pManager p4) {}
         public void close() {}
         protected void finalize() {}
-        public android.os.Binder getBinder() { return (android.os.Binder) huskProps.get("Binder"); }
+        public android.os.Binder getBinder() { return (android.os.Binder) appleDroidProps.get("Binder"); }
         Channel() { this((android.content.Context) null, (android.os.Looper) null, (android.net.wifi.p2p.WifiP2pManager.ChannelListener) null, (android.os.Binder) null, (android.net.wifi.p2p.WifiP2pManager) null); }
     }
     public interface ChannelListener {

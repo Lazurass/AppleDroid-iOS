@@ -3,7 +3,7 @@ package android.net;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Ikev2VpnProfile extends android.net.PlatformVpnProfile {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static java.util.List DEFAULT_ALGORITHMS;
     public static final java.lang.String PREFIX_INLINE = "INLINE:";
     public static final java.lang.String PREFIX_KEYSTORE_ALIAS = "KEYSTORE_ALIAS:";
@@ -11,42 +11,42 @@ public final class Ikev2VpnProfile extends android.net.PlatformVpnProfile {
     public static java.lang.String encodeForIpsecSecret(byte[] p0) { return null; }
     public static boolean hasAeadAlgorithms(java.util.List p0) { return false; }
     public static boolean hasNormalModeAlgorithms(java.util.List p0) { return false; }
-    public java.util.List getAllowedAlgorithms() { return (huskProps.get("AllowedAlgorithms") != null ? (java.util.List) huskProps.get("AllowedAlgorithms") : new java.util.ArrayList()); }
-    public android.net.ipsec.ike.IkeTunnelConnectionParams getIkeTunnelConnectionParams() { return (android.net.ipsec.ike.IkeTunnelConnectionParams) huskProps.get("IkeTunnelConnectionParams"); }
-    public int getMaxMtu() { return (huskProps.get("MaxMtu") instanceof Integer ? (Integer) huskProps.get("MaxMtu") : 0); }
-    public java.lang.String getPassword() { return (java.lang.String) huskProps.get("Password"); }
-    public byte[] getPresharedKey() { return (byte[]) huskProps.get("PresharedKey"); }
-    public android.net.ProxyInfo getProxyInfo() { return (android.net.ProxyInfo) huskProps.get("ProxyInfo"); }
-    public java.security.PrivateKey getRsaPrivateKey() { return (java.security.PrivateKey) huskProps.get("RsaPrivateKey"); }
-    public java.lang.String getServerAddr() { return (java.lang.String) huskProps.get("ServerAddr"); }
-    public java.security.cert.X509Certificate getServerRootCaCert() { return (java.security.cert.X509Certificate) huskProps.get("ServerRootCaCert"); }
-    public java.security.cert.X509Certificate getUserCert() { return (java.security.cert.X509Certificate) huskProps.get("UserCert"); }
-    public java.lang.String getUserIdentity() { return (java.lang.String) huskProps.get("UserIdentity"); }
-    public java.lang.String getUsername() { return (java.lang.String) huskProps.get("Username"); }
-    public boolean isAutomaticIpVersionSelectionEnabled() { return (huskProps.get("AutomaticIpVersionSelectionEnabled") instanceof Boolean ? (Boolean) huskProps.get("AutomaticIpVersionSelectionEnabled") : false); }
-    public boolean isAutomaticNattKeepaliveTimerEnabled() { return (huskProps.get("AutomaticNattKeepaliveTimerEnabled") instanceof Boolean ? (Boolean) huskProps.get("AutomaticNattKeepaliveTimerEnabled") : false); }
-    public boolean isBypassable() { return (huskProps.get("Bypassable") instanceof Boolean ? (Boolean) huskProps.get("Bypassable") : false); }
-    public boolean isMetered() { return (huskProps.get("Metered") instanceof Boolean ? (Boolean) huskProps.get("Metered") : false); }
-    public boolean isRestrictedToTestNetworks() { return (huskProps.get("RestrictedToTestNetworks") instanceof Boolean ? (Boolean) huskProps.get("RestrictedToTestNetworks") : false); }
+    public java.util.List getAllowedAlgorithms() { return (appleDroidProps.get("AllowedAlgorithms") != null ? (java.util.List) appleDroidProps.get("AllowedAlgorithms") : new java.util.ArrayList()); }
+    public android.net.ipsec.ike.IkeTunnelConnectionParams getIkeTunnelConnectionParams() { return (android.net.ipsec.ike.IkeTunnelConnectionParams) appleDroidProps.get("IkeTunnelConnectionParams"); }
+    public int getMaxMtu() { return (appleDroidProps.get("MaxMtu") instanceof Integer ? (Integer) appleDroidProps.get("MaxMtu") : 0); }
+    public java.lang.String getPassword() { return (java.lang.String) appleDroidProps.get("Password"); }
+    public byte[] getPresharedKey() { return (byte[]) appleDroidProps.get("PresharedKey"); }
+    public android.net.ProxyInfo getProxyInfo() { return (android.net.ProxyInfo) appleDroidProps.get("ProxyInfo"); }
+    public java.security.PrivateKey getRsaPrivateKey() { return (java.security.PrivateKey) appleDroidProps.get("RsaPrivateKey"); }
+    public java.lang.String getServerAddr() { return (java.lang.String) appleDroidProps.get("ServerAddr"); }
+    public java.security.cert.X509Certificate getServerRootCaCert() { return (java.security.cert.X509Certificate) appleDroidProps.get("ServerRootCaCert"); }
+    public java.security.cert.X509Certificate getUserCert() { return (java.security.cert.X509Certificate) appleDroidProps.get("UserCert"); }
+    public java.lang.String getUserIdentity() { return (java.lang.String) appleDroidProps.get("UserIdentity"); }
+    public java.lang.String getUsername() { return (java.lang.String) appleDroidProps.get("Username"); }
+    public boolean isAutomaticIpVersionSelectionEnabled() { return (appleDroidProps.get("AutomaticIpVersionSelectionEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("AutomaticIpVersionSelectionEnabled") : false); }
+    public boolean isAutomaticNattKeepaliveTimerEnabled() { return (appleDroidProps.get("AutomaticNattKeepaliveTimerEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("AutomaticNattKeepaliveTimerEnabled") : false); }
+    public boolean isBypassable() { return (appleDroidProps.get("Bypassable") instanceof Boolean ? (Boolean) appleDroidProps.get("Bypassable") : false); }
+    public boolean isMetered() { return (appleDroidProps.get("Metered") instanceof Boolean ? (Boolean) appleDroidProps.get("Metered") : false); }
+    public boolean isRestrictedToTestNetworks() { return (appleDroidProps.get("RestrictedToTestNetworks") instanceof Boolean ? (Boolean) appleDroidProps.get("RestrictedToTestNetworks") : false); }
     protected Ikev2VpnProfile() { super(); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.net.ipsec.ike.IkeTunnelConnectionParams p0) {}
         public Builder(java.lang.String p0, java.lang.String p1) {}
-        public android.net.Ikev2VpnProfile build() { android.net.Ikev2VpnProfile x = new android.net.Ikev2VpnProfile(); x.huskProps.putAll(huskProps); return x; }
+        public android.net.Ikev2VpnProfile build() { android.net.Ikev2VpnProfile x = new android.net.Ikev2VpnProfile(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.net.Ikev2VpnProfile.Builder restrictToTestNetworks() { return this; }
-        public android.net.Ikev2VpnProfile.Builder setAllowedAlgorithms(java.util.List p0) { huskProps.put("AllowedAlgorithms", p0); return this; }
+        public android.net.Ikev2VpnProfile.Builder setAllowedAlgorithms(java.util.List p0) { appleDroidProps.put("AllowedAlgorithms", p0); return this; }
         public android.net.Ikev2VpnProfile.Builder setAuthDigitalSignature(java.security.cert.X509Certificate p0, java.security.PrivateKey p1, java.security.cert.X509Certificate p2) { return this; }
-        public android.net.Ikev2VpnProfile.Builder setAuthPsk(byte[] p0) { huskProps.put("AuthPsk", p0); return this; }
+        public android.net.Ikev2VpnProfile.Builder setAuthPsk(byte[] p0) { appleDroidProps.put("AuthPsk", p0); return this; }
         public android.net.Ikev2VpnProfile.Builder setAuthUsernamePassword(java.lang.String p0, java.lang.String p1, java.security.cert.X509Certificate p2) { return this; }
-        public android.net.Ikev2VpnProfile.Builder setAutomaticIpVersionSelectionEnabled(boolean p0) { huskProps.put("AutomaticIpVersionSelectionEnabled", Boolean.valueOf(p0)); return this; }
-        public android.net.Ikev2VpnProfile.Builder setAutomaticNattKeepaliveTimerEnabled(boolean p0) { huskProps.put("AutomaticNattKeepaliveTimerEnabled", Boolean.valueOf(p0)); return this; }
-        public android.net.Ikev2VpnProfile.Builder setBypassable(boolean p0) { huskProps.put("Bypassable", Boolean.valueOf(p0)); return this; }
-        public android.net.Ikev2VpnProfile.Builder setLocalRoutesExcluded(boolean p0) { huskProps.put("LocalRoutesExcluded", Boolean.valueOf(p0)); return this; }
-        public android.net.Ikev2VpnProfile.Builder setMaxMtu(int p0) { huskProps.put("MaxMtu", Integer.valueOf(p0)); return this; }
-        public android.net.Ikev2VpnProfile.Builder setMetered(boolean p0) { huskProps.put("Metered", Boolean.valueOf(p0)); return this; }
-        public android.net.Ikev2VpnProfile.Builder setProxy(android.net.ProxyInfo p0) { huskProps.put("Proxy", p0); return this; }
-        public android.net.Ikev2VpnProfile.Builder setRequiresInternetValidation(boolean p0) { huskProps.put("RequiresInternetValidation", Boolean.valueOf(p0)); return this; }
+        public android.net.Ikev2VpnProfile.Builder setAutomaticIpVersionSelectionEnabled(boolean p0) { appleDroidProps.put("AutomaticIpVersionSelectionEnabled", Boolean.valueOf(p0)); return this; }
+        public android.net.Ikev2VpnProfile.Builder setAutomaticNattKeepaliveTimerEnabled(boolean p0) { appleDroidProps.put("AutomaticNattKeepaliveTimerEnabled", Boolean.valueOf(p0)); return this; }
+        public android.net.Ikev2VpnProfile.Builder setBypassable(boolean p0) { appleDroidProps.put("Bypassable", Boolean.valueOf(p0)); return this; }
+        public android.net.Ikev2VpnProfile.Builder setLocalRoutesExcluded(boolean p0) { appleDroidProps.put("LocalRoutesExcluded", Boolean.valueOf(p0)); return this; }
+        public android.net.Ikev2VpnProfile.Builder setMaxMtu(int p0) { appleDroidProps.put("MaxMtu", Integer.valueOf(p0)); return this; }
+        public android.net.Ikev2VpnProfile.Builder setMetered(boolean p0) { appleDroidProps.put("Metered", Boolean.valueOf(p0)); return this; }
+        public android.net.Ikev2VpnProfile.Builder setProxy(android.net.ProxyInfo p0) { appleDroidProps.put("Proxy", p0); return this; }
+        public android.net.Ikev2VpnProfile.Builder setRequiresInternetValidation(boolean p0) { appleDroidProps.put("RequiresInternetValidation", Boolean.valueOf(p0)); return this; }
         Builder() { this((android.net.ipsec.ike.IkeTunnelConnectionParams) null); }
     }
 }

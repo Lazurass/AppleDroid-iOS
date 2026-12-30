@@ -3,8 +3,8 @@ package android.view;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ContentInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ContentInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ContentInfo.class);
     public static final int FLAG_CONVERT_TO_PLAIN_TEXT = 1;
     public static final int SOURCE_APP = 0;
     public static final int SOURCE_AUTOFILL = 4;
@@ -13,27 +13,27 @@ public final class ContentInfo implements android.os.Parcelable {
     public static final int SOURCE_INPUT_METHOD = 2;
     public static final int SOURCE_PROCESS_TEXT = 5;
     public int describeContents() { return 0; }
-    public android.content.ClipData getClip() { return (android.content.ClipData) huskProps.get("Clip"); }
-    public android.os.Bundle getExtras() { return (android.os.Bundle) huskProps.get("Extras"); }
-    public int getFlags() { return (huskProps.get("Flags") instanceof Integer ? (Integer) huskProps.get("Flags") : 0); }
-    public android.net.Uri getLinkUri() { return (android.net.Uri) huskProps.get("LinkUri"); }
-    public int getSource() { return (huskProps.get("Source") instanceof Integer ? (Integer) huskProps.get("Source") : 0); }
+    public android.content.ClipData getClip() { return (android.content.ClipData) appleDroidProps.get("Clip"); }
+    public android.os.Bundle getExtras() { return (android.os.Bundle) appleDroidProps.get("Extras"); }
+    public int getFlags() { return (appleDroidProps.get("Flags") instanceof Integer ? (Integer) appleDroidProps.get("Flags") : 0); }
+    public android.net.Uri getLinkUri() { return (android.net.Uri) appleDroidProps.get("LinkUri"); }
+    public int getSource() { return (appleDroidProps.get("Source") instanceof Integer ? (Integer) appleDroidProps.get("Source") : 0); }
     public android.util.Pair partition(java.util.function.Predicate p0) { return null; }
     public void releasePermissions() {}
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected ContentInfo() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.content.ClipData p0, int p1) {}
         public Builder(android.view.ContentInfo p0) {}
-        public android.view.ContentInfo build() { android.view.ContentInfo x = new android.view.ContentInfo(); x.huskProps.putAll(huskProps); return x; }
-        public android.view.ContentInfo.Builder setClip(android.content.ClipData p0) { huskProps.put("Clip", p0); return this; }
-        public android.view.ContentInfo.Builder setDragAndDropPermissions(android.view.DragAndDropPermissions p0) { huskProps.put("DragAndDropPermissions", p0); return this; }
-        public android.view.ContentInfo.Builder setExtras(android.os.Bundle p0) { huskProps.put("Extras", p0); return this; }
-        public android.view.ContentInfo.Builder setFlags(int p0) { huskProps.put("Flags", Integer.valueOf(p0)); return this; }
-        public android.view.ContentInfo.Builder setInputContentInfo(android.view.inputmethod.InputContentInfo p0) { huskProps.put("InputContentInfo", p0); return this; }
-        public android.view.ContentInfo.Builder setLinkUri(android.net.Uri p0) { huskProps.put("LinkUri", p0); return this; }
-        public android.view.ContentInfo.Builder setSource(int p0) { huskProps.put("Source", Integer.valueOf(p0)); return this; }
+        public android.view.ContentInfo build() { android.view.ContentInfo x = new android.view.ContentInfo(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.view.ContentInfo.Builder setClip(android.content.ClipData p0) { appleDroidProps.put("Clip", p0); return this; }
+        public android.view.ContentInfo.Builder setDragAndDropPermissions(android.view.DragAndDropPermissions p0) { appleDroidProps.put("DragAndDropPermissions", p0); return this; }
+        public android.view.ContentInfo.Builder setExtras(android.os.Bundle p0) { appleDroidProps.put("Extras", p0); return this; }
+        public android.view.ContentInfo.Builder setFlags(int p0) { appleDroidProps.put("Flags", Integer.valueOf(p0)); return this; }
+        public android.view.ContentInfo.Builder setInputContentInfo(android.view.inputmethod.InputContentInfo p0) { appleDroidProps.put("InputContentInfo", p0); return this; }
+        public android.view.ContentInfo.Builder setLinkUri(android.net.Uri p0) { appleDroidProps.put("LinkUri", p0); return this; }
+        public android.view.ContentInfo.Builder setSource(int p0) { appleDroidProps.put("Source", Integer.valueOf(p0)); return this; }
         Builder() { this((android.view.ContentInfo) null); }
     }
 }

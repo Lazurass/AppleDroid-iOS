@@ -3,14 +3,14 @@ package android.service.quickaccesswallet;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class GetWalletCardsRequest implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(GetWalletCardsRequest.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(GetWalletCardsRequest.class);
     public GetWalletCardsRequest(int p0, int p1, int p2, int p3) {}
     public int describeContents() { return 0; }
-    public int getCardHeightPx() { return (huskProps.get("CardHeightPx") instanceof Integer ? (Integer) huskProps.get("CardHeightPx") : 0); }
-    public int getCardWidthPx() { return (huskProps.get("CardWidthPx") instanceof Integer ? (Integer) huskProps.get("CardWidthPx") : 0); }
-    public int getIconSizePx() { return (huskProps.get("IconSizePx") instanceof Integer ? (Integer) huskProps.get("IconSizePx") : 0); }
-    public int getMaxCards() { return (huskProps.get("MaxCards") instanceof Integer ? (Integer) huskProps.get("MaxCards") : 0); }
+    public int getCardHeightPx() { return (appleDroidProps.get("CardHeightPx") instanceof Integer ? (Integer) appleDroidProps.get("CardHeightPx") : 0); }
+    public int getCardWidthPx() { return (appleDroidProps.get("CardWidthPx") instanceof Integer ? (Integer) appleDroidProps.get("CardWidthPx") : 0); }
+    public int getIconSizePx() { return (appleDroidProps.get("IconSizePx") instanceof Integer ? (Integer) appleDroidProps.get("IconSizePx") : 0); }
+    public int getMaxCards() { return (appleDroidProps.get("MaxCards") instanceof Integer ? (Integer) appleDroidProps.get("MaxCards") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     GetWalletCardsRequest() { this((int) 0, (int) 0, (int) 0, (int) 0); }
 }

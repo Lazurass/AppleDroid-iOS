@@ -3,10 +3,10 @@ package android.net;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class MacAddress implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static android.net.MacAddress ALL_ZEROS_ADDRESS;
     public static android.net.MacAddress BROADCAST_ADDRESS;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(MacAddress.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(MacAddress.class);
     public static final int TYPE_BROADCAST = 3;
     public static final int TYPE_MULTICAST = 2;
     public static final int TYPE_UNICAST = 1;
@@ -19,9 +19,9 @@ public final class MacAddress implements android.os.Parcelable {
     public static int macAddressType(byte[] p0) { return 0; }
     public static java.lang.String stringAddrFromByteAddr(byte[] p0) { return null; }
     public int describeContents() { return 0; }
-    public int getAddressType() { return (huskProps.get("AddressType") instanceof Integer ? (Integer) huskProps.get("AddressType") : 0); }
-    public java.net.Inet6Address getLinkLocalIpv6FromEui48Mac() { return (java.net.Inet6Address) huskProps.get("LinkLocalIpv6FromEui48Mac"); }
-    public boolean isLocallyAssigned() { return (huskProps.get("LocallyAssigned") instanceof Boolean ? (Boolean) huskProps.get("LocallyAssigned") : false); }
+    public int getAddressType() { return (appleDroidProps.get("AddressType") instanceof Integer ? (Integer) appleDroidProps.get("AddressType") : 0); }
+    public java.net.Inet6Address getLinkLocalIpv6FromEui48Mac() { return (java.net.Inet6Address) appleDroidProps.get("LinkLocalIpv6FromEui48Mac"); }
+    public boolean isLocallyAssigned() { return (appleDroidProps.get("LocallyAssigned") instanceof Boolean ? (Boolean) appleDroidProps.get("LocallyAssigned") : false); }
     public boolean matches(android.net.MacAddress p0, android.net.MacAddress p1) { return false; }
     public byte[] toByteArray() { return null; }
     public java.lang.String toOuiString() { return null; }

@@ -3,8 +3,8 @@ package android.telephony;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class SubscriptionInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SubscriptionInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SubscriptionInfo.class);
     public SubscriptionInfo(int p0, java.lang.String p1, int p2, java.lang.CharSequence p3, java.lang.CharSequence p4, int p5, int p6, java.lang.String p7, int p8, android.graphics.Bitmap p9, java.lang.String p10, java.lang.String p11, java.lang.String p12, boolean p13, android.telephony.UiccAccessRule[] p14, java.lang.String p15) {}
     public SubscriptionInfo(int p0, java.lang.String p1, int p2, java.lang.CharSequence p3, java.lang.CharSequence p4, int p5, int p6, java.lang.String p7, int p8, android.graphics.Bitmap p9, java.lang.String p10, java.lang.String p11, java.lang.String p12, boolean p13, android.telephony.UiccAccessRule[] p14, java.lang.String p15, int p16, boolean p17, java.lang.String p18, boolean p19, int p20, int p21, int p22, java.lang.String p23, android.telephony.UiccAccessRule[] p24, boolean p25) {}
     public SubscriptionInfo(int p0, java.lang.String p1, int p2, java.lang.CharSequence p3, java.lang.CharSequence p4, int p5, int p6, java.lang.String p7, int p8, android.graphics.Bitmap p9, java.lang.String p10, java.lang.String p11, java.lang.String p12, boolean p13, android.telephony.UiccAccessRule[] p14, java.lang.String p15, int p16, boolean p17, java.lang.String p18, boolean p19, int p20, int p21, int p22, java.lang.String p23, android.telephony.UiccAccessRule[] p24, boolean p25, int p26) {}
@@ -16,80 +16,80 @@ public class SubscriptionInfo implements android.os.Parcelable {
     public boolean canManageSubscription(android.content.Context p0, java.lang.String p1) { return false; }
     public android.graphics.Bitmap createIconBitmap(android.content.Context p0) { return null; }
     public int describeContents() { return 0; }
-    public java.util.List getAccessRules() { return (huskProps.get("AccessRules") != null ? (java.util.List) huskProps.get("AccessRules") : new java.util.ArrayList()); }
-    public int getCardId() { return (huskProps.get("CardId") instanceof Integer ? (Integer) huskProps.get("CardId") : 0); }
-    public java.lang.String getCardString() { return (java.lang.String) huskProps.get("CardString"); }
-    public int getCarrierId() { return (huskProps.get("CarrierId") instanceof Integer ? (Integer) huskProps.get("CarrierId") : 0); }
-    public java.lang.CharSequence getCarrierName() { return (java.lang.CharSequence) huskProps.get("CarrierName"); }
-    public java.lang.String getCountryIso() { return (java.lang.String) huskProps.get("CountryIso"); }
-    public int getDataRoaming() { return (huskProps.get("DataRoaming") instanceof Integer ? (Integer) huskProps.get("DataRoaming") : 0); }
-    public java.lang.CharSequence getDisplayName() { return (java.lang.CharSequence) huskProps.get("DisplayName"); }
-    public int getDisplayNameSource() { return (huskProps.get("DisplayNameSource") instanceof Integer ? (Integer) huskProps.get("DisplayNameSource") : 0); }
-    public java.util.List getEhplmns() { return (huskProps.get("Ehplmns") != null ? (java.util.List) huskProps.get("Ehplmns") : new java.util.ArrayList()); }
-    public java.lang.String getGroupOwner() { return (java.lang.String) huskProps.get("GroupOwner"); }
-    public android.os.ParcelUuid getGroupUuid() { return (android.os.ParcelUuid) huskProps.get("GroupUuid"); }
-    public java.util.List getHplmns() { return (huskProps.get("Hplmns") != null ? (java.util.List) huskProps.get("Hplmns") : new java.util.ArrayList()); }
-    public java.lang.String getIccId() { return (java.lang.String) huskProps.get("IccId"); }
-    public int getIconTint() { return (huskProps.get("IconTint") instanceof Integer ? (Integer) huskProps.get("IconTint") : 0); }
-    public int getMcc() { return (huskProps.get("Mcc") instanceof Integer ? (Integer) huskProps.get("Mcc") : 0); }
-    public java.lang.String getMccString() { return (java.lang.String) huskProps.get("MccString"); }
-    public int getMnc() { return (huskProps.get("Mnc") instanceof Integer ? (Integer) huskProps.get("Mnc") : 0); }
-    public java.lang.String getMncString() { return (java.lang.String) huskProps.get("MncString"); }
-    public java.lang.String getNumber() { return (java.lang.String) huskProps.get("Number"); }
-    public int getPortIndex() { return (huskProps.get("PortIndex") instanceof Integer ? (Integer) huskProps.get("PortIndex") : 0); }
-    public int getProfileClass() { return (huskProps.get("ProfileClass") instanceof Integer ? (Integer) huskProps.get("ProfileClass") : 0); }
-    public java.util.Set getServiceCapabilities() { return (huskProps.get("ServiceCapabilities") != null ? (java.util.Set) huskProps.get("ServiceCapabilities") : new java.util.HashSet()); }
-    public int getSimSlotIndex() { return (huskProps.get("SimSlotIndex") instanceof Integer ? (Integer) huskProps.get("SimSlotIndex") : 0); }
-    public int getSubscriptionId() { return (huskProps.get("SubscriptionId") instanceof Integer ? (Integer) huskProps.get("SubscriptionId") : 0); }
-    public int getSubscriptionType() { return (huskProps.get("SubscriptionType") instanceof Integer ? (Integer) huskProps.get("SubscriptionType") : 0); }
-    public int getTransferStatus() { return (huskProps.get("TransferStatus") instanceof Integer ? (Integer) huskProps.get("TransferStatus") : 0); }
-    public int getUsageSetting() { return (huskProps.get("UsageSetting") instanceof Integer ? (Integer) huskProps.get("UsageSetting") : 0); }
-    public boolean isActive() { return (huskProps.get("Active") instanceof Boolean ? (Boolean) huskProps.get("Active") : false); }
-    public boolean isEmbedded() { return (huskProps.get("Embedded") instanceof Boolean ? (Boolean) huskProps.get("Embedded") : false); }
-    public boolean isGroupDisabled() { return (huskProps.get("GroupDisabled") instanceof Boolean ? (Boolean) huskProps.get("GroupDisabled") : false); }
-    public boolean isOnlyNonTerrestrialNetwork() { return (huskProps.get("OnlyNonTerrestrialNetwork") instanceof Boolean ? (Boolean) huskProps.get("OnlyNonTerrestrialNetwork") : false); }
-    public boolean isOpportunistic() { return (huskProps.get("Opportunistic") instanceof Boolean ? (Boolean) huskProps.get("Opportunistic") : false); }
-    public boolean isSatelliteESOSSupported() { return (huskProps.get("SatelliteESOSSupported") instanceof Boolean ? (Boolean) huskProps.get("SatelliteESOSSupported") : false); }
+    public java.util.List getAccessRules() { return (appleDroidProps.get("AccessRules") != null ? (java.util.List) appleDroidProps.get("AccessRules") : new java.util.ArrayList()); }
+    public int getCardId() { return (appleDroidProps.get("CardId") instanceof Integer ? (Integer) appleDroidProps.get("CardId") : 0); }
+    public java.lang.String getCardString() { return (java.lang.String) appleDroidProps.get("CardString"); }
+    public int getCarrierId() { return (appleDroidProps.get("CarrierId") instanceof Integer ? (Integer) appleDroidProps.get("CarrierId") : 0); }
+    public java.lang.CharSequence getCarrierName() { return (java.lang.CharSequence) appleDroidProps.get("CarrierName"); }
+    public java.lang.String getCountryIso() { return (java.lang.String) appleDroidProps.get("CountryIso"); }
+    public int getDataRoaming() { return (appleDroidProps.get("DataRoaming") instanceof Integer ? (Integer) appleDroidProps.get("DataRoaming") : 0); }
+    public java.lang.CharSequence getDisplayName() { return (java.lang.CharSequence) appleDroidProps.get("DisplayName"); }
+    public int getDisplayNameSource() { return (appleDroidProps.get("DisplayNameSource") instanceof Integer ? (Integer) appleDroidProps.get("DisplayNameSource") : 0); }
+    public java.util.List getEhplmns() { return (appleDroidProps.get("Ehplmns") != null ? (java.util.List) appleDroidProps.get("Ehplmns") : new java.util.ArrayList()); }
+    public java.lang.String getGroupOwner() { return (java.lang.String) appleDroidProps.get("GroupOwner"); }
+    public android.os.ParcelUuid getGroupUuid() { return (android.os.ParcelUuid) appleDroidProps.get("GroupUuid"); }
+    public java.util.List getHplmns() { return (appleDroidProps.get("Hplmns") != null ? (java.util.List) appleDroidProps.get("Hplmns") : new java.util.ArrayList()); }
+    public java.lang.String getIccId() { return (java.lang.String) appleDroidProps.get("IccId"); }
+    public int getIconTint() { return (appleDroidProps.get("IconTint") instanceof Integer ? (Integer) appleDroidProps.get("IconTint") : 0); }
+    public int getMcc() { return (appleDroidProps.get("Mcc") instanceof Integer ? (Integer) appleDroidProps.get("Mcc") : 0); }
+    public java.lang.String getMccString() { return (java.lang.String) appleDroidProps.get("MccString"); }
+    public int getMnc() { return (appleDroidProps.get("Mnc") instanceof Integer ? (Integer) appleDroidProps.get("Mnc") : 0); }
+    public java.lang.String getMncString() { return (java.lang.String) appleDroidProps.get("MncString"); }
+    public java.lang.String getNumber() { return (java.lang.String) appleDroidProps.get("Number"); }
+    public int getPortIndex() { return (appleDroidProps.get("PortIndex") instanceof Integer ? (Integer) appleDroidProps.get("PortIndex") : 0); }
+    public int getProfileClass() { return (appleDroidProps.get("ProfileClass") instanceof Integer ? (Integer) appleDroidProps.get("ProfileClass") : 0); }
+    public java.util.Set getServiceCapabilities() { return (appleDroidProps.get("ServiceCapabilities") != null ? (java.util.Set) appleDroidProps.get("ServiceCapabilities") : new java.util.HashSet()); }
+    public int getSimSlotIndex() { return (appleDroidProps.get("SimSlotIndex") instanceof Integer ? (Integer) appleDroidProps.get("SimSlotIndex") : 0); }
+    public int getSubscriptionId() { return (appleDroidProps.get("SubscriptionId") instanceof Integer ? (Integer) appleDroidProps.get("SubscriptionId") : 0); }
+    public int getSubscriptionType() { return (appleDroidProps.get("SubscriptionType") instanceof Integer ? (Integer) appleDroidProps.get("SubscriptionType") : 0); }
+    public int getTransferStatus() { return (appleDroidProps.get("TransferStatus") instanceof Integer ? (Integer) appleDroidProps.get("TransferStatus") : 0); }
+    public int getUsageSetting() { return (appleDroidProps.get("UsageSetting") instanceof Integer ? (Integer) appleDroidProps.get("UsageSetting") : 0); }
+    public boolean isActive() { return (appleDroidProps.get("Active") instanceof Boolean ? (Boolean) appleDroidProps.get("Active") : false); }
+    public boolean isEmbedded() { return (appleDroidProps.get("Embedded") instanceof Boolean ? (Boolean) appleDroidProps.get("Embedded") : false); }
+    public boolean isGroupDisabled() { return (appleDroidProps.get("GroupDisabled") instanceof Boolean ? (Boolean) appleDroidProps.get("GroupDisabled") : false); }
+    public boolean isOnlyNonTerrestrialNetwork() { return (appleDroidProps.get("OnlyNonTerrestrialNetwork") instanceof Boolean ? (Boolean) appleDroidProps.get("OnlyNonTerrestrialNetwork") : false); }
+    public boolean isOpportunistic() { return (appleDroidProps.get("Opportunistic") instanceof Boolean ? (Boolean) appleDroidProps.get("Opportunistic") : false); }
+    public boolean isSatelliteESOSSupported() { return (appleDroidProps.get("SatelliteESOSSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("SatelliteESOSSupported") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     SubscriptionInfo() { this((int) 0, (java.lang.String) null, (int) 0, (java.lang.CharSequence) null, (java.lang.CharSequence) null, (int) 0, (int) 0, (java.lang.String) null, (int) 0, (android.graphics.Bitmap) null, (java.lang.String) null, (java.lang.String) null, (java.lang.String) null, (boolean) false, (android.telephony.UiccAccessRule[]) null, (java.lang.String) null); }
     public static class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public Builder(android.telephony.SubscriptionInfo p0) {}
-        public android.telephony.SubscriptionInfo build() { android.telephony.SubscriptionInfo x = new android.telephony.SubscriptionInfo(); x.huskProps.putAll(huskProps); return x; }
-        public android.telephony.SubscriptionInfo.Builder setCardId(int p0) { huskProps.put("CardId", Integer.valueOf(p0)); return this; }
-        public android.telephony.SubscriptionInfo.Builder setCardString(java.lang.String p0) { huskProps.put("CardString", p0); return this; }
-        public android.telephony.SubscriptionInfo.Builder setCarrierConfigAccessRules(android.telephony.UiccAccessRule[] p0) { huskProps.put("CarrierConfigAccessRules", p0); return this; }
-        public android.telephony.SubscriptionInfo.Builder setCarrierId(int p0) { huskProps.put("CarrierId", Integer.valueOf(p0)); return this; }
-        public android.telephony.SubscriptionInfo.Builder setCarrierName(java.lang.CharSequence p0) { huskProps.put("CarrierName", p0); return this; }
-        public android.telephony.SubscriptionInfo.Builder setCountryIso(java.lang.String p0) { huskProps.put("CountryIso", p0); return this; }
-        public android.telephony.SubscriptionInfo.Builder setDataRoaming(int p0) { huskProps.put("DataRoaming", Integer.valueOf(p0)); return this; }
-        public android.telephony.SubscriptionInfo.Builder setDisplayName(java.lang.CharSequence p0) { huskProps.put("DisplayName", p0); return this; }
-        public android.telephony.SubscriptionInfo.Builder setDisplayNameSource(int p0) { huskProps.put("DisplayNameSource", Integer.valueOf(p0)); return this; }
-        public android.telephony.SubscriptionInfo.Builder setEhplmns(java.lang.String[] p0) { huskProps.put("Ehplmns", p0); return this; }
-        public android.telephony.SubscriptionInfo.Builder setEmbedded(boolean p0) { huskProps.put("Embedded", Boolean.valueOf(p0)); return this; }
-        public android.telephony.SubscriptionInfo.Builder setGroupDisabled(boolean p0) { huskProps.put("GroupDisabled", Boolean.valueOf(p0)); return this; }
-        public android.telephony.SubscriptionInfo.Builder setGroupOwner(java.lang.String p0) { huskProps.put("GroupOwner", p0); return this; }
-        public android.telephony.SubscriptionInfo.Builder setGroupUuid(java.lang.String p0) { huskProps.put("GroupUuid", p0); return this; }
-        public android.telephony.SubscriptionInfo.Builder setHplmns(java.lang.String[] p0) { huskProps.put("Hplmns", p0); return this; }
-        public android.telephony.SubscriptionInfo.Builder setIccId(java.lang.String p0) { huskProps.put("IccId", p0); return this; }
-        public android.telephony.SubscriptionInfo.Builder setIcon(android.graphics.Bitmap p0) { huskProps.put("Icon", p0); return this; }
-        public android.telephony.SubscriptionInfo.Builder setIconTint(int p0) { huskProps.put("IconTint", Integer.valueOf(p0)); return this; }
-        public android.telephony.SubscriptionInfo.Builder setId(int p0) { huskProps.put("Id", Integer.valueOf(p0)); return this; }
-        public android.telephony.SubscriptionInfo.Builder setMcc(java.lang.String p0) { huskProps.put("Mcc", p0); return this; }
-        public android.telephony.SubscriptionInfo.Builder setMnc(java.lang.String p0) { huskProps.put("Mnc", p0); return this; }
-        public android.telephony.SubscriptionInfo.Builder setNativeAccessRules(android.telephony.UiccAccessRule[] p0) { huskProps.put("NativeAccessRules", p0); return this; }
-        public android.telephony.SubscriptionInfo.Builder setNumber(java.lang.String p0) { huskProps.put("Number", p0); return this; }
-        public android.telephony.SubscriptionInfo.Builder setOnlyNonTerrestrialNetwork(boolean p0) { huskProps.put("OnlyNonTerrestrialNetwork", Boolean.valueOf(p0)); return this; }
-        public android.telephony.SubscriptionInfo.Builder setOpportunistic(boolean p0) { huskProps.put("Opportunistic", Boolean.valueOf(p0)); return this; }
-        public android.telephony.SubscriptionInfo.Builder setPortIndex(int p0) { huskProps.put("PortIndex", Integer.valueOf(p0)); return this; }
-        public android.telephony.SubscriptionInfo.Builder setProfileClass(int p0) { huskProps.put("ProfileClass", Integer.valueOf(p0)); return this; }
-        public android.telephony.SubscriptionInfo.Builder setSatelliteESOSSupported(boolean p0) { huskProps.put("SatelliteESOSSupported", Boolean.valueOf(p0)); return this; }
-        public android.telephony.SubscriptionInfo.Builder setServiceCapabilities(java.util.Set p0) { huskProps.put("ServiceCapabilities", p0); return this; }
-        public android.telephony.SubscriptionInfo.Builder setSimSlotIndex(int p0) { huskProps.put("SimSlotIndex", Integer.valueOf(p0)); return this; }
-        public android.telephony.SubscriptionInfo.Builder setTransferStatus(int p0) { huskProps.put("TransferStatus", Integer.valueOf(p0)); return this; }
-        public android.telephony.SubscriptionInfo.Builder setType(int p0) { huskProps.put("Type", Integer.valueOf(p0)); return this; }
-        public android.telephony.SubscriptionInfo.Builder setUiccApplicationsEnabled(boolean p0) { huskProps.put("UiccApplicationsEnabled", Boolean.valueOf(p0)); return this; }
-        public android.telephony.SubscriptionInfo.Builder setUsageSetting(int p0) { huskProps.put("UsageSetting", Integer.valueOf(p0)); return this; }
+        public android.telephony.SubscriptionInfo build() { android.telephony.SubscriptionInfo x = new android.telephony.SubscriptionInfo(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.telephony.SubscriptionInfo.Builder setCardId(int p0) { appleDroidProps.put("CardId", Integer.valueOf(p0)); return this; }
+        public android.telephony.SubscriptionInfo.Builder setCardString(java.lang.String p0) { appleDroidProps.put("CardString", p0); return this; }
+        public android.telephony.SubscriptionInfo.Builder setCarrierConfigAccessRules(android.telephony.UiccAccessRule[] p0) { appleDroidProps.put("CarrierConfigAccessRules", p0); return this; }
+        public android.telephony.SubscriptionInfo.Builder setCarrierId(int p0) { appleDroidProps.put("CarrierId", Integer.valueOf(p0)); return this; }
+        public android.telephony.SubscriptionInfo.Builder setCarrierName(java.lang.CharSequence p0) { appleDroidProps.put("CarrierName", p0); return this; }
+        public android.telephony.SubscriptionInfo.Builder setCountryIso(java.lang.String p0) { appleDroidProps.put("CountryIso", p0); return this; }
+        public android.telephony.SubscriptionInfo.Builder setDataRoaming(int p0) { appleDroidProps.put("DataRoaming", Integer.valueOf(p0)); return this; }
+        public android.telephony.SubscriptionInfo.Builder setDisplayName(java.lang.CharSequence p0) { appleDroidProps.put("DisplayName", p0); return this; }
+        public android.telephony.SubscriptionInfo.Builder setDisplayNameSource(int p0) { appleDroidProps.put("DisplayNameSource", Integer.valueOf(p0)); return this; }
+        public android.telephony.SubscriptionInfo.Builder setEhplmns(java.lang.String[] p0) { appleDroidProps.put("Ehplmns", p0); return this; }
+        public android.telephony.SubscriptionInfo.Builder setEmbedded(boolean p0) { appleDroidProps.put("Embedded", Boolean.valueOf(p0)); return this; }
+        public android.telephony.SubscriptionInfo.Builder setGroupDisabled(boolean p0) { appleDroidProps.put("GroupDisabled", Boolean.valueOf(p0)); return this; }
+        public android.telephony.SubscriptionInfo.Builder setGroupOwner(java.lang.String p0) { appleDroidProps.put("GroupOwner", p0); return this; }
+        public android.telephony.SubscriptionInfo.Builder setGroupUuid(java.lang.String p0) { appleDroidProps.put("GroupUuid", p0); return this; }
+        public android.telephony.SubscriptionInfo.Builder setHplmns(java.lang.String[] p0) { appleDroidProps.put("Hplmns", p0); return this; }
+        public android.telephony.SubscriptionInfo.Builder setIccId(java.lang.String p0) { appleDroidProps.put("IccId", p0); return this; }
+        public android.telephony.SubscriptionInfo.Builder setIcon(android.graphics.Bitmap p0) { appleDroidProps.put("Icon", p0); return this; }
+        public android.telephony.SubscriptionInfo.Builder setIconTint(int p0) { appleDroidProps.put("IconTint", Integer.valueOf(p0)); return this; }
+        public android.telephony.SubscriptionInfo.Builder setId(int p0) { appleDroidProps.put("Id", Integer.valueOf(p0)); return this; }
+        public android.telephony.SubscriptionInfo.Builder setMcc(java.lang.String p0) { appleDroidProps.put("Mcc", p0); return this; }
+        public android.telephony.SubscriptionInfo.Builder setMnc(java.lang.String p0) { appleDroidProps.put("Mnc", p0); return this; }
+        public android.telephony.SubscriptionInfo.Builder setNativeAccessRules(android.telephony.UiccAccessRule[] p0) { appleDroidProps.put("NativeAccessRules", p0); return this; }
+        public android.telephony.SubscriptionInfo.Builder setNumber(java.lang.String p0) { appleDroidProps.put("Number", p0); return this; }
+        public android.telephony.SubscriptionInfo.Builder setOnlyNonTerrestrialNetwork(boolean p0) { appleDroidProps.put("OnlyNonTerrestrialNetwork", Boolean.valueOf(p0)); return this; }
+        public android.telephony.SubscriptionInfo.Builder setOpportunistic(boolean p0) { appleDroidProps.put("Opportunistic", Boolean.valueOf(p0)); return this; }
+        public android.telephony.SubscriptionInfo.Builder setPortIndex(int p0) { appleDroidProps.put("PortIndex", Integer.valueOf(p0)); return this; }
+        public android.telephony.SubscriptionInfo.Builder setProfileClass(int p0) { appleDroidProps.put("ProfileClass", Integer.valueOf(p0)); return this; }
+        public android.telephony.SubscriptionInfo.Builder setSatelliteESOSSupported(boolean p0) { appleDroidProps.put("SatelliteESOSSupported", Boolean.valueOf(p0)); return this; }
+        public android.telephony.SubscriptionInfo.Builder setServiceCapabilities(java.util.Set p0) { appleDroidProps.put("ServiceCapabilities", p0); return this; }
+        public android.telephony.SubscriptionInfo.Builder setSimSlotIndex(int p0) { appleDroidProps.put("SimSlotIndex", Integer.valueOf(p0)); return this; }
+        public android.telephony.SubscriptionInfo.Builder setTransferStatus(int p0) { appleDroidProps.put("TransferStatus", Integer.valueOf(p0)); return this; }
+        public android.telephony.SubscriptionInfo.Builder setType(int p0) { appleDroidProps.put("Type", Integer.valueOf(p0)); return this; }
+        public android.telephony.SubscriptionInfo.Builder setUiccApplicationsEnabled(boolean p0) { appleDroidProps.put("UiccApplicationsEnabled", Boolean.valueOf(p0)); return this; }
+        public android.telephony.SubscriptionInfo.Builder setUsageSetting(int p0) { appleDroidProps.put("UsageSetting", Integer.valueOf(p0)); return this; }
     }
 }

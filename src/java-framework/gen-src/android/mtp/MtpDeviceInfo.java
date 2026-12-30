@@ -3,14 +3,14 @@ package android.mtp;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class MtpDeviceInfo {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public int[] getDevicePropertySupported() { return (int[]) huskProps.get("DevicePropertySupported"); }
-    public int[] getEventsSupported() { return (int[]) huskProps.get("EventsSupported"); }
-    public java.lang.String getManufacturer() { return (java.lang.String) huskProps.get("Manufacturer"); }
-    public java.lang.String getModel() { return (java.lang.String) huskProps.get("Model"); }
-    public int[] getOperationsSupported() { return (int[]) huskProps.get("OperationsSupported"); }
-    public java.lang.String getSerialNumber() { return (java.lang.String) huskProps.get("SerialNumber"); }
-    public java.lang.String getVersion() { return (java.lang.String) huskProps.get("Version"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public int[] getDevicePropertySupported() { return (int[]) appleDroidProps.get("DevicePropertySupported"); }
+    public int[] getEventsSupported() { return (int[]) appleDroidProps.get("EventsSupported"); }
+    public java.lang.String getManufacturer() { return (java.lang.String) appleDroidProps.get("Manufacturer"); }
+    public java.lang.String getModel() { return (java.lang.String) appleDroidProps.get("Model"); }
+    public int[] getOperationsSupported() { return (int[]) appleDroidProps.get("OperationsSupported"); }
+    public java.lang.String getSerialNumber() { return (java.lang.String) appleDroidProps.get("SerialNumber"); }
+    public java.lang.String getVersion() { return (java.lang.String) appleDroidProps.get("Version"); }
     public boolean isDevicePropertySupported(int p0) { return false; }
     public boolean isEventSupported(int p0) { return false; }
     public boolean isOperationSupported(int p0) { return false; }

@@ -3,9 +3,9 @@ package android.view.displayhash;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class DisplayHashManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public DisplayHashManager() {}
-    public java.util.Set getSupportedHashAlgorithms() { return (huskProps.get("SupportedHashAlgorithms") != null ? (java.util.Set) huskProps.get("SupportedHashAlgorithms") : new java.util.HashSet()); }
-    public void setDisplayHashThrottlingEnabled(boolean p0) { huskProps.put("DisplayHashThrottlingEnabled", Boolean.valueOf(p0)); }
+    public java.util.Set getSupportedHashAlgorithms() { return (appleDroidProps.get("SupportedHashAlgorithms") != null ? (java.util.Set) appleDroidProps.get("SupportedHashAlgorithms") : new java.util.HashSet()); }
+    public void setDisplayHashThrottlingEnabled(boolean p0) { appleDroidProps.put("DisplayHashThrottlingEnabled", Boolean.valueOf(p0)); }
     public android.view.displayhash.VerifiedDisplayHash verifyDisplayHash(android.view.displayhash.DisplayHash p0) { return null; }
 }

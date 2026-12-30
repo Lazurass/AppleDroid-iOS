@@ -3,12 +3,12 @@ package android.se.omapi;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Session {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public void close() {}
     public void closeChannels() {}
-    public byte[] getATR() { return (byte[]) huskProps.get("ATR"); }
-    public android.se.omapi.Reader getReader() { return (android.se.omapi.Reader) huskProps.get("Reader"); }
-    public boolean isClosed() { return (huskProps.get("Closed") instanceof Boolean ? (Boolean) huskProps.get("Closed") : false); }
+    public byte[] getATR() { return (byte[]) appleDroidProps.get("ATR"); }
+    public android.se.omapi.Reader getReader() { return (android.se.omapi.Reader) appleDroidProps.get("Reader"); }
+    public boolean isClosed() { return (appleDroidProps.get("Closed") instanceof Boolean ? (Boolean) appleDroidProps.get("Closed") : false); }
     public android.se.omapi.Channel openBasicChannel(byte[] p0) { return null; }
     public android.se.omapi.Channel openBasicChannel(byte[] p0, byte p1) { return null; }
     public android.se.omapi.Channel openLogicalChannel(byte[] p0) { return null; }

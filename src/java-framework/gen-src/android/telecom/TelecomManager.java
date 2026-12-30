@@ -3,7 +3,7 @@ package android.telecom;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class TelecomManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String ACTION_CALL_BACK = "android.telecom.action.CALL_BACK";
     public static final java.lang.String ACTION_CHANGE_DEFAULT_DIALER = "android.telecom.action.CHANGE_DEFAULT_DIALER";
     public static final java.lang.String ACTION_CHANGE_PHONE_ACCOUNTS = "android.telecom.action.CHANGE_PHONE_ACCOUNTS";
@@ -135,54 +135,54 @@ public class TelecomManager {
     public void enablePhoneAccount(android.telecom.PhoneAccountHandle p0, boolean p1) {}
     public boolean endCall() { return false; }
     public android.net.Uri getAdnUriForPhoneAccount(android.telecom.PhoneAccountHandle p0) { return null; }
-    public java.util.List getAllPhoneAccountHandles() { return (huskProps.get("AllPhoneAccountHandles") != null ? (java.util.List) huskProps.get("AllPhoneAccountHandles") : new java.util.ArrayList()); }
-    public java.util.List getAllPhoneAccounts() { return (huskProps.get("AllPhoneAccounts") != null ? (java.util.List) huskProps.get("AllPhoneAccounts") : new java.util.ArrayList()); }
-    public int getAllPhoneAccountsCount() { return (huskProps.get("AllPhoneAccountsCount") instanceof Integer ? (Integer) huskProps.get("AllPhoneAccountsCount") : 0); }
-    public java.util.List getCallCapablePhoneAccounts() { return (huskProps.get("CallCapablePhoneAccounts") != null ? (java.util.List) huskProps.get("CallCapablePhoneAccounts") : new java.util.ArrayList()); }
+    public java.util.List getAllPhoneAccountHandles() { return (appleDroidProps.get("AllPhoneAccountHandles") != null ? (java.util.List) appleDroidProps.get("AllPhoneAccountHandles") : new java.util.ArrayList()); }
+    public java.util.List getAllPhoneAccounts() { return (appleDroidProps.get("AllPhoneAccounts") != null ? (java.util.List) appleDroidProps.get("AllPhoneAccounts") : new java.util.ArrayList()); }
+    public int getAllPhoneAccountsCount() { return (appleDroidProps.get("AllPhoneAccountsCount") instanceof Integer ? (Integer) appleDroidProps.get("AllPhoneAccountsCount") : 0); }
+    public java.util.List getCallCapablePhoneAccounts() { return (appleDroidProps.get("CallCapablePhoneAccounts") != null ? (java.util.List) appleDroidProps.get("CallCapablePhoneAccounts") : new java.util.ArrayList()); }
     public java.util.List getCallCapablePhoneAccounts(boolean p0) { return new java.util.ArrayList(); }
-    public java.util.List getCallCapablePhoneAccountsAcrossProfiles() { return (huskProps.get("CallCapablePhoneAccountsAcrossProfiles") != null ? (java.util.List) huskProps.get("CallCapablePhoneAccountsAcrossProfiles") : new java.util.ArrayList()); }
+    public java.util.List getCallCapablePhoneAccountsAcrossProfiles() { return (appleDroidProps.get("CallCapablePhoneAccountsAcrossProfiles") != null ? (java.util.List) appleDroidProps.get("CallCapablePhoneAccountsAcrossProfiles") : new java.util.ArrayList()); }
     public java.util.List getCallCapablePhoneAccountsAcrossProfiles(boolean p0) { return new java.util.ArrayList(); }
-    public int getCallConnectedIndicatorPreference() { return (huskProps.get("CallConnectedIndicatorPreference") instanceof Integer ? (Integer) huskProps.get("CallConnectedIndicatorPreference") : 0); }
-    public int getCallState() { return (huskProps.get("CallState") instanceof Integer ? (Integer) huskProps.get("CallState") : 0); }
-    public android.telecom.PhoneAccountHandle getConnectionManager() { return (android.telecom.PhoneAccountHandle) huskProps.get("ConnectionManager"); }
-    public int getCurrentTtyMode() { return (huskProps.get("CurrentTtyMode") instanceof Integer ? (Integer) huskProps.get("CurrentTtyMode") : 0); }
-    public java.lang.String getDefaultDialerPackage() { return (java.lang.String) huskProps.get("DefaultDialerPackage"); }
+    public int getCallConnectedIndicatorPreference() { return (appleDroidProps.get("CallConnectedIndicatorPreference") instanceof Integer ? (Integer) appleDroidProps.get("CallConnectedIndicatorPreference") : 0); }
+    public int getCallState() { return (appleDroidProps.get("CallState") instanceof Integer ? (Integer) appleDroidProps.get("CallState") : 0); }
+    public android.telecom.PhoneAccountHandle getConnectionManager() { return (android.telecom.PhoneAccountHandle) appleDroidProps.get("ConnectionManager"); }
+    public int getCurrentTtyMode() { return (appleDroidProps.get("CurrentTtyMode") instanceof Integer ? (Integer) appleDroidProps.get("CurrentTtyMode") : 0); }
+    public java.lang.String getDefaultDialerPackage() { return (java.lang.String) appleDroidProps.get("DefaultDialerPackage"); }
     public java.lang.String getDefaultDialerPackage(android.os.UserHandle p0) { return null; }
     public android.telecom.PhoneAccountHandle getDefaultOutgoingPhoneAccount(java.lang.String p0) { return null; }
-    public android.content.ComponentName getDefaultPhoneApp() { return (android.content.ComponentName) huskProps.get("DefaultPhoneApp"); }
+    public android.content.ComponentName getDefaultPhoneApp() { return (android.content.ComponentName) appleDroidProps.get("DefaultPhoneApp"); }
     public java.lang.String getLine1Number(android.telecom.PhoneAccountHandle p0) { return null; }
-    public java.util.List getOwnSelfManagedPhoneAccounts() { return (huskProps.get("OwnSelfManagedPhoneAccounts") != null ? (java.util.List) huskProps.get("OwnSelfManagedPhoneAccounts") : new java.util.ArrayList()); }
+    public java.util.List getOwnSelfManagedPhoneAccounts() { return (appleDroidProps.get("OwnSelfManagedPhoneAccounts") != null ? (java.util.List) appleDroidProps.get("OwnSelfManagedPhoneAccounts") : new java.util.ArrayList()); }
     public android.telecom.PhoneAccount getPhoneAccount(android.telecom.PhoneAccountHandle p0) { return null; }
-    public java.util.List getPhoneAccountsForPackage() { return (huskProps.get("PhoneAccountsForPackage") != null ? (java.util.List) huskProps.get("PhoneAccountsForPackage") : new java.util.ArrayList()); }
+    public java.util.List getPhoneAccountsForPackage() { return (appleDroidProps.get("PhoneAccountsForPackage") != null ? (java.util.List) appleDroidProps.get("PhoneAccountsForPackage") : new java.util.ArrayList()); }
     public java.util.List getPhoneAccountsSupportingScheme(java.lang.String p0) { return new java.util.ArrayList(); }
-    public java.util.List getRegisteredPhoneAccounts() { return (huskProps.get("RegisteredPhoneAccounts") != null ? (java.util.List) huskProps.get("RegisteredPhoneAccounts") : new java.util.ArrayList()); }
-    public java.util.List getSelfManagedPhoneAccounts() { return (huskProps.get("SelfManagedPhoneAccounts") != null ? (java.util.List) huskProps.get("SelfManagedPhoneAccounts") : new java.util.ArrayList()); }
-    public android.telecom.PhoneAccountHandle getSimCallManager() { return (android.telecom.PhoneAccountHandle) huskProps.get("SimCallManager"); }
+    public java.util.List getRegisteredPhoneAccounts() { return (appleDroidProps.get("RegisteredPhoneAccounts") != null ? (java.util.List) appleDroidProps.get("RegisteredPhoneAccounts") : new java.util.ArrayList()); }
+    public java.util.List getSelfManagedPhoneAccounts() { return (appleDroidProps.get("SelfManagedPhoneAccounts") != null ? (java.util.List) appleDroidProps.get("SelfManagedPhoneAccounts") : new java.util.ArrayList()); }
+    public android.telecom.PhoneAccountHandle getSimCallManager() { return (android.telecom.PhoneAccountHandle) appleDroidProps.get("SimCallManager"); }
     public android.telecom.PhoneAccountHandle getSimCallManager(int p0) { return null; }
     public android.telecom.PhoneAccountHandle getSimCallManagerForSubscription(int p0) { return null; }
-    public java.lang.String getSystemDialerPackage() { return (java.lang.String) huskProps.get("SystemDialerPackage"); }
-    public android.telecom.PhoneAccountHandle getUserSelectedOutgoingPhoneAccount() { return (android.telecom.PhoneAccountHandle) huskProps.get("UserSelectedOutgoingPhoneAccount"); }
+    public java.lang.String getSystemDialerPackage() { return (java.lang.String) appleDroidProps.get("SystemDialerPackage"); }
+    public android.telecom.PhoneAccountHandle getUserSelectedOutgoingPhoneAccount() { return (android.telecom.PhoneAccountHandle) appleDroidProps.get("UserSelectedOutgoingPhoneAccount"); }
     public java.lang.String getVoiceMailNumber(android.telecom.PhoneAccountHandle p0) { return null; }
     public void handleCallIntent(android.content.Intent p0, java.lang.String p1) {}
     public boolean handleMmi(java.lang.String p0) { return false; }
     public boolean handleMmi(java.lang.String p0, android.telecom.PhoneAccountHandle p1) { return false; }
     public boolean hasForegroundServiceDelegation(android.telecom.PhoneAccountHandle p0) { return false; }
     public boolean hasManageOngoingCallsPermission() { return false; }
-    public boolean isInCall() { return (huskProps.get("InCall") instanceof Boolean ? (Boolean) huskProps.get("InCall") : false); }
-    public boolean isInEmergencyCall() { return (huskProps.get("InEmergencyCall") instanceof Boolean ? (Boolean) huskProps.get("InEmergencyCall") : false); }
-    public boolean isInExternalCall() { return (huskProps.get("InExternalCall") instanceof Boolean ? (Boolean) huskProps.get("InExternalCall") : false); }
-    public boolean isInManagedCall() { return (huskProps.get("InManagedCall") instanceof Boolean ? (Boolean) huskProps.get("InManagedCall") : false); }
+    public boolean isInCall() { return (appleDroidProps.get("InCall") instanceof Boolean ? (Boolean) appleDroidProps.get("InCall") : false); }
+    public boolean isInEmergencyCall() { return (appleDroidProps.get("InEmergencyCall") instanceof Boolean ? (Boolean) appleDroidProps.get("InEmergencyCall") : false); }
+    public boolean isInExternalCall() { return (appleDroidProps.get("InExternalCall") instanceof Boolean ? (Boolean) appleDroidProps.get("InExternalCall") : false); }
+    public boolean isInManagedCall() { return (appleDroidProps.get("InManagedCall") instanceof Boolean ? (Boolean) appleDroidProps.get("InManagedCall") : false); }
     public boolean isInSelfManagedCall(java.lang.String p0, android.os.UserHandle p1) { return false; }
     public boolean isIncomingCallPermitted(android.telecom.PhoneAccountHandle p0) { return false; }
     public boolean isOutgoingCallPermitted(android.telecom.PhoneAccountHandle p0) { return false; }
-    public boolean isRinging() { return (huskProps.get("Ringing") instanceof Boolean ? (Boolean) huskProps.get("Ringing") : false); }
-    public boolean isTtySupported() { return (huskProps.get("TtySupported") instanceof Boolean ? (Boolean) huskProps.get("TtySupported") : false); }
+    public boolean isRinging() { return (appleDroidProps.get("Ringing") instanceof Boolean ? (Boolean) appleDroidProps.get("Ringing") : false); }
+    public boolean isTtySupported() { return (appleDroidProps.get("TtySupported") instanceof Boolean ? (Boolean) appleDroidProps.get("TtySupported") : false); }
     public boolean isVoiceMailNumber(android.telecom.PhoneAccountHandle p0, java.lang.String p1) { return false; }
     public void placeCall(android.net.Uri p0, android.os.Bundle p1) {}
     public void registerPhoneAccount(android.telecom.PhoneAccount p0) {}
-    public void setCallConnectedIndicatorPreference(int p0) { huskProps.put("CallConnectedIndicatorPreference", Integer.valueOf(p0)); }
+    public void setCallConnectedIndicatorPreference(int p0) { appleDroidProps.put("CallConnectedIndicatorPreference", Integer.valueOf(p0)); }
     public boolean setDefaultDialer(java.lang.String p0) { return false; }
-    public void setUserSelectedOutgoingPhoneAccount(android.telecom.PhoneAccountHandle p0) { huskProps.put("UserSelectedOutgoingPhoneAccount", p0); }
+    public void setUserSelectedOutgoingPhoneAccount(android.telecom.PhoneAccountHandle p0) { appleDroidProps.put("UserSelectedOutgoingPhoneAccount", p0); }
     public void showInCallScreen(boolean p0) {}
     public void silenceRinger() {}
     public void startConference(java.util.List p0, android.os.Bundle p1) {}

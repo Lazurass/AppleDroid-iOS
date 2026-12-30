@@ -3,18 +3,18 @@ package android.view;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class VerifiedMotionEvent extends android.view.VerifiedInputEvent implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(VerifiedMotionEvent.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(VerifiedMotionEvent.class);
     public VerifiedMotionEvent(int p0, long p1, int p2, int p3, float p4, float p5, int p6, long p7, int p8, int p9, int p10) { super((android.os.Parcel) null, (int) 0); }
     public int describeContents() { return 0; }
-    public int getActionMasked() { return (huskProps.get("ActionMasked") instanceof Integer ? (Integer) huskProps.get("ActionMasked") : 0); }
-    public int getButtonState() { return (huskProps.get("ButtonState") instanceof Integer ? (Integer) huskProps.get("ButtonState") : 0); }
-    public long getDownTimeNanos() { return (huskProps.get("DownTimeNanos") instanceof Long ? (Long) huskProps.get("DownTimeNanos") : 0L); }
+    public int getActionMasked() { return (appleDroidProps.get("ActionMasked") instanceof Integer ? (Integer) appleDroidProps.get("ActionMasked") : 0); }
+    public int getButtonState() { return (appleDroidProps.get("ButtonState") instanceof Integer ? (Integer) appleDroidProps.get("ButtonState") : 0); }
+    public long getDownTimeNanos() { return (appleDroidProps.get("DownTimeNanos") instanceof Long ? (Long) appleDroidProps.get("DownTimeNanos") : 0L); }
     public java.lang.Boolean getFlag(int p0) { return null; }
-    public int getFlags() { return (huskProps.get("Flags") instanceof Integer ? (Integer) huskProps.get("Flags") : 0); }
-    public int getMetaState() { return (huskProps.get("MetaState") instanceof Integer ? (Integer) huskProps.get("MetaState") : 0); }
-    public float getRawX() { return (huskProps.get("RawX") instanceof Float ? (Float) huskProps.get("RawX") : 0f); }
-    public float getRawY() { return (huskProps.get("RawY") instanceof Float ? (Float) huskProps.get("RawY") : 0f); }
+    public int getFlags() { return (appleDroidProps.get("Flags") instanceof Integer ? (Integer) appleDroidProps.get("Flags") : 0); }
+    public int getMetaState() { return (appleDroidProps.get("MetaState") instanceof Integer ? (Integer) appleDroidProps.get("MetaState") : 0); }
+    public float getRawX() { return (appleDroidProps.get("RawX") instanceof Float ? (Float) appleDroidProps.get("RawX") : 0f); }
+    public float getRawY() { return (appleDroidProps.get("RawY") instanceof Float ? (Float) appleDroidProps.get("RawY") : 0f); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     VerifiedMotionEvent() { this((int) 0, (long) 0L, (int) 0, (int) 0, (float) 0f, (float) 0f, (int) 0, (long) 0L, (int) 0, (int) 0, (int) 0); }
 }

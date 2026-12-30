@@ -3,7 +3,7 @@ package android.util;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class EventLog {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public EventLog() {}
     public static int getTagCode(java.lang.String p0) { return 0; }
     public static java.lang.String getTagName(int p0) { return null; }
@@ -15,17 +15,17 @@ public class EventLog {
     public static int writeEvent(int p0, java.lang.String p1) { return 0; }
     public static int writeEvent(int p0, java.lang.Object[] p1) { return 0; }
     public static final class Event {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static android.util.EventLog.Event fromBytes(byte[] p0) { return new Event(); }
         public void clearError() {}
-        public byte[] getBytes() { return (byte[]) huskProps.get("Bytes"); }
-        public java.lang.Object getData() { return (java.lang.Object) huskProps.get("Data"); }
-        public java.lang.Exception getLastError() { return (java.lang.Exception) huskProps.get("LastError"); }
-        public int getProcessId() { return (huskProps.get("ProcessId") instanceof Integer ? (Integer) huskProps.get("ProcessId") : 0); }
-        public int getTag() { return (huskProps.get("Tag") instanceof Integer ? (Integer) huskProps.get("Tag") : 0); }
-        public int getThreadId() { return (huskProps.get("ThreadId") instanceof Integer ? (Integer) huskProps.get("ThreadId") : 0); }
-        public long getTimeNanos() { return (huskProps.get("TimeNanos") instanceof Long ? (Long) huskProps.get("TimeNanos") : 0L); }
-        public int getUid() { return (huskProps.get("Uid") instanceof Integer ? (Integer) huskProps.get("Uid") : 0); }
+        public byte[] getBytes() { return (byte[]) appleDroidProps.get("Bytes"); }
+        public java.lang.Object getData() { return (java.lang.Object) appleDroidProps.get("Data"); }
+        public java.lang.Exception getLastError() { return (java.lang.Exception) appleDroidProps.get("LastError"); }
+        public int getProcessId() { return (appleDroidProps.get("ProcessId") instanceof Integer ? (Integer) appleDroidProps.get("ProcessId") : 0); }
+        public int getTag() { return (appleDroidProps.get("Tag") instanceof Integer ? (Integer) appleDroidProps.get("Tag") : 0); }
+        public int getThreadId() { return (appleDroidProps.get("ThreadId") instanceof Integer ? (Integer) appleDroidProps.get("ThreadId") : 0); }
+        public long getTimeNanos() { return (appleDroidProps.get("TimeNanos") instanceof Long ? (Long) appleDroidProps.get("TimeNanos") : 0L); }
+        public int getUid() { return (appleDroidProps.get("Uid") instanceof Integer ? (Integer) appleDroidProps.get("Uid") : 0); }
         public android.util.EventLog.Event withNewData(java.lang.Object p0) { return this; }
         protected Event() {}
     }

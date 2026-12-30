@@ -3,8 +3,8 @@ package android.view.inputmethod;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class CursorAnchorInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(CursorAnchorInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(CursorAnchorInfo.class);
     public static final int FLAG_HAS_INVISIBLE_REGION = 2;
     public static final int FLAG_HAS_VISIBLE_REGION = 1;
     public static final int FLAG_IS_RTL = 4;
@@ -13,34 +13,34 @@ public final class CursorAnchorInfo implements android.os.Parcelable {
     public int describeContents() { return 0; }
     public android.graphics.RectF getCharacterBounds(int p0) { return null; }
     public int getCharacterBoundsFlags(int p0) { return 0; }
-    public java.lang.CharSequence getComposingText() { return (java.lang.CharSequence) huskProps.get("ComposingText"); }
-    public int getComposingTextStart() { return (huskProps.get("ComposingTextStart") instanceof Integer ? (Integer) huskProps.get("ComposingTextStart") : 0); }
-    public android.view.inputmethod.EditorBoundsInfo getEditorBoundsInfo() { return (android.view.inputmethod.EditorBoundsInfo) huskProps.get("EditorBoundsInfo"); }
-    public float getInsertionMarkerBaseline() { return (huskProps.get("InsertionMarkerBaseline") instanceof Float ? (Float) huskProps.get("InsertionMarkerBaseline") : 0f); }
-    public float getInsertionMarkerBottom() { return (huskProps.get("InsertionMarkerBottom") instanceof Float ? (Float) huskProps.get("InsertionMarkerBottom") : 0f); }
-    public int getInsertionMarkerFlags() { return (huskProps.get("InsertionMarkerFlags") instanceof Integer ? (Integer) huskProps.get("InsertionMarkerFlags") : 0); }
-    public float getInsertionMarkerHorizontal() { return (huskProps.get("InsertionMarkerHorizontal") instanceof Float ? (Float) huskProps.get("InsertionMarkerHorizontal") : 0f); }
-    public float getInsertionMarkerTop() { return (huskProps.get("InsertionMarkerTop") instanceof Float ? (Float) huskProps.get("InsertionMarkerTop") : 0f); }
-    public android.graphics.Matrix getMatrix() { return (android.graphics.Matrix) huskProps.get("Matrix"); }
-    public int getSelectionEnd() { return (huskProps.get("SelectionEnd") instanceof Integer ? (Integer) huskProps.get("SelectionEnd") : 0); }
-    public int getSelectionStart() { return (huskProps.get("SelectionStart") instanceof Integer ? (Integer) huskProps.get("SelectionStart") : 0); }
-    public android.view.inputmethod.TextAppearanceInfo getTextAppearanceInfo() { return (android.view.inputmethod.TextAppearanceInfo) huskProps.get("TextAppearanceInfo"); }
-    public java.util.List getVisibleLineBounds() { return (huskProps.get("VisibleLineBounds") != null ? (java.util.List) huskProps.get("VisibleLineBounds") : new java.util.ArrayList()); }
+    public java.lang.CharSequence getComposingText() { return (java.lang.CharSequence) appleDroidProps.get("ComposingText"); }
+    public int getComposingTextStart() { return (appleDroidProps.get("ComposingTextStart") instanceof Integer ? (Integer) appleDroidProps.get("ComposingTextStart") : 0); }
+    public android.view.inputmethod.EditorBoundsInfo getEditorBoundsInfo() { return (android.view.inputmethod.EditorBoundsInfo) appleDroidProps.get("EditorBoundsInfo"); }
+    public float getInsertionMarkerBaseline() { return (appleDroidProps.get("InsertionMarkerBaseline") instanceof Float ? (Float) appleDroidProps.get("InsertionMarkerBaseline") : 0f); }
+    public float getInsertionMarkerBottom() { return (appleDroidProps.get("InsertionMarkerBottom") instanceof Float ? (Float) appleDroidProps.get("InsertionMarkerBottom") : 0f); }
+    public int getInsertionMarkerFlags() { return (appleDroidProps.get("InsertionMarkerFlags") instanceof Integer ? (Integer) appleDroidProps.get("InsertionMarkerFlags") : 0); }
+    public float getInsertionMarkerHorizontal() { return (appleDroidProps.get("InsertionMarkerHorizontal") instanceof Float ? (Float) appleDroidProps.get("InsertionMarkerHorizontal") : 0f); }
+    public float getInsertionMarkerTop() { return (appleDroidProps.get("InsertionMarkerTop") instanceof Float ? (Float) appleDroidProps.get("InsertionMarkerTop") : 0f); }
+    public android.graphics.Matrix getMatrix() { return (android.graphics.Matrix) appleDroidProps.get("Matrix"); }
+    public int getSelectionEnd() { return (appleDroidProps.get("SelectionEnd") instanceof Integer ? (Integer) appleDroidProps.get("SelectionEnd") : 0); }
+    public int getSelectionStart() { return (appleDroidProps.get("SelectionStart") instanceof Integer ? (Integer) appleDroidProps.get("SelectionStart") : 0); }
+    public android.view.inputmethod.TextAppearanceInfo getTextAppearanceInfo() { return (android.view.inputmethod.TextAppearanceInfo) appleDroidProps.get("TextAppearanceInfo"); }
+    public java.util.List getVisibleLineBounds() { return (appleDroidProps.get("VisibleLineBounds") != null ? (java.util.List) appleDroidProps.get("VisibleLineBounds") : new java.util.ArrayList()); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     CursorAnchorInfo() { this((android.os.Parcel) null); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public android.view.inputmethod.CursorAnchorInfo.Builder addCharacterBounds(int p0, float p1, float p2, float p3, float p4, int p5) { return this; }
         public android.view.inputmethod.CursorAnchorInfo.Builder addVisibleLineBounds(float p0, float p1, float p2, float p3) { return this; }
-        public android.view.inputmethod.CursorAnchorInfo build() { android.view.inputmethod.CursorAnchorInfo x = new android.view.inputmethod.CursorAnchorInfo(); x.huskProps.putAll(huskProps); return x; }
+        public android.view.inputmethod.CursorAnchorInfo build() { android.view.inputmethod.CursorAnchorInfo x = new android.view.inputmethod.CursorAnchorInfo(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.view.inputmethod.CursorAnchorInfo.Builder clearVisibleLineBounds() { return this; }
         public void reset() {}
         public android.view.inputmethod.CursorAnchorInfo.Builder setComposingText(int p0, java.lang.CharSequence p1) { return this; }
-        public android.view.inputmethod.CursorAnchorInfo.Builder setEditorBoundsInfo(android.view.inputmethod.EditorBoundsInfo p0) { huskProps.put("EditorBoundsInfo", p0); return this; }
+        public android.view.inputmethod.CursorAnchorInfo.Builder setEditorBoundsInfo(android.view.inputmethod.EditorBoundsInfo p0) { appleDroidProps.put("EditorBoundsInfo", p0); return this; }
         public android.view.inputmethod.CursorAnchorInfo.Builder setInsertionMarkerLocation(float p0, float p1, float p2, float p3, int p4) { return this; }
-        public android.view.inputmethod.CursorAnchorInfo.Builder setMatrix(android.graphics.Matrix p0) { huskProps.put("Matrix", p0); return this; }
+        public android.view.inputmethod.CursorAnchorInfo.Builder setMatrix(android.graphics.Matrix p0) { appleDroidProps.put("Matrix", p0); return this; }
         public android.view.inputmethod.CursorAnchorInfo.Builder setSelectionRange(int p0, int p1) { return this; }
-        public android.view.inputmethod.CursorAnchorInfo.Builder setTextAppearanceInfo(android.view.inputmethod.TextAppearanceInfo p0) { huskProps.put("TextAppearanceInfo", p0); return this; }
+        public android.view.inputmethod.CursorAnchorInfo.Builder setTextAppearanceInfo(android.view.inputmethod.TextAppearanceInfo p0) { appleDroidProps.put("TextAppearanceInfo", p0); return this; }
     }
 }

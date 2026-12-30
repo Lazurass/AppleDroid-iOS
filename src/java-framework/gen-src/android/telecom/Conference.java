@@ -3,39 +3,39 @@ package android.telecom;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class Conference extends android.telecom.Conferenceable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static long CONNECT_TIME_NOT_SPECIFIED;
     public Conference(android.telecom.PhoneAccountHandle p0) { super(); }
     public static android.telecom.Conference createFailedConference(android.telecom.DisconnectCause p0, android.telecom.PhoneAccountHandle p1) { return null; }
     public boolean addConnection(android.telecom.Connection p0) { return false; }
     public void destroy() {}
-    public android.net.Uri getAddress() { return (android.net.Uri) huskProps.get("Address"); }
-    public int getAddressPresentation() { return (huskProps.get("AddressPresentation") instanceof Integer ? (Integer) huskProps.get("AddressPresentation") : 0); }
-    public android.telecom.AudioState getAudioState() { return (android.telecom.AudioState) huskProps.get("AudioState"); }
-    public android.telecom.CallAudioState getCallAudioState() { return (android.telecom.CallAudioState) huskProps.get("CallAudioState"); }
-    public int getCallDirection() { return (huskProps.get("CallDirection") instanceof Integer ? (Integer) huskProps.get("CallDirection") : 0); }
-    public java.lang.String getCallerDisplayName() { return (java.lang.String) huskProps.get("CallerDisplayName"); }
-    public int getCallerDisplayNamePresentation() { return (huskProps.get("CallerDisplayNamePresentation") instanceof Integer ? (Integer) huskProps.get("CallerDisplayNamePresentation") : 0); }
-    public java.util.List getConferenceableConnections() { return (huskProps.get("ConferenceableConnections") != null ? (java.util.List) huskProps.get("ConferenceableConnections") : new java.util.ArrayList()); }
-    public java.util.List getConferenceables() { return (huskProps.get("Conferenceables") != null ? (java.util.List) huskProps.get("Conferenceables") : new java.util.ArrayList()); }
-    public long getConnectTimeMillis() { return (huskProps.get("ConnectTimeMillis") instanceof Long ? (Long) huskProps.get("ConnectTimeMillis") : 0L); }
-    public int getConnectionCapabilities() { return (huskProps.get("ConnectionCapabilities") instanceof Integer ? (Integer) huskProps.get("ConnectionCapabilities") : 0); }
-    public int getConnectionProperties() { return (huskProps.get("ConnectionProperties") instanceof Integer ? (Integer) huskProps.get("ConnectionProperties") : 0); }
-    public long getConnectionStartElapsedRealtimeMillis() { return (huskProps.get("ConnectionStartElapsedRealtimeMillis") instanceof Long ? (Long) huskProps.get("ConnectionStartElapsedRealtimeMillis") : 0L); }
-    public long getConnectionTime() { return (huskProps.get("ConnectionTime") instanceof Long ? (Long) huskProps.get("ConnectionTime") : 0L); }
-    public java.util.List getConnections() { return (huskProps.get("Connections") != null ? (java.util.List) huskProps.get("Connections") : new java.util.ArrayList()); }
-    public android.telecom.CallEndpoint getCurrentCallEndpoint() { return (android.telecom.CallEndpoint) huskProps.get("CurrentCallEndpoint"); }
-    public android.telecom.DisconnectCause getDisconnectCause() { return (android.telecom.DisconnectCause) huskProps.get("DisconnectCause"); }
-    public android.os.Bundle getExtras() { return (android.os.Bundle) huskProps.get("Extras"); }
-    public android.telecom.PhoneAccountHandle getPhoneAccountHandle() { return (android.telecom.PhoneAccountHandle) huskProps.get("PhoneAccountHandle"); }
-    public android.telecom.Connection getPrimaryConnection() { return (android.telecom.Connection) huskProps.get("PrimaryConnection"); }
-    public int getState() { return (huskProps.get("State") instanceof Integer ? (Integer) huskProps.get("State") : 0); }
-    public android.telecom.StatusHints getStatusHints() { return (android.telecom.StatusHints) huskProps.get("StatusHints"); }
-    public java.lang.String getTelecomCallId() { return (java.lang.String) huskProps.get("TelecomCallId"); }
-    public android.telecom.Connection.VideoProvider getVideoProvider() { return (android.telecom.Connection.VideoProvider) huskProps.get("VideoProvider"); }
-    public int getVideoState() { return (huskProps.get("VideoState") instanceof Integer ? (Integer) huskProps.get("VideoState") : 0); }
-    public boolean isMultiparty() { return (huskProps.get("Multiparty") instanceof Boolean ? (Boolean) huskProps.get("Multiparty") : false); }
-    public boolean isRingbackRequested() { return (huskProps.get("RingbackRequested") instanceof Boolean ? (Boolean) huskProps.get("RingbackRequested") : false); }
+    public android.net.Uri getAddress() { return (android.net.Uri) appleDroidProps.get("Address"); }
+    public int getAddressPresentation() { return (appleDroidProps.get("AddressPresentation") instanceof Integer ? (Integer) appleDroidProps.get("AddressPresentation") : 0); }
+    public android.telecom.AudioState getAudioState() { return (android.telecom.AudioState) appleDroidProps.get("AudioState"); }
+    public android.telecom.CallAudioState getCallAudioState() { return (android.telecom.CallAudioState) appleDroidProps.get("CallAudioState"); }
+    public int getCallDirection() { return (appleDroidProps.get("CallDirection") instanceof Integer ? (Integer) appleDroidProps.get("CallDirection") : 0); }
+    public java.lang.String getCallerDisplayName() { return (java.lang.String) appleDroidProps.get("CallerDisplayName"); }
+    public int getCallerDisplayNamePresentation() { return (appleDroidProps.get("CallerDisplayNamePresentation") instanceof Integer ? (Integer) appleDroidProps.get("CallerDisplayNamePresentation") : 0); }
+    public java.util.List getConferenceableConnections() { return (appleDroidProps.get("ConferenceableConnections") != null ? (java.util.List) appleDroidProps.get("ConferenceableConnections") : new java.util.ArrayList()); }
+    public java.util.List getConferenceables() { return (appleDroidProps.get("Conferenceables") != null ? (java.util.List) appleDroidProps.get("Conferenceables") : new java.util.ArrayList()); }
+    public long getConnectTimeMillis() { return (appleDroidProps.get("ConnectTimeMillis") instanceof Long ? (Long) appleDroidProps.get("ConnectTimeMillis") : 0L); }
+    public int getConnectionCapabilities() { return (appleDroidProps.get("ConnectionCapabilities") instanceof Integer ? (Integer) appleDroidProps.get("ConnectionCapabilities") : 0); }
+    public int getConnectionProperties() { return (appleDroidProps.get("ConnectionProperties") instanceof Integer ? (Integer) appleDroidProps.get("ConnectionProperties") : 0); }
+    public long getConnectionStartElapsedRealtimeMillis() { return (appleDroidProps.get("ConnectionStartElapsedRealtimeMillis") instanceof Long ? (Long) appleDroidProps.get("ConnectionStartElapsedRealtimeMillis") : 0L); }
+    public long getConnectionTime() { return (appleDroidProps.get("ConnectionTime") instanceof Long ? (Long) appleDroidProps.get("ConnectionTime") : 0L); }
+    public java.util.List getConnections() { return (appleDroidProps.get("Connections") != null ? (java.util.List) appleDroidProps.get("Connections") : new java.util.ArrayList()); }
+    public android.telecom.CallEndpoint getCurrentCallEndpoint() { return (android.telecom.CallEndpoint) appleDroidProps.get("CurrentCallEndpoint"); }
+    public android.telecom.DisconnectCause getDisconnectCause() { return (android.telecom.DisconnectCause) appleDroidProps.get("DisconnectCause"); }
+    public android.os.Bundle getExtras() { return (android.os.Bundle) appleDroidProps.get("Extras"); }
+    public android.telecom.PhoneAccountHandle getPhoneAccountHandle() { return (android.telecom.PhoneAccountHandle) appleDroidProps.get("PhoneAccountHandle"); }
+    public android.telecom.Connection getPrimaryConnection() { return (android.telecom.Connection) appleDroidProps.get("PrimaryConnection"); }
+    public int getState() { return (appleDroidProps.get("State") instanceof Integer ? (Integer) appleDroidProps.get("State") : 0); }
+    public android.telecom.StatusHints getStatusHints() { return (android.telecom.StatusHints) appleDroidProps.get("StatusHints"); }
+    public java.lang.String getTelecomCallId() { return (java.lang.String) appleDroidProps.get("TelecomCallId"); }
+    public android.telecom.Connection.VideoProvider getVideoProvider() { return (android.telecom.Connection.VideoProvider) appleDroidProps.get("VideoProvider"); }
+    public int getVideoState() { return (appleDroidProps.get("VideoState") instanceof Integer ? (Integer) appleDroidProps.get("VideoState") : 0); }
+    public boolean isMultiparty() { return (appleDroidProps.get("Multiparty") instanceof Boolean ? (Boolean) appleDroidProps.get("Multiparty") : false); }
+    public boolean isRingbackRequested() { return (appleDroidProps.get("RingbackRequested") instanceof Boolean ? (Boolean) appleDroidProps.get("RingbackRequested") : false); }
     public void onAddConferenceParticipants(java.util.List p0) {}
     public void onAnswer() {}
     public void onAnswer(int p0) {}
@@ -67,25 +67,25 @@ public abstract class Conference extends android.telecom.Conferenceable {
     public void sendConferenceEvent(java.lang.String p0, android.os.Bundle p1) {}
     public void setActive() {}
     public void setAddress(android.net.Uri p0, int p1) {}
-    public void setCallDirection(int p0) { huskProps.put("CallDirection", Integer.valueOf(p0)); }
+    public void setCallDirection(int p0) { appleDroidProps.put("CallDirection", Integer.valueOf(p0)); }
     public void setCallerDisplayName(java.lang.String p0, int p1) {}
-    public void setConferenceState(boolean p0) { huskProps.put("ConferenceState", Boolean.valueOf(p0)); }
-    public void setConferenceableConnections(java.util.List p0) { huskProps.put("ConferenceableConnections", p0); }
-    public void setConferenceables(java.util.List p0) { huskProps.put("Conferenceables", p0); }
-    public void setConnectTimeMillis(long p0) { huskProps.put("ConnectTimeMillis", Long.valueOf(p0)); }
-    public void setConnectionCapabilities(int p0) { huskProps.put("ConnectionCapabilities", Integer.valueOf(p0)); }
-    public void setConnectionProperties(int p0) { huskProps.put("ConnectionProperties", Integer.valueOf(p0)); }
-    public void setConnectionStartElapsedRealTime(long p0) { huskProps.put("ConnectionStartElapsedRealTime", Long.valueOf(p0)); }
-    public void setConnectionStartElapsedRealtimeMillis(long p0) { huskProps.put("ConnectionStartElapsedRealtimeMillis", Long.valueOf(p0)); }
-    public void setConnectionTime(long p0) { huskProps.put("ConnectionTime", Long.valueOf(p0)); }
+    public void setConferenceState(boolean p0) { appleDroidProps.put("ConferenceState", Boolean.valueOf(p0)); }
+    public void setConferenceableConnections(java.util.List p0) { appleDroidProps.put("ConferenceableConnections", p0); }
+    public void setConferenceables(java.util.List p0) { appleDroidProps.put("Conferenceables", p0); }
+    public void setConnectTimeMillis(long p0) { appleDroidProps.put("ConnectTimeMillis", Long.valueOf(p0)); }
+    public void setConnectionCapabilities(int p0) { appleDroidProps.put("ConnectionCapabilities", Integer.valueOf(p0)); }
+    public void setConnectionProperties(int p0) { appleDroidProps.put("ConnectionProperties", Integer.valueOf(p0)); }
+    public void setConnectionStartElapsedRealTime(long p0) { appleDroidProps.put("ConnectionStartElapsedRealTime", Long.valueOf(p0)); }
+    public void setConnectionStartElapsedRealtimeMillis(long p0) { appleDroidProps.put("ConnectionStartElapsedRealtimeMillis", Long.valueOf(p0)); }
+    public void setConnectionTime(long p0) { appleDroidProps.put("ConnectionTime", Long.valueOf(p0)); }
     public void setDialing() {}
-    public void setDisconnected(android.telecom.DisconnectCause p0) { huskProps.put("Disconnected", p0); }
-    public void setExtras(android.os.Bundle p0) { huskProps.put("Extras", p0); }
+    public void setDisconnected(android.telecom.DisconnectCause p0) { appleDroidProps.put("Disconnected", p0); }
+    public void setExtras(android.os.Bundle p0) { appleDroidProps.put("Extras", p0); }
     public void setOnHold() {}
-    public void setRingbackRequested(boolean p0) { huskProps.put("RingbackRequested", Boolean.valueOf(p0)); }
+    public void setRingbackRequested(boolean p0) { appleDroidProps.put("RingbackRequested", Boolean.valueOf(p0)); }
     public void setRinging() {}
-    public void setStatusHints(android.telecom.StatusHints p0) { huskProps.put("StatusHints", p0); }
-    public void setTelecomCallId(java.lang.String p0) { huskProps.put("TelecomCallId", p0); }
+    public void setStatusHints(android.telecom.StatusHints p0) { appleDroidProps.put("StatusHints", p0); }
+    public void setTelecomCallId(java.lang.String p0) { appleDroidProps.put("TelecomCallId", p0); }
     public void setVideoProvider(android.telecom.Connection p0, android.telecom.Connection.VideoProvider p1) {}
     public void setVideoState(android.telecom.Connection p0, int p1) {}
     Conference() { this((android.telecom.PhoneAccountHandle) null); }

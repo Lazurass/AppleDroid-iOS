@@ -3,7 +3,7 @@ package android.view.animation;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class GridLayoutAnimationController extends android.view.animation.LayoutAnimationController {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int DIRECTION_BOTTOM_TO_TOP = 2;
     public static final int DIRECTION_HORIZONTAL_MASK = 1;
     public static final int DIRECTION_LEFT_TO_RIGHT = 0;
@@ -16,19 +16,19 @@ public class GridLayoutAnimationController extends android.view.animation.Layout
     public GridLayoutAnimationController(android.content.Context p0, android.util.AttributeSet p1) { super(p0, p1); }
     public GridLayoutAnimationController(android.view.animation.Animation p0) { super(p0); }
     public GridLayoutAnimationController(android.view.animation.Animation p0, float p1, float p2) { super((android.view.animation.Animation) null); }
-    public float getColumnDelay() { return (huskProps.get("ColumnDelay") instanceof Float ? (Float) huskProps.get("ColumnDelay") : 0f); }
+    public float getColumnDelay() { return (appleDroidProps.get("ColumnDelay") instanceof Float ? (Float) appleDroidProps.get("ColumnDelay") : 0f); }
     protected long getDelayForView(android.view.View p0) { return 0L; }
-    public int getDirection() { return (huskProps.get("Direction") instanceof Integer ? (Integer) huskProps.get("Direction") : 0); }
-    public int getDirectionPriority() { return (huskProps.get("DirectionPriority") instanceof Integer ? (Integer) huskProps.get("DirectionPriority") : 0); }
-    public float getRowDelay() { return (huskProps.get("RowDelay") instanceof Float ? (Float) huskProps.get("RowDelay") : 0f); }
-    public void setColumnDelay(float p0) { huskProps.put("ColumnDelay", Float.valueOf(p0)); }
-    public void setDirection(int p0) { huskProps.put("Direction", Integer.valueOf(p0)); }
-    public void setDirectionPriority(int p0) { huskProps.put("DirectionPriority", Integer.valueOf(p0)); }
-    public void setRowDelay(float p0) { huskProps.put("RowDelay", Float.valueOf(p0)); }
+    public int getDirection() { return (appleDroidProps.get("Direction") instanceof Integer ? (Integer) appleDroidProps.get("Direction") : 0); }
+    public int getDirectionPriority() { return (appleDroidProps.get("DirectionPriority") instanceof Integer ? (Integer) appleDroidProps.get("DirectionPriority") : 0); }
+    public float getRowDelay() { return (appleDroidProps.get("RowDelay") instanceof Float ? (Float) appleDroidProps.get("RowDelay") : 0f); }
+    public void setColumnDelay(float p0) { appleDroidProps.put("ColumnDelay", Float.valueOf(p0)); }
+    public void setDirection(int p0) { appleDroidProps.put("Direction", Integer.valueOf(p0)); }
+    public void setDirectionPriority(int p0) { appleDroidProps.put("DirectionPriority", Integer.valueOf(p0)); }
+    public void setRowDelay(float p0) { appleDroidProps.put("RowDelay", Float.valueOf(p0)); }
     public boolean willOverlap() { return false; }
     GridLayoutAnimationController() { this((android.view.animation.Animation) null); }
     public static class AnimationParameters extends android.view.animation.LayoutAnimationController.AnimationParameters {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public int column;
         public int columnsCount;
         public int row;

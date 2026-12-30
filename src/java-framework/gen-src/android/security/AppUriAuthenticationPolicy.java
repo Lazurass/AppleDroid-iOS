@@ -3,20 +3,20 @@ package android.security;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AppUriAuthenticationPolicy implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AppUriAuthenticationPolicy.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AppUriAuthenticationPolicy.class);
     public static android.security.AppUriAuthenticationPolicy readFromXml(org.xmlpull.v1.XmlPullParser p0) { return new AppUriAuthenticationPolicy(); }
     public int describeContents() { return 0; }
-    public java.util.Set getAliases() { return (huskProps.get("Aliases") != null ? (java.util.Set) huskProps.get("Aliases") : new java.util.HashSet()); }
-    public java.util.Map getAppAndUriMappings() { return (huskProps.get("AppAndUriMappings") != null ? (java.util.Map) huskProps.get("AppAndUriMappings") : new java.util.HashMap()); }
+    public java.util.Set getAliases() { return (appleDroidProps.get("Aliases") != null ? (java.util.Set) appleDroidProps.get("Aliases") : new java.util.HashSet()); }
+    public java.util.Map getAppAndUriMappings() { return (appleDroidProps.get("AppAndUriMappings") != null ? (java.util.Map) appleDroidProps.get("AppAndUriMappings") : new java.util.HashMap()); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     public void writeToXml(org.xmlpull.v1.XmlSerializer p0) {}
     protected AppUriAuthenticationPolicy() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public android.security.AppUriAuthenticationPolicy.Builder addAppAndUriMapping(java.lang.String p0, android.net.Uri p1, java.lang.String p2) { return this; }
         public android.security.AppUriAuthenticationPolicy.Builder addAppAndUriMapping(java.lang.String p0, android.security.UrisToAliases p1) { return this; }
-        public android.security.AppUriAuthenticationPolicy build() { android.security.AppUriAuthenticationPolicy x = new android.security.AppUriAuthenticationPolicy(); x.huskProps.putAll(huskProps); return x; }
+        public android.security.AppUriAuthenticationPolicy build() { android.security.AppUriAuthenticationPolicy x = new android.security.AppUriAuthenticationPolicy(); x.appleDroidProps.putAll(appleDroidProps); return x; }
     }
 }

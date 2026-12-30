@@ -3,8 +3,8 @@ package android.os;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ProfilingResult implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ProfilingResult.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ProfilingResult.class);
     public static final int ERROR_FAILED_EXECUTING = 4;
     public static final int ERROR_FAILED_INVALID_REQUEST = 7;
     public static final int ERROR_FAILED_NO_DISK_SPACE = 6;
@@ -17,11 +17,11 @@ public final class ProfilingResult implements android.os.Parcelable {
     public ProfilingResult(int p0, java.lang.String p1, java.lang.String p2, java.lang.String p3, int p4) {}
     public ProfilingResult(android.os.Parcel p0) {}
     public int describeContents() { return 0; }
-    public int getErrorCode() { return (huskProps.get("ErrorCode") instanceof Integer ? (Integer) huskProps.get("ErrorCode") : 0); }
-    public java.lang.String getErrorMessage() { return (java.lang.String) huskProps.get("ErrorMessage"); }
-    public java.lang.String getResultFilePath() { return (java.lang.String) huskProps.get("ResultFilePath"); }
-    public java.lang.String getTag() { return (java.lang.String) huskProps.get("Tag"); }
-    public int getTriggerType() { return (huskProps.get("TriggerType") instanceof Integer ? (Integer) huskProps.get("TriggerType") : 0); }
+    public int getErrorCode() { return (appleDroidProps.get("ErrorCode") instanceof Integer ? (Integer) appleDroidProps.get("ErrorCode") : 0); }
+    public java.lang.String getErrorMessage() { return (java.lang.String) appleDroidProps.get("ErrorMessage"); }
+    public java.lang.String getResultFilePath() { return (java.lang.String) appleDroidProps.get("ResultFilePath"); }
+    public java.lang.String getTag() { return (java.lang.String) appleDroidProps.get("Tag"); }
+    public int getTriggerType() { return (appleDroidProps.get("TriggerType") instanceof Integer ? (Integer) appleDroidProps.get("TriggerType") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     ProfilingResult() { this((android.os.Parcel) null); }
 }

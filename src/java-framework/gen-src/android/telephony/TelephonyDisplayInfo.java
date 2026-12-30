@@ -3,8 +3,8 @@ package android.telephony;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class TelephonyDisplayInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(TelephonyDisplayInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(TelephonyDisplayInfo.class);
     public static final int OVERRIDE_NETWORK_TYPE_LTE_ADVANCED_PRO = 2;
     public static final int OVERRIDE_NETWORK_TYPE_LTE_CA = 1;
     public static final int OVERRIDE_NETWORK_TYPE_NONE = 0;
@@ -17,11 +17,11 @@ public final class TelephonyDisplayInfo implements android.os.Parcelable {
     public TelephonyDisplayInfo(android.os.Parcel p0) {}
     public static java.lang.String overrideNetworkTypeToString(int p0) { return null; }
     public int describeContents() { return 0; }
-    public int getNetworkType() { return (huskProps.get("NetworkType") instanceof Integer ? (Integer) huskProps.get("NetworkType") : 0); }
-    public int getOverrideNetworkType() { return (huskProps.get("OverrideNetworkType") instanceof Integer ? (Integer) huskProps.get("OverrideNetworkType") : 0); }
-    public boolean isNtn() { return (huskProps.get("Ntn") instanceof Boolean ? (Boolean) huskProps.get("Ntn") : false); }
-    public boolean isRoaming() { return (huskProps.get("Roaming") instanceof Boolean ? (Boolean) huskProps.get("Roaming") : false); }
-    public boolean isSatelliteConstrainedData() { return (huskProps.get("SatelliteConstrainedData") instanceof Boolean ? (Boolean) huskProps.get("SatelliteConstrainedData") : false); }
+    public int getNetworkType() { return (appleDroidProps.get("NetworkType") instanceof Integer ? (Integer) appleDroidProps.get("NetworkType") : 0); }
+    public int getOverrideNetworkType() { return (appleDroidProps.get("OverrideNetworkType") instanceof Integer ? (Integer) appleDroidProps.get("OverrideNetworkType") : 0); }
+    public boolean isNtn() { return (appleDroidProps.get("Ntn") instanceof Boolean ? (Boolean) appleDroidProps.get("Ntn") : false); }
+    public boolean isRoaming() { return (appleDroidProps.get("Roaming") instanceof Boolean ? (Boolean) appleDroidProps.get("Roaming") : false); }
+    public boolean isSatelliteConstrainedData() { return (appleDroidProps.get("SatelliteConstrainedData") instanceof Boolean ? (Boolean) appleDroidProps.get("SatelliteConstrainedData") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     TelephonyDisplayInfo() { this((android.os.Parcel) null); }
 }

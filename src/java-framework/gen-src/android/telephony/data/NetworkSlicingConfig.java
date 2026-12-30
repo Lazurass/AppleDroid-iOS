@@ -3,13 +3,13 @@ package android.telephony.data;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class NetworkSlicingConfig implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(NetworkSlicingConfig.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(NetworkSlicingConfig.class);
     public NetworkSlicingConfig() {}
     public NetworkSlicingConfig(android.os.Parcel p0) {}
     public NetworkSlicingConfig(java.util.List p0, java.util.List p1) {}
     public int describeContents() { return 0; }
-    public java.util.List getSliceInfo() { return (huskProps.get("SliceInfo") != null ? (java.util.List) huskProps.get("SliceInfo") : new java.util.ArrayList()); }
-    public java.util.List getUrspRules() { return (huskProps.get("UrspRules") != null ? (java.util.List) huskProps.get("UrspRules") : new java.util.ArrayList()); }
+    public java.util.List getSliceInfo() { return (appleDroidProps.get("SliceInfo") != null ? (java.util.List) appleDroidProps.get("SliceInfo") : new java.util.ArrayList()); }
+    public java.util.List getUrspRules() { return (appleDroidProps.get("UrspRules") != null ? (java.util.List) appleDroidProps.get("UrspRules") : new java.util.ArrayList()); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
 }

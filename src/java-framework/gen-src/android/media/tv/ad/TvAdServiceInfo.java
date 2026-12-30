@@ -3,14 +3,14 @@ package android.media.tv.ad;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class TvAdServiceInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(TvAdServiceInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(TvAdServiceInfo.class);
     public TvAdServiceInfo(android.content.Context p0, android.content.ComponentName p1) {}
     public int describeContents() { return 0; }
-    public android.content.ComponentName getComponent() { return (android.content.ComponentName) huskProps.get("Component"); }
-    public java.lang.String getId() { return (java.lang.String) huskProps.get("Id"); }
-    public android.content.pm.ServiceInfo getServiceInfo() { return (android.content.pm.ServiceInfo) huskProps.get("ServiceInfo"); }
-    public java.util.List getSupportedTypes() { return (huskProps.get("SupportedTypes") != null ? (java.util.List) huskProps.get("SupportedTypes") : new java.util.ArrayList()); }
+    public android.content.ComponentName getComponent() { return (android.content.ComponentName) appleDroidProps.get("Component"); }
+    public java.lang.String getId() { return (java.lang.String) appleDroidProps.get("Id"); }
+    public android.content.pm.ServiceInfo getServiceInfo() { return (android.content.pm.ServiceInfo) appleDroidProps.get("ServiceInfo"); }
+    public java.util.List getSupportedTypes() { return (appleDroidProps.get("SupportedTypes") != null ? (java.util.List) appleDroidProps.get("SupportedTypes") : new java.util.ArrayList()); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     TvAdServiceInfo() { this((android.content.Context) null, (android.content.ComponentName) null); }
 }

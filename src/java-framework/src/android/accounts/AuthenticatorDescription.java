@@ -2,7 +2,7 @@ package android.accounts;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class AuthenticatorDescription implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final android.os.Parcelable.Creator<AuthenticatorDescription> CREATOR = new android.os.Parcelable.Creator<AuthenticatorDescription>() {
         public AuthenticatorDescription createFromParcel(android.os.Parcel p) { return new AuthenticatorDescription(p.readString(), p.readString(), p.readInt(), p.readInt(), p.readInt(), p.readInt(), p.readByte() != 0); }
         public AuthenticatorDescription[] newArray(int n) { return new AuthenticatorDescription[n]; }

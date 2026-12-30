@@ -3,7 +3,7 @@ package android.service.controls.templates;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class TemperatureControlTemplate extends android.service.controls.templates.ControlTemplate {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int FLAG_MODE_COOL = 8;
     public static final int FLAG_MODE_ECO = 32;
     public static final int FLAG_MODE_HEAT = 4;
@@ -16,10 +16,10 @@ public final class TemperatureControlTemplate extends android.service.controls.t
     public static final int MODE_OFF = 1;
     public static final int MODE_UNKNOWN = 0;
     public TemperatureControlTemplate(java.lang.String p0, android.service.controls.templates.ControlTemplate p1, int p2, int p3, int p4) { super(); }
-    public int getCurrentActiveMode() { return (huskProps.get("CurrentActiveMode") instanceof Integer ? (Integer) huskProps.get("CurrentActiveMode") : 0); }
-    public int getCurrentMode() { return (huskProps.get("CurrentMode") instanceof Integer ? (Integer) huskProps.get("CurrentMode") : 0); }
-    public int getModes() { return (huskProps.get("Modes") instanceof Integer ? (Integer) huskProps.get("Modes") : 0); }
-    public android.service.controls.templates.ControlTemplate getTemplate() { return (android.service.controls.templates.ControlTemplate) huskProps.get("Template"); }
-    public int getTemplateType() { return (huskProps.get("TemplateType") instanceof Integer ? (Integer) huskProps.get("TemplateType") : 0); }
+    public int getCurrentActiveMode() { return (appleDroidProps.get("CurrentActiveMode") instanceof Integer ? (Integer) appleDroidProps.get("CurrentActiveMode") : 0); }
+    public int getCurrentMode() { return (appleDroidProps.get("CurrentMode") instanceof Integer ? (Integer) appleDroidProps.get("CurrentMode") : 0); }
+    public int getModes() { return (appleDroidProps.get("Modes") instanceof Integer ? (Integer) appleDroidProps.get("Modes") : 0); }
+    public android.service.controls.templates.ControlTemplate getTemplate() { return (android.service.controls.templates.ControlTemplate) appleDroidProps.get("Template"); }
+    public int getTemplateType() { return (appleDroidProps.get("TemplateType") instanceof Integer ? (Integer) appleDroidProps.get("TemplateType") : 0); }
     TemperatureControlTemplate() { this((java.lang.String) null, (android.service.controls.templates.ControlTemplate) null, (int) 0, (int) 0, (int) 0); }
 }

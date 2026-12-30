@@ -3,7 +3,7 @@ package android.telephony.ims;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ImsReasonInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int CODE_ACCESS_CLASS_BLOCKED = 1512;
     public static final int CODE_ANSWERED_ELSEWHERE = 1014;
     public static final int CODE_BLACKLISTED_CALL_ID = 506;
@@ -180,7 +180,7 @@ public final class ImsReasonInfo implements android.os.Parcelable {
     public static final int CODE_UT_SS_MODIFIED_TO_USSD = 823;
     public static final int CODE_WFC_SERVICE_NOT_AVAILABLE_IN_THIS_LOCATION = 1623;
     public static final int CODE_WIFI_LOST = 1407;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ImsReasonInfo.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ImsReasonInfo.class);
     public static final int EXTRA_CODE_CALL_RETRY_BY_SETTINGS = 3;
     public static final int EXTRA_CODE_CALL_RETRY_EMERGENCY = 4;
     public static final int EXTRA_CODE_CALL_RETRY_NORMAL = 1;
@@ -193,8 +193,8 @@ public final class ImsReasonInfo implements android.os.Parcelable {
     public ImsReasonInfo(int p0, int p1) {}
     public ImsReasonInfo(int p0, int p1, java.lang.String p2) {}
     public int describeContents() { return 0; }
-    public int getCode() { return (huskProps.get("Code") instanceof Integer ? (Integer) huskProps.get("Code") : 0); }
-    public int getExtraCode() { return (huskProps.get("ExtraCode") instanceof Integer ? (Integer) huskProps.get("ExtraCode") : 0); }
-    public java.lang.String getExtraMessage() { return (java.lang.String) huskProps.get("ExtraMessage"); }
+    public int getCode() { return (appleDroidProps.get("Code") instanceof Integer ? (Integer) appleDroidProps.get("Code") : 0); }
+    public int getExtraCode() { return (appleDroidProps.get("ExtraCode") instanceof Integer ? (Integer) appleDroidProps.get("ExtraCode") : 0); }
+    public java.lang.String getExtraMessage() { return (java.lang.String) appleDroidProps.get("ExtraMessage"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
 }

@@ -3,14 +3,14 @@ package android.view.textservice;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SentenceSuggestionsInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SentenceSuggestionsInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SentenceSuggestionsInfo.class);
     public SentenceSuggestionsInfo(android.os.Parcel p0) {}
     public SentenceSuggestionsInfo(android.view.textservice.SuggestionsInfo[] p0, int[] p1, int[] p2) {}
     public int describeContents() { return 0; }
     public int getLengthAt(int p0) { return 0; }
     public int getOffsetAt(int p0) { return 0; }
-    public int getSuggestionsCount() { return (huskProps.get("SuggestionsCount") instanceof Integer ? (Integer) huskProps.get("SuggestionsCount") : 0); }
+    public int getSuggestionsCount() { return (appleDroidProps.get("SuggestionsCount") instanceof Integer ? (Integer) appleDroidProps.get("SuggestionsCount") : 0); }
     public android.view.textservice.SuggestionsInfo getSuggestionsInfoAt(int p0) { return null; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     SentenceSuggestionsInfo() { this((android.os.Parcel) null); }

@@ -3,11 +3,11 @@ package android.net.ipsec.ike.exceptions;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class InvalidMajorVersionException extends android.net.ipsec.ike.exceptions.IkeProtocolException {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public InvalidMajorVersionException(byte p0) { super((int) 0); }
     public InvalidMajorVersionException(byte[] p0) { super((int) 0); }
-    public byte getMajorVersion() { return (huskProps.get("MajorVersion") instanceof Byte ? (Byte) huskProps.get("MajorVersion") : (byte) 0); }
-    public int getMetricsErrorCode() { return (huskProps.get("MetricsErrorCode") instanceof Integer ? (Integer) huskProps.get("MetricsErrorCode") : 0); }
+    public byte getMajorVersion() { return (appleDroidProps.get("MajorVersion") instanceof Byte ? (Byte) appleDroidProps.get("MajorVersion") : (byte) 0); }
+    public int getMetricsErrorCode() { return (appleDroidProps.get("MetricsErrorCode") instanceof Integer ? (Integer) appleDroidProps.get("MetricsErrorCode") : 0); }
     public boolean isValidDataLength(int p0) { return false; }
     InvalidMajorVersionException() { this((byte) (byte) 0); }
 }

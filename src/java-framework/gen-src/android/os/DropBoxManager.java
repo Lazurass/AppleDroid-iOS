@@ -3,7 +3,7 @@ package android.os;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class DropBoxManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String ACTION_DROPBOX_ENTRY_ADDED = "android.intent.action.DROPBOX_ENTRY_ADDED";
     public static final java.lang.String EXTRA_DROPPED_COUNT = "android.os.extra.DROPPED_COUNT";
     public static final java.lang.String EXTRA_TAG = "tag";
@@ -18,8 +18,8 @@ public class DropBoxManager {
     public android.os.DropBoxManager.Entry getNextEntry(java.lang.String p0, long p1) { return null; }
     public boolean isTagEnabled(java.lang.String p0) { return false; }
     public static class Entry implements android.os.Parcelable, java.io.Closeable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(Entry.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(Entry.class);
         public Entry(java.lang.String p0, long p1) {}
         public Entry(java.lang.String p0, long p1, android.os.ParcelFileDescriptor p2, int p3) {}
         public Entry(java.lang.String p0, long p1, java.io.File p2, int p3) {}
@@ -27,11 +27,11 @@ public class DropBoxManager {
         public Entry(java.lang.String p0, long p1, byte[] p2, int p3) {}
         public void close() {}
         public int describeContents() { return 0; }
-        public int getFlags() { return (huskProps.get("Flags") instanceof Integer ? (Integer) huskProps.get("Flags") : 0); }
-        public java.io.InputStream getInputStream() { return (java.io.InputStream) huskProps.get("InputStream"); }
-        public java.lang.String getTag() { return (java.lang.String) huskProps.get("Tag"); }
+        public int getFlags() { return (appleDroidProps.get("Flags") instanceof Integer ? (Integer) appleDroidProps.get("Flags") : 0); }
+        public java.io.InputStream getInputStream() { return (java.io.InputStream) appleDroidProps.get("InputStream"); }
+        public java.lang.String getTag() { return (java.lang.String) appleDroidProps.get("Tag"); }
         public java.lang.String getText(int p0) { return null; }
-        public long getTimeMillis() { return (huskProps.get("TimeMillis") instanceof Long ? (Long) huskProps.get("TimeMillis") : 0L); }
+        public long getTimeMillis() { return (appleDroidProps.get("TimeMillis") instanceof Long ? (Long) appleDroidProps.get("TimeMillis") : 0L); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         Entry() { this((java.lang.String) null, (long) 0L); }
     }

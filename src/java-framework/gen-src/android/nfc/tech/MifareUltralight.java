@@ -3,7 +3,7 @@ package android.nfc.tech;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class MifareUltralight extends android.nfc.tech.BasicTagTechnology {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String EXTRA_IS_UL_C = "isulc";
     public static final int PAGE_SIZE = 4;
     public static final int TYPE_ULTRALIGHT = 1;
@@ -13,14 +13,14 @@ public abstract class MifareUltralight extends android.nfc.tech.BasicTagTechnolo
     public static android.nfc.tech.MifareUltralight get(android.nfc.Tag p0) { return null; }
     public void close() {}
     public void connect() {}
-    public int getMaxTransceiveLength() { return (huskProps.get("MaxTransceiveLength") instanceof Integer ? (Integer) huskProps.get("MaxTransceiveLength") : 0); }
-    public android.nfc.Tag getTag() { return (android.nfc.Tag) huskProps.get("Tag"); }
-    public int getTimeout() { return (huskProps.get("Timeout") instanceof Integer ? (Integer) huskProps.get("Timeout") : 0); }
-    public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
-    public boolean isConnected() { return (huskProps.get("Connected") instanceof Boolean ? (Boolean) huskProps.get("Connected") : false); }
+    public int getMaxTransceiveLength() { return (appleDroidProps.get("MaxTransceiveLength") instanceof Integer ? (Integer) appleDroidProps.get("MaxTransceiveLength") : 0); }
+    public android.nfc.Tag getTag() { return (android.nfc.Tag) appleDroidProps.get("Tag"); }
+    public int getTimeout() { return (appleDroidProps.get("Timeout") instanceof Integer ? (Integer) appleDroidProps.get("Timeout") : 0); }
+    public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
+    public boolean isConnected() { return (appleDroidProps.get("Connected") instanceof Boolean ? (Boolean) appleDroidProps.get("Connected") : false); }
     public byte[] readPages(int p0) { return null; }
     public void reconnect() {}
-    public void setTimeout(int p0) { huskProps.put("Timeout", Integer.valueOf(p0)); }
+    public void setTimeout(int p0) { appleDroidProps.put("Timeout", Integer.valueOf(p0)); }
     public byte[] transceive(byte[] p0) { return null; }
     public void writePage(int p0, byte[] p1) {}
     MifareUltralight() { this((android.nfc.Tag) null); }

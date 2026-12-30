@@ -3,13 +3,13 @@ package android.nfc;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class NfcEvent {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public android.nfc.NfcAdapter nfcAdapter;
     public int peerLlcpMajorVersion;
     public int peerLlcpMinorVersion;
     public NfcEvent(android.nfc.NfcAdapter p0, byte p1) {}
-    public android.nfc.NfcAdapter getNfcAdapter() { return (android.nfc.NfcAdapter) huskProps.get("NfcAdapter"); }
-    public int getPeerLlcpMajorVersion() { return (huskProps.get("PeerLlcpMajorVersion") instanceof Integer ? (Integer) huskProps.get("PeerLlcpMajorVersion") : 0); }
-    public int getPeerLlcpMinorVersion() { return (huskProps.get("PeerLlcpMinorVersion") instanceof Integer ? (Integer) huskProps.get("PeerLlcpMinorVersion") : 0); }
+    public android.nfc.NfcAdapter getNfcAdapter() { return (android.nfc.NfcAdapter) appleDroidProps.get("NfcAdapter"); }
+    public int getPeerLlcpMajorVersion() { return (appleDroidProps.get("PeerLlcpMajorVersion") instanceof Integer ? (Integer) appleDroidProps.get("PeerLlcpMajorVersion") : 0); }
+    public int getPeerLlcpMinorVersion() { return (appleDroidProps.get("PeerLlcpMinorVersion") instanceof Integer ? (Integer) appleDroidProps.get("PeerLlcpMinorVersion") : 0); }
     NfcEvent() { this((android.nfc.NfcAdapter) null, (byte) (byte) 0); }
 }

@@ -3,8 +3,8 @@ package android.speech.tts;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class Voice implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(Voice.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(Voice.class);
     public static final int LATENCY_HIGH = 400;
     public static final int LATENCY_LOW = 200;
     public static final int LATENCY_NORMAL = 300;
@@ -17,12 +17,12 @@ public class Voice implements android.os.Parcelable {
     public static final int QUALITY_VERY_LOW = 100;
     public Voice(java.lang.String p0, java.util.Locale p1, int p2, int p3, boolean p4, java.util.Set p5) {}
     public int describeContents() { return 0; }
-    public java.util.Set getFeatures() { return (huskProps.get("Features") != null ? (java.util.Set) huskProps.get("Features") : new java.util.HashSet()); }
-    public int getLatency() { return (huskProps.get("Latency") instanceof Integer ? (Integer) huskProps.get("Latency") : 0); }
-    public java.util.Locale getLocale() { return (java.util.Locale) huskProps.get("Locale"); }
-    public java.lang.String getName() { return (java.lang.String) huskProps.get("Name"); }
-    public int getQuality() { return (huskProps.get("Quality") instanceof Integer ? (Integer) huskProps.get("Quality") : 0); }
-    public boolean isNetworkConnectionRequired() { return (huskProps.get("NetworkConnectionRequired") instanceof Boolean ? (Boolean) huskProps.get("NetworkConnectionRequired") : false); }
+    public java.util.Set getFeatures() { return (appleDroidProps.get("Features") != null ? (java.util.Set) appleDroidProps.get("Features") : new java.util.HashSet()); }
+    public int getLatency() { return (appleDroidProps.get("Latency") instanceof Integer ? (Integer) appleDroidProps.get("Latency") : 0); }
+    public java.util.Locale getLocale() { return (java.util.Locale) appleDroidProps.get("Locale"); }
+    public java.lang.String getName() { return (java.lang.String) appleDroidProps.get("Name"); }
+    public int getQuality() { return (appleDroidProps.get("Quality") instanceof Integer ? (Integer) appleDroidProps.get("Quality") : 0); }
+    public boolean isNetworkConnectionRequired() { return (appleDroidProps.get("NetworkConnectionRequired") instanceof Boolean ? (Boolean) appleDroidProps.get("NetworkConnectionRequired") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     Voice() { this((java.lang.String) null, (java.util.Locale) null, (int) 0, (int) 0, (boolean) false, (java.util.Set) null); }
 }

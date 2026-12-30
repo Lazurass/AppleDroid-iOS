@@ -3,8 +3,8 @@ package android.telephony;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class ServiceState implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ServiceState.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ServiceState.class);
     public static final int DUPLEX_MODE_FDD = 1;
     public static final int DUPLEX_MODE_TDD = 2;
     public static final int DUPLEX_MODE_UNKNOWN = 0;
@@ -71,76 +71,76 @@ public class ServiceState implements android.os.Parcelable {
     public android.telephony.ServiceState createLocationInfoSanitizedCopy(boolean p0) { return this; }
     public int describeContents() { return 0; }
     public void fillInNotifierBundle(android.os.Bundle p0) {}
-    public int getArfcnRsrpBoost() { return (huskProps.get("ArfcnRsrpBoost") instanceof Integer ? (Integer) huskProps.get("ArfcnRsrpBoost") : 0); }
-    public int getCdmaNetworkId() { return (huskProps.get("CdmaNetworkId") instanceof Integer ? (Integer) huskProps.get("CdmaNetworkId") : 0); }
-    public int getCdmaSystemId() { return (huskProps.get("CdmaSystemId") instanceof Integer ? (Integer) huskProps.get("CdmaSystemId") : 0); }
-    public int[] getCellBandwidths() { return (int[]) huskProps.get("CellBandwidths"); }
-    public int getChannelNumber() { return (huskProps.get("ChannelNumber") instanceof Integer ? (Integer) huskProps.get("ChannelNumber") : 0); }
-    public int getCssIndicator() { return (huskProps.get("CssIndicator") instanceof Integer ? (Integer) huskProps.get("CssIndicator") : 0); }
-    public int getDataNetworkType() { return (huskProps.get("DataNetworkType") instanceof Integer ? (Integer) huskProps.get("DataNetworkType") : 0); }
-    public java.lang.String getDataOperatorAlphaShort() { return (java.lang.String) huskProps.get("DataOperatorAlphaShort"); }
-    public java.lang.String getDataOperatorNumeric() { return (java.lang.String) huskProps.get("DataOperatorNumeric"); }
-    public int getDataRegState() { return (huskProps.get("DataRegState") instanceof Integer ? (Integer) huskProps.get("DataRegState") : 0); }
-    public int getDataRegistrationState() { return (huskProps.get("DataRegistrationState") instanceof Integer ? (Integer) huskProps.get("DataRegistrationState") : 0); }
-    public boolean getDataRoaming() { return (huskProps.get("DataRoaming") instanceof Boolean ? (Boolean) huskProps.get("DataRoaming") : false); }
-    public boolean getDataRoamingFromRegistration() { return (huskProps.get("DataRoamingFromRegistration") instanceof Boolean ? (Boolean) huskProps.get("DataRoamingFromRegistration") : false); }
-    public int getDataRoamingType() { return (huskProps.get("DataRoamingType") instanceof Integer ? (Integer) huskProps.get("DataRoamingType") : 0); }
-    public int getDuplexMode() { return (huskProps.get("DuplexMode") instanceof Integer ? (Integer) huskProps.get("DuplexMode") : 0); }
-    public boolean getIsManualSelection() { return (huskProps.get("IsManualSelection") instanceof Boolean ? (Boolean) huskProps.get("IsManualSelection") : false); }
+    public int getArfcnRsrpBoost() { return (appleDroidProps.get("ArfcnRsrpBoost") instanceof Integer ? (Integer) appleDroidProps.get("ArfcnRsrpBoost") : 0); }
+    public int getCdmaNetworkId() { return (appleDroidProps.get("CdmaNetworkId") instanceof Integer ? (Integer) appleDroidProps.get("CdmaNetworkId") : 0); }
+    public int getCdmaSystemId() { return (appleDroidProps.get("CdmaSystemId") instanceof Integer ? (Integer) appleDroidProps.get("CdmaSystemId") : 0); }
+    public int[] getCellBandwidths() { return (int[]) appleDroidProps.get("CellBandwidths"); }
+    public int getChannelNumber() { return (appleDroidProps.get("ChannelNumber") instanceof Integer ? (Integer) appleDroidProps.get("ChannelNumber") : 0); }
+    public int getCssIndicator() { return (appleDroidProps.get("CssIndicator") instanceof Integer ? (Integer) appleDroidProps.get("CssIndicator") : 0); }
+    public int getDataNetworkType() { return (appleDroidProps.get("DataNetworkType") instanceof Integer ? (Integer) appleDroidProps.get("DataNetworkType") : 0); }
+    public java.lang.String getDataOperatorAlphaShort() { return (java.lang.String) appleDroidProps.get("DataOperatorAlphaShort"); }
+    public java.lang.String getDataOperatorNumeric() { return (java.lang.String) appleDroidProps.get("DataOperatorNumeric"); }
+    public int getDataRegState() { return (appleDroidProps.get("DataRegState") instanceof Integer ? (Integer) appleDroidProps.get("DataRegState") : 0); }
+    public int getDataRegistrationState() { return (appleDroidProps.get("DataRegistrationState") instanceof Integer ? (Integer) appleDroidProps.get("DataRegistrationState") : 0); }
+    public boolean getDataRoaming() { return (appleDroidProps.get("DataRoaming") instanceof Boolean ? (Boolean) appleDroidProps.get("DataRoaming") : false); }
+    public boolean getDataRoamingFromRegistration() { return (appleDroidProps.get("DataRoamingFromRegistration") instanceof Boolean ? (Boolean) appleDroidProps.get("DataRoamingFromRegistration") : false); }
+    public int getDataRoamingType() { return (appleDroidProps.get("DataRoamingType") instanceof Integer ? (Integer) appleDroidProps.get("DataRoamingType") : 0); }
+    public int getDuplexMode() { return (appleDroidProps.get("DuplexMode") instanceof Integer ? (Integer) appleDroidProps.get("DuplexMode") : 0); }
+    public boolean getIsManualSelection() { return (appleDroidProps.get("IsManualSelection") instanceof Boolean ? (Boolean) appleDroidProps.get("IsManualSelection") : false); }
     public android.telephony.NetworkRegistrationInfo getNetworkRegistrationInfo(int p0, int p1) { return null; }
-    public java.util.List getNetworkRegistrationInfoList() { return (huskProps.get("NetworkRegistrationInfoList") != null ? (java.util.List) huskProps.get("NetworkRegistrationInfoList") : new java.util.ArrayList()); }
+    public java.util.List getNetworkRegistrationInfoList() { return (appleDroidProps.get("NetworkRegistrationInfoList") != null ? (java.util.List) appleDroidProps.get("NetworkRegistrationInfoList") : new java.util.ArrayList()); }
     public java.util.List getNetworkRegistrationInfoListForDomain(int p0) { return new java.util.ArrayList(); }
     public java.util.List getNetworkRegistrationInfoListForTransportType(int p0) { return new java.util.ArrayList(); }
-    public int getNrFrequencyRange() { return (huskProps.get("NrFrequencyRange") instanceof Integer ? (Integer) huskProps.get("NrFrequencyRange") : 0); }
-    public int getNrState() { return (huskProps.get("NrState") instanceof Integer ? (Integer) huskProps.get("NrState") : 0); }
-    public java.lang.String getOperatorAlpha() { return (java.lang.String) huskProps.get("OperatorAlpha"); }
-    public java.lang.String getOperatorAlphaLong() { return (java.lang.String) huskProps.get("OperatorAlphaLong"); }
-    public java.lang.String getOperatorAlphaLongRaw() { return (java.lang.String) huskProps.get("OperatorAlphaLongRaw"); }
-    public java.lang.String getOperatorAlphaShort() { return (java.lang.String) huskProps.get("OperatorAlphaShort"); }
-    public java.lang.String getOperatorAlphaShortRaw() { return (java.lang.String) huskProps.get("OperatorAlphaShortRaw"); }
-    public java.lang.String getOperatorNumeric() { return (java.lang.String) huskProps.get("OperatorNumeric"); }
-    public int getRilDataRadioTechnology() { return (huskProps.get("RilDataRadioTechnology") instanceof Integer ? (Integer) huskProps.get("RilDataRadioTechnology") : 0); }
-    public int getRilVoiceRadioTechnology() { return (huskProps.get("RilVoiceRadioTechnology") instanceof Integer ? (Integer) huskProps.get("RilVoiceRadioTechnology") : 0); }
-    public boolean getRoaming() { return (huskProps.get("Roaming") instanceof Boolean ? (Boolean) huskProps.get("Roaming") : false); }
-    public int getState() { return (huskProps.get("State") instanceof Integer ? (Integer) huskProps.get("State") : 0); }
-    public int getVoiceNetworkType() { return (huskProps.get("VoiceNetworkType") instanceof Integer ? (Integer) huskProps.get("VoiceNetworkType") : 0); }
-    public java.lang.String getVoiceOperatorAlphaLong() { return (java.lang.String) huskProps.get("VoiceOperatorAlphaLong"); }
-    public java.lang.String getVoiceOperatorAlphaShort() { return (java.lang.String) huskProps.get("VoiceOperatorAlphaShort"); }
-    public java.lang.String getVoiceOperatorNumeric() { return (java.lang.String) huskProps.get("VoiceOperatorNumeric"); }
-    public int getVoiceRegState() { return (huskProps.get("VoiceRegState") instanceof Integer ? (Integer) huskProps.get("VoiceRegState") : 0); }
-    public boolean getVoiceRoaming() { return (huskProps.get("VoiceRoaming") instanceof Boolean ? (Boolean) huskProps.get("VoiceRoaming") : false); }
-    public int getVoiceRoamingType() { return (huskProps.get("VoiceRoamingType") instanceof Integer ? (Integer) huskProps.get("VoiceRoamingType") : 0); }
-    public boolean isEmergencyOnly() { return (huskProps.get("EmergencyOnly") instanceof Boolean ? (Boolean) huskProps.get("EmergencyOnly") : false); }
-    public boolean isIwlanPreferred() { return (huskProps.get("IwlanPreferred") instanceof Boolean ? (Boolean) huskProps.get("IwlanPreferred") : false); }
-    public boolean isSearching() { return (huskProps.get("Searching") instanceof Boolean ? (Boolean) huskProps.get("Searching") : false); }
-    public boolean isUsingCarrierAggregation() { return (huskProps.get("UsingCarrierAggregation") instanceof Boolean ? (Boolean) huskProps.get("UsingCarrierAggregation") : false); }
-    public boolean isUsingNonTerrestrialNetwork() { return (huskProps.get("UsingNonTerrestrialNetwork") instanceof Boolean ? (Boolean) huskProps.get("UsingNonTerrestrialNetwork") : false); }
-    public void setArfcnRsrpBoost(int p0) { huskProps.put("ArfcnRsrpBoost", Integer.valueOf(p0)); }
+    public int getNrFrequencyRange() { return (appleDroidProps.get("NrFrequencyRange") instanceof Integer ? (Integer) appleDroidProps.get("NrFrequencyRange") : 0); }
+    public int getNrState() { return (appleDroidProps.get("NrState") instanceof Integer ? (Integer) appleDroidProps.get("NrState") : 0); }
+    public java.lang.String getOperatorAlpha() { return (java.lang.String) appleDroidProps.get("OperatorAlpha"); }
+    public java.lang.String getOperatorAlphaLong() { return (java.lang.String) appleDroidProps.get("OperatorAlphaLong"); }
+    public java.lang.String getOperatorAlphaLongRaw() { return (java.lang.String) appleDroidProps.get("OperatorAlphaLongRaw"); }
+    public java.lang.String getOperatorAlphaShort() { return (java.lang.String) appleDroidProps.get("OperatorAlphaShort"); }
+    public java.lang.String getOperatorAlphaShortRaw() { return (java.lang.String) appleDroidProps.get("OperatorAlphaShortRaw"); }
+    public java.lang.String getOperatorNumeric() { return (java.lang.String) appleDroidProps.get("OperatorNumeric"); }
+    public int getRilDataRadioTechnology() { return (appleDroidProps.get("RilDataRadioTechnology") instanceof Integer ? (Integer) appleDroidProps.get("RilDataRadioTechnology") : 0); }
+    public int getRilVoiceRadioTechnology() { return (appleDroidProps.get("RilVoiceRadioTechnology") instanceof Integer ? (Integer) appleDroidProps.get("RilVoiceRadioTechnology") : 0); }
+    public boolean getRoaming() { return (appleDroidProps.get("Roaming") instanceof Boolean ? (Boolean) appleDroidProps.get("Roaming") : false); }
+    public int getState() { return (appleDroidProps.get("State") instanceof Integer ? (Integer) appleDroidProps.get("State") : 0); }
+    public int getVoiceNetworkType() { return (appleDroidProps.get("VoiceNetworkType") instanceof Integer ? (Integer) appleDroidProps.get("VoiceNetworkType") : 0); }
+    public java.lang.String getVoiceOperatorAlphaLong() { return (java.lang.String) appleDroidProps.get("VoiceOperatorAlphaLong"); }
+    public java.lang.String getVoiceOperatorAlphaShort() { return (java.lang.String) appleDroidProps.get("VoiceOperatorAlphaShort"); }
+    public java.lang.String getVoiceOperatorNumeric() { return (java.lang.String) appleDroidProps.get("VoiceOperatorNumeric"); }
+    public int getVoiceRegState() { return (appleDroidProps.get("VoiceRegState") instanceof Integer ? (Integer) appleDroidProps.get("VoiceRegState") : 0); }
+    public boolean getVoiceRoaming() { return (appleDroidProps.get("VoiceRoaming") instanceof Boolean ? (Boolean) appleDroidProps.get("VoiceRoaming") : false); }
+    public int getVoiceRoamingType() { return (appleDroidProps.get("VoiceRoamingType") instanceof Integer ? (Integer) appleDroidProps.get("VoiceRoamingType") : 0); }
+    public boolean isEmergencyOnly() { return (appleDroidProps.get("EmergencyOnly") instanceof Boolean ? (Boolean) appleDroidProps.get("EmergencyOnly") : false); }
+    public boolean isIwlanPreferred() { return (appleDroidProps.get("IwlanPreferred") instanceof Boolean ? (Boolean) appleDroidProps.get("IwlanPreferred") : false); }
+    public boolean isSearching() { return (appleDroidProps.get("Searching") instanceof Boolean ? (Boolean) appleDroidProps.get("Searching") : false); }
+    public boolean isUsingCarrierAggregation() { return (appleDroidProps.get("UsingCarrierAggregation") instanceof Boolean ? (Boolean) appleDroidProps.get("UsingCarrierAggregation") : false); }
+    public boolean isUsingNonTerrestrialNetwork() { return (appleDroidProps.get("UsingNonTerrestrialNetwork") instanceof Boolean ? (Boolean) appleDroidProps.get("UsingNonTerrestrialNetwork") : false); }
+    public void setArfcnRsrpBoost(int p0) { appleDroidProps.put("ArfcnRsrpBoost", Integer.valueOf(p0)); }
     public void setCdmaSystemAndNetworkId(int p0, int p1) {}
-    public void setCellBandwidths(int[] p0) { huskProps.put("CellBandwidths", p0); }
-    public void setChannelNumber(int p0) { huskProps.put("ChannelNumber", Integer.valueOf(p0)); }
-    public void setCssIndicator(int p0) { huskProps.put("CssIndicator", Integer.valueOf(p0)); }
-    public void setDataRegState(int p0) { huskProps.put("DataRegState", Integer.valueOf(p0)); }
-    public void setDataRoaming(boolean p0) { huskProps.put("DataRoaming", Boolean.valueOf(p0)); }
-    public void setDataRoamingFromRegistration(boolean p0) { huskProps.put("DataRoamingFromRegistration", Boolean.valueOf(p0)); }
-    public void setDataRoamingType(int p0) { huskProps.put("DataRoamingType", Integer.valueOf(p0)); }
-    public void setEmergencyOnly(boolean p0) { huskProps.put("EmergencyOnly", Boolean.valueOf(p0)); }
-    public void setIsManualSelection(boolean p0) { huskProps.put("IsManualSelection", Boolean.valueOf(p0)); }
-    public void setIwlanPreferred(boolean p0) { huskProps.put("IwlanPreferred", Boolean.valueOf(p0)); }
-    public void setNrFrequencyRange(int p0) { huskProps.put("NrFrequencyRange", Integer.valueOf(p0)); }
-    public void setOperatorAlphaLong(java.lang.String p0) { huskProps.put("OperatorAlphaLong", p0); }
-    public void setOperatorAlphaLongRaw(java.lang.String p0) { huskProps.put("OperatorAlphaLongRaw", p0); }
-    public void setOperatorAlphaShortRaw(java.lang.String p0) { huskProps.put("OperatorAlphaShortRaw", p0); }
+    public void setCellBandwidths(int[] p0) { appleDroidProps.put("CellBandwidths", p0); }
+    public void setChannelNumber(int p0) { appleDroidProps.put("ChannelNumber", Integer.valueOf(p0)); }
+    public void setCssIndicator(int p0) { appleDroidProps.put("CssIndicator", Integer.valueOf(p0)); }
+    public void setDataRegState(int p0) { appleDroidProps.put("DataRegState", Integer.valueOf(p0)); }
+    public void setDataRoaming(boolean p0) { appleDroidProps.put("DataRoaming", Boolean.valueOf(p0)); }
+    public void setDataRoamingFromRegistration(boolean p0) { appleDroidProps.put("DataRoamingFromRegistration", Boolean.valueOf(p0)); }
+    public void setDataRoamingType(int p0) { appleDroidProps.put("DataRoamingType", Integer.valueOf(p0)); }
+    public void setEmergencyOnly(boolean p0) { appleDroidProps.put("EmergencyOnly", Boolean.valueOf(p0)); }
+    public void setIsManualSelection(boolean p0) { appleDroidProps.put("IsManualSelection", Boolean.valueOf(p0)); }
+    public void setIwlanPreferred(boolean p0) { appleDroidProps.put("IwlanPreferred", Boolean.valueOf(p0)); }
+    public void setNrFrequencyRange(int p0) { appleDroidProps.put("NrFrequencyRange", Integer.valueOf(p0)); }
+    public void setOperatorAlphaLong(java.lang.String p0) { appleDroidProps.put("OperatorAlphaLong", p0); }
+    public void setOperatorAlphaLongRaw(java.lang.String p0) { appleDroidProps.put("OperatorAlphaLongRaw", p0); }
+    public void setOperatorAlphaShortRaw(java.lang.String p0) { appleDroidProps.put("OperatorAlphaShortRaw", p0); }
     public void setOperatorName(java.lang.String p0, java.lang.String p1, java.lang.String p2) {}
-    public void setOutOfService(boolean p0) { huskProps.put("OutOfService", Boolean.valueOf(p0)); }
-    public void setRilDataRadioTechnology(int p0) { huskProps.put("RilDataRadioTechnology", Integer.valueOf(p0)); }
-    public void setRilVoiceRadioTechnology(int p0) { huskProps.put("RilVoiceRadioTechnology", Integer.valueOf(p0)); }
-    public void setRoaming(boolean p0) { huskProps.put("Roaming", Boolean.valueOf(p0)); }
-    public void setState(int p0) { huskProps.put("State", Integer.valueOf(p0)); }
+    public void setOutOfService(boolean p0) { appleDroidProps.put("OutOfService", Boolean.valueOf(p0)); }
+    public void setRilDataRadioTechnology(int p0) { appleDroidProps.put("RilDataRadioTechnology", Integer.valueOf(p0)); }
+    public void setRilVoiceRadioTechnology(int p0) { appleDroidProps.put("RilVoiceRadioTechnology", Integer.valueOf(p0)); }
+    public void setRoaming(boolean p0) { appleDroidProps.put("Roaming", Boolean.valueOf(p0)); }
+    public void setState(int p0) { appleDroidProps.put("State", Integer.valueOf(p0)); }
     public void setStateOff() {}
     public void setStateOutOfService() {}
-    public void setVoiceRegState(int p0) { huskProps.put("VoiceRegState", Integer.valueOf(p0)); }
-    public void setVoiceRoaming(boolean p0) { huskProps.put("VoiceRoaming", Boolean.valueOf(p0)); }
-    public void setVoiceRoamingType(int p0) { huskProps.put("VoiceRoamingType", Integer.valueOf(p0)); }
+    public void setVoiceRegState(int p0) { appleDroidProps.put("VoiceRegState", Integer.valueOf(p0)); }
+    public void setVoiceRoaming(boolean p0) { appleDroidProps.put("VoiceRoaming", Boolean.valueOf(p0)); }
+    public void setVoiceRoamingType(int p0) { appleDroidProps.put("VoiceRoamingType", Integer.valueOf(p0)); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
 }

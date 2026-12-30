@@ -3,8 +3,8 @@ package android.telecom;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class CallAudioState implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(CallAudioState.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(CallAudioState.class);
     public static final int ROUTE_ALL = 31;
     public static final int ROUTE_BLUETOOTH = 2;
     public static final int ROUTE_EARPIECE = 1;
@@ -18,12 +18,12 @@ public final class CallAudioState implements android.os.Parcelable {
     public CallAudioState(boolean p0, int p1, int p2, android.bluetooth.BluetoothDevice p3, java.util.Collection p4) {}
     public static java.lang.String audioRouteToString(int p0) { return null; }
     public int describeContents() { return 0; }
-    public android.bluetooth.BluetoothDevice getActiveBluetoothDevice() { return (android.bluetooth.BluetoothDevice) huskProps.get("ActiveBluetoothDevice"); }
-    public int getRawSupportedRouteMask() { return (huskProps.get("RawSupportedRouteMask") instanceof Integer ? (Integer) huskProps.get("RawSupportedRouteMask") : 0); }
-    public int getRoute() { return (huskProps.get("Route") instanceof Integer ? (Integer) huskProps.get("Route") : 0); }
-    public java.util.Collection getSupportedBluetoothDevices() { return (huskProps.get("SupportedBluetoothDevices") != null ? (java.util.Collection) huskProps.get("SupportedBluetoothDevices") : new java.util.ArrayList()); }
-    public int getSupportedRouteMask() { return (huskProps.get("SupportedRouteMask") instanceof Integer ? (Integer) huskProps.get("SupportedRouteMask") : 0); }
-    public boolean isMuted() { return (huskProps.get("Muted") instanceof Boolean ? (Boolean) huskProps.get("Muted") : false); }
+    public android.bluetooth.BluetoothDevice getActiveBluetoothDevice() { return (android.bluetooth.BluetoothDevice) appleDroidProps.get("ActiveBluetoothDevice"); }
+    public int getRawSupportedRouteMask() { return (appleDroidProps.get("RawSupportedRouteMask") instanceof Integer ? (Integer) appleDroidProps.get("RawSupportedRouteMask") : 0); }
+    public int getRoute() { return (appleDroidProps.get("Route") instanceof Integer ? (Integer) appleDroidProps.get("Route") : 0); }
+    public java.util.Collection getSupportedBluetoothDevices() { return (appleDroidProps.get("SupportedBluetoothDevices") != null ? (java.util.Collection) appleDroidProps.get("SupportedBluetoothDevices") : new java.util.ArrayList()); }
+    public int getSupportedRouteMask() { return (appleDroidProps.get("SupportedRouteMask") instanceof Integer ? (Integer) appleDroidProps.get("SupportedRouteMask") : 0); }
+    public boolean isMuted() { return (appleDroidProps.get("Muted") instanceof Boolean ? (Boolean) appleDroidProps.get("Muted") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     CallAudioState() { this((android.telecom.AudioState) null); }
 }

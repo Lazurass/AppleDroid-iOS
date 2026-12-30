@@ -3,11 +3,11 @@ package android.mtp;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class MtpStorageInfo {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.lang.String getDescription() { return (java.lang.String) huskProps.get("Description"); }
-    public long getFreeSpace() { return (huskProps.get("FreeSpace") instanceof Long ? (Long) huskProps.get("FreeSpace") : 0L); }
-    public long getMaxCapacity() { return (huskProps.get("MaxCapacity") instanceof Long ? (Long) huskProps.get("MaxCapacity") : 0L); }
-    public int getStorageId() { return (huskProps.get("StorageId") instanceof Integer ? (Integer) huskProps.get("StorageId") : 0); }
-    public java.lang.String getVolumeIdentifier() { return (java.lang.String) huskProps.get("VolumeIdentifier"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.lang.String getDescription() { return (java.lang.String) appleDroidProps.get("Description"); }
+    public long getFreeSpace() { return (appleDroidProps.get("FreeSpace") instanceof Long ? (Long) appleDroidProps.get("FreeSpace") : 0L); }
+    public long getMaxCapacity() { return (appleDroidProps.get("MaxCapacity") instanceof Long ? (Long) appleDroidProps.get("MaxCapacity") : 0L); }
+    public int getStorageId() { return (appleDroidProps.get("StorageId") instanceof Integer ? (Integer) appleDroidProps.get("StorageId") : 0); }
+    public java.lang.String getVolumeIdentifier() { return (java.lang.String) appleDroidProps.get("VolumeIdentifier"); }
     protected MtpStorageInfo() {}
 }

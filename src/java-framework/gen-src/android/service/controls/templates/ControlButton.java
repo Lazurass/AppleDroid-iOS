@@ -3,12 +3,12 @@ package android.service.controls.templates;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ControlButton implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ControlButton.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ControlButton.class);
     public ControlButton(boolean p0, java.lang.CharSequence p1) {}
     public int describeContents() { return 0; }
-    public java.lang.CharSequence getActionDescription() { return (java.lang.CharSequence) huskProps.get("ActionDescription"); }
-    public boolean isChecked() { return (huskProps.get("Checked") instanceof Boolean ? (Boolean) huskProps.get("Checked") : false); }
+    public java.lang.CharSequence getActionDescription() { return (java.lang.CharSequence) appleDroidProps.get("ActionDescription"); }
+    public boolean isChecked() { return (appleDroidProps.get("Checked") instanceof Boolean ? (Boolean) appleDroidProps.get("Checked") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     ControlButton() { this((boolean) false, (java.lang.CharSequence) null); }
 }

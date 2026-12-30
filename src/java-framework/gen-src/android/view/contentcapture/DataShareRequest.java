@@ -3,13 +3,13 @@ package android.view.contentcapture;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class DataShareRequest implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(DataShareRequest.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(DataShareRequest.class);
     public DataShareRequest(android.content.LocusId p0, java.lang.String p1) {}
     public int describeContents() { return 0; }
-    public android.content.LocusId getLocusId() { return (android.content.LocusId) huskProps.get("LocusId"); }
-    public java.lang.String getMimeType() { return (java.lang.String) huskProps.get("MimeType"); }
-    public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
+    public android.content.LocusId getLocusId() { return (android.content.LocusId) appleDroidProps.get("LocusId"); }
+    public java.lang.String getMimeType() { return (java.lang.String) appleDroidProps.get("MimeType"); }
+    public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     DataShareRequest() { this((android.content.LocusId) null, (java.lang.String) null); }
 }

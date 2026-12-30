@@ -3,8 +3,8 @@ package android.view.textservice;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SuggestionsInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SuggestionsInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SuggestionsInfo.class);
     public static final int RESULT_ATTR_DONT_SHOW_UI_FOR_SUGGESTIONS = 16;
     public static final int RESULT_ATTR_HAS_RECOMMENDED_SUGGESTIONS = 4;
     public static final int RESULT_ATTR_IN_THE_DICTIONARY = 1;
@@ -14,11 +14,11 @@ public final class SuggestionsInfo implements android.os.Parcelable {
     public SuggestionsInfo(int p0, java.lang.String[] p1, int p2, int p3) {}
     public SuggestionsInfo(android.os.Parcel p0) {}
     public int describeContents() { return 0; }
-    public int getCookie() { return (huskProps.get("Cookie") instanceof Integer ? (Integer) huskProps.get("Cookie") : 0); }
-    public int getSequence() { return (huskProps.get("Sequence") instanceof Integer ? (Integer) huskProps.get("Sequence") : 0); }
+    public int getCookie() { return (appleDroidProps.get("Cookie") instanceof Integer ? (Integer) appleDroidProps.get("Cookie") : 0); }
+    public int getSequence() { return (appleDroidProps.get("Sequence") instanceof Integer ? (Integer) appleDroidProps.get("Sequence") : 0); }
     public java.lang.String getSuggestionAt(int p0) { return null; }
-    public int getSuggestionsAttributes() { return (huskProps.get("SuggestionsAttributes") instanceof Integer ? (Integer) huskProps.get("SuggestionsAttributes") : 0); }
-    public int getSuggestionsCount() { return (huskProps.get("SuggestionsCount") instanceof Integer ? (Integer) huskProps.get("SuggestionsCount") : 0); }
+    public int getSuggestionsAttributes() { return (appleDroidProps.get("SuggestionsAttributes") instanceof Integer ? (Integer) appleDroidProps.get("SuggestionsAttributes") : 0); }
+    public int getSuggestionsCount() { return (appleDroidProps.get("SuggestionsCount") instanceof Integer ? (Integer) appleDroidProps.get("SuggestionsCount") : 0); }
     public void setCookieAndSequence(int p0, int p1) {}
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     SuggestionsInfo() { this((android.os.Parcel) null); }

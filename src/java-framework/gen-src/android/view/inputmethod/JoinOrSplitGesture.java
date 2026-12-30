@@ -3,17 +3,17 @@ package android.view.inputmethod;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class JoinOrSplitGesture extends android.view.inputmethod.HandwritingGesture implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(JoinOrSplitGesture.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(JoinOrSplitGesture.class);
     public int describeContents() { return 0; }
-    public android.graphics.PointF getJoinOrSplitPoint() { return (android.graphics.PointF) huskProps.get("JoinOrSplitPoint"); }
+    public android.graphics.PointF getJoinOrSplitPoint() { return (android.graphics.PointF) appleDroidProps.get("JoinOrSplitPoint"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected JoinOrSplitGesture() { super(); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.view.inputmethod.JoinOrSplitGesture build() { android.view.inputmethod.JoinOrSplitGesture x = new android.view.inputmethod.JoinOrSplitGesture(); x.huskProps.putAll(huskProps); return x; }
-        public android.view.inputmethod.JoinOrSplitGesture.Builder setFallbackText(java.lang.String p0) { huskProps.put("FallbackText", p0); return this; }
-        public android.view.inputmethod.JoinOrSplitGesture.Builder setJoinOrSplitPoint(android.graphics.PointF p0) { huskProps.put("JoinOrSplitPoint", p0); return this; }
+        public android.view.inputmethod.JoinOrSplitGesture build() { android.view.inputmethod.JoinOrSplitGesture x = new android.view.inputmethod.JoinOrSplitGesture(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.view.inputmethod.JoinOrSplitGesture.Builder setFallbackText(java.lang.String p0) { appleDroidProps.put("FallbackText", p0); return this; }
+        public android.view.inputmethod.JoinOrSplitGesture.Builder setJoinOrSplitPoint(android.graphics.PointF p0) { appleDroidProps.put("JoinOrSplitPoint", p0); return this; }
     }
 }

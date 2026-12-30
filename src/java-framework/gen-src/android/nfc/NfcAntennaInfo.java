@@ -3,14 +3,14 @@ package android.nfc;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class NfcAntennaInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(NfcAntennaInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(NfcAntennaInfo.class);
     public NfcAntennaInfo(int p0, int p1, boolean p2, java.util.List p3) {}
     public int describeContents() { return 0; }
-    public java.util.List getAvailableNfcAntennas() { return (huskProps.get("AvailableNfcAntennas") != null ? (java.util.List) huskProps.get("AvailableNfcAntennas") : new java.util.ArrayList()); }
-    public int getDeviceHeight() { return (huskProps.get("DeviceHeight") instanceof Integer ? (Integer) huskProps.get("DeviceHeight") : 0); }
-    public int getDeviceWidth() { return (huskProps.get("DeviceWidth") instanceof Integer ? (Integer) huskProps.get("DeviceWidth") : 0); }
-    public boolean isDeviceFoldable() { return (huskProps.get("DeviceFoldable") instanceof Boolean ? (Boolean) huskProps.get("DeviceFoldable") : false); }
+    public java.util.List getAvailableNfcAntennas() { return (appleDroidProps.get("AvailableNfcAntennas") != null ? (java.util.List) appleDroidProps.get("AvailableNfcAntennas") : new java.util.ArrayList()); }
+    public int getDeviceHeight() { return (appleDroidProps.get("DeviceHeight") instanceof Integer ? (Integer) appleDroidProps.get("DeviceHeight") : 0); }
+    public int getDeviceWidth() { return (appleDroidProps.get("DeviceWidth") instanceof Integer ? (Integer) appleDroidProps.get("DeviceWidth") : 0); }
+    public boolean isDeviceFoldable() { return (appleDroidProps.get("DeviceFoldable") instanceof Boolean ? (Boolean) appleDroidProps.get("DeviceFoldable") : false); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     NfcAntennaInfo() { this((int) 0, (int) 0, (boolean) false, (java.util.List) null); }
 }

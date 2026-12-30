@@ -3,8 +3,8 @@ package android.media.tv;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class TableRequest extends android.media.tv.BroadcastInfoRequest implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(TableRequest.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(TableRequest.class);
     public static final int TABLE_NAME_BAT = 4;
     public static final int TABLE_NAME_CAT = 2;
     public static final int TABLE_NAME_EIT = 6;
@@ -17,9 +17,9 @@ public final class TableRequest extends android.media.tv.BroadcastInfoRequest im
     public static final int TABLE_NAME_TOT = 8;
     public TableRequest(int p0, int p1, int p2, int p3, int p4) { super(); }
     public int describeContents() { return 0; }
-    public int getTableId() { return (huskProps.get("TableId") instanceof Integer ? (Integer) huskProps.get("TableId") : 0); }
-    public int getTableName() { return (huskProps.get("TableName") instanceof Integer ? (Integer) huskProps.get("TableName") : 0); }
-    public int getVersion() { return (huskProps.get("Version") instanceof Integer ? (Integer) huskProps.get("Version") : 0); }
+    public int getTableId() { return (appleDroidProps.get("TableId") instanceof Integer ? (Integer) appleDroidProps.get("TableId") : 0); }
+    public int getTableName() { return (appleDroidProps.get("TableName") instanceof Integer ? (Integer) appleDroidProps.get("TableName") : 0); }
+    public int getVersion() { return (appleDroidProps.get("Version") instanceof Integer ? (Integer) appleDroidProps.get("Version") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     TableRequest() { this((int) 0, (int) 0, (int) 0, (int) 0, (int) 0); }
 }

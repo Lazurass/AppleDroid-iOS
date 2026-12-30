@@ -3,8 +3,8 @@ package android.telephony;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class NetworkScanRequest implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(NetworkScanRequest.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(NetworkScanRequest.class);
     public static final int MAX_BANDS = 8;
     public static final int MAX_CHANNELS = 32;
     public static final int MAX_INCREMENTAL_PERIODICITY_SEC = 10;
@@ -19,13 +19,13 @@ public final class NetworkScanRequest implements android.os.Parcelable {
     public static final int SCAN_TYPE_PERIODIC = 1;
     public NetworkScanRequest(int p0, android.telephony.RadioAccessSpecifier[] p1, int p2, int p3, boolean p4, int p5, java.util.ArrayList p6) {}
     public int describeContents() { return 0; }
-    public boolean getIncrementalResults() { return (huskProps.get("IncrementalResults") instanceof Boolean ? (Boolean) huskProps.get("IncrementalResults") : false); }
-    public int getIncrementalResultsPeriodicity() { return (huskProps.get("IncrementalResultsPeriodicity") instanceof Integer ? (Integer) huskProps.get("IncrementalResultsPeriodicity") : 0); }
-    public int getMaxSearchTime() { return (huskProps.get("MaxSearchTime") instanceof Integer ? (Integer) huskProps.get("MaxSearchTime") : 0); }
-    public java.util.ArrayList getPlmns() { return (huskProps.get("Plmns") != null ? (java.util.ArrayList) huskProps.get("Plmns") : new java.util.ArrayList()); }
-    public int getScanType() { return (huskProps.get("ScanType") instanceof Integer ? (Integer) huskProps.get("ScanType") : 0); }
-    public int getSearchPeriodicity() { return (huskProps.get("SearchPeriodicity") instanceof Integer ? (Integer) huskProps.get("SearchPeriodicity") : 0); }
-    public android.telephony.RadioAccessSpecifier[] getSpecifiers() { return (android.telephony.RadioAccessSpecifier[]) huskProps.get("Specifiers"); }
+    public boolean getIncrementalResults() { return (appleDroidProps.get("IncrementalResults") instanceof Boolean ? (Boolean) appleDroidProps.get("IncrementalResults") : false); }
+    public int getIncrementalResultsPeriodicity() { return (appleDroidProps.get("IncrementalResultsPeriodicity") instanceof Integer ? (Integer) appleDroidProps.get("IncrementalResultsPeriodicity") : 0); }
+    public int getMaxSearchTime() { return (appleDroidProps.get("MaxSearchTime") instanceof Integer ? (Integer) appleDroidProps.get("MaxSearchTime") : 0); }
+    public java.util.ArrayList getPlmns() { return (appleDroidProps.get("Plmns") != null ? (java.util.ArrayList) appleDroidProps.get("Plmns") : new java.util.ArrayList()); }
+    public int getScanType() { return (appleDroidProps.get("ScanType") instanceof Integer ? (Integer) appleDroidProps.get("ScanType") : 0); }
+    public int getSearchPeriodicity() { return (appleDroidProps.get("SearchPeriodicity") instanceof Integer ? (Integer) appleDroidProps.get("SearchPeriodicity") : 0); }
+    public android.telephony.RadioAccessSpecifier[] getSpecifiers() { return (android.telephony.RadioAccessSpecifier[]) appleDroidProps.get("Specifiers"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     NetworkScanRequest() { this((int) 0, (android.telephony.RadioAccessSpecifier[]) null, (int) 0, (int) 0, (boolean) false, (int) 0, (java.util.ArrayList) null); }
 }

@@ -3,7 +3,7 @@ package android.opengl;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class ETC1Util {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public ETC1Util() {}
     public static android.opengl.ETC1Util.ETC1Texture compressTexture(java.nio.Buffer p0, int p1, int p2, int p3, int p4) { return null; }
     public static android.opengl.ETC1Util.ETC1Texture createTexture(java.io.InputStream p0) { return null; }
@@ -12,11 +12,11 @@ public class ETC1Util {
     public static void loadTexture(int p0, int p1, int p2, int p3, int p4, java.io.InputStream p5) {}
     public static void writeTexture(android.opengl.ETC1Util.ETC1Texture p0, java.io.OutputStream p1) {}
     public static class ETC1Texture {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public ETC1Texture(int p0, int p1, java.nio.ByteBuffer p2) {}
-        public java.nio.ByteBuffer getData() { return (java.nio.ByteBuffer) huskProps.get("Data"); }
-        public int getHeight() { return (huskProps.get("Height") instanceof Integer ? (Integer) huskProps.get("Height") : 0); }
-        public int getWidth() { return (huskProps.get("Width") instanceof Integer ? (Integer) huskProps.get("Width") : 0); }
+        public java.nio.ByteBuffer getData() { return (java.nio.ByteBuffer) appleDroidProps.get("Data"); }
+        public int getHeight() { return (appleDroidProps.get("Height") instanceof Integer ? (Integer) appleDroidProps.get("Height") : 0); }
+        public int getWidth() { return (appleDroidProps.get("Width") instanceof Integer ? (Integer) appleDroidProps.get("Width") : 0); }
         ETC1Texture() { this((int) 0, (int) 0, (java.nio.ByteBuffer) null); }
     }
 }

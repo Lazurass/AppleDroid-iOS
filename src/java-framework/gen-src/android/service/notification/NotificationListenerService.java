@@ -3,7 +3,7 @@ package android.service.notification;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class NotificationListenerService extends android.app.Service {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String ACTION_SETTINGS_HOME = "android.service.notification.action.SETTINGS_HOME";
     public static final int FLAG_FILTER_TYPE_ALERTING = 2;
     public static final int FLAG_FILTER_TYPE_CONVERSATIONS = 1;
@@ -67,20 +67,20 @@ public abstract class NotificationListenerService extends android.app.Service {
     public void clearRequestedListenerHints() {}
     public android.app.NotificationChannel createConversationNotificationChannelForPackage(java.lang.String p0, android.os.UserHandle p1, java.lang.String p2, java.lang.String p3) { return null; }
     public void createLegacyIconExtras(android.app.Notification p0) {}
-    public android.service.notification.StatusBarNotification[] getActiveNotifications() { return (android.service.notification.StatusBarNotification[]) huskProps.get("ActiveNotifications"); }
+    public android.service.notification.StatusBarNotification[] getActiveNotifications() { return (android.service.notification.StatusBarNotification[]) appleDroidProps.get("ActiveNotifications"); }
     public android.service.notification.StatusBarNotification[] getActiveNotifications(int p0) { return null; }
     public android.service.notification.StatusBarNotification[] getActiveNotifications(java.lang.String[] p0) { return null; }
     public android.service.notification.StatusBarNotification[] getActiveNotifications(java.lang.String[] p0, int p1) { return null; }
-    protected android.content.Context getContext() { return (android.content.Context) huskProps.get("Context"); }
-    public int getCurrentInterruptionFilter() { return (huskProps.get("CurrentInterruptionFilter") instanceof Integer ? (Integer) huskProps.get("CurrentInterruptionFilter") : 0); }
-    public int getCurrentListenerHints() { return (huskProps.get("CurrentListenerHints") instanceof Integer ? (Integer) huskProps.get("CurrentListenerHints") : 0); }
-    public android.service.notification.NotificationListenerService.RankingMap getCurrentRanking() { return (android.service.notification.NotificationListenerService.RankingMap) huskProps.get("CurrentRanking"); }
-    public android.os.Handler getHandler() { return (android.os.Handler) huskProps.get("Handler"); }
+    protected android.content.Context getContext() { return (android.content.Context) appleDroidProps.get("Context"); }
+    public int getCurrentInterruptionFilter() { return (appleDroidProps.get("CurrentInterruptionFilter") instanceof Integer ? (Integer) appleDroidProps.get("CurrentInterruptionFilter") : 0); }
+    public int getCurrentListenerHints() { return (appleDroidProps.get("CurrentListenerHints") instanceof Integer ? (Integer) appleDroidProps.get("CurrentListenerHints") : 0); }
+    public android.service.notification.NotificationListenerService.RankingMap getCurrentRanking() { return (android.service.notification.NotificationListenerService.RankingMap) appleDroidProps.get("CurrentRanking"); }
+    public android.os.Handler getHandler() { return (android.os.Handler) appleDroidProps.get("Handler"); }
     public java.util.List getNotificationChannelGroups(java.lang.String p0, android.os.UserHandle p1) { return new java.util.ArrayList(); }
     public java.util.List getNotificationChannels(java.lang.String p0, android.os.UserHandle p1) { return new java.util.ArrayList(); }
-    protected android.app.INotificationManager getNotificationInterface() { return (android.app.INotificationManager) huskProps.get("NotificationInterface"); }
-    public android.service.notification.StatusBarNotification[] getSnoozedNotifications() { return (android.service.notification.StatusBarNotification[]) huskProps.get("SnoozedNotifications"); }
-    protected boolean isBound() { return (huskProps.get("Bound") instanceof Boolean ? (Boolean) huskProps.get("Bound") : false); }
+    protected android.app.INotificationManager getNotificationInterface() { return (android.app.INotificationManager) appleDroidProps.get("NotificationInterface"); }
+    public android.service.notification.StatusBarNotification[] getSnoozedNotifications() { return (android.service.notification.StatusBarNotification[]) appleDroidProps.get("SnoozedNotifications"); }
+    protected boolean isBound() { return (appleDroidProps.get("Bound") instanceof Boolean ? (Boolean) appleDroidProps.get("Bound") : false); }
     public void migrateNotificationFilter(int p0, java.util.List p1) {}
     public android.os.IBinder onBind(android.content.Intent p0) { return null; }
     public void onInterruptionFilterChanged(int p0) {}
@@ -101,14 +101,14 @@ public abstract class NotificationListenerService extends android.app.Service {
     public void requestInterruptionFilter(int p0) {}
     public void requestListenerHints(int p0) {}
     public void requestUnbind() {}
-    public void setNotificationsShown(java.lang.String[] p0) { huskProps.put("NotificationsShown", p0); }
-    public void setOnNotificationPostedTrim(int p0) { huskProps.put("OnNotificationPostedTrim", Integer.valueOf(p0)); }
+    public void setNotificationsShown(java.lang.String[] p0) { appleDroidProps.put("NotificationsShown", p0); }
+    public void setOnNotificationPostedTrim(int p0) { appleDroidProps.put("OnNotificationPostedTrim", Integer.valueOf(p0)); }
     public void snoozeNotification(java.lang.String p0, long p1) {}
     public void snoozeNotification(java.lang.String p0, java.lang.String p1) {}
     public void unregisterAsSystemService() {}
     public void updateNotificationChannel(java.lang.String p0, android.os.UserHandle p1, android.app.NotificationChannel p2) {}
     public static abstract class NotificationListenerWrapper extends android.service.notification.INotificationListener.Stub {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         protected NotificationListenerWrapper(android.service.notification.NotificationListenerService p0) { super(); }
         public void onActionClicked(java.lang.String p0, android.app.Notification.Action p1, int p2) {}
         public void onAllowedAdjustmentsChanged() {}
@@ -139,7 +139,7 @@ public abstract class NotificationListenerService extends android.app.Service {
         NotificationListenerWrapper() { this((android.service.notification.NotificationListenerService) null); }
     }
     public static class Ranking {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int RANKING_DEMOTED = -1;
         public static final int RANKING_PROMOTED = 1;
         public static final int RANKING_UNCHANGED = 0;
@@ -152,45 +152,45 @@ public abstract class NotificationListenerService extends android.app.Service {
         public static java.lang.String importanceToString(int p0) { return null; }
         public boolean canBubble() { return false; }
         public boolean canShowBadge() { return false; }
-        public java.util.List getAdditionalPeople() { return (huskProps.get("AdditionalPeople") != null ? (java.util.List) huskProps.get("AdditionalPeople") : new java.util.ArrayList()); }
-        public android.app.NotificationChannel getChannel() { return (android.app.NotificationChannel) huskProps.get("Channel"); }
-        public android.content.pm.ShortcutInfo getConversationShortcutInfo() { return (android.content.pm.ShortcutInfo) huskProps.get("ConversationShortcutInfo"); }
-        public int getImportance() { return (huskProps.get("Importance") instanceof Integer ? (Integer) huskProps.get("Importance") : 0); }
-        public java.lang.CharSequence getImportanceExplanation() { return (java.lang.CharSequence) huskProps.get("ImportanceExplanation"); }
-        public java.lang.String getKey() { return (java.lang.String) huskProps.get("Key"); }
-        public long getLastAudiblyAlertedMillis() { return (huskProps.get("LastAudiblyAlertedMillis") instanceof Long ? (Long) huskProps.get("LastAudiblyAlertedMillis") : 0L); }
-        public int getLockscreenVisibilityOverride() { return (huskProps.get("LockscreenVisibilityOverride") instanceof Integer ? (Integer) huskProps.get("LockscreenVisibilityOverride") : 0); }
-        public java.lang.String getOverrideGroupKey() { return (java.lang.String) huskProps.get("OverrideGroupKey"); }
-        public int getProposedImportance() { return (huskProps.get("ProposedImportance") instanceof Integer ? (Integer) huskProps.get("ProposedImportance") : 0); }
-        public int getRank() { return (huskProps.get("Rank") instanceof Integer ? (Integer) huskProps.get("Rank") : 0); }
-        public int getRankingAdjustment() { return (huskProps.get("RankingAdjustment") instanceof Integer ? (Integer) huskProps.get("RankingAdjustment") : 0); }
-        public float getRankingScore() { return (huskProps.get("RankingScore") instanceof Float ? (Float) huskProps.get("RankingScore") : 0f); }
-        public java.util.List getSmartActions() { return (huskProps.get("SmartActions") != null ? (java.util.List) huskProps.get("SmartActions") : new java.util.ArrayList()); }
-        public java.util.List getSmartReplies() { return (huskProps.get("SmartReplies") != null ? (java.util.List) huskProps.get("SmartReplies") : new java.util.ArrayList()); }
-        public java.util.List getSnoozeCriteria() { return (huskProps.get("SnoozeCriteria") != null ? (java.util.List) huskProps.get("SnoozeCriteria") : new java.util.ArrayList()); }
-        public java.lang.String getSummarization() { return (java.lang.String) huskProps.get("Summarization"); }
-        public int getSuppressedVisualEffects() { return (huskProps.get("SuppressedVisualEffects") instanceof Integer ? (Integer) huskProps.get("SuppressedVisualEffects") : 0); }
-        public int getUserSentiment() { return (huskProps.get("UserSentiment") instanceof Integer ? (Integer) huskProps.get("UserSentiment") : 0); }
+        public java.util.List getAdditionalPeople() { return (appleDroidProps.get("AdditionalPeople") != null ? (java.util.List) appleDroidProps.get("AdditionalPeople") : new java.util.ArrayList()); }
+        public android.app.NotificationChannel getChannel() { return (android.app.NotificationChannel) appleDroidProps.get("Channel"); }
+        public android.content.pm.ShortcutInfo getConversationShortcutInfo() { return (android.content.pm.ShortcutInfo) appleDroidProps.get("ConversationShortcutInfo"); }
+        public int getImportance() { return (appleDroidProps.get("Importance") instanceof Integer ? (Integer) appleDroidProps.get("Importance") : 0); }
+        public java.lang.CharSequence getImportanceExplanation() { return (java.lang.CharSequence) appleDroidProps.get("ImportanceExplanation"); }
+        public java.lang.String getKey() { return (java.lang.String) appleDroidProps.get("Key"); }
+        public long getLastAudiblyAlertedMillis() { return (appleDroidProps.get("LastAudiblyAlertedMillis") instanceof Long ? (Long) appleDroidProps.get("LastAudiblyAlertedMillis") : 0L); }
+        public int getLockscreenVisibilityOverride() { return (appleDroidProps.get("LockscreenVisibilityOverride") instanceof Integer ? (Integer) appleDroidProps.get("LockscreenVisibilityOverride") : 0); }
+        public java.lang.String getOverrideGroupKey() { return (java.lang.String) appleDroidProps.get("OverrideGroupKey"); }
+        public int getProposedImportance() { return (appleDroidProps.get("ProposedImportance") instanceof Integer ? (Integer) appleDroidProps.get("ProposedImportance") : 0); }
+        public int getRank() { return (appleDroidProps.get("Rank") instanceof Integer ? (Integer) appleDroidProps.get("Rank") : 0); }
+        public int getRankingAdjustment() { return (appleDroidProps.get("RankingAdjustment") instanceof Integer ? (Integer) appleDroidProps.get("RankingAdjustment") : 0); }
+        public float getRankingScore() { return (appleDroidProps.get("RankingScore") instanceof Float ? (Float) appleDroidProps.get("RankingScore") : 0f); }
+        public java.util.List getSmartActions() { return (appleDroidProps.get("SmartActions") != null ? (java.util.List) appleDroidProps.get("SmartActions") : new java.util.ArrayList()); }
+        public java.util.List getSmartReplies() { return (appleDroidProps.get("SmartReplies") != null ? (java.util.List) appleDroidProps.get("SmartReplies") : new java.util.ArrayList()); }
+        public java.util.List getSnoozeCriteria() { return (appleDroidProps.get("SnoozeCriteria") != null ? (java.util.List) appleDroidProps.get("SnoozeCriteria") : new java.util.ArrayList()); }
+        public java.lang.String getSummarization() { return (java.lang.String) appleDroidProps.get("Summarization"); }
+        public int getSuppressedVisualEffects() { return (appleDroidProps.get("SuppressedVisualEffects") instanceof Integer ? (Integer) appleDroidProps.get("SuppressedVisualEffects") : 0); }
+        public int getUserSentiment() { return (appleDroidProps.get("UserSentiment") instanceof Integer ? (Integer) appleDroidProps.get("UserSentiment") : 0); }
         public boolean hasSensitiveContent() { return false; }
-        public boolean isAmbient() { return (huskProps.get("Ambient") instanceof Boolean ? (Boolean) huskProps.get("Ambient") : false); }
-        public boolean isBubble() { return (huskProps.get("Bubble") instanceof Boolean ? (Boolean) huskProps.get("Bubble") : false); }
-        public boolean isConversation() { return (huskProps.get("Conversation") instanceof Boolean ? (Boolean) huskProps.get("Conversation") : false); }
-        public boolean isNoisy() { return (huskProps.get("Noisy") instanceof Boolean ? (Boolean) huskProps.get("Noisy") : false); }
-        public boolean isSuspended() { return (huskProps.get("Suspended") instanceof Boolean ? (Boolean) huskProps.get("Suspended") : false); }
-        public boolean isTextChanged() { return (huskProps.get("TextChanged") instanceof Boolean ? (Boolean) huskProps.get("TextChanged") : false); }
+        public boolean isAmbient() { return (appleDroidProps.get("Ambient") instanceof Boolean ? (Boolean) appleDroidProps.get("Ambient") : false); }
+        public boolean isBubble() { return (appleDroidProps.get("Bubble") instanceof Boolean ? (Boolean) appleDroidProps.get("Bubble") : false); }
+        public boolean isConversation() { return (appleDroidProps.get("Conversation") instanceof Boolean ? (Boolean) appleDroidProps.get("Conversation") : false); }
+        public boolean isNoisy() { return (appleDroidProps.get("Noisy") instanceof Boolean ? (Boolean) appleDroidProps.get("Noisy") : false); }
+        public boolean isSuspended() { return (appleDroidProps.get("Suspended") instanceof Boolean ? (Boolean) appleDroidProps.get("Suspended") : false); }
+        public boolean isTextChanged() { return (appleDroidProps.get("TextChanged") instanceof Boolean ? (Boolean) appleDroidProps.get("TextChanged") : false); }
         public boolean matchesInterruptionFilter() { return false; }
         public void populate(android.service.notification.NotificationListenerService.Ranking p0) {}
         public void populate(java.lang.String p0, int p1, boolean p2, int p3, int p4, int p5, java.lang.CharSequence p6, java.lang.String p7, android.app.NotificationChannel p8, java.util.ArrayList p9, java.util.ArrayList p10, boolean p11, int p12, boolean p13, long p14, boolean p15, java.util.ArrayList p16, java.util.ArrayList p17, boolean p18, boolean p19, boolean p20, android.content.pm.ShortcutInfo p21, int p22, boolean p23, int p24, boolean p25, java.lang.String p26) {}
-        public void setSmartActions(java.util.ArrayList p0) { huskProps.put("SmartActions", p0); }
+        public void setSmartActions(java.util.ArrayList p0) { appleDroidProps.put("SmartActions", p0); }
         public android.service.notification.NotificationListenerService.Ranking withAudiblyAlertedInfo(android.service.notification.NotificationListenerService.Ranking p0) { return this; }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
     }
     public static class RankingMap implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(RankingMap.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(RankingMap.class);
         public RankingMap(android.service.notification.NotificationListenerService.Ranking[] p0) {}
         public int describeContents() { return 0; }
-        public java.lang.String[] getOrderedKeys() { return (java.lang.String[]) huskProps.get("OrderedKeys"); }
+        public java.lang.String[] getOrderedKeys() { return (java.lang.String[]) appleDroidProps.get("OrderedKeys"); }
         public boolean getRanking(java.lang.String p0, android.service.notification.NotificationListenerService.Ranking p1) { return false; }
         public android.service.notification.NotificationListenerService.Ranking getRawRankingObject(java.lang.String p0) { return null; }
         public void writeToParcel(android.os.Parcel p0, int p1) {}

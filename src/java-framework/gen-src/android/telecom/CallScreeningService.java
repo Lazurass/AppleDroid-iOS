@@ -3,7 +3,7 @@ package android.telecom;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class CallScreeningService extends android.app.Service {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String SERVICE_INTERFACE = "android.telecom.CallScreeningService";
     public CallScreeningService() { super(); }
     public android.os.IBinder onBind(android.content.Intent p0) { return null; }
@@ -13,11 +13,11 @@ public abstract class CallScreeningService extends android.app.Service {
         protected CallResponse() {}
     }
     public static class ParcelableCallResponse implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ParcelableCallResponse.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ParcelableCallResponse.class);
         protected ParcelableCallResponse(android.os.Parcel p0) {}
         public int describeContents() { return 0; }
-        public int getCallComposerAttachmentsToShow() { return (huskProps.get("CallComposerAttachmentsToShow") instanceof Integer ? (Integer) huskProps.get("CallComposerAttachmentsToShow") : 0); }
+        public int getCallComposerAttachmentsToShow() { return (appleDroidProps.get("CallComposerAttachmentsToShow") instanceof Integer ? (Integer) appleDroidProps.get("CallComposerAttachmentsToShow") : 0); }
         public boolean shouldDisallowCall() { return false; }
         public boolean shouldRejectCall() { return false; }
         public boolean shouldScreenCallViaAudioProcessing() { return false; }

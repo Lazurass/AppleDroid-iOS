@@ -3,20 +3,20 @@ package android.widget;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class ZoomButtonsController implements android.view.View.OnTouchListener {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public ZoomButtonsController(android.view.View p0) {}
-    public android.view.ViewGroup getContainer() { return (android.view.ViewGroup) huskProps.get("Container"); }
-    public android.view.View getZoomControls() { return (android.view.View) huskProps.get("ZoomControls"); }
-    public boolean isAutoDismissed() { return (huskProps.get("AutoDismissed") instanceof Boolean ? (Boolean) huskProps.get("AutoDismissed") : false); }
-    public boolean isVisible() { return (huskProps.get("Visible") instanceof Boolean ? (Boolean) huskProps.get("Visible") : false); }
+    public android.view.ViewGroup getContainer() { return (android.view.ViewGroup) appleDroidProps.get("Container"); }
+    public android.view.View getZoomControls() { return (android.view.View) appleDroidProps.get("ZoomControls"); }
+    public boolean isAutoDismissed() { return (appleDroidProps.get("AutoDismissed") instanceof Boolean ? (Boolean) appleDroidProps.get("AutoDismissed") : false); }
+    public boolean isVisible() { return (appleDroidProps.get("Visible") instanceof Boolean ? (Boolean) appleDroidProps.get("Visible") : false); }
     public boolean onTouch(android.view.View p0, android.view.MotionEvent p1) { return false; }
-    public void setAutoDismissed(boolean p0) { huskProps.put("AutoDismissed", Boolean.valueOf(p0)); }
-    public void setFocusable(boolean p0) { huskProps.put("Focusable", Boolean.valueOf(p0)); }
-    public void setOnZoomListener(android.widget.ZoomButtonsController.OnZoomListener p0) { huskProps.put("OnZoomListener", p0); }
-    public void setVisible(boolean p0) { huskProps.put("Visible", Boolean.valueOf(p0)); }
-    public void setZoomInEnabled(boolean p0) { huskProps.put("ZoomInEnabled", Boolean.valueOf(p0)); }
-    public void setZoomOutEnabled(boolean p0) { huskProps.put("ZoomOutEnabled", Boolean.valueOf(p0)); }
-    public void setZoomSpeed(long p0) { huskProps.put("ZoomSpeed", Long.valueOf(p0)); }
+    public void setAutoDismissed(boolean p0) { appleDroidProps.put("AutoDismissed", Boolean.valueOf(p0)); }
+    public void setFocusable(boolean p0) { appleDroidProps.put("Focusable", Boolean.valueOf(p0)); }
+    public void setOnZoomListener(android.widget.ZoomButtonsController.OnZoomListener p0) { appleDroidProps.put("OnZoomListener", p0); }
+    public void setVisible(boolean p0) { appleDroidProps.put("Visible", Boolean.valueOf(p0)); }
+    public void setZoomInEnabled(boolean p0) { appleDroidProps.put("ZoomInEnabled", Boolean.valueOf(p0)); }
+    public void setZoomOutEnabled(boolean p0) { appleDroidProps.put("ZoomOutEnabled", Boolean.valueOf(p0)); }
+    public void setZoomSpeed(long p0) { appleDroidProps.put("ZoomSpeed", Long.valueOf(p0)); }
     ZoomButtonsController() { this((android.view.View) null); }
     public interface OnZoomListener {
         void onVisibilityChanged(boolean p0);

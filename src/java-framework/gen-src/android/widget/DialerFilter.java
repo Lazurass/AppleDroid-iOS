@@ -3,7 +3,7 @@ package android.widget;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class DialerFilter extends android.widget.RelativeLayout {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int DIGITS_AND_LETTERS = 1;
     public static final int DIGITS_AND_LETTERS_NO_DIGITS = 2;
     public static final int DIGITS_AND_LETTERS_NO_LETTERS = 3;
@@ -13,20 +13,20 @@ public class DialerFilter extends android.widget.RelativeLayout {
     public DialerFilter(android.content.Context p0, android.util.AttributeSet p1) { super(p0, p1); }
     public void append(java.lang.String p0) {}
     public void clearText() {}
-    public java.lang.CharSequence getDigits() { return (java.lang.CharSequence) huskProps.get("Digits"); }
-    public java.lang.CharSequence getFilterText() { return (java.lang.CharSequence) huskProps.get("FilterText"); }
-    public java.lang.CharSequence getLetters() { return (java.lang.CharSequence) huskProps.get("Letters"); }
-    public int getMode() { return (huskProps.get("Mode") instanceof Integer ? (Integer) huskProps.get("Mode") : 0); }
-    public boolean isQwertyKeyboard() { return (huskProps.get("QwertyKeyboard") instanceof Boolean ? (Boolean) huskProps.get("QwertyKeyboard") : false); }
+    public java.lang.CharSequence getDigits() { return (java.lang.CharSequence) appleDroidProps.get("Digits"); }
+    public java.lang.CharSequence getFilterText() { return (java.lang.CharSequence) appleDroidProps.get("FilterText"); }
+    public java.lang.CharSequence getLetters() { return (java.lang.CharSequence) appleDroidProps.get("Letters"); }
+    public int getMode() { return (appleDroidProps.get("Mode") instanceof Integer ? (Integer) appleDroidProps.get("Mode") : 0); }
+    public boolean isQwertyKeyboard() { return (appleDroidProps.get("QwertyKeyboard") instanceof Boolean ? (Boolean) appleDroidProps.get("QwertyKeyboard") : false); }
     public void onFinishInflate() {}
     public void onFocusChanged(boolean p0, int p1, android.graphics.Rect p2) {}
     public boolean onKeyDown(int p0, android.view.KeyEvent p1) { return false; }
     public boolean onKeyUp(int p0, android.view.KeyEvent p1) { return false; }
     protected void onModeChange(int p0, int p1) {}
     public void removeFilterWatcher(android.text.TextWatcher p0) {}
-    public void setDigitsWatcher(android.text.TextWatcher p0) { huskProps.put("DigitsWatcher", p0); }
-    public void setFilterWatcher(android.text.TextWatcher p0) { huskProps.put("FilterWatcher", p0); }
-    public void setLettersWatcher(android.text.TextWatcher p0) { huskProps.put("LettersWatcher", p0); }
-    public void setMode(int p0) { huskProps.put("Mode", Integer.valueOf(p0)); }
+    public void setDigitsWatcher(android.text.TextWatcher p0) { appleDroidProps.put("DigitsWatcher", p0); }
+    public void setFilterWatcher(android.text.TextWatcher p0) { appleDroidProps.put("FilterWatcher", p0); }
+    public void setLettersWatcher(android.text.TextWatcher p0) { appleDroidProps.put("LettersWatcher", p0); }
+    public void setMode(int p0) { appleDroidProps.put("Mode", Integer.valueOf(p0)); }
     DialerFilter() { this((android.content.Context) null); }
 }

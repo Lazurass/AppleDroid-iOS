@@ -3,7 +3,7 @@ package android.security.identity;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class IdentityCredential {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     protected IdentityCredential() {}
     public abstract java.security.KeyPair createEphemeralKeyPair();
     public abstract byte[] decryptMessageFromReader(byte[] p0);
@@ -11,16 +11,16 @@ public abstract class IdentityCredential {
     public abstract byte[] encryptMessageToReader(byte[] p0);
     public abstract java.util.Collection getAuthKeysNeedingCertification();
     public abstract int[] getAuthenticationDataUsageCount();
-    public java.util.List getAuthenticationKeyMetadata() { return (huskProps.get("AuthenticationKeyMetadata") != null ? (java.util.List) huskProps.get("AuthenticationKeyMetadata") : new java.util.ArrayList()); }
+    public java.util.List getAuthenticationKeyMetadata() { return (appleDroidProps.get("AuthenticationKeyMetadata") != null ? (java.util.List) appleDroidProps.get("AuthenticationKeyMetadata") : new java.util.ArrayList()); }
     public abstract java.util.Collection getCredentialKeyCertificateChain();
     public abstract long getCredstoreOperationHandle();
     public abstract android.security.identity.ResultData getEntries(byte[] p0, java.util.Map p1, byte[] p2, byte[] p3);
     public byte[] proveOwnership(byte[] p0) { return null; }
     public abstract void setAllowUsingExhaustedKeys(boolean p0);
-    public void setAllowUsingExpiredKeys(boolean p0) { huskProps.put("AllowUsingExpiredKeys", Boolean.valueOf(p0)); }
+    public void setAllowUsingExpiredKeys(boolean p0) { appleDroidProps.put("AllowUsingExpiredKeys", Boolean.valueOf(p0)); }
     public abstract void setAvailableAuthenticationKeys(int p0, int p1);
     public void setAvailableAuthenticationKeys(int p0, int p1, long p2) {}
-    public void setIncrementKeyUsageCount(boolean p0) { huskProps.put("IncrementKeyUsageCount", Boolean.valueOf(p0)); }
+    public void setIncrementKeyUsageCount(boolean p0) { appleDroidProps.put("IncrementKeyUsageCount", Boolean.valueOf(p0)); }
     public abstract void setReaderEphemeralPublicKey(java.security.PublicKey p0);
     public void storeStaticAuthenticationData(java.security.cert.X509Certificate p0, java.time.Instant p1, byte[] p2) {}
     public abstract void storeStaticAuthenticationData(java.security.cert.X509Certificate p0, byte[] p1);

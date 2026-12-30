@@ -3,8 +3,8 @@ package android.os;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class WorkSource implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(WorkSource.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(WorkSource.class);
     public WorkSource() {}
     public WorkSource(int p0) {}
     public WorkSource(int p0, java.lang.String p1) {}
@@ -22,12 +22,12 @@ public class WorkSource implements android.os.Parcelable {
     public boolean diff(android.os.WorkSource p0) { return false; }
     public void dumpDebug(android.util.proto.ProtoOutputStream p0, long p1) {}
     public int get(int p0) { return 0; }
-    public int getAttributionUid() { return (huskProps.get("AttributionUid") instanceof Integer ? (Integer) huskProps.get("AttributionUid") : 0); }
+    public int getAttributionUid() { return (appleDroidProps.get("AttributionUid") instanceof Integer ? (Integer) appleDroidProps.get("AttributionUid") : 0); }
     public java.lang.String getName(int p0) { return null; }
     public java.lang.String getPackageName(int p0) { return null; }
     public int getUid(int p0) { return 0; }
-    public java.util.List getWorkChains() { return (huskProps.get("WorkChains") != null ? (java.util.List) huskProps.get("WorkChains") : new java.util.ArrayList()); }
-    public boolean isEmpty() { return (huskProps.get("Empty") instanceof Boolean ? (Boolean) huskProps.get("Empty") : false); }
+    public java.util.List getWorkChains() { return (appleDroidProps.get("WorkChains") != null ? (java.util.List) appleDroidProps.get("WorkChains") : new java.util.ArrayList()); }
+    public boolean isEmpty() { return (appleDroidProps.get("Empty") instanceof Boolean ? (Boolean) appleDroidProps.get("Empty") : false); }
     public boolean remove(android.os.WorkSource p0) { return false; }
     public void set(int p0) {}
     public void set(int p0, java.lang.String p1) {}
@@ -38,17 +38,17 @@ public class WorkSource implements android.os.Parcelable {
     public android.os.WorkSource withoutNames() { return this; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     public static final class WorkChain implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(WorkChain.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(WorkChain.class);
         public WorkChain() {}
         public WorkChain(android.os.WorkSource.WorkChain p0) {}
         public android.os.WorkSource.WorkChain addNode(int p0, java.lang.String p1) { return this; }
         public int describeContents() { return 0; }
-        public java.lang.String getAttributionTag() { return (java.lang.String) huskProps.get("AttributionTag"); }
-        public int getAttributionUid() { return (huskProps.get("AttributionUid") instanceof Integer ? (Integer) huskProps.get("AttributionUid") : 0); }
-        public int getSize() { return (huskProps.get("Size") instanceof Integer ? (Integer) huskProps.get("Size") : 0); }
-        public java.lang.String[] getTags() { return (java.lang.String[]) huskProps.get("Tags"); }
-        public int[] getUids() { return (int[]) huskProps.get("Uids"); }
+        public java.lang.String getAttributionTag() { return (java.lang.String) appleDroidProps.get("AttributionTag"); }
+        public int getAttributionUid() { return (appleDroidProps.get("AttributionUid") instanceof Integer ? (Integer) appleDroidProps.get("AttributionUid") : 0); }
+        public int getSize() { return (appleDroidProps.get("Size") instanceof Integer ? (Integer) appleDroidProps.get("Size") : 0); }
+        public java.lang.String[] getTags() { return (java.lang.String[]) appleDroidProps.get("Tags"); }
+        public int[] getUids() { return (int[]) appleDroidProps.get("Uids"); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
     }
 }

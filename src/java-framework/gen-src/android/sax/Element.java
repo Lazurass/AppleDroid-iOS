@@ -3,15 +3,15 @@ package android.sax;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class Element {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public android.sax.Element getChild(java.lang.String p0) { return this; }
     public android.sax.Element getChild(java.lang.String p0, java.lang.String p1) { return this; }
     public android.sax.Element requireChild(java.lang.String p0) { return this; }
     public android.sax.Element requireChild(java.lang.String p0, java.lang.String p1) { return this; }
-    public void setElementListener(android.sax.ElementListener p0) { huskProps.put("ElementListener", p0); }
-    public void setEndElementListener(android.sax.EndElementListener p0) { huskProps.put("EndElementListener", p0); }
-    public void setEndTextElementListener(android.sax.EndTextElementListener p0) { huskProps.put("EndTextElementListener", p0); }
-    public void setStartElementListener(android.sax.StartElementListener p0) { huskProps.put("StartElementListener", p0); }
-    public void setTextElementListener(android.sax.TextElementListener p0) { huskProps.put("TextElementListener", p0); }
+    public void setElementListener(android.sax.ElementListener p0) { appleDroidProps.put("ElementListener", p0); }
+    public void setEndElementListener(android.sax.EndElementListener p0) { appleDroidProps.put("EndElementListener", p0); }
+    public void setEndTextElementListener(android.sax.EndTextElementListener p0) { appleDroidProps.put("EndTextElementListener", p0); }
+    public void setStartElementListener(android.sax.StartElementListener p0) { appleDroidProps.put("StartElementListener", p0); }
+    public void setTextElementListener(android.sax.TextElementListener p0) { appleDroidProps.put("TextElementListener", p0); }
     protected Element() {}
 }

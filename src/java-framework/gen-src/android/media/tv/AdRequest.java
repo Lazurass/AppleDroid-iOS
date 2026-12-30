@@ -3,8 +3,8 @@ package android.media.tv;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AdRequest implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AdRequest.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AdRequest.class);
     public static final java.lang.String KEY_AUDIO_METADATA = "key_audio_metadata";
     public static final java.lang.String KEY_VIDEO_METADATA = "key_video_metadata";
     public static final int REQUEST_TYPE_START = 1;
@@ -12,15 +12,15 @@ public final class AdRequest implements android.os.Parcelable {
     public AdRequest(int p0, int p1, android.net.Uri p2, long p3, long p4, long p5, android.os.Bundle p6) {}
     public AdRequest(int p0, int p1, android.os.ParcelFileDescriptor p2, long p3, long p4, long p5, java.lang.String p6, android.os.Bundle p7) {}
     public int describeContents() { return 0; }
-    public long getEchoIntervalMillis() { return (huskProps.get("EchoIntervalMillis") instanceof Long ? (Long) huskProps.get("EchoIntervalMillis") : 0L); }
-    public android.os.ParcelFileDescriptor getFileDescriptor() { return (android.os.ParcelFileDescriptor) huskProps.get("FileDescriptor"); }
-    public int getId() { return (huskProps.get("Id") instanceof Integer ? (Integer) huskProps.get("Id") : 0); }
-    public java.lang.String getMediaFileType() { return (java.lang.String) huskProps.get("MediaFileType"); }
-    public android.os.Bundle getMetadata() { return (android.os.Bundle) huskProps.get("Metadata"); }
-    public int getRequestType() { return (huskProps.get("RequestType") instanceof Integer ? (Integer) huskProps.get("RequestType") : 0); }
-    public long getStartTimeMillis() { return (huskProps.get("StartTimeMillis") instanceof Long ? (Long) huskProps.get("StartTimeMillis") : 0L); }
-    public long getStopTimeMillis() { return (huskProps.get("StopTimeMillis") instanceof Long ? (Long) huskProps.get("StopTimeMillis") : 0L); }
-    public android.net.Uri getUri() { return (android.net.Uri) huskProps.get("Uri"); }
+    public long getEchoIntervalMillis() { return (appleDroidProps.get("EchoIntervalMillis") instanceof Long ? (Long) appleDroidProps.get("EchoIntervalMillis") : 0L); }
+    public android.os.ParcelFileDescriptor getFileDescriptor() { return (android.os.ParcelFileDescriptor) appleDroidProps.get("FileDescriptor"); }
+    public int getId() { return (appleDroidProps.get("Id") instanceof Integer ? (Integer) appleDroidProps.get("Id") : 0); }
+    public java.lang.String getMediaFileType() { return (java.lang.String) appleDroidProps.get("MediaFileType"); }
+    public android.os.Bundle getMetadata() { return (android.os.Bundle) appleDroidProps.get("Metadata"); }
+    public int getRequestType() { return (appleDroidProps.get("RequestType") instanceof Integer ? (Integer) appleDroidProps.get("RequestType") : 0); }
+    public long getStartTimeMillis() { return (appleDroidProps.get("StartTimeMillis") instanceof Long ? (Long) appleDroidProps.get("StartTimeMillis") : 0L); }
+    public long getStopTimeMillis() { return (appleDroidProps.get("StopTimeMillis") instanceof Long ? (Long) appleDroidProps.get("StopTimeMillis") : 0L); }
+    public android.net.Uri getUri() { return (android.net.Uri) appleDroidProps.get("Uri"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     AdRequest() { this((int) 0, (int) 0, (android.net.Uri) null, (long) 0L, (long) 0L, (long) 0L, (android.os.Bundle) null); }
 }

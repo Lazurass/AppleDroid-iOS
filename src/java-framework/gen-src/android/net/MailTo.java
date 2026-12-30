@@ -3,14 +3,14 @@ package android.net;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class MailTo {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String MAILTO_SCHEME = "mailto:";
     public static boolean isMailTo(java.lang.String p0) { return false; }
     public static android.net.MailTo parse(java.lang.String p0) { return new MailTo(); }
-    public java.lang.String getBody() { return (java.lang.String) huskProps.get("Body"); }
-    public java.lang.String getCc() { return (java.lang.String) huskProps.get("Cc"); }
-    public java.util.Map getHeaders() { return (huskProps.get("Headers") != null ? (java.util.Map) huskProps.get("Headers") : new java.util.HashMap()); }
-    public java.lang.String getSubject() { return (java.lang.String) huskProps.get("Subject"); }
-    public java.lang.String getTo() { return (java.lang.String) huskProps.get("To"); }
+    public java.lang.String getBody() { return (java.lang.String) appleDroidProps.get("Body"); }
+    public java.lang.String getCc() { return (java.lang.String) appleDroidProps.get("Cc"); }
+    public java.util.Map getHeaders() { return (appleDroidProps.get("Headers") != null ? (java.util.Map) appleDroidProps.get("Headers") : new java.util.HashMap()); }
+    public java.lang.String getSubject() { return (java.lang.String) appleDroidProps.get("Subject"); }
+    public java.lang.String getTo() { return (java.lang.String) appleDroidProps.get("To"); }
     protected MailTo() {}
 }

@@ -3,8 +3,8 @@ package android.net.wifi.p2p;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class WifiP2pConfig implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(WifiP2pConfig.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(WifiP2pConfig.class);
     public static final int GROUP_CLIENT_IP_PROVISIONING_MODE_IPV4_DHCP = 0;
     public static final int GROUP_CLIENT_IP_PROVISIONING_MODE_IPV6_LINK_LOCAL = 1;
     public static final int GROUP_OWNER_BAND_2GHZ = 1;
@@ -32,35 +32,35 @@ public class WifiP2pConfig implements android.os.Parcelable {
     public WifiP2pConfig(android.net.wifi.p2p.WifiP2pConfig p0) {}
     public WifiP2pConfig(java.lang.String p0) {}
     public int describeContents() { return 0; }
-    public int getGroupClientIpProvisioningMode() { return (huskProps.get("GroupClientIpProvisioningMode") instanceof Integer ? (Integer) huskProps.get("GroupClientIpProvisioningMode") : 0); }
-    public int getGroupOwnerBand() { return (huskProps.get("GroupOwnerBand") instanceof Integer ? (Integer) huskProps.get("GroupOwnerBand") : 0); }
-    public int getGroupOwnerVersion() { return (huskProps.get("GroupOwnerVersion") instanceof Integer ? (Integer) huskProps.get("GroupOwnerVersion") : 0); }
-    public int getNetworkId() { return (huskProps.get("NetworkId") instanceof Integer ? (Integer) huskProps.get("NetworkId") : 0); }
-    public java.lang.String getNetworkName() { return (java.lang.String) huskProps.get("NetworkName"); }
-    public android.net.wifi.p2p.WifiP2pPairingBootstrappingConfig getPairingBootstrappingConfig() { return (android.net.wifi.p2p.WifiP2pPairingBootstrappingConfig) huskProps.get("PairingBootstrappingConfig"); }
-    public java.lang.String getPassphrase() { return (java.lang.String) huskProps.get("Passphrase"); }
-    public int getPccModeConnectionType() { return (huskProps.get("PccModeConnectionType") instanceof Integer ? (Integer) huskProps.get("PccModeConnectionType") : 0); }
-    public java.util.List getVendorData() { return (huskProps.get("VendorData") != null ? (java.util.List) huskProps.get("VendorData") : new java.util.ArrayList()); }
+    public int getGroupClientIpProvisioningMode() { return (appleDroidProps.get("GroupClientIpProvisioningMode") instanceof Integer ? (Integer) appleDroidProps.get("GroupClientIpProvisioningMode") : 0); }
+    public int getGroupOwnerBand() { return (appleDroidProps.get("GroupOwnerBand") instanceof Integer ? (Integer) appleDroidProps.get("GroupOwnerBand") : 0); }
+    public int getGroupOwnerVersion() { return (appleDroidProps.get("GroupOwnerVersion") instanceof Integer ? (Integer) appleDroidProps.get("GroupOwnerVersion") : 0); }
+    public int getNetworkId() { return (appleDroidProps.get("NetworkId") instanceof Integer ? (Integer) appleDroidProps.get("NetworkId") : 0); }
+    public java.lang.String getNetworkName() { return (java.lang.String) appleDroidProps.get("NetworkName"); }
+    public android.net.wifi.p2p.WifiP2pPairingBootstrappingConfig getPairingBootstrappingConfig() { return (android.net.wifi.p2p.WifiP2pPairingBootstrappingConfig) appleDroidProps.get("PairingBootstrappingConfig"); }
+    public java.lang.String getPassphrase() { return (java.lang.String) appleDroidProps.get("Passphrase"); }
+    public int getPccModeConnectionType() { return (appleDroidProps.get("PccModeConnectionType") instanceof Integer ? (Integer) appleDroidProps.get("PccModeConnectionType") : 0); }
+    public java.util.List getVendorData() { return (appleDroidProps.get("VendorData") != null ? (java.util.List) appleDroidProps.get("VendorData") : new java.util.ArrayList()); }
     public void invalidate() {}
-    public boolean isAuthorizeConnectionFromPeerEnabled() { return (huskProps.get("AuthorizeConnectionFromPeerEnabled") instanceof Boolean ? (Boolean) huskProps.get("AuthorizeConnectionFromPeerEnabled") : false); }
-    public boolean isJoinExistingGroup() { return (huskProps.get("JoinExistingGroup") instanceof Boolean ? (Boolean) huskProps.get("JoinExistingGroup") : false); }
-    public void setGroupOwnerVersion(int p0) { huskProps.put("GroupOwnerVersion", Integer.valueOf(p0)); }
-    public void setVendorData(java.util.List p0) { huskProps.put("VendorData", p0); }
+    public boolean isAuthorizeConnectionFromPeerEnabled() { return (appleDroidProps.get("AuthorizeConnectionFromPeerEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("AuthorizeConnectionFromPeerEnabled") : false); }
+    public boolean isJoinExistingGroup() { return (appleDroidProps.get("JoinExistingGroup") instanceof Boolean ? (Boolean) appleDroidProps.get("JoinExistingGroup") : false); }
+    public void setGroupOwnerVersion(int p0) { appleDroidProps.put("GroupOwnerVersion", Integer.valueOf(p0)); }
+    public void setVendorData(java.util.List p0) { appleDroidProps.put("VendorData", p0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.net.wifi.p2p.WifiP2pConfig build() { android.net.wifi.p2p.WifiP2pConfig x = new android.net.wifi.p2p.WifiP2pConfig(); x.huskProps.putAll(huskProps); return x; }
+        public android.net.wifi.p2p.WifiP2pConfig build() { android.net.wifi.p2p.WifiP2pConfig x = new android.net.wifi.p2p.WifiP2pConfig(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.net.wifi.p2p.WifiP2pConfig.Builder enablePersistentMode(boolean p0) { return this; }
-        public android.net.wifi.p2p.WifiP2pConfig.Builder setAuthorizeConnectionFromPeerEnabled(boolean p0) { huskProps.put("AuthorizeConnectionFromPeerEnabled", Boolean.valueOf(p0)); return this; }
-        public android.net.wifi.p2p.WifiP2pConfig.Builder setDeviceAddress(android.net.MacAddress p0) { huskProps.put("DeviceAddress", p0); return this; }
-        public android.net.wifi.p2p.WifiP2pConfig.Builder setGroupClientIpProvisioningMode(int p0) { huskProps.put("GroupClientIpProvisioningMode", Integer.valueOf(p0)); return this; }
-        public android.net.wifi.p2p.WifiP2pConfig.Builder setGroupOperatingBand(int p0) { huskProps.put("GroupOperatingBand", Integer.valueOf(p0)); return this; }
-        public android.net.wifi.p2p.WifiP2pConfig.Builder setGroupOperatingFrequency(int p0) { huskProps.put("GroupOperatingFrequency", Integer.valueOf(p0)); return this; }
-        public android.net.wifi.p2p.WifiP2pConfig.Builder setJoinExistingGroup(boolean p0) { huskProps.put("JoinExistingGroup", Boolean.valueOf(p0)); return this; }
-        public android.net.wifi.p2p.WifiP2pConfig.Builder setNetworkName(java.lang.String p0) { huskProps.put("NetworkName", p0); return this; }
-        public android.net.wifi.p2p.WifiP2pConfig.Builder setPairingBootstrappingConfig(android.net.wifi.p2p.WifiP2pPairingBootstrappingConfig p0) { huskProps.put("PairingBootstrappingConfig", p0); return this; }
-        public android.net.wifi.p2p.WifiP2pConfig.Builder setPassphrase(java.lang.String p0) { huskProps.put("Passphrase", p0); return this; }
-        public android.net.wifi.p2p.WifiP2pConfig.Builder setPccModeConnectionType(int p0) { huskProps.put("PccModeConnectionType", Integer.valueOf(p0)); return this; }
+        public android.net.wifi.p2p.WifiP2pConfig.Builder setAuthorizeConnectionFromPeerEnabled(boolean p0) { appleDroidProps.put("AuthorizeConnectionFromPeerEnabled", Boolean.valueOf(p0)); return this; }
+        public android.net.wifi.p2p.WifiP2pConfig.Builder setDeviceAddress(android.net.MacAddress p0) { appleDroidProps.put("DeviceAddress", p0); return this; }
+        public android.net.wifi.p2p.WifiP2pConfig.Builder setGroupClientIpProvisioningMode(int p0) { appleDroidProps.put("GroupClientIpProvisioningMode", Integer.valueOf(p0)); return this; }
+        public android.net.wifi.p2p.WifiP2pConfig.Builder setGroupOperatingBand(int p0) { appleDroidProps.put("GroupOperatingBand", Integer.valueOf(p0)); return this; }
+        public android.net.wifi.p2p.WifiP2pConfig.Builder setGroupOperatingFrequency(int p0) { appleDroidProps.put("GroupOperatingFrequency", Integer.valueOf(p0)); return this; }
+        public android.net.wifi.p2p.WifiP2pConfig.Builder setJoinExistingGroup(boolean p0) { appleDroidProps.put("JoinExistingGroup", Boolean.valueOf(p0)); return this; }
+        public android.net.wifi.p2p.WifiP2pConfig.Builder setNetworkName(java.lang.String p0) { appleDroidProps.put("NetworkName", p0); return this; }
+        public android.net.wifi.p2p.WifiP2pConfig.Builder setPairingBootstrappingConfig(android.net.wifi.p2p.WifiP2pPairingBootstrappingConfig p0) { appleDroidProps.put("PairingBootstrappingConfig", p0); return this; }
+        public android.net.wifi.p2p.WifiP2pConfig.Builder setPassphrase(java.lang.String p0) { appleDroidProps.put("Passphrase", p0); return this; }
+        public android.net.wifi.p2p.WifiP2pConfig.Builder setPccModeConnectionType(int p0) { appleDroidProps.put("PccModeConnectionType", Integer.valueOf(p0)); return this; }
     }
 }

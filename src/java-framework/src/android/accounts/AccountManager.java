@@ -1,12 +1,12 @@
 package android.accounts;
 public class AccountManager {
     private static final java.util.Map<OnAccountsUpdateListener,Object[]> LISTENERS = new java.util.HashMap<>();
-    public static void huskReset() { synchronized (LISTENERS) { LISTENERS.clear(); } }
-    public static void huskChanged() {
+    public static void appleDroidReset() { synchronized (LISTENERS) { LISTENERS.clear(); } }
+    public static void appleDroidChanged() {
         java.util.Map<OnAccountsUpdateListener,Object[]> listeners;
         synchronized (LISTENERS) { listeners = new java.util.HashMap<>(LISTENERS); }
         for (java.util.Map.Entry<OnAccountsUpdateListener,Object[]> e : listeners.entrySet()) {
-            Account[] all = husk.Accounts.all(null); String[] types = (String[])e.getValue()[1];
+            Account[] all = appledroid.Accounts.all(null); String[] types = (String[])e.getValue()[1];
             java.util.ArrayList<Account> selected = new java.util.ArrayList<>();
             for (Account a : all) if (types == null || java.util.Arrays.asList(types).contains(a.type)) selected.add(a);
             Account[] accounts = selected.toArray(new Account[0]);
@@ -14,30 +14,30 @@ public class AccountManager {
         }
     }
     public static AccountManager get(android.content.Context c) { return new AccountManager(); }
-    public Account[] getAccounts() { return husk.Accounts.all(null); } public Account[] getAccountsByType(String t) { return husk.Accounts.all(t); }
-    public String getUserData(Account a, String k) { return husk.Accounts.get(a, "user/" + k); } public String peekAuthToken(Account a, String t) { return husk.Accounts.get(a, "token/" + t); }
+    public Account[] getAccounts() { return appledroid.Accounts.all(null); } public Account[] getAccountsByType(String t) { return appledroid.Accounts.all(t); }
+    public String getUserData(Account a, String k) { return appledroid.Accounts.get(a, "user/" + k); } public String peekAuthToken(Account a, String t) { return appledroid.Accounts.get(a, "token/" + t); }
 
     /* Guest-package accounts only: the host's Apple accounts and other imported APKs are never visible here. */
     public Account[] getAccountsAsUser(int u) { return getAccounts(); }
     public Account[] getAccountsByTypeAsUser(String t, android.os.UserHandle u) { return getAccountsByType(t); }
-    public Account[] getAccountsByTypeForPackage(String t, String pkg) { return husk.Native.packageName().equals(pkg) ? getAccountsByType(t) : new Account[0]; }
-    public Account[] getAccountsForPackage(String pkg, int uid) { return husk.Native.packageName().equals(pkg) ? getAccounts() : new Account[0]; }
+    public Account[] getAccountsByTypeForPackage(String t, String pkg) { return appledroid.Native.packageName().equals(pkg) ? getAccountsByType(t) : new Account[0]; }
+    public Account[] getAccountsForPackage(String pkg, int uid) { return appledroid.Native.packageName().equals(pkg) ? getAccounts() : new Account[0]; }
     public AuthenticatorDescription[] getAuthenticatorTypes() {
-        husk.Manifest.read();
+        appledroid.Manifest.read();
         java.util.ArrayList<AuthenticatorDescription> out = new java.util.ArrayList<>();
-        android.content.res.Resources resources = husk.ContextImpl.app().getResources();
+        android.content.res.Resources resources = appledroid.ContextImpl.app().getResources();
         String ns = "http://schemas.android.com/apk/res/android";
-        for (husk.Manifest.Component service : husk.Manifest.services) {
+        for (appledroid.Manifest.Component service : appledroid.Manifest.services) {
             if (!service.enabled || service.metaData == null) continue;
             boolean authenticator = false;
-            for (husk.Manifest.Filter filter : service.filters) if (filter.actions.contains(ACTION_AUTHENTICATOR_INTENT)) authenticator = true;
+            for (appledroid.Manifest.Filter filter : service.filters) if (filter.actions.contains(ACTION_AUTHENTICATOR_INTENT)) authenticator = true;
             int xml = service.metaData.getInt(AUTHENTICATOR_META_DATA_NAME, 0);
             if (!authenticator || xml == 0) continue;
             try (android.content.res.XmlResourceParser parser = resources.getXml(xml)) {
                 while (parser.next() != org.xmlpull.v1.XmlPullParser.END_DOCUMENT) if (parser.getEventType() == org.xmlpull.v1.XmlPullParser.START_TAG && "account-authenticator".equals(parser.getName())) {
                     int ref = parser.getAttributeResourceValue(ns, "accountType", 0);
                     String type = ref == 0 ? parser.getAttributeValue(ns, "accountType") : resources.getString(ref);
-                    if (type != null && !type.isEmpty()) out.add(new AuthenticatorDescription(type, husk.Native.packageName(),
+                    if (type != null && !type.isEmpty()) out.add(new AuthenticatorDescription(type, appledroid.Native.packageName(),
                         parser.getAttributeResourceValue(ns, "label", 0), parser.getAttributeResourceValue(ns, "icon", 0),
                         parser.getAttributeResourceValue(ns, "smallIcon", 0), parser.getAttributeResourceValue(ns, "accountPreferences", 0),
                         parser.getAttributeBooleanValue(ns, "customTokens", false)));
@@ -137,7 +137,7 @@ public class AccountManager {
     public static final int VISIBILITY_VISIBLE = 1;
     public static void invalidateLocalAccountUserDataCaches() {}
     public static void invalidateLocalAccountsDataCaches() {}
-    /** The system account chooser's intent, as Android builds it (Husk has no accounts: started for a result, it comes back cancelled). */
+    /** The system account chooser's intent, as Android builds it (AppleDroid has no accounts: started for a result, it comes back cancelled). */
     public static android.content.Intent newChooseAccountIntent(android.accounts.Account selected, java.util.ArrayList allowable, java.lang.String[] types, boolean alwaysPrompt, java.lang.String description, java.lang.String authTokenType, java.lang.String[] features, android.os.Bundle options) {
         return newChooseAccountIntent(selected, (java.util.List) allowable, types, description, authTokenType, features, options);
     }
@@ -155,12 +155,12 @@ public class AccountManager {
     }
     public static android.os.Bundle sanitizeResult(android.os.Bundle p0) { return null; }
     public android.accounts.AccountManagerFuture addAccountAsUser(java.lang.String p0, java.lang.String p1, java.lang.String[] p2, android.os.Bundle p3, android.app.Activity p4, android.accounts.AccountManagerCallback p5, android.os.Handler p6, android.os.UserHandle p7) { return null; }
-    public boolean addAccountExplicitly(Account a, String password, android.os.Bundle extras) { return husk.Accounts.add(a, password, extras); }
+    public boolean addAccountExplicitly(Account a, String password, android.os.Bundle extras) { return appledroid.Accounts.add(a, password, extras); }
     public boolean addAccountExplicitly(Account a, String password, android.os.Bundle extras, java.util.Map visibility) { return addAccountExplicitly(a, password, extras); }
     public void addOnAccountsUpdatedListener(OnAccountsUpdateListener listener, android.os.Handler handler, boolean update) { addOnAccountsUpdatedListener(listener, handler, update, null); }
     public void addOnAccountsUpdatedListener(OnAccountsUpdateListener listener, android.os.Handler handler, boolean update, String[] types) {
         synchronized (LISTENERS) { LISTENERS.put(listener, new Object[] { handler != null ? handler : new android.os.Handler(android.os.Looper.getMainLooper()), types }); }
-        if (update) huskChanged();
+        if (update) appleDroidChanged();
     }
     public void addSharedAccountsFromParentUser(android.os.UserHandle p0, android.os.UserHandle p1) {}
     public void clearPassword(Account a) { setPassword(a, null); }
@@ -174,19 +174,19 @@ public class AccountManager {
     public int getAccountVisibility(android.accounts.Account p0, java.lang.String p1) { return 0; }
     public java.util.Map getAccountsAndVisibilityForPackage(java.lang.String p0, java.lang.String p1) { return new java.util.HashMap(); }
     public java.util.Map getPackagesAndVisibilityForAccount(android.accounts.Account p0) { return new java.util.HashMap(); }
-    public String getPassword(Account a) { return husk.Accounts.get(a, "password"); }
+    public String getPassword(Account a) { return appledroid.Accounts.get(a, "password"); }
     public java.lang.String getPreviousName(android.accounts.Account p0) { return null; }
     public boolean hasAccountAccess(android.accounts.Account p0, java.lang.String p1, android.os.UserHandle p2) { return false; }
-    public void invalidateAuthToken(String type, String token) { husk.Accounts.invalidate(type, token); }
+    public void invalidateAuthToken(String type, String token) { appledroid.Accounts.invalidate(type, token); }
     public boolean notifyAccountAuthenticated(android.accounts.Account p0) { return false; }
     public android.accounts.AccountManagerFuture removeAccountAsUser(android.accounts.Account p0, android.accounts.AccountManagerCallback p1, android.os.Handler p2, android.os.UserHandle p3) { return null; }
     public android.accounts.AccountManagerFuture removeAccountAsUser(android.accounts.Account p0, android.app.Activity p1, android.accounts.AccountManagerCallback p2, android.os.Handler p3, android.os.UserHandle p4) { return null; }
-    public boolean removeAccountExplicitly(Account a) { return husk.Accounts.remove(a); }
+    public boolean removeAccountExplicitly(Account a) { return appledroid.Accounts.remove(a); }
     public void removeOnAccountsUpdatedListener(OnAccountsUpdateListener listener) { synchronized (LISTENERS) { LISTENERS.remove(listener); } }
     public boolean setAccountVisibility(android.accounts.Account p0, java.lang.String p1, int p2) { return false; }
-    public void setAuthToken(Account a, String type, String token) { husk.Accounts.set(a, "token/" + type, token); }
-    public void setPassword(Account a, String password) { husk.Accounts.set(a, "password", password); }
-    public void setUserData(Account a, String key, String value) { husk.Accounts.set(a, "user/" + key, value); }
+    public void setAuthToken(Account a, String type, String token) { appledroid.Accounts.set(a, "token/" + type, token); }
+    public void setPassword(Account a, String password) { appledroid.Accounts.set(a, "password", password); }
+    public void setUserData(Account a, String key, String value) { appledroid.Accounts.set(a, "user/" + key, value); }
     public boolean someUserHasAccount(android.accounts.Account p0) { return false; }
     public android.accounts.AccountManagerFuture startAddAccountSession(java.lang.String p0, java.lang.String p1, java.lang.String[] p2, android.os.Bundle p3, android.app.Activity p4, android.accounts.AccountManagerCallback p5, android.os.Handler p6) { return null; }
     public android.accounts.AccountManagerFuture startUpdateCredentialsSession(android.accounts.Account p0, java.lang.String p1, android.os.Bundle p2, android.app.Activity p3, android.accounts.AccountManagerCallback p4, android.os.Handler p5) { return null; }

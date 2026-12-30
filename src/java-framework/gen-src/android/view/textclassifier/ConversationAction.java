@@ -3,8 +3,8 @@ package android.view.textclassifier;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ConversationAction implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ConversationAction.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ConversationAction.class);
     public static final java.lang.String TYPE_ADD_CONTACT = "add_contact";
     public static final java.lang.String TYPE_CALL_PHONE = "call_phone";
     public static final java.lang.String TYPE_COPY = "copy";
@@ -18,22 +18,22 @@ public final class ConversationAction implements android.os.Parcelable {
     public static final java.lang.String TYPE_VIEW_CALENDAR = "view_calendar";
     public static final java.lang.String TYPE_VIEW_MAP = "view_map";
     public int describeContents() { return 0; }
-    public android.app.RemoteAction getAction() { return (android.app.RemoteAction) huskProps.get("Action"); }
-    public float getConfidenceScore() { return (huskProps.get("ConfidenceScore") instanceof Float ? (Float) huskProps.get("ConfidenceScore") : 0f); }
-    public android.os.Bundle getExtras() { return (android.os.Bundle) huskProps.get("Extras"); }
-    public java.lang.CharSequence getTextReply() { return (java.lang.CharSequence) huskProps.get("TextReply"); }
-    public java.lang.String getType() { return (java.lang.String) huskProps.get("Type"); }
+    public android.app.RemoteAction getAction() { return (android.app.RemoteAction) appleDroidProps.get("Action"); }
+    public float getConfidenceScore() { return (appleDroidProps.get("ConfidenceScore") instanceof Float ? (Float) appleDroidProps.get("ConfidenceScore") : 0f); }
+    public android.os.Bundle getExtras() { return (android.os.Bundle) appleDroidProps.get("Extras"); }
+    public java.lang.CharSequence getTextReply() { return (java.lang.CharSequence) appleDroidProps.get("TextReply"); }
+    public java.lang.String getType() { return (java.lang.String) appleDroidProps.get("Type"); }
     public android.view.textclassifier.ConversationAction.Builder toBuilder() { return null; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected ConversationAction() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(java.lang.String p0) {}
-        public android.view.textclassifier.ConversationAction build() { android.view.textclassifier.ConversationAction x = new android.view.textclassifier.ConversationAction(); x.huskProps.putAll(huskProps); return x; }
-        public android.view.textclassifier.ConversationAction.Builder setAction(android.app.RemoteAction p0) { huskProps.put("Action", p0); return this; }
-        public android.view.textclassifier.ConversationAction.Builder setConfidenceScore(float p0) { huskProps.put("ConfidenceScore", Float.valueOf(p0)); return this; }
-        public android.view.textclassifier.ConversationAction.Builder setExtras(android.os.Bundle p0) { huskProps.put("Extras", p0); return this; }
-        public android.view.textclassifier.ConversationAction.Builder setTextReply(java.lang.CharSequence p0) { huskProps.put("TextReply", p0); return this; }
+        public android.view.textclassifier.ConversationAction build() { android.view.textclassifier.ConversationAction x = new android.view.textclassifier.ConversationAction(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.view.textclassifier.ConversationAction.Builder setAction(android.app.RemoteAction p0) { appleDroidProps.put("Action", p0); return this; }
+        public android.view.textclassifier.ConversationAction.Builder setConfidenceScore(float p0) { appleDroidProps.put("ConfidenceScore", Float.valueOf(p0)); return this; }
+        public android.view.textclassifier.ConversationAction.Builder setExtras(android.os.Bundle p0) { appleDroidProps.put("Extras", p0); return this; }
+        public android.view.textclassifier.ConversationAction.Builder setTextReply(java.lang.CharSequence p0) { appleDroidProps.put("TextReply", p0); return this; }
         Builder() { this((java.lang.String) null); }
     }
 }

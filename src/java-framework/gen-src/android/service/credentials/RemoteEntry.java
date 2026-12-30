@@ -3,11 +3,11 @@ package android.service.credentials;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class RemoteEntry implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(RemoteEntry.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(RemoteEntry.class);
     public RemoteEntry(android.app.slice.Slice p0) {}
     public int describeContents() { return 0; }
-    public android.app.slice.Slice getSlice() { return (android.app.slice.Slice) huskProps.get("Slice"); }
+    public android.app.slice.Slice getSlice() { return (android.app.slice.Slice) appleDroidProps.get("Slice"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     RemoteEntry() { this((android.app.slice.Slice) null); }
 }

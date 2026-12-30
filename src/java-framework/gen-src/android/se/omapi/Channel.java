@@ -3,12 +3,12 @@ package android.se.omapi;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Channel implements java.nio.channels.Channel {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public void close() {}
-    public byte[] getSelectResponse() { return (byte[]) huskProps.get("SelectResponse"); }
-    public android.se.omapi.Session getSession() { return (android.se.omapi.Session) huskProps.get("Session"); }
-    public boolean isBasicChannel() { return (huskProps.get("BasicChannel") instanceof Boolean ? (Boolean) huskProps.get("BasicChannel") : false); }
-    public boolean isOpen() { return (huskProps.get("Open") instanceof Boolean ? (Boolean) huskProps.get("Open") : false); }
+    public byte[] getSelectResponse() { return (byte[]) appleDroidProps.get("SelectResponse"); }
+    public android.se.omapi.Session getSession() { return (android.se.omapi.Session) appleDroidProps.get("Session"); }
+    public boolean isBasicChannel() { return (appleDroidProps.get("BasicChannel") instanceof Boolean ? (Boolean) appleDroidProps.get("BasicChannel") : false); }
+    public boolean isOpen() { return (appleDroidProps.get("Open") instanceof Boolean ? (Boolean) appleDroidProps.get("Open") : false); }
     public boolean selectNext() { return false; }
     public byte[] transmit(byte[] p0) { return null; }
     protected Channel() {}

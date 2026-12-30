@@ -3,8 +3,8 @@ package android.telephony;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class NetworkRegistrationInfo implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(NetworkRegistrationInfo.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(NetworkRegistrationInfo.class);
     public static final int DOMAIN_CS = 1;
     public static final int DOMAIN_CS_PS = 3;
     public static final int DOMAIN_PS = 2;
@@ -38,55 +38,55 @@ public final class NetworkRegistrationInfo implements android.os.Parcelable {
     public static java.lang.String registrationStateToString(int p0) { return null; }
     public static java.lang.String serviceTypeToString(int p0) { return null; }
     public int describeContents() { return 0; }
-    public int getAccessNetworkTechnology() { return (huskProps.get("AccessNetworkTechnology") instanceof Integer ? (Integer) huskProps.get("AccessNetworkTechnology") : 0); }
-    public java.util.List getAvailableServices() { return (huskProps.get("AvailableServices") != null ? (java.util.List) huskProps.get("AvailableServices") : new java.util.ArrayList()); }
-    public android.telephony.CellIdentity getCellIdentity() { return (android.telephony.CellIdentity) huskProps.get("CellIdentity"); }
-    public android.telephony.DataSpecificRegistrationInfo getDataSpecificInfo() { return (android.telephony.DataSpecificRegistrationInfo) huskProps.get("DataSpecificInfo"); }
-    public int getDomain() { return (huskProps.get("Domain") instanceof Integer ? (Integer) huskProps.get("Domain") : 0); }
-    public int getNetworkRegistrationState() { return (huskProps.get("NetworkRegistrationState") instanceof Integer ? (Integer) huskProps.get("NetworkRegistrationState") : 0); }
-    public int getNrState() { return (huskProps.get("NrState") instanceof Integer ? (Integer) huskProps.get("NrState") : 0); }
-    public java.lang.String getRegisteredPlmn() { return (java.lang.String) huskProps.get("RegisteredPlmn"); }
-    public int getRegistrationState() { return (huskProps.get("RegistrationState") instanceof Integer ? (Integer) huskProps.get("RegistrationState") : 0); }
-    public int getRejectCause() { return (huskProps.get("RejectCause") instanceof Integer ? (Integer) huskProps.get("RejectCause") : 0); }
-    public int getRoamingType() { return (huskProps.get("RoamingType") instanceof Integer ? (Integer) huskProps.get("RoamingType") : 0); }
-    public int getTransportType() { return (huskProps.get("TransportType") instanceof Integer ? (Integer) huskProps.get("TransportType") : 0); }
-    public android.telephony.VoiceSpecificRegistrationInfo getVoiceSpecificInfo() { return (android.telephony.VoiceSpecificRegistrationInfo) huskProps.get("VoiceSpecificInfo"); }
-    public boolean isEmergencyEnabled() { return (huskProps.get("EmergencyEnabled") instanceof Boolean ? (Boolean) huskProps.get("EmergencyEnabled") : false); }
-    public boolean isInService() { return (huskProps.get("InService") instanceof Boolean ? (Boolean) huskProps.get("InService") : false); }
-    public boolean isNetworkRegistered() { return (huskProps.get("NetworkRegistered") instanceof Boolean ? (Boolean) huskProps.get("NetworkRegistered") : false); }
-    public boolean isNetworkRoaming() { return (huskProps.get("NetworkRoaming") instanceof Boolean ? (Boolean) huskProps.get("NetworkRoaming") : false); }
-    public boolean isNetworkSearching() { return (huskProps.get("NetworkSearching") instanceof Boolean ? (Boolean) huskProps.get("NetworkSearching") : false); }
-    public boolean isNonTerrestrialNetwork() { return (huskProps.get("NonTerrestrialNetwork") instanceof Boolean ? (Boolean) huskProps.get("NonTerrestrialNetwork") : false); }
-    public boolean isRegistered() { return (huskProps.get("Registered") instanceof Boolean ? (Boolean) huskProps.get("Registered") : false); }
-    public boolean isRoaming() { return (huskProps.get("Roaming") instanceof Boolean ? (Boolean) huskProps.get("Roaming") : false); }
-    public boolean isSearching() { return (huskProps.get("Searching") instanceof Boolean ? (Boolean) huskProps.get("Searching") : false); }
-    public boolean isUsingCarrierAggregation() { return (huskProps.get("UsingCarrierAggregation") instanceof Boolean ? (Boolean) huskProps.get("UsingCarrierAggregation") : false); }
+    public int getAccessNetworkTechnology() { return (appleDroidProps.get("AccessNetworkTechnology") instanceof Integer ? (Integer) appleDroidProps.get("AccessNetworkTechnology") : 0); }
+    public java.util.List getAvailableServices() { return (appleDroidProps.get("AvailableServices") != null ? (java.util.List) appleDroidProps.get("AvailableServices") : new java.util.ArrayList()); }
+    public android.telephony.CellIdentity getCellIdentity() { return (android.telephony.CellIdentity) appleDroidProps.get("CellIdentity"); }
+    public android.telephony.DataSpecificRegistrationInfo getDataSpecificInfo() { return (android.telephony.DataSpecificRegistrationInfo) appleDroidProps.get("DataSpecificInfo"); }
+    public int getDomain() { return (appleDroidProps.get("Domain") instanceof Integer ? (Integer) appleDroidProps.get("Domain") : 0); }
+    public int getNetworkRegistrationState() { return (appleDroidProps.get("NetworkRegistrationState") instanceof Integer ? (Integer) appleDroidProps.get("NetworkRegistrationState") : 0); }
+    public int getNrState() { return (appleDroidProps.get("NrState") instanceof Integer ? (Integer) appleDroidProps.get("NrState") : 0); }
+    public java.lang.String getRegisteredPlmn() { return (java.lang.String) appleDroidProps.get("RegisteredPlmn"); }
+    public int getRegistrationState() { return (appleDroidProps.get("RegistrationState") instanceof Integer ? (Integer) appleDroidProps.get("RegistrationState") : 0); }
+    public int getRejectCause() { return (appleDroidProps.get("RejectCause") instanceof Integer ? (Integer) appleDroidProps.get("RejectCause") : 0); }
+    public int getRoamingType() { return (appleDroidProps.get("RoamingType") instanceof Integer ? (Integer) appleDroidProps.get("RoamingType") : 0); }
+    public int getTransportType() { return (appleDroidProps.get("TransportType") instanceof Integer ? (Integer) appleDroidProps.get("TransportType") : 0); }
+    public android.telephony.VoiceSpecificRegistrationInfo getVoiceSpecificInfo() { return (android.telephony.VoiceSpecificRegistrationInfo) appleDroidProps.get("VoiceSpecificInfo"); }
+    public boolean isEmergencyEnabled() { return (appleDroidProps.get("EmergencyEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("EmergencyEnabled") : false); }
+    public boolean isInService() { return (appleDroidProps.get("InService") instanceof Boolean ? (Boolean) appleDroidProps.get("InService") : false); }
+    public boolean isNetworkRegistered() { return (appleDroidProps.get("NetworkRegistered") instanceof Boolean ? (Boolean) appleDroidProps.get("NetworkRegistered") : false); }
+    public boolean isNetworkRoaming() { return (appleDroidProps.get("NetworkRoaming") instanceof Boolean ? (Boolean) appleDroidProps.get("NetworkRoaming") : false); }
+    public boolean isNetworkSearching() { return (appleDroidProps.get("NetworkSearching") instanceof Boolean ? (Boolean) appleDroidProps.get("NetworkSearching") : false); }
+    public boolean isNonTerrestrialNetwork() { return (appleDroidProps.get("NonTerrestrialNetwork") instanceof Boolean ? (Boolean) appleDroidProps.get("NonTerrestrialNetwork") : false); }
+    public boolean isRegistered() { return (appleDroidProps.get("Registered") instanceof Boolean ? (Boolean) appleDroidProps.get("Registered") : false); }
+    public boolean isRoaming() { return (appleDroidProps.get("Roaming") instanceof Boolean ? (Boolean) appleDroidProps.get("Roaming") : false); }
+    public boolean isSearching() { return (appleDroidProps.get("Searching") instanceof Boolean ? (Boolean) appleDroidProps.get("Searching") : false); }
+    public boolean isUsingCarrierAggregation() { return (appleDroidProps.get("UsingCarrierAggregation") instanceof Boolean ? (Boolean) appleDroidProps.get("UsingCarrierAggregation") : false); }
     public android.telephony.NetworkRegistrationInfo sanitizeLocationInfo() { return this; }
-    public void setAccessNetworkTechnology(int p0) { huskProps.put("AccessNetworkTechnology", Integer.valueOf(p0)); }
-    public void setAvailableServices(java.util.List p0) { huskProps.put("AvailableServices", p0); }
-    public void setIsNonTerrestrialNetwork(boolean p0) { huskProps.put("IsNonTerrestrialNetwork", Boolean.valueOf(p0)); }
-    public void setIsUsingCarrierAggregation(boolean p0) { huskProps.put("IsUsingCarrierAggregation", Boolean.valueOf(p0)); }
-    public void setNrState(int p0) { huskProps.put("NrState", Integer.valueOf(p0)); }
-    public void setRoamingType(int p0) { huskProps.put("RoamingType", Integer.valueOf(p0)); }
+    public void setAccessNetworkTechnology(int p0) { appleDroidProps.put("AccessNetworkTechnology", Integer.valueOf(p0)); }
+    public void setAvailableServices(java.util.List p0) { appleDroidProps.put("AvailableServices", p0); }
+    public void setIsNonTerrestrialNetwork(boolean p0) { appleDroidProps.put("IsNonTerrestrialNetwork", Boolean.valueOf(p0)); }
+    public void setIsUsingCarrierAggregation(boolean p0) { appleDroidProps.put("IsUsingCarrierAggregation", Boolean.valueOf(p0)); }
+    public void setNrState(int p0) { appleDroidProps.put("NrState", Integer.valueOf(p0)); }
+    public void setRoamingType(int p0) { appleDroidProps.put("RoamingType", Integer.valueOf(p0)); }
     public void updateNrState() {}
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     NetworkRegistrationInfo() { this((android.telephony.NetworkRegistrationInfo) null); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
         public Builder(android.telephony.NetworkRegistrationInfo p0) {}
-        public android.telephony.NetworkRegistrationInfo build() { android.telephony.NetworkRegistrationInfo x = new android.telephony.NetworkRegistrationInfo(); x.huskProps.putAll(huskProps); return x; }
-        public android.telephony.NetworkRegistrationInfo.Builder setAccessNetworkTechnology(int p0) { huskProps.put("AccessNetworkTechnology", Integer.valueOf(p0)); return this; }
-        public android.telephony.NetworkRegistrationInfo.Builder setAvailableServices(java.util.List p0) { huskProps.put("AvailableServices", p0); return this; }
-        public android.telephony.NetworkRegistrationInfo.Builder setCellIdentity(android.telephony.CellIdentity p0) { huskProps.put("CellIdentity", p0); return this; }
-        public android.telephony.NetworkRegistrationInfo.Builder setDataSpecificInfo(android.telephony.DataSpecificRegistrationInfo p0) { huskProps.put("DataSpecificInfo", p0); return this; }
-        public android.telephony.NetworkRegistrationInfo.Builder setDomain(int p0) { huskProps.put("Domain", Integer.valueOf(p0)); return this; }
-        public android.telephony.NetworkRegistrationInfo.Builder setEmergencyOnly(boolean p0) { huskProps.put("EmergencyOnly", Boolean.valueOf(p0)); return this; }
-        public android.telephony.NetworkRegistrationInfo.Builder setIsNonTerrestrialNetwork(boolean p0) { huskProps.put("IsNonTerrestrialNetwork", Boolean.valueOf(p0)); huskProps.put("NonTerrestrialNetwork", Boolean.valueOf(p0)); return this; }
-        public android.telephony.NetworkRegistrationInfo.Builder setRegisteredPlmn(java.lang.String p0) { huskProps.put("RegisteredPlmn", p0); return this; }
-        public android.telephony.NetworkRegistrationInfo.Builder setRegistrationState(int p0) { huskProps.put("RegistrationState", Integer.valueOf(p0)); return this; }
-        public android.telephony.NetworkRegistrationInfo.Builder setRejectCause(int p0) { huskProps.put("RejectCause", Integer.valueOf(p0)); return this; }
-        public android.telephony.NetworkRegistrationInfo.Builder setTransportType(int p0) { huskProps.put("TransportType", Integer.valueOf(p0)); return this; }
-        public android.telephony.NetworkRegistrationInfo.Builder setVoiceSpecificInfo(android.telephony.VoiceSpecificRegistrationInfo p0) { huskProps.put("VoiceSpecificInfo", p0); return this; }
+        public android.telephony.NetworkRegistrationInfo build() { android.telephony.NetworkRegistrationInfo x = new android.telephony.NetworkRegistrationInfo(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.telephony.NetworkRegistrationInfo.Builder setAccessNetworkTechnology(int p0) { appleDroidProps.put("AccessNetworkTechnology", Integer.valueOf(p0)); return this; }
+        public android.telephony.NetworkRegistrationInfo.Builder setAvailableServices(java.util.List p0) { appleDroidProps.put("AvailableServices", p0); return this; }
+        public android.telephony.NetworkRegistrationInfo.Builder setCellIdentity(android.telephony.CellIdentity p0) { appleDroidProps.put("CellIdentity", p0); return this; }
+        public android.telephony.NetworkRegistrationInfo.Builder setDataSpecificInfo(android.telephony.DataSpecificRegistrationInfo p0) { appleDroidProps.put("DataSpecificInfo", p0); return this; }
+        public android.telephony.NetworkRegistrationInfo.Builder setDomain(int p0) { appleDroidProps.put("Domain", Integer.valueOf(p0)); return this; }
+        public android.telephony.NetworkRegistrationInfo.Builder setEmergencyOnly(boolean p0) { appleDroidProps.put("EmergencyOnly", Boolean.valueOf(p0)); return this; }
+        public android.telephony.NetworkRegistrationInfo.Builder setIsNonTerrestrialNetwork(boolean p0) { appleDroidProps.put("IsNonTerrestrialNetwork", Boolean.valueOf(p0)); appleDroidProps.put("NonTerrestrialNetwork", Boolean.valueOf(p0)); return this; }
+        public android.telephony.NetworkRegistrationInfo.Builder setRegisteredPlmn(java.lang.String p0) { appleDroidProps.put("RegisteredPlmn", p0); return this; }
+        public android.telephony.NetworkRegistrationInfo.Builder setRegistrationState(int p0) { appleDroidProps.put("RegistrationState", Integer.valueOf(p0)); return this; }
+        public android.telephony.NetworkRegistrationInfo.Builder setRejectCause(int p0) { appleDroidProps.put("RejectCause", Integer.valueOf(p0)); return this; }
+        public android.telephony.NetworkRegistrationInfo.Builder setTransportType(int p0) { appleDroidProps.put("TransportType", Integer.valueOf(p0)); return this; }
+        public android.telephony.NetworkRegistrationInfo.Builder setVoiceSpecificInfo(android.telephony.VoiceSpecificRegistrationInfo p0) { appleDroidProps.put("VoiceSpecificInfo", p0); return this; }
     }
 }

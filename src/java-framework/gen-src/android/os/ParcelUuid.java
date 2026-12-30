@@ -3,12 +3,12 @@ package android.os;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ParcelUuid implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ParcelUuid.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ParcelUuid.class);
     public ParcelUuid(java.util.UUID p0) {}
     public static android.os.ParcelUuid fromString(java.lang.String p0) { return new ParcelUuid(); }
     public int describeContents() { return 0; }
-    public java.util.UUID getUuid() { return (java.util.UUID) huskProps.get("Uuid"); }
+    public java.util.UUID getUuid() { return (java.util.UUID) appleDroidProps.get("Uuid"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     ParcelUuid() { this((java.util.UUID) null); }
 }

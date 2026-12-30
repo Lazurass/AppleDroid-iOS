@@ -3,18 +3,18 @@ package android.media.tv;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AdBuffer implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AdBuffer.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AdBuffer.class);
     public AdBuffer(int p0, java.lang.String p1, android.os.SharedMemory p2, int p3, int p4, long p5, int p6) {}
     public static android.media.tv.AdBuffer dupAdBuffer(android.media.tv.AdBuffer p0) { return new AdBuffer(); }
     public int describeContents() { return 0; }
-    public int getFlags() { return (huskProps.get("Flags") instanceof Integer ? (Integer) huskProps.get("Flags") : 0); }
-    public int getId() { return (huskProps.get("Id") instanceof Integer ? (Integer) huskProps.get("Id") : 0); }
-    public int getLength() { return (huskProps.get("Length") instanceof Integer ? (Integer) huskProps.get("Length") : 0); }
-    public java.lang.String getMimeType() { return (java.lang.String) huskProps.get("MimeType"); }
-    public int getOffset() { return (huskProps.get("Offset") instanceof Integer ? (Integer) huskProps.get("Offset") : 0); }
-    public long getPresentationTimeUs() { return (huskProps.get("PresentationTimeUs") instanceof Long ? (Long) huskProps.get("PresentationTimeUs") : 0L); }
-    public android.os.SharedMemory getSharedMemory() { return (android.os.SharedMemory) huskProps.get("SharedMemory"); }
+    public int getFlags() { return (appleDroidProps.get("Flags") instanceof Integer ? (Integer) appleDroidProps.get("Flags") : 0); }
+    public int getId() { return (appleDroidProps.get("Id") instanceof Integer ? (Integer) appleDroidProps.get("Id") : 0); }
+    public int getLength() { return (appleDroidProps.get("Length") instanceof Integer ? (Integer) appleDroidProps.get("Length") : 0); }
+    public java.lang.String getMimeType() { return (java.lang.String) appleDroidProps.get("MimeType"); }
+    public int getOffset() { return (appleDroidProps.get("Offset") instanceof Integer ? (Integer) appleDroidProps.get("Offset") : 0); }
+    public long getPresentationTimeUs() { return (appleDroidProps.get("PresentationTimeUs") instanceof Long ? (Long) appleDroidProps.get("PresentationTimeUs") : 0L); }
+    public android.os.SharedMemory getSharedMemory() { return (android.os.SharedMemory) appleDroidProps.get("SharedMemory"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     AdBuffer() { this((int) 0, (java.lang.String) null, (android.os.SharedMemory) null, (int) 0, (int) 0, (long) 0L, (int) 0); }
 }

@@ -3,8 +3,8 @@ package android.security.identity;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AuthenticationKeyMetadata {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.time.Instant getExpirationDate() { return (java.time.Instant) huskProps.get("ExpirationDate"); }
-    public int getUsageCount() { return (huskProps.get("UsageCount") instanceof Integer ? (Integer) huskProps.get("UsageCount") : 0); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.time.Instant getExpirationDate() { return (java.time.Instant) appleDroidProps.get("ExpirationDate"); }
+    public int getUsageCount() { return (appleDroidProps.get("UsageCount") instanceof Integer ? (Integer) appleDroidProps.get("UsageCount") : 0); }
     protected AuthenticationKeyMetadata() {}
 }

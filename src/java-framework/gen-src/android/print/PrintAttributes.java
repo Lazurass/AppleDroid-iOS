@@ -3,10 +3,10 @@ package android.print;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PrintAttributes implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int COLOR_MODE_COLOR = 2;
     public static final int COLOR_MODE_MONOCHROME = 1;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(PrintAttributes.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(PrintAttributes.class);
     public static final int DUPLEX_MODE_LONG_EDGE = 2;
     public static final int DUPLEX_MODE_NONE = 1;
     public static final int DUPLEX_MODE_SHORT_EDGE = 4;
@@ -15,41 +15,41 @@ public final class PrintAttributes implements android.os.Parcelable {
     public void clear() {}
     public void copyFrom(android.print.PrintAttributes p0) {}
     public int describeContents() { return 0; }
-    public int getColorMode() { return (huskProps.get("ColorMode") instanceof Integer ? (Integer) huskProps.get("ColorMode") : 0); }
-    public int getDuplexMode() { return (huskProps.get("DuplexMode") instanceof Integer ? (Integer) huskProps.get("DuplexMode") : 0); }
-    public android.print.PrintAttributes.MediaSize getMediaSize() { return (android.print.PrintAttributes.MediaSize) huskProps.get("MediaSize"); }
-    public android.print.PrintAttributes.Margins getMinMargins() { return (android.print.PrintAttributes.Margins) huskProps.get("MinMargins"); }
-    public android.print.PrintAttributes.Resolution getResolution() { return (android.print.PrintAttributes.Resolution) huskProps.get("Resolution"); }
-    public boolean isPortrait() { return (huskProps.get("Portrait") instanceof Boolean ? (Boolean) huskProps.get("Portrait") : false); }
-    public void setColorMode(int p0) { huskProps.put("ColorMode", Integer.valueOf(p0)); }
-    public void setDuplexMode(int p0) { huskProps.put("DuplexMode", Integer.valueOf(p0)); }
-    public void setMediaSize(android.print.PrintAttributes.MediaSize p0) { huskProps.put("MediaSize", p0); }
-    public void setMinMargins(android.print.PrintAttributes.Margins p0) { huskProps.put("MinMargins", p0); }
-    public void setResolution(android.print.PrintAttributes.Resolution p0) { huskProps.put("Resolution", p0); }
+    public int getColorMode() { return (appleDroidProps.get("ColorMode") instanceof Integer ? (Integer) appleDroidProps.get("ColorMode") : 0); }
+    public int getDuplexMode() { return (appleDroidProps.get("DuplexMode") instanceof Integer ? (Integer) appleDroidProps.get("DuplexMode") : 0); }
+    public android.print.PrintAttributes.MediaSize getMediaSize() { return (android.print.PrintAttributes.MediaSize) appleDroidProps.get("MediaSize"); }
+    public android.print.PrintAttributes.Margins getMinMargins() { return (android.print.PrintAttributes.Margins) appleDroidProps.get("MinMargins"); }
+    public android.print.PrintAttributes.Resolution getResolution() { return (android.print.PrintAttributes.Resolution) appleDroidProps.get("Resolution"); }
+    public boolean isPortrait() { return (appleDroidProps.get("Portrait") instanceof Boolean ? (Boolean) appleDroidProps.get("Portrait") : false); }
+    public void setColorMode(int p0) { appleDroidProps.put("ColorMode", Integer.valueOf(p0)); }
+    public void setDuplexMode(int p0) { appleDroidProps.put("DuplexMode", Integer.valueOf(p0)); }
+    public void setMediaSize(android.print.PrintAttributes.MediaSize p0) { appleDroidProps.put("MediaSize", p0); }
+    public void setMinMargins(android.print.PrintAttributes.Margins p0) { appleDroidProps.put("MinMargins", p0); }
+    public void setResolution(android.print.PrintAttributes.Resolution p0) { appleDroidProps.put("Resolution", p0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     protected PrintAttributes() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.print.PrintAttributes build() { android.print.PrintAttributes x = new android.print.PrintAttributes(); x.huskProps.putAll(huskProps); return x; }
-        public android.print.PrintAttributes.Builder setColorMode(int p0) { huskProps.put("ColorMode", Integer.valueOf(p0)); return this; }
-        public android.print.PrintAttributes.Builder setDuplexMode(int p0) { huskProps.put("DuplexMode", Integer.valueOf(p0)); return this; }
-        public android.print.PrintAttributes.Builder setMediaSize(android.print.PrintAttributes.MediaSize p0) { huskProps.put("MediaSize", p0); return this; }
-        public android.print.PrintAttributes.Builder setMinMargins(android.print.PrintAttributes.Margins p0) { huskProps.put("MinMargins", p0); return this; }
-        public android.print.PrintAttributes.Builder setResolution(android.print.PrintAttributes.Resolution p0) { huskProps.put("Resolution", p0); return this; }
+        public android.print.PrintAttributes build() { android.print.PrintAttributes x = new android.print.PrintAttributes(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.print.PrintAttributes.Builder setColorMode(int p0) { appleDroidProps.put("ColorMode", Integer.valueOf(p0)); return this; }
+        public android.print.PrintAttributes.Builder setDuplexMode(int p0) { appleDroidProps.put("DuplexMode", Integer.valueOf(p0)); return this; }
+        public android.print.PrintAttributes.Builder setMediaSize(android.print.PrintAttributes.MediaSize p0) { appleDroidProps.put("MediaSize", p0); return this; }
+        public android.print.PrintAttributes.Builder setMinMargins(android.print.PrintAttributes.Margins p0) { appleDroidProps.put("MinMargins", p0); return this; }
+        public android.print.PrintAttributes.Builder setResolution(android.print.PrintAttributes.Resolution p0) { appleDroidProps.put("Resolution", p0); return this; }
     }
     public static final class Margins {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static android.print.PrintAttributes.Margins NO_MARGINS;
         public Margins(int p0, int p1, int p2, int p3) {}
-        public int getBottomMils() { return (huskProps.get("BottomMils") instanceof Integer ? (Integer) huskProps.get("BottomMils") : 0); }
-        public int getLeftMils() { return (huskProps.get("LeftMils") instanceof Integer ? (Integer) huskProps.get("LeftMils") : 0); }
-        public int getRightMils() { return (huskProps.get("RightMils") instanceof Integer ? (Integer) huskProps.get("RightMils") : 0); }
-        public int getTopMils() { return (huskProps.get("TopMils") instanceof Integer ? (Integer) huskProps.get("TopMils") : 0); }
+        public int getBottomMils() { return (appleDroidProps.get("BottomMils") instanceof Integer ? (Integer) appleDroidProps.get("BottomMils") : 0); }
+        public int getLeftMils() { return (appleDroidProps.get("LeftMils") instanceof Integer ? (Integer) appleDroidProps.get("LeftMils") : 0); }
+        public int getRightMils() { return (appleDroidProps.get("RightMils") instanceof Integer ? (Integer) appleDroidProps.get("RightMils") : 0); }
+        public int getTopMils() { return (appleDroidProps.get("TopMils") instanceof Integer ? (Integer) appleDroidProps.get("TopMils") : 0); }
         Margins() { this((int) 0, (int) 0, (int) 0, (int) 0); }
     }
     public static final class MediaSize {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static android.print.PrintAttributes.MediaSize ANSI_C;
         public static android.print.PrintAttributes.MediaSize ANSI_D;
         public static android.print.PrintAttributes.MediaSize ANSI_E;
@@ -155,20 +155,20 @@ public final class PrintAttributes implements android.os.Parcelable {
         public static android.print.PrintAttributes.MediaSize getStandardMediaSizeById(java.lang.String p0) { return new MediaSize(); }
         public android.print.PrintAttributes.MediaSize asLandscape() { return this; }
         public android.print.PrintAttributes.MediaSize asPortrait() { return this; }
-        public int getHeightMils() { return (huskProps.get("HeightMils") instanceof Integer ? (Integer) huskProps.get("HeightMils") : 0); }
-        public java.lang.String getId() { return (java.lang.String) huskProps.get("Id"); }
+        public int getHeightMils() { return (appleDroidProps.get("HeightMils") instanceof Integer ? (Integer) appleDroidProps.get("HeightMils") : 0); }
+        public java.lang.String getId() { return (java.lang.String) appleDroidProps.get("Id"); }
         public java.lang.String getLabel(android.content.pm.PackageManager p0) { return null; }
-        public int getWidthMils() { return (huskProps.get("WidthMils") instanceof Integer ? (Integer) huskProps.get("WidthMils") : 0); }
-        public boolean isPortrait() { return (huskProps.get("Portrait") instanceof Boolean ? (Boolean) huskProps.get("Portrait") : false); }
+        public int getWidthMils() { return (appleDroidProps.get("WidthMils") instanceof Integer ? (Integer) appleDroidProps.get("WidthMils") : 0); }
+        public boolean isPortrait() { return (appleDroidProps.get("Portrait") instanceof Boolean ? (Boolean) appleDroidProps.get("Portrait") : false); }
         MediaSize() { this((java.lang.String) null, (java.lang.String) null, (int) 0, (int) 0); }
     }
     public static final class Resolution {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Resolution(java.lang.String p0, java.lang.String p1, int p2, int p3) {}
-        public int getHorizontalDpi() { return (huskProps.get("HorizontalDpi") instanceof Integer ? (Integer) huskProps.get("HorizontalDpi") : 0); }
-        public java.lang.String getId() { return (java.lang.String) huskProps.get("Id"); }
-        public java.lang.String getLabel() { return (java.lang.String) huskProps.get("Label"); }
-        public int getVerticalDpi() { return (huskProps.get("VerticalDpi") instanceof Integer ? (Integer) huskProps.get("VerticalDpi") : 0); }
+        public int getHorizontalDpi() { return (appleDroidProps.get("HorizontalDpi") instanceof Integer ? (Integer) appleDroidProps.get("HorizontalDpi") : 0); }
+        public java.lang.String getId() { return (java.lang.String) appleDroidProps.get("Id"); }
+        public java.lang.String getLabel() { return (java.lang.String) appleDroidProps.get("Label"); }
+        public int getVerticalDpi() { return (appleDroidProps.get("VerticalDpi") instanceof Integer ? (Integer) appleDroidProps.get("VerticalDpi") : 0); }
         Resolution() { this((java.lang.String) null, (java.lang.String) null, (int) 0, (int) 0); }
     }
 }

@@ -3,8 +3,8 @@ package android.printservice;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PrintDocument {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public android.os.ParcelFileDescriptor getData() { return (android.os.ParcelFileDescriptor) huskProps.get("Data"); }
-    public android.print.PrintDocumentInfo getInfo() { return (android.print.PrintDocumentInfo) huskProps.get("Info"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public android.os.ParcelFileDescriptor getData() { return (android.os.ParcelFileDescriptor) appleDroidProps.get("Data"); }
+    public android.print.PrintDocumentInfo getInfo() { return (android.print.PrintDocumentInfo) appleDroidProps.get("Info"); }
     protected PrintDocument() {}
 }

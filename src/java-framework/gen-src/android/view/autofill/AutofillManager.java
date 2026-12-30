@@ -3,7 +3,7 @@ package android.view.autofill;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AutofillManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int ACTION_RESPONSE_EXPIRED = 5;
     public static final int ACTION_START_SESSION = 1;
     public static final int ACTION_VALUE_CHANGED = 4;
@@ -75,29 +75,29 @@ public final class AutofillManager {
     public void disableOwnedAutofillServices() {}
     public void dump(java.lang.String p0, java.io.PrintWriter p1) {}
     public void enableCompatibilityMode() {}
-    public android.content.ComponentName getAutofillServiceComponentName() { return (android.content.ComponentName) huskProps.get("AutofillServiceComponentName"); }
-    public java.util.List getAvailableFieldClassificationAlgorithms() { return (huskProps.get("AvailableFieldClassificationAlgorithms") != null ? (java.util.List) huskProps.get("AvailableFieldClassificationAlgorithms") : new java.util.ArrayList()); }
-    public java.lang.String getDefaultFieldClassificationAlgorithm() { return (java.lang.String) huskProps.get("DefaultFieldClassificationAlgorithm"); }
-    public android.service.autofill.FillEventHistory getFillEventHistory() { return (android.service.autofill.FillEventHistory) huskProps.get("FillEventHistory"); }
-    public android.view.autofill.AutofillId getNextAutofillId() { return (android.view.autofill.AutofillId) huskProps.get("NextAutofillId"); }
-    public android.service.autofill.UserData getUserData() { return (android.service.autofill.UserData) huskProps.get("UserData"); }
-    public java.lang.String getUserDataId() { return (java.lang.String) huskProps.get("UserDataId"); }
+    public android.content.ComponentName getAutofillServiceComponentName() { return (android.content.ComponentName) appleDroidProps.get("AutofillServiceComponentName"); }
+    public java.util.List getAvailableFieldClassificationAlgorithms() { return (appleDroidProps.get("AvailableFieldClassificationAlgorithms") != null ? (java.util.List) appleDroidProps.get("AvailableFieldClassificationAlgorithms") : new java.util.ArrayList()); }
+    public java.lang.String getDefaultFieldClassificationAlgorithm() { return (java.lang.String) appleDroidProps.get("DefaultFieldClassificationAlgorithm"); }
+    public android.service.autofill.FillEventHistory getFillEventHistory() { return (android.service.autofill.FillEventHistory) appleDroidProps.get("FillEventHistory"); }
+    public android.view.autofill.AutofillId getNextAutofillId() { return (android.view.autofill.AutofillId) appleDroidProps.get("NextAutofillId"); }
+    public android.service.autofill.UserData getUserData() { return (android.service.autofill.UserData) appleDroidProps.get("UserData"); }
+    public java.lang.String getUserDataId() { return (java.lang.String) appleDroidProps.get("UserDataId"); }
     public boolean hasAutofillFeature() { return false; }
     public boolean hasEnabledAutofillServices() { return false; }
-    public boolean isActivityAllowedForAutofill() { return (huskProps.get("ActivityAllowedForAutofill") instanceof Boolean ? (Boolean) huskProps.get("ActivityAllowedForAutofill") : false); }
-    public boolean isActivityDeniedForAutofill() { return (huskProps.get("ActivityDeniedForAutofill") instanceof Boolean ? (Boolean) huskProps.get("ActivityDeniedForAutofill") : false); }
-    public boolean isAuthenticationPending() { return (huskProps.get("AuthenticationPending") instanceof Boolean ? (Boolean) huskProps.get("AuthenticationPending") : false); }
-    public boolean isAutofillSupported() { return (huskProps.get("AutofillSupported") instanceof Boolean ? (Boolean) huskProps.get("AutofillSupported") : false); }
-    public boolean isAutofillUiShowing() { return (huskProps.get("AutofillUiShowing") instanceof Boolean ? (Boolean) huskProps.get("AutofillUiShowing") : false); }
+    public boolean isActivityAllowedForAutofill() { return (appleDroidProps.get("ActivityAllowedForAutofill") instanceof Boolean ? (Boolean) appleDroidProps.get("ActivityAllowedForAutofill") : false); }
+    public boolean isActivityDeniedForAutofill() { return (appleDroidProps.get("ActivityDeniedForAutofill") instanceof Boolean ? (Boolean) appleDroidProps.get("ActivityDeniedForAutofill") : false); }
+    public boolean isAuthenticationPending() { return (appleDroidProps.get("AuthenticationPending") instanceof Boolean ? (Boolean) appleDroidProps.get("AuthenticationPending") : false); }
+    public boolean isAutofillSupported() { return (appleDroidProps.get("AutofillSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("AutofillSupported") : false); }
+    public boolean isAutofillUiShowing() { return (appleDroidProps.get("AutofillUiShowing") instanceof Boolean ? (Boolean) appleDroidProps.get("AutofillUiShowing") : false); }
     public boolean isAutofillable(android.view.View p0) { return false; }
-    public boolean isCompatibilityModeEnabledLocked() { return (huskProps.get("CompatibilityModeEnabledLocked") instanceof Boolean ? (Boolean) huskProps.get("CompatibilityModeEnabledLocked") : false); }
-    public boolean isEnabled() { return (huskProps.get("Enabled") instanceof Boolean ? (Boolean) huskProps.get("Enabled") : false); }
-    public boolean isFieldClassificationEnabled() { return (huskProps.get("FieldClassificationEnabled") instanceof Boolean ? (Boolean) huskProps.get("FieldClassificationEnabled") : false); }
-    public boolean isImproveFillDialogEnabled() { return (huskProps.get("ImproveFillDialogEnabled") instanceof Boolean ? (Boolean) huskProps.get("ImproveFillDialogEnabled") : false); }
-    public boolean isRelativePositionForRelayoutEnabled() { return (huskProps.get("RelativePositionForRelayoutEnabled") instanceof Boolean ? (Boolean) huskProps.get("RelativePositionForRelayoutEnabled") : false); }
-    public boolean isRelayoutFixEnabled() { return (huskProps.get("RelayoutFixEnabled") instanceof Boolean ? (Boolean) huskProps.get("RelayoutFixEnabled") : false); }
-    public boolean isTriggerFillRequestOnFilteredImportantViewsEnabled() { return (huskProps.get("TriggerFillRequestOnFilteredImportantViewsEnabled") instanceof Boolean ? (Boolean) huskProps.get("TriggerFillRequestOnFilteredImportantViewsEnabled") : false); }
-    public boolean isTriggerFillRequestOnUnimportantViewEnabled() { return (huskProps.get("TriggerFillRequestOnUnimportantViewEnabled") instanceof Boolean ? (Boolean) huskProps.get("TriggerFillRequestOnUnimportantViewEnabled") : false); }
+    public boolean isCompatibilityModeEnabledLocked() { return (appleDroidProps.get("CompatibilityModeEnabledLocked") instanceof Boolean ? (Boolean) appleDroidProps.get("CompatibilityModeEnabledLocked") : false); }
+    public boolean isEnabled() { return (appleDroidProps.get("Enabled") instanceof Boolean ? (Boolean) appleDroidProps.get("Enabled") : false); }
+    public boolean isFieldClassificationEnabled() { return (appleDroidProps.get("FieldClassificationEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("FieldClassificationEnabled") : false); }
+    public boolean isImproveFillDialogEnabled() { return (appleDroidProps.get("ImproveFillDialogEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("ImproveFillDialogEnabled") : false); }
+    public boolean isRelativePositionForRelayoutEnabled() { return (appleDroidProps.get("RelativePositionForRelayoutEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("RelativePositionForRelayoutEnabled") : false); }
+    public boolean isRelayoutFixEnabled() { return (appleDroidProps.get("RelayoutFixEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("RelayoutFixEnabled") : false); }
+    public boolean isTriggerFillRequestOnFilteredImportantViewsEnabled() { return (appleDroidProps.get("TriggerFillRequestOnFilteredImportantViewsEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("TriggerFillRequestOnFilteredImportantViewsEnabled") : false); }
+    public boolean isTriggerFillRequestOnUnimportantViewEnabled() { return (appleDroidProps.get("TriggerFillRequestOnUnimportantViewEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("TriggerFillRequestOnUnimportantViewEnabled") : false); }
     public void notifyValueChanged(android.view.View p0) {}
     public void notifyValueChanged(android.view.View p0, int p1, android.view.autofill.AutofillValue p2) {}
     public void notifyViewClicked(android.view.View p0) {}
@@ -124,7 +124,7 @@ public final class AutofillManager {
     public void requestAutofill(android.view.View p0, int p1, android.graphics.Rect p2) {}
     public void requestHideFillUi() {}
     public void setAugmentedAutofillWhitelist(java.util.Set p0, java.util.Set p1) {}
-    public void setUserData(android.service.autofill.UserData p0) { huskProps.put("UserData", p0); }
+    public void setUserData(android.service.autofill.UserData p0) { appleDroidProps.put("UserData", p0); }
     public boolean shouldAlwaysIncludeWebviewInAssistStructure() { return false; }
     public boolean shouldIgnoreCredentialViews() { return false; }
     public boolean shouldIncludeAllChildrenViewInAssistStructure() { return false; }
@@ -136,7 +136,7 @@ public final class AutofillManager {
     public void unregisterCallback(android.view.autofill.AutofillManager.AutofillCallback p0) {}
     AutofillManager() { this((android.content.Context) null, (android.view.autofill.IAutoFillManager) null); }
     public static abstract class AutofillCallback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int EVENT_INPUT_HIDDEN = 2;
         public static final int EVENT_INPUT_SHOWN = 1;
         public static final int EVENT_INPUT_UNAVAILABLE = 3;

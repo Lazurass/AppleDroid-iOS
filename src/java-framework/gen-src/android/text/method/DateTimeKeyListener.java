@@ -3,12 +3,12 @@ package android.text.method;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class DateTimeKeyListener extends android.text.method.NumberKeyListener {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static char[] CHARACTERS;
     public DateTimeKeyListener() { super(); }
     public DateTimeKeyListener(java.util.Locale p0) { super(); }
     public static android.text.method.DateTimeKeyListener getInstance() { return new DateTimeKeyListener(); }
     public static android.text.method.DateTimeKeyListener getInstance(java.util.Locale p0) { return new DateTimeKeyListener(); }
-    public char[] getAcceptedChars() { return (char[]) huskProps.get("AcceptedChars"); }
-    public int getInputType() { return (huskProps.get("InputType") instanceof Integer ? (Integer) huskProps.get("InputType") : 0); }
+    public char[] getAcceptedChars() { return (char[]) appleDroidProps.get("AcceptedChars"); }
+    public int getInputType() { return (appleDroidProps.get("InputType") instanceof Integer ? (Integer) appleDroidProps.get("InputType") : 0); }
 }

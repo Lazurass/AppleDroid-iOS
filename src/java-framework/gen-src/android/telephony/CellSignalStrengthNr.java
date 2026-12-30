@@ -3,8 +3,8 @@ package android.telephony;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class CellSignalStrengthNr extends android.telephony.CellSignalStrength implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(CellSignalStrengthNr.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(CellSignalStrengthNr.class);
     public static final int UNKNOWN_ASU_LEVEL = 99;
     public static final int USE_SSRSRP = 1;
     public static final int USE_SSRSRQ = 2;
@@ -16,19 +16,19 @@ public final class CellSignalStrengthNr extends android.telephony.CellSignalStre
     public static int flip(int p0) { return 0; }
     public android.telephony.CellSignalStrengthNr copy() { return new android.telephony.CellSignalStrengthNr(); }
     public int describeContents() { return 0; }
-    public int getAsuLevel() { return (huskProps.get("AsuLevel") instanceof Integer ? (Integer) huskProps.get("AsuLevel") : 0); }
-    public java.util.List getCsiCqiReport() { return (huskProps.get("CsiCqiReport") != null ? (java.util.List) huskProps.get("CsiCqiReport") : new java.util.ArrayList()); }
-    public int getCsiCqiTableIndex() { return (huskProps.get("CsiCqiTableIndex") instanceof Integer ? (Integer) huskProps.get("CsiCqiTableIndex") : 0); }
-    public int getCsiRsrp() { return (huskProps.get("CsiRsrp") instanceof Integer ? (Integer) huskProps.get("CsiRsrp") : 0); }
-    public int getCsiRsrq() { return (huskProps.get("CsiRsrq") instanceof Integer ? (Integer) huskProps.get("CsiRsrq") : 0); }
-    public int getCsiSinr() { return (huskProps.get("CsiSinr") instanceof Integer ? (Integer) huskProps.get("CsiSinr") : 0); }
-    public int getDbm() { return (huskProps.get("Dbm") instanceof Integer ? (Integer) huskProps.get("Dbm") : 0); }
-    public int getLevel() { return (huskProps.get("Level") instanceof Integer ? (Integer) huskProps.get("Level") : 0); }
-    public int getSsRsrp() { return (huskProps.get("SsRsrp") instanceof Integer ? (Integer) huskProps.get("SsRsrp") : 0); }
-    public int getSsRsrq() { return (huskProps.get("SsRsrq") instanceof Integer ? (Integer) huskProps.get("SsRsrq") : 0); }
-    public int getSsSinr() { return (huskProps.get("SsSinr") instanceof Integer ? (Integer) huskProps.get("SsSinr") : 0); }
-    public int getTimingAdvanceMicros() { return (huskProps.get("TimingAdvanceMicros") instanceof Integer ? (Integer) huskProps.get("TimingAdvanceMicros") : 0); }
-    public boolean isValid() { return (huskProps.get("Valid") instanceof Boolean ? (Boolean) huskProps.get("Valid") : false); }
+    public int getAsuLevel() { return (appleDroidProps.get("AsuLevel") instanceof Integer ? (Integer) appleDroidProps.get("AsuLevel") : 0); }
+    public java.util.List getCsiCqiReport() { return (appleDroidProps.get("CsiCqiReport") != null ? (java.util.List) appleDroidProps.get("CsiCqiReport") : new java.util.ArrayList()); }
+    public int getCsiCqiTableIndex() { return (appleDroidProps.get("CsiCqiTableIndex") instanceof Integer ? (Integer) appleDroidProps.get("CsiCqiTableIndex") : 0); }
+    public int getCsiRsrp() { return (appleDroidProps.get("CsiRsrp") instanceof Integer ? (Integer) appleDroidProps.get("CsiRsrp") : 0); }
+    public int getCsiRsrq() { return (appleDroidProps.get("CsiRsrq") instanceof Integer ? (Integer) appleDroidProps.get("CsiRsrq") : 0); }
+    public int getCsiSinr() { return (appleDroidProps.get("CsiSinr") instanceof Integer ? (Integer) appleDroidProps.get("CsiSinr") : 0); }
+    public int getDbm() { return (appleDroidProps.get("Dbm") instanceof Integer ? (Integer) appleDroidProps.get("Dbm") : 0); }
+    public int getLevel() { return (appleDroidProps.get("Level") instanceof Integer ? (Integer) appleDroidProps.get("Level") : 0); }
+    public int getSsRsrp() { return (appleDroidProps.get("SsRsrp") instanceof Integer ? (Integer) appleDroidProps.get("SsRsrp") : 0); }
+    public int getSsRsrq() { return (appleDroidProps.get("SsRsrq") instanceof Integer ? (Integer) appleDroidProps.get("SsRsrq") : 0); }
+    public int getSsSinr() { return (appleDroidProps.get("SsSinr") instanceof Integer ? (Integer) appleDroidProps.get("SsSinr") : 0); }
+    public int getTimingAdvanceMicros() { return (appleDroidProps.get("TimingAdvanceMicros") instanceof Integer ? (Integer) appleDroidProps.get("TimingAdvanceMicros") : 0); }
+    public boolean isValid() { return (appleDroidProps.get("Valid") instanceof Boolean ? (Boolean) appleDroidProps.get("Valid") : false); }
     public void setDefaultValues() {}
     public void updateLevel(android.os.PersistableBundle p0, android.telephony.ServiceState p1) {}
     public void writeToParcel(android.os.Parcel p0, int p1) {}

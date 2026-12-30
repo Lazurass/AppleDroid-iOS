@@ -3,7 +3,7 @@ package android.mtp;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class MtpEvent {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int EVENT_CANCEL_TRANSACTION = 16385;
     public static final int EVENT_CAPTURE_COMPLETE = 16397;
     public static final int EVENT_DEVICE_INFO_CHANGED = 16392;
@@ -22,15 +22,15 @@ public class MtpEvent {
     public static final int EVENT_STORE_REMOVED = 16389;
     public static final int EVENT_UNDEFINED = 16384;
     public static final int EVENT_UNREPORTED_STATUS = 16398;
-    public int getDevicePropCode() { return (huskProps.get("DevicePropCode") instanceof Integer ? (Integer) huskProps.get("DevicePropCode") : 0); }
-    public int getEventCode() { return (huskProps.get("EventCode") instanceof Integer ? (Integer) huskProps.get("EventCode") : 0); }
-    public int getObjectFormatCode() { return (huskProps.get("ObjectFormatCode") instanceof Integer ? (Integer) huskProps.get("ObjectFormatCode") : 0); }
-    public int getObjectHandle() { return (huskProps.get("ObjectHandle") instanceof Integer ? (Integer) huskProps.get("ObjectHandle") : 0); }
-    public int getObjectPropCode() { return (huskProps.get("ObjectPropCode") instanceof Integer ? (Integer) huskProps.get("ObjectPropCode") : 0); }
-    public int getParameter1() { return (huskProps.get("Parameter1") instanceof Integer ? (Integer) huskProps.get("Parameter1") : 0); }
-    public int getParameter2() { return (huskProps.get("Parameter2") instanceof Integer ? (Integer) huskProps.get("Parameter2") : 0); }
-    public int getParameter3() { return (huskProps.get("Parameter3") instanceof Integer ? (Integer) huskProps.get("Parameter3") : 0); }
-    public int getStorageId() { return (huskProps.get("StorageId") instanceof Integer ? (Integer) huskProps.get("StorageId") : 0); }
-    public int getTransactionId() { return (huskProps.get("TransactionId") instanceof Integer ? (Integer) huskProps.get("TransactionId") : 0); }
+    public int getDevicePropCode() { return (appleDroidProps.get("DevicePropCode") instanceof Integer ? (Integer) appleDroidProps.get("DevicePropCode") : 0); }
+    public int getEventCode() { return (appleDroidProps.get("EventCode") instanceof Integer ? (Integer) appleDroidProps.get("EventCode") : 0); }
+    public int getObjectFormatCode() { return (appleDroidProps.get("ObjectFormatCode") instanceof Integer ? (Integer) appleDroidProps.get("ObjectFormatCode") : 0); }
+    public int getObjectHandle() { return (appleDroidProps.get("ObjectHandle") instanceof Integer ? (Integer) appleDroidProps.get("ObjectHandle") : 0); }
+    public int getObjectPropCode() { return (appleDroidProps.get("ObjectPropCode") instanceof Integer ? (Integer) appleDroidProps.get("ObjectPropCode") : 0); }
+    public int getParameter1() { return (appleDroidProps.get("Parameter1") instanceof Integer ? (Integer) appleDroidProps.get("Parameter1") : 0); }
+    public int getParameter2() { return (appleDroidProps.get("Parameter2") instanceof Integer ? (Integer) appleDroidProps.get("Parameter2") : 0); }
+    public int getParameter3() { return (appleDroidProps.get("Parameter3") instanceof Integer ? (Integer) appleDroidProps.get("Parameter3") : 0); }
+    public int getStorageId() { return (appleDroidProps.get("StorageId") instanceof Integer ? (Integer) appleDroidProps.get("StorageId") : 0); }
+    public int getTransactionId() { return (appleDroidProps.get("TransactionId") instanceof Integer ? (Integer) appleDroidProps.get("TransactionId") : 0); }
     protected MtpEvent() {}
 }

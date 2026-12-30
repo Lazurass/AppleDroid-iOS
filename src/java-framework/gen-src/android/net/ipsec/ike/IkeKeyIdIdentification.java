@@ -3,12 +3,12 @@ package android.net.ipsec.ike;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class IkeKeyIdIdentification extends android.net.ipsec.ike.IkeIdentification {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public byte[] keyId;
     public IkeKeyIdIdentification(byte[] p0) { super((int) 0); }
     public static android.net.ipsec.ike.IkeKeyIdIdentification fromPersistableBundle(android.os.PersistableBundle p0) { return new IkeKeyIdIdentification(); }
-    public byte[] getEncodedIdData() { return (byte[]) huskProps.get("EncodedIdData"); }
-    public java.lang.String getIdTypeString() { return (java.lang.String) huskProps.get("IdTypeString"); }
+    public byte[] getEncodedIdData() { return (byte[]) appleDroidProps.get("EncodedIdData"); }
+    public java.lang.String getIdTypeString() { return (java.lang.String) appleDroidProps.get("IdTypeString"); }
     public android.os.PersistableBundle toPersistableBundle() { return null; }
     public void validateEndCertIdOrThrow(java.security.cert.X509Certificate p0) {}
     IkeKeyIdIdentification() { this((byte[]) null); }

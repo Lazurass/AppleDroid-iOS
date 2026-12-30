@@ -3,18 +3,18 @@ package android.nfc.tech;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class NfcB extends android.nfc.tech.BasicTagTechnology {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String EXTRA_APPDATA = "appdata";
     public static final java.lang.String EXTRA_PROTINFO = "protinfo";
     public NfcB(android.nfc.Tag p0) { super(); }
     public static android.nfc.tech.NfcB get(android.nfc.Tag p0) { return null; }
     public void close() {}
     public void connect() {}
-    public byte[] getApplicationData() { return (byte[]) huskProps.get("ApplicationData"); }
-    public int getMaxTransceiveLength() { return (huskProps.get("MaxTransceiveLength") instanceof Integer ? (Integer) huskProps.get("MaxTransceiveLength") : 0); }
-    public byte[] getProtocolInfo() { return (byte[]) huskProps.get("ProtocolInfo"); }
-    public android.nfc.Tag getTag() { return (android.nfc.Tag) huskProps.get("Tag"); }
-    public boolean isConnected() { return (huskProps.get("Connected") instanceof Boolean ? (Boolean) huskProps.get("Connected") : false); }
+    public byte[] getApplicationData() { return (byte[]) appleDroidProps.get("ApplicationData"); }
+    public int getMaxTransceiveLength() { return (appleDroidProps.get("MaxTransceiveLength") instanceof Integer ? (Integer) appleDroidProps.get("MaxTransceiveLength") : 0); }
+    public byte[] getProtocolInfo() { return (byte[]) appleDroidProps.get("ProtocolInfo"); }
+    public android.nfc.Tag getTag() { return (android.nfc.Tag) appleDroidProps.get("Tag"); }
+    public boolean isConnected() { return (appleDroidProps.get("Connected") instanceof Boolean ? (Boolean) appleDroidProps.get("Connected") : false); }
     public void reconnect() {}
     public byte[] transceive(byte[] p0) { return null; }
     NfcB() { this((android.nfc.Tag) null); }

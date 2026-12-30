@@ -3,8 +3,8 @@ package android.telephony.data;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class RouteSelectionDescriptor implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(RouteSelectionDescriptor.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(RouteSelectionDescriptor.class);
     public static final int MAX_ROUTE_PRECEDENCE = 255;
     public static final int MAX_ROUTE_SSC_MODE = 3;
     public static final int MIN_ROUTE_PRECEDENCE = 0;
@@ -17,11 +17,11 @@ public final class RouteSelectionDescriptor implements android.os.Parcelable {
     public static final int SESSION_TYPE_IPV6 = 1;
     public RouteSelectionDescriptor(int p0, int p1, int p2, java.util.List p3, java.util.List p4) {}
     public int describeContents() { return 0; }
-    public java.util.List getDataNetworkName() { return (huskProps.get("DataNetworkName") != null ? (java.util.List) huskProps.get("DataNetworkName") : new java.util.ArrayList()); }
-    public int getPrecedence() { return (huskProps.get("Precedence") instanceof Integer ? (Integer) huskProps.get("Precedence") : 0); }
-    public int getSessionType() { return (huskProps.get("SessionType") instanceof Integer ? (Integer) huskProps.get("SessionType") : 0); }
-    public java.util.List getSliceInfo() { return (huskProps.get("SliceInfo") != null ? (java.util.List) huskProps.get("SliceInfo") : new java.util.ArrayList()); }
-    public int getSscMode() { return (huskProps.get("SscMode") instanceof Integer ? (Integer) huskProps.get("SscMode") : 0); }
+    public java.util.List getDataNetworkName() { return (appleDroidProps.get("DataNetworkName") != null ? (java.util.List) appleDroidProps.get("DataNetworkName") : new java.util.ArrayList()); }
+    public int getPrecedence() { return (appleDroidProps.get("Precedence") instanceof Integer ? (Integer) appleDroidProps.get("Precedence") : 0); }
+    public int getSessionType() { return (appleDroidProps.get("SessionType") instanceof Integer ? (Integer) appleDroidProps.get("SessionType") : 0); }
+    public java.util.List getSliceInfo() { return (appleDroidProps.get("SliceInfo") != null ? (java.util.List) appleDroidProps.get("SliceInfo") : new java.util.ArrayList()); }
+    public int getSscMode() { return (appleDroidProps.get("SscMode") instanceof Integer ? (Integer) appleDroidProps.get("SscMode") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     RouteSelectionDescriptor() { this((int) 0, (int) 0, (int) 0, (java.util.List) null, (java.util.List) null); }
 }

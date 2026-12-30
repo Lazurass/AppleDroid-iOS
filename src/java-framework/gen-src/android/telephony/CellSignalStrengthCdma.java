@@ -3,32 +3,32 @@ package android.telephony;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class CellSignalStrengthCdma extends android.telephony.CellSignalStrength implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(CellSignalStrengthCdma.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(CellSignalStrengthCdma.class);
     public CellSignalStrengthCdma() { super(); }
     public CellSignalStrengthCdma(int p0, int p1, int p2, int p3, int p4) { super(); }
     public CellSignalStrengthCdma(android.telephony.CellSignalStrengthCdma p0) { super(); }
     public android.telephony.CellSignalStrengthCdma copy() { return new android.telephony.CellSignalStrengthCdma(); }
     protected void copyFrom(android.telephony.CellSignalStrengthCdma p0) {}
     public int describeContents() { return 0; }
-    public int getAsuLevel() { return (huskProps.get("AsuLevel") instanceof Integer ? (Integer) huskProps.get("AsuLevel") : 0); }
-    public int getCdmaDbm() { return (huskProps.get("CdmaDbm") instanceof Integer ? (Integer) huskProps.get("CdmaDbm") : 0); }
-    public int getCdmaEcio() { return (huskProps.get("CdmaEcio") instanceof Integer ? (Integer) huskProps.get("CdmaEcio") : 0); }
-    public int getCdmaLevel() { return (huskProps.get("CdmaLevel") instanceof Integer ? (Integer) huskProps.get("CdmaLevel") : 0); }
-    public int getDbm() { return (huskProps.get("Dbm") instanceof Integer ? (Integer) huskProps.get("Dbm") : 0); }
-    public int getEvdoAsuLevel() { return (huskProps.get("EvdoAsuLevel") instanceof Integer ? (Integer) huskProps.get("EvdoAsuLevel") : 0); }
-    public int getEvdoDbm() { return (huskProps.get("EvdoDbm") instanceof Integer ? (Integer) huskProps.get("EvdoDbm") : 0); }
-    public int getEvdoEcio() { return (huskProps.get("EvdoEcio") instanceof Integer ? (Integer) huskProps.get("EvdoEcio") : 0); }
-    public int getEvdoLevel() { return (huskProps.get("EvdoLevel") instanceof Integer ? (Integer) huskProps.get("EvdoLevel") : 0); }
-    public int getEvdoSnr() { return (huskProps.get("EvdoSnr") instanceof Integer ? (Integer) huskProps.get("EvdoSnr") : 0); }
-    public int getLevel() { return (huskProps.get("Level") instanceof Integer ? (Integer) huskProps.get("Level") : 0); }
-    public boolean isValid() { return (huskProps.get("Valid") instanceof Boolean ? (Boolean) huskProps.get("Valid") : false); }
-    public void setCdmaDbm(int p0) { huskProps.put("CdmaDbm", Integer.valueOf(p0)); }
-    public void setCdmaEcio(int p0) { huskProps.put("CdmaEcio", Integer.valueOf(p0)); }
+    public int getAsuLevel() { return (appleDroidProps.get("AsuLevel") instanceof Integer ? (Integer) appleDroidProps.get("AsuLevel") : 0); }
+    public int getCdmaDbm() { return (appleDroidProps.get("CdmaDbm") instanceof Integer ? (Integer) appleDroidProps.get("CdmaDbm") : 0); }
+    public int getCdmaEcio() { return (appleDroidProps.get("CdmaEcio") instanceof Integer ? (Integer) appleDroidProps.get("CdmaEcio") : 0); }
+    public int getCdmaLevel() { return (appleDroidProps.get("CdmaLevel") instanceof Integer ? (Integer) appleDroidProps.get("CdmaLevel") : 0); }
+    public int getDbm() { return (appleDroidProps.get("Dbm") instanceof Integer ? (Integer) appleDroidProps.get("Dbm") : 0); }
+    public int getEvdoAsuLevel() { return (appleDroidProps.get("EvdoAsuLevel") instanceof Integer ? (Integer) appleDroidProps.get("EvdoAsuLevel") : 0); }
+    public int getEvdoDbm() { return (appleDroidProps.get("EvdoDbm") instanceof Integer ? (Integer) appleDroidProps.get("EvdoDbm") : 0); }
+    public int getEvdoEcio() { return (appleDroidProps.get("EvdoEcio") instanceof Integer ? (Integer) appleDroidProps.get("EvdoEcio") : 0); }
+    public int getEvdoLevel() { return (appleDroidProps.get("EvdoLevel") instanceof Integer ? (Integer) appleDroidProps.get("EvdoLevel") : 0); }
+    public int getEvdoSnr() { return (appleDroidProps.get("EvdoSnr") instanceof Integer ? (Integer) appleDroidProps.get("EvdoSnr") : 0); }
+    public int getLevel() { return (appleDroidProps.get("Level") instanceof Integer ? (Integer) appleDroidProps.get("Level") : 0); }
+    public boolean isValid() { return (appleDroidProps.get("Valid") instanceof Boolean ? (Boolean) appleDroidProps.get("Valid") : false); }
+    public void setCdmaDbm(int p0) { appleDroidProps.put("CdmaDbm", Integer.valueOf(p0)); }
+    public void setCdmaEcio(int p0) { appleDroidProps.put("CdmaEcio", Integer.valueOf(p0)); }
     public void setDefaultValues() {}
-    public void setEvdoDbm(int p0) { huskProps.put("EvdoDbm", Integer.valueOf(p0)); }
-    public void setEvdoEcio(int p0) { huskProps.put("EvdoEcio", Integer.valueOf(p0)); }
-    public void setEvdoSnr(int p0) { huskProps.put("EvdoSnr", Integer.valueOf(p0)); }
+    public void setEvdoDbm(int p0) { appleDroidProps.put("EvdoDbm", Integer.valueOf(p0)); }
+    public void setEvdoEcio(int p0) { appleDroidProps.put("EvdoEcio", Integer.valueOf(p0)); }
+    public void setEvdoSnr(int p0) { appleDroidProps.put("EvdoSnr", Integer.valueOf(p0)); }
     public void updateLevel(android.os.PersistableBundle p0, android.telephony.ServiceState p1) {}
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     public boolean equals(java.lang.Object p0) { return false; }

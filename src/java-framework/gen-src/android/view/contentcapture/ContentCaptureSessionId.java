@@ -3,12 +3,12 @@ package android.view.contentcapture;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ContentCaptureSessionId implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ContentCaptureSessionId.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ContentCaptureSessionId.class);
     public ContentCaptureSessionId(int p0) {}
     public int describeContents() { return 0; }
     public void dump(java.io.PrintWriter p0) {}
-    public int getValue() { return (huskProps.get("Value") instanceof Integer ? (Integer) huskProps.get("Value") : 0); }
+    public int getValue() { return (appleDroidProps.get("Value") instanceof Integer ? (Integer) appleDroidProps.get("Value") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     ContentCaptureSessionId() { this((int) 0); }
 }

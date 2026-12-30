@@ -3,8 +3,8 @@ package android.telecom;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class VideoProfile implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(VideoProfile.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(VideoProfile.class);
     public static final int QUALITY_DEFAULT = 4;
     public static final int QUALITY_HIGH = 1;
     public static final int QUALITY_LOW = 3;
@@ -25,20 +25,20 @@ public class VideoProfile implements android.os.Parcelable {
     public static boolean isVideo(int p0) { return false; }
     public static java.lang.String videoStateToString(int p0) { return null; }
     public int describeContents() { return 0; }
-    public int getQuality() { return (huskProps.get("Quality") instanceof Integer ? (Integer) huskProps.get("Quality") : 0); }
-    public int getVideoState() { return (huskProps.get("VideoState") instanceof Integer ? (Integer) huskProps.get("VideoState") : 0); }
+    public int getQuality() { return (appleDroidProps.get("Quality") instanceof Integer ? (Integer) appleDroidProps.get("Quality") : 0); }
+    public int getVideoState() { return (appleDroidProps.get("VideoState") instanceof Integer ? (Integer) appleDroidProps.get("VideoState") : 0); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     VideoProfile() { this((int) 0); }
     public static final class CameraCapabilities implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(CameraCapabilities.class);
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(CameraCapabilities.class);
         public CameraCapabilities(int p0, int p1) {}
         public CameraCapabilities(int p0, int p1, boolean p2, float p3) {}
         public int describeContents() { return 0; }
-        public int getHeight() { return (huskProps.get("Height") instanceof Integer ? (Integer) huskProps.get("Height") : 0); }
-        public float getMaxZoom() { return (huskProps.get("MaxZoom") instanceof Float ? (Float) huskProps.get("MaxZoom") : 0f); }
-        public int getWidth() { return (huskProps.get("Width") instanceof Integer ? (Integer) huskProps.get("Width") : 0); }
-        public boolean isZoomSupported() { return (huskProps.get("ZoomSupported") instanceof Boolean ? (Boolean) huskProps.get("ZoomSupported") : false); }
+        public int getHeight() { return (appleDroidProps.get("Height") instanceof Integer ? (Integer) appleDroidProps.get("Height") : 0); }
+        public float getMaxZoom() { return (appleDroidProps.get("MaxZoom") instanceof Float ? (Float) appleDroidProps.get("MaxZoom") : 0f); }
+        public int getWidth() { return (appleDroidProps.get("Width") instanceof Integer ? (Integer) appleDroidProps.get("Width") : 0); }
+        public boolean isZoomSupported() { return (appleDroidProps.get("ZoomSupported") instanceof Boolean ? (Boolean) appleDroidProps.get("ZoomSupported") : false); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         CameraCapabilities() { this((int) 0, (int) 0); }
     }

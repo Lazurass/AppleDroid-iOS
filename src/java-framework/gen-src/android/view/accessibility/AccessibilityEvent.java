@@ -3,7 +3,7 @@ package android.view.accessibility;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class AccessibilityEvent extends android.view.accessibility.AccessibilityRecord implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int CONTENT_CHANGE_TYPE_CHECKED = 8192;
     public static final int CONTENT_CHANGE_TYPE_CONTENT_DESCRIPTION = 4;
     public static final int CONTENT_CHANGE_TYPE_CONTENT_INVALID = 1024;
@@ -22,7 +22,7 @@ public final class AccessibilityEvent extends android.view.accessibility.Accessi
     public static final int CONTENT_CHANGE_TYPE_SUPPLEMENTAL_DESCRIPTION = 32768;
     public static final int CONTENT_CHANGE_TYPE_TEXT = 2;
     public static final int CONTENT_CHANGE_TYPE_UNDEFINED = 0;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(AccessibilityEvent.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(AccessibilityEvent.class);
     public static final boolean DEBUG_ORIGIN = false;
     public static final int INVALID_POSITION = -1;
     public static final int MAX_TEXT_LENGTH = 500;
@@ -81,28 +81,28 @@ public final class AccessibilityEvent extends android.view.accessibility.Accessi
     public void appendRecord(android.view.accessibility.AccessibilityRecord p0) {}
     protected void clear() {}
     public int describeContents() { return 0; }
-    public int getAction() { return (huskProps.get("Action") instanceof Integer ? (Integer) huskProps.get("Action") : 0); }
-    public int getContentChangeTypes() { return (huskProps.get("ContentChangeTypes") instanceof Integer ? (Integer) huskProps.get("ContentChangeTypes") : 0); }
-    public long getEventTime() { return (huskProps.get("EventTime") instanceof Long ? (Long) huskProps.get("EventTime") : 0L); }
-    public int getEventType() { return (huskProps.get("EventType") instanceof Integer ? (Integer) huskProps.get("EventType") : 0); }
-    public int getMovementGranularity() { return (huskProps.get("MovementGranularity") instanceof Integer ? (Integer) huskProps.get("MovementGranularity") : 0); }
-    public java.lang.CharSequence getPackageName() { return (java.lang.CharSequence) huskProps.get("PackageName"); }
+    public int getAction() { return (appleDroidProps.get("Action") instanceof Integer ? (Integer) appleDroidProps.get("Action") : 0); }
+    public int getContentChangeTypes() { return (appleDroidProps.get("ContentChangeTypes") instanceof Integer ? (Integer) appleDroidProps.get("ContentChangeTypes") : 0); }
+    public long getEventTime() { return (appleDroidProps.get("EventTime") instanceof Long ? (Long) appleDroidProps.get("EventTime") : 0L); }
+    public int getEventType() { return (appleDroidProps.get("EventType") instanceof Integer ? (Integer) appleDroidProps.get("EventType") : 0); }
+    public int getMovementGranularity() { return (appleDroidProps.get("MovementGranularity") instanceof Integer ? (Integer) appleDroidProps.get("MovementGranularity") : 0); }
+    public java.lang.CharSequence getPackageName() { return (java.lang.CharSequence) appleDroidProps.get("PackageName"); }
     public android.view.accessibility.AccessibilityRecord getRecord(int p0) { return null; }
-    public int getRecordCount() { return (huskProps.get("RecordCount") instanceof Integer ? (Integer) huskProps.get("RecordCount") : 0); }
-    public int getSpeechStateChangeTypes() { return (huskProps.get("SpeechStateChangeTypes") instanceof Integer ? (Integer) huskProps.get("SpeechStateChangeTypes") : 0); }
-    public int getWindowChanges() { return (huskProps.get("WindowChanges") instanceof Integer ? (Integer) huskProps.get("WindowChanges") : 0); }
+    public int getRecordCount() { return (appleDroidProps.get("RecordCount") instanceof Integer ? (Integer) appleDroidProps.get("RecordCount") : 0); }
+    public int getSpeechStateChangeTypes() { return (appleDroidProps.get("SpeechStateChangeTypes") instanceof Integer ? (Integer) appleDroidProps.get("SpeechStateChangeTypes") : 0); }
+    public int getWindowChanges() { return (appleDroidProps.get("WindowChanges") instanceof Integer ? (Integer) appleDroidProps.get("WindowChanges") : 0); }
     public void initFromParcel(android.os.Parcel p0) {}
-    public boolean isAccessibilityDataSensitive() { return (huskProps.get("AccessibilityDataSensitive") instanceof Boolean ? (Boolean) huskProps.get("AccessibilityDataSensitive") : false); }
+    public boolean isAccessibilityDataSensitive() { return (appleDroidProps.get("AccessibilityDataSensitive") instanceof Boolean ? (Boolean) appleDroidProps.get("AccessibilityDataSensitive") : false); }
     public void recycle() {}
-    public void setAccessibilityDataSensitive(boolean p0) { huskProps.put("AccessibilityDataSensitive", Boolean.valueOf(p0)); }
-    public void setAction(int p0) { huskProps.put("Action", Integer.valueOf(p0)); }
-    public void setContentChangeTypes(int p0) { huskProps.put("ContentChangeTypes", Integer.valueOf(p0)); }
-    public void setEventTime(long p0) { huskProps.put("EventTime", Long.valueOf(p0)); }
-    public void setEventType(int p0) { huskProps.put("EventType", Integer.valueOf(p0)); }
-    public void setMovementGranularity(int p0) { huskProps.put("MovementGranularity", Integer.valueOf(p0)); }
-    public void setPackageName(java.lang.CharSequence p0) { huskProps.put("PackageName", p0); }
-    public void setSealed(boolean p0) { huskProps.put("Sealed", Boolean.valueOf(p0)); }
-    public void setSpeechStateChangeTypes(int p0) { huskProps.put("SpeechStateChangeTypes", Integer.valueOf(p0)); }
-    public void setWindowChanges(int p0) { huskProps.put("WindowChanges", Integer.valueOf(p0)); }
+    public void setAccessibilityDataSensitive(boolean p0) { appleDroidProps.put("AccessibilityDataSensitive", Boolean.valueOf(p0)); }
+    public void setAction(int p0) { appleDroidProps.put("Action", Integer.valueOf(p0)); }
+    public void setContentChangeTypes(int p0) { appleDroidProps.put("ContentChangeTypes", Integer.valueOf(p0)); }
+    public void setEventTime(long p0) { appleDroidProps.put("EventTime", Long.valueOf(p0)); }
+    public void setEventType(int p0) { appleDroidProps.put("EventType", Integer.valueOf(p0)); }
+    public void setMovementGranularity(int p0) { appleDroidProps.put("MovementGranularity", Integer.valueOf(p0)); }
+    public void setPackageName(java.lang.CharSequence p0) { appleDroidProps.put("PackageName", p0); }
+    public void setSealed(boolean p0) { appleDroidProps.put("Sealed", Boolean.valueOf(p0)); }
+    public void setSpeechStateChangeTypes(int p0) { appleDroidProps.put("SpeechStateChangeTypes", Integer.valueOf(p0)); }
+    public void setWindowChanges(int p0) { appleDroidProps.put("WindowChanges", Integer.valueOf(p0)); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
 }

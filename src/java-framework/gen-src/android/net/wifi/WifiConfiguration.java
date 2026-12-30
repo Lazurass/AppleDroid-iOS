@@ -3,12 +3,12 @@ package android.net.wifi;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class WifiConfiguration implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int AP_BAND_2GHZ = 0;
     public static final int AP_BAND_5GHZ = 1;
     public static final int AP_BAND_60GHZ = 2;
     public static final int AP_BAND_ANY = -1;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(WifiConfiguration.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(WifiConfiguration.class);
     public static final int HOME_NETWORK_RSSI_BOOST = 5;
     public static final int INVALID_NETWORK_ID = -1;
     public static int INVALID_RSSI;
@@ -141,102 +141,102 @@ public class WifiConfiguration implements android.os.Parcelable {
     public void enableSaeH2eOnlyMode(boolean p0) {}
     public void enableSaePkOnlyMode(boolean p0) {}
     public void enableSuiteBCiphers(boolean p0, boolean p1) {}
-    public java.util.Set getAllNetworkKeys() { return (huskProps.get("AllNetworkKeys") != null ? (java.util.Set) huskProps.get("AllNetworkKeys") : new java.util.HashSet()); }
-    public int getAuthType() { return (huskProps.get("AuthType") instanceof Integer ? (Integer) huskProps.get("AuthType") : 0); }
-    public java.util.List getBssidAllowlist() { return (huskProps.get("BssidAllowlist") != null ? (java.util.List) huskProps.get("BssidAllowlist") : new java.util.ArrayList()); }
-    public java.util.List getBssidAllowlistInternal() { return (huskProps.get("BssidAllowlistInternal") != null ? (java.util.List) huskProps.get("BssidAllowlistInternal") : new java.util.ArrayList()); }
-    public int getCreatorUserId() { return (huskProps.get("CreatorUserId") instanceof Integer ? (Integer) huskProps.get("CreatorUserId") : 0); }
-    public int getCreatorUserIdInternal() { return (huskProps.get("CreatorUserIdInternal") instanceof Integer ? (Integer) huskProps.get("CreatorUserIdInternal") : 0); }
-    public android.net.wifi.SecurityParams getDefaultSecurityParams() { return (android.net.wifi.SecurityParams) huskProps.get("DefaultSecurityParams"); }
-    public java.lang.String getDefaultSecurityType() { return (java.lang.String) huskProps.get("DefaultSecurityType"); }
-    public int getDeletionPriority() { return (huskProps.get("DeletionPriority") instanceof Integer ? (Integer) huskProps.get("DeletionPriority") : 0); }
-    public byte[] getDppCSignKey() { return (byte[]) huskProps.get("DppCSignKey"); }
-    public byte[] getDppConnector() { return (byte[]) huskProps.get("DppConnector"); }
-    public byte[] getDppNetAccessKey() { return (byte[]) huskProps.get("DppNetAccessKey"); }
-    public byte[] getDppPrivateEcKey() { return (byte[]) huskProps.get("DppPrivateEcKey"); }
-    public byte[] getEncryptedPreSharedKey() { return (byte[]) huskProps.get("EncryptedPreSharedKey"); }
-    public byte[] getEncryptedPreSharedKeyIv() { return (byte[]) huskProps.get("EncryptedPreSharedKeyIv"); }
-    public android.net.ProxyInfo getHttpProxy() { return (android.net.ProxyInfo) huskProps.get("HttpProxy"); }
-    public android.net.IpConfiguration.IpAssignment getIpAssignment() { return (android.net.IpConfiguration.IpAssignment) huskProps.get("IpAssignment"); }
-    public android.net.IpConfiguration getIpConfiguration() { return (android.net.IpConfiguration) huskProps.get("IpConfiguration"); }
-    public java.lang.String getKey() { return (java.lang.String) huskProps.get("Key"); }
+    public java.util.Set getAllNetworkKeys() { return (appleDroidProps.get("AllNetworkKeys") != null ? (java.util.Set) appleDroidProps.get("AllNetworkKeys") : new java.util.HashSet()); }
+    public int getAuthType() { return (appleDroidProps.get("AuthType") instanceof Integer ? (Integer) appleDroidProps.get("AuthType") : 0); }
+    public java.util.List getBssidAllowlist() { return (appleDroidProps.get("BssidAllowlist") != null ? (java.util.List) appleDroidProps.get("BssidAllowlist") : new java.util.ArrayList()); }
+    public java.util.List getBssidAllowlistInternal() { return (appleDroidProps.get("BssidAllowlistInternal") != null ? (java.util.List) appleDroidProps.get("BssidAllowlistInternal") : new java.util.ArrayList()); }
+    public int getCreatorUserId() { return (appleDroidProps.get("CreatorUserId") instanceof Integer ? (Integer) appleDroidProps.get("CreatorUserId") : 0); }
+    public int getCreatorUserIdInternal() { return (appleDroidProps.get("CreatorUserIdInternal") instanceof Integer ? (Integer) appleDroidProps.get("CreatorUserIdInternal") : 0); }
+    public android.net.wifi.SecurityParams getDefaultSecurityParams() { return (android.net.wifi.SecurityParams) appleDroidProps.get("DefaultSecurityParams"); }
+    public java.lang.String getDefaultSecurityType() { return (java.lang.String) appleDroidProps.get("DefaultSecurityType"); }
+    public int getDeletionPriority() { return (appleDroidProps.get("DeletionPriority") instanceof Integer ? (Integer) appleDroidProps.get("DeletionPriority") : 0); }
+    public byte[] getDppCSignKey() { return (byte[]) appleDroidProps.get("DppCSignKey"); }
+    public byte[] getDppConnector() { return (byte[]) appleDroidProps.get("DppConnector"); }
+    public byte[] getDppNetAccessKey() { return (byte[]) appleDroidProps.get("DppNetAccessKey"); }
+    public byte[] getDppPrivateEcKey() { return (byte[]) appleDroidProps.get("DppPrivateEcKey"); }
+    public byte[] getEncryptedPreSharedKey() { return (byte[]) appleDroidProps.get("EncryptedPreSharedKey"); }
+    public byte[] getEncryptedPreSharedKeyIv() { return (byte[]) appleDroidProps.get("EncryptedPreSharedKeyIv"); }
+    public android.net.ProxyInfo getHttpProxy() { return (android.net.ProxyInfo) appleDroidProps.get("HttpProxy"); }
+    public android.net.IpConfiguration.IpAssignment getIpAssignment() { return (android.net.IpConfiguration.IpAssignment) appleDroidProps.get("IpAssignment"); }
+    public android.net.IpConfiguration getIpConfiguration() { return (android.net.IpConfiguration) appleDroidProps.get("IpConfiguration"); }
+    public java.lang.String getKey() { return (java.lang.String) appleDroidProps.get("Key"); }
     public java.lang.String getKeyIdForCredentials(android.net.wifi.WifiConfiguration p0) { return null; }
-    public int getMacRandomizationSetting() { return (huskProps.get("MacRandomizationSetting") instanceof Integer ? (Integer) huskProps.get("MacRandomizationSetting") : 0); }
-    public java.lang.String getMoTree() { return (java.lang.String) huskProps.get("MoTree"); }
-    public java.lang.String getNetworkKey() { return (java.lang.String) huskProps.get("NetworkKey"); }
+    public int getMacRandomizationSetting() { return (appleDroidProps.get("MacRandomizationSetting") instanceof Integer ? (Integer) appleDroidProps.get("MacRandomizationSetting") : 0); }
+    public java.lang.String getMoTree() { return (java.lang.String) appleDroidProps.get("MoTree"); }
+    public java.lang.String getNetworkKey() { return (java.lang.String) appleDroidProps.get("NetworkKey"); }
     public java.lang.String getNetworkKeyFromSecurityType(int p0) { return null; }
-    public android.net.wifi.WifiConfiguration.NetworkSelectionStatus getNetworkSelectionStatus() { return (android.net.wifi.WifiConfiguration.NetworkSelectionStatus) huskProps.get("NetworkSelectionStatus"); }
-    public java.lang.String getPasspointUniqueId() { return (java.lang.String) huskProps.get("PasspointUniqueId"); }
-    public java.lang.String getPrintableSsid() { return (java.lang.String) huskProps.get("PrintableSsid"); }
-    public java.lang.String getProfileKey() { return (java.lang.String) huskProps.get("ProfileKey"); }
-    public android.net.IpConfiguration.ProxySettings getProxySettings() { return (android.net.IpConfiguration.ProxySettings) huskProps.get("ProxySettings"); }
-    public android.net.MacAddress getRandomizedMacAddress() { return (android.net.MacAddress) huskProps.get("RandomizedMacAddress"); }
-    public int getRecentFailureReason() { return (huskProps.get("RecentFailureReason") instanceof Integer ? (Integer) huskProps.get("RecentFailureReason") : 0); }
+    public android.net.wifi.WifiConfiguration.NetworkSelectionStatus getNetworkSelectionStatus() { return (android.net.wifi.WifiConfiguration.NetworkSelectionStatus) appleDroidProps.get("NetworkSelectionStatus"); }
+    public java.lang.String getPasspointUniqueId() { return (java.lang.String) appleDroidProps.get("PasspointUniqueId"); }
+    public java.lang.String getPrintableSsid() { return (java.lang.String) appleDroidProps.get("PrintableSsid"); }
+    public java.lang.String getProfileKey() { return (java.lang.String) appleDroidProps.get("ProfileKey"); }
+    public android.net.IpConfiguration.ProxySettings getProxySettings() { return (android.net.IpConfiguration.ProxySettings) appleDroidProps.get("ProxySettings"); }
+    public android.net.MacAddress getRandomizedMacAddress() { return (android.net.MacAddress) appleDroidProps.get("RandomizedMacAddress"); }
+    public int getRecentFailureReason() { return (appleDroidProps.get("RecentFailureReason") instanceof Integer ? (Integer) appleDroidProps.get("RecentFailureReason") : 0); }
     public android.net.wifi.SecurityParams getSecurityParams(int p0) { return null; }
-    public java.util.List getSecurityParamsList() { return (huskProps.get("SecurityParamsList") != null ? (java.util.List) huskProps.get("SecurityParamsList") : new java.util.ArrayList()); }
-    public java.lang.String getSsidAndSecurityTypeString() { return (java.lang.String) huskProps.get("SsidAndSecurityTypeString"); }
-    public android.net.StaticIpConfiguration getStaticIpConfiguration() { return (android.net.StaticIpConfiguration) huskProps.get("StaticIpConfiguration"); }
-    public int getStoredCreatorUserId() { return (huskProps.get("StoredCreatorUserId") instanceof Integer ? (Integer) huskProps.get("StoredCreatorUserId") : 0); }
-    public android.os.ParcelUuid getSubscriptionGroup() { return (android.os.ParcelUuid) huskProps.get("SubscriptionGroup"); }
-    public java.util.List getVendorData() { return (huskProps.get("VendorData") != null ? (java.util.List) huskProps.get("VendorData") : new java.util.ArrayList()); }
+    public java.util.List getSecurityParamsList() { return (appleDroidProps.get("SecurityParamsList") != null ? (java.util.List) appleDroidProps.get("SecurityParamsList") : new java.util.ArrayList()); }
+    public java.lang.String getSsidAndSecurityTypeString() { return (java.lang.String) appleDroidProps.get("SsidAndSecurityTypeString"); }
+    public android.net.StaticIpConfiguration getStaticIpConfiguration() { return (android.net.StaticIpConfiguration) appleDroidProps.get("StaticIpConfiguration"); }
+    public int getStoredCreatorUserId() { return (appleDroidProps.get("StoredCreatorUserId") instanceof Integer ? (Integer) appleDroidProps.get("StoredCreatorUserId") : 0); }
+    public android.os.ParcelUuid getSubscriptionGroup() { return (android.os.ParcelUuid) appleDroidProps.get("SubscriptionGroup"); }
+    public java.util.List getVendorData() { return (appleDroidProps.get("VendorData") != null ? (java.util.List) appleDroidProps.get("VendorData") : new java.util.ArrayList()); }
     public boolean hasEncryptedPreSharedKey() { return false; }
     public boolean hasNoInternetAccess() { return false; }
     public boolean hasPreSharedKeyChanged() { return false; }
-    public boolean isAllowedToUpdateByOtherUsers() { return (huskProps.get("AllowedToUpdateByOtherUsers") instanceof Boolean ? (Boolean) huskProps.get("AllowedToUpdateByOtherUsers") : false); }
-    public boolean isDppConfigurator() { return (huskProps.get("DppConfigurator") instanceof Boolean ? (Boolean) huskProps.get("DppConfigurator") : false); }
-    public boolean isEnterprise() { return (huskProps.get("Enterprise") instanceof Boolean ? (Boolean) huskProps.get("Enterprise") : false); }
-    public boolean isEphemeral() { return (huskProps.get("Ephemeral") instanceof Boolean ? (Boolean) huskProps.get("Ephemeral") : false); }
-    public boolean isFilsSha256Enabled() { return (huskProps.get("FilsSha256Enabled") instanceof Boolean ? (Boolean) huskProps.get("FilsSha256Enabled") : false); }
-    public boolean isFilsSha384Enabled() { return (huskProps.get("FilsSha384Enabled") instanceof Boolean ? (Boolean) huskProps.get("FilsSha384Enabled") : false); }
-    public boolean isIpProvisioningTimedOut() { return (huskProps.get("IpProvisioningTimedOut") instanceof Boolean ? (Boolean) huskProps.get("IpProvisioningTimedOut") : false); }
+    public boolean isAllowedToUpdateByOtherUsers() { return (appleDroidProps.get("AllowedToUpdateByOtherUsers") instanceof Boolean ? (Boolean) appleDroidProps.get("AllowedToUpdateByOtherUsers") : false); }
+    public boolean isDppConfigurator() { return (appleDroidProps.get("DppConfigurator") instanceof Boolean ? (Boolean) appleDroidProps.get("DppConfigurator") : false); }
+    public boolean isEnterprise() { return (appleDroidProps.get("Enterprise") instanceof Boolean ? (Boolean) appleDroidProps.get("Enterprise") : false); }
+    public boolean isEphemeral() { return (appleDroidProps.get("Ephemeral") instanceof Boolean ? (Boolean) appleDroidProps.get("Ephemeral") : false); }
+    public boolean isFilsSha256Enabled() { return (appleDroidProps.get("FilsSha256Enabled") instanceof Boolean ? (Boolean) appleDroidProps.get("FilsSha256Enabled") : false); }
+    public boolean isFilsSha384Enabled() { return (appleDroidProps.get("FilsSha384Enabled") instanceof Boolean ? (Boolean) appleDroidProps.get("FilsSha384Enabled") : false); }
+    public boolean isIpProvisioningTimedOut() { return (appleDroidProps.get("IpProvisioningTimedOut") instanceof Boolean ? (Boolean) appleDroidProps.get("IpProvisioningTimedOut") : false); }
     public boolean isLinked(android.net.wifi.WifiConfiguration p0) { return false; }
-    public boolean isNoInternetAccessExpected() { return (huskProps.get("NoInternetAccessExpected") instanceof Boolean ? (Boolean) huskProps.get("NoInternetAccessExpected") : false); }
-    public boolean isOpenNetwork() { return (huskProps.get("OpenNetwork") instanceof Boolean ? (Boolean) huskProps.get("OpenNetwork") : false); }
-    public boolean isPasspoint() { return (huskProps.get("Passpoint") instanceof Boolean ? (Boolean) huskProps.get("Passpoint") : false); }
-    public boolean isRepeaterEnabled() { return (huskProps.get("RepeaterEnabled") instanceof Boolean ? (Boolean) huskProps.get("RepeaterEnabled") : false); }
+    public boolean isNoInternetAccessExpected() { return (appleDroidProps.get("NoInternetAccessExpected") instanceof Boolean ? (Boolean) appleDroidProps.get("NoInternetAccessExpected") : false); }
+    public boolean isOpenNetwork() { return (appleDroidProps.get("OpenNetwork") instanceof Boolean ? (Boolean) appleDroidProps.get("OpenNetwork") : false); }
+    public boolean isPasspoint() { return (appleDroidProps.get("Passpoint") instanceof Boolean ? (Boolean) appleDroidProps.get("Passpoint") : false); }
+    public boolean isRepeaterEnabled() { return (appleDroidProps.get("RepeaterEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("RepeaterEnabled") : false); }
     public boolean isSecurityType(int p0) { return false; }
-    public boolean isSendDhcpHostnameEnabled() { return (huskProps.get("SendDhcpHostnameEnabled") instanceof Boolean ? (Boolean) huskProps.get("SendDhcpHostnameEnabled") : false); }
-    public boolean isSuiteBCipherEcdheEcdsaEnabled() { return (huskProps.get("SuiteBCipherEcdheEcdsaEnabled") instanceof Boolean ? (Boolean) huskProps.get("SuiteBCipherEcdheEcdsaEnabled") : false); }
-    public boolean isSuiteBCipherEcdheRsaEnabled() { return (huskProps.get("SuiteBCipherEcdheRsaEnabled") instanceof Boolean ? (Boolean) huskProps.get("SuiteBCipherEcdheRsaEnabled") : false); }
-    public boolean isUserSelected() { return (huskProps.get("UserSelected") instanceof Boolean ? (Boolean) huskProps.get("UserSelected") : false); }
-    public boolean isWifi7Enabled() { return (huskProps.get("Wifi7Enabled") instanceof Boolean ? (Boolean) huskProps.get("Wifi7Enabled") : false); }
-    public boolean isWpaPersonalOnlyConfiguration() { return (huskProps.get("WpaPersonalOnlyConfiguration") instanceof Boolean ? (Boolean) huskProps.get("WpaPersonalOnlyConfiguration") : false); }
+    public boolean isSendDhcpHostnameEnabled() { return (appleDroidProps.get("SendDhcpHostnameEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("SendDhcpHostnameEnabled") : false); }
+    public boolean isSuiteBCipherEcdheEcdsaEnabled() { return (appleDroidProps.get("SuiteBCipherEcdheEcdsaEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("SuiteBCipherEcdheEcdsaEnabled") : false); }
+    public boolean isSuiteBCipherEcdheRsaEnabled() { return (appleDroidProps.get("SuiteBCipherEcdheRsaEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("SuiteBCipherEcdheRsaEnabled") : false); }
+    public boolean isUserSelected() { return (appleDroidProps.get("UserSelected") instanceof Boolean ? (Boolean) appleDroidProps.get("UserSelected") : false); }
+    public boolean isWifi7Enabled() { return (appleDroidProps.get("Wifi7Enabled") instanceof Boolean ? (Boolean) appleDroidProps.get("Wifi7Enabled") : false); }
+    public boolean isWpaPersonalOnlyConfiguration() { return (appleDroidProps.get("WpaPersonalOnlyConfiguration") instanceof Boolean ? (Boolean) appleDroidProps.get("WpaPersonalOnlyConfiguration") : false); }
     public boolean needsPreSharedKey() { return false; }
-    public void setAllowedToUpdateByOtherUsers(boolean p0) { huskProps.put("AllowedToUpdateByOtherUsers", Boolean.valueOf(p0)); }
-    public void setBssidAllowlist(java.util.List p0) { huskProps.put("BssidAllowlist", p0); }
-    public void setCreatorUserId(int p0) { huskProps.put("CreatorUserId", Integer.valueOf(p0)); }
-    public void setDeletionPriority(int p0) { huskProps.put("DeletionPriority", Integer.valueOf(p0)); }
-    public void setDppConfigurator(byte[] p0) { huskProps.put("DppConfigurator", p0); }
+    public void setAllowedToUpdateByOtherUsers(boolean p0) { appleDroidProps.put("AllowedToUpdateByOtherUsers", Boolean.valueOf(p0)); }
+    public void setBssidAllowlist(java.util.List p0) { appleDroidProps.put("BssidAllowlist", p0); }
+    public void setCreatorUserId(int p0) { appleDroidProps.put("CreatorUserId", Integer.valueOf(p0)); }
+    public void setDeletionPriority(int p0) { appleDroidProps.put("DeletionPriority", Integer.valueOf(p0)); }
+    public void setDppConfigurator(byte[] p0) { appleDroidProps.put("DppConfigurator", p0); }
     public void setDppConnectionKeys(byte[] p0, byte[] p1, byte[] p2) {}
     public void setEncryptedPreSharedKey(byte[] p0, byte[] p1) {}
-    public void setHasPreSharedKeyChanged(boolean p0) { huskProps.put("HasPreSharedKeyChanged", Boolean.valueOf(p0)); }
-    public void setHttpProxy(android.net.ProxyInfo p0) { huskProps.put("HttpProxy", p0); }
-    public void setIpAssignment(android.net.IpConfiguration.IpAssignment p0) { huskProps.put("IpAssignment", p0); }
-    public void setIpConfiguration(android.net.IpConfiguration p0) { huskProps.put("IpConfiguration", p0); }
-    public void setIpProvisioningTimedOut(boolean p0) { huskProps.put("IpProvisioningTimedOut", Boolean.valueOf(p0)); }
+    public void setHasPreSharedKeyChanged(boolean p0) { appleDroidProps.put("HasPreSharedKeyChanged", Boolean.valueOf(p0)); }
+    public void setHttpProxy(android.net.ProxyInfo p0) { appleDroidProps.put("HttpProxy", p0); }
+    public void setIpAssignment(android.net.IpConfiguration.IpAssignment p0) { appleDroidProps.put("IpAssignment", p0); }
+    public void setIpConfiguration(android.net.IpConfiguration p0) { appleDroidProps.put("IpConfiguration", p0); }
+    public void setIpProvisioningTimedOut(boolean p0) { appleDroidProps.put("IpProvisioningTimedOut", Boolean.valueOf(p0)); }
     public boolean setIsUserSelected(boolean p0) { return false; }
-    public void setMacRandomizationSetting(int p0) { huskProps.put("MacRandomizationSetting", Integer.valueOf(p0)); }
-    public void setNetworkSelectionStatus(android.net.wifi.WifiConfiguration.NetworkSelectionStatus p0) { huskProps.put("NetworkSelectionStatus", p0); }
-    public void setPasspointManagementObjectTree(java.lang.String p0) { huskProps.put("PasspointManagementObjectTree", p0); }
-    public void setPasspointUniqueId(java.lang.String p0) { huskProps.put("PasspointUniqueId", p0); }
+    public void setMacRandomizationSetting(int p0) { appleDroidProps.put("MacRandomizationSetting", Integer.valueOf(p0)); }
+    public void setNetworkSelectionStatus(android.net.wifi.WifiConfiguration.NetworkSelectionStatus p0) { appleDroidProps.put("NetworkSelectionStatus", p0); }
+    public void setPasspointManagementObjectTree(java.lang.String p0) { appleDroidProps.put("PasspointManagementObjectTree", p0); }
+    public void setPasspointUniqueId(java.lang.String p0) { appleDroidProps.put("PasspointUniqueId", p0); }
     public void setProxy(android.net.IpConfiguration.ProxySettings p0, android.net.ProxyInfo p1) {}
-    public void setProxySettings(android.net.IpConfiguration.ProxySettings p0) { huskProps.put("ProxySettings", p0); }
-    public void setRandomizedMacAddress(android.net.MacAddress p0) { huskProps.put("RandomizedMacAddress", p0); }
-    public void setRepeaterEnabled(boolean p0) { huskProps.put("RepeaterEnabled", Boolean.valueOf(p0)); }
-    public void setSecurityParams(int p0) { huskProps.put("SecurityParams", Integer.valueOf(p0)); }
-    public void setSecurityParams(android.net.wifi.SecurityParams p0) { huskProps.put("SecurityParams", p0); }
-    public void setSecurityParams(java.util.BitSet p0) { huskProps.put("SecurityParams", p0); }
-    public void setSecurityParams(java.util.List p0) { huskProps.put("SecurityParams", p0); }
+    public void setProxySettings(android.net.IpConfiguration.ProxySettings p0) { appleDroidProps.put("ProxySettings", p0); }
+    public void setRandomizedMacAddress(android.net.MacAddress p0) { appleDroidProps.put("RandomizedMacAddress", p0); }
+    public void setRepeaterEnabled(boolean p0) { appleDroidProps.put("RepeaterEnabled", Boolean.valueOf(p0)); }
+    public void setSecurityParams(int p0) { appleDroidProps.put("SecurityParams", Integer.valueOf(p0)); }
+    public void setSecurityParams(android.net.wifi.SecurityParams p0) { appleDroidProps.put("SecurityParams", p0); }
+    public void setSecurityParams(java.util.BitSet p0) { appleDroidProps.put("SecurityParams", p0); }
+    public void setSecurityParams(java.util.List p0) { appleDroidProps.put("SecurityParams", p0); }
     public void setSecurityParamsEnabled(int p0, boolean p1) {}
     public void setSecurityParamsIsAddedByAutoUpgrade(int p0, boolean p1) {}
-    public void setSendDhcpHostnameEnabled(boolean p0) { huskProps.put("SendDhcpHostnameEnabled", Boolean.valueOf(p0)); }
-    public void setStaticIpConfiguration(android.net.StaticIpConfiguration p0) { huskProps.put("StaticIpConfiguration", p0); }
-    public void setSubscriptionGroup(android.os.ParcelUuid p0) { huskProps.put("SubscriptionGroup", p0); }
-    public void setVendorData(java.util.List p0) { huskProps.put("VendorData", p0); }
-    public void setWifi7Enabled(boolean p0) { huskProps.put("Wifi7Enabled", Boolean.valueOf(p0)); }
+    public void setSendDhcpHostnameEnabled(boolean p0) { appleDroidProps.put("SendDhcpHostnameEnabled", Boolean.valueOf(p0)); }
+    public void setStaticIpConfiguration(android.net.StaticIpConfiguration p0) { appleDroidProps.put("StaticIpConfiguration", p0); }
+    public void setSubscriptionGroup(android.os.ParcelUuid p0) { appleDroidProps.put("SubscriptionGroup", p0); }
+    public void setVendorData(java.util.List p0) { appleDroidProps.put("VendorData", p0); }
+    public void setWifi7Enabled(boolean p0) { appleDroidProps.put("Wifi7Enabled", Boolean.valueOf(p0)); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     public static class AuthAlgorithm {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int LEAP = 2;
         public static final int OPEN = 0;
         public static final int SAE = 3;
@@ -246,7 +246,7 @@ public class WifiConfiguration implements android.os.Parcelable {
         protected AuthAlgorithm() {}
     }
     public static class GroupCipher {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int CCMP = 3;
         public static final int GCMP_128 = 7;
         public static final int GCMP_256 = 5;
@@ -260,7 +260,7 @@ public class WifiConfiguration implements android.os.Parcelable {
         protected GroupCipher() {}
     }
     public static class GroupMgmtCipher {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int BIP_CMAC_256 = 0;
         public static final int BIP_GMAC_128 = 1;
         public static final int BIP_GMAC_256 = 2;
@@ -268,7 +268,7 @@ public class WifiConfiguration implements android.os.Parcelable {
         protected GroupMgmtCipher() {}
     }
     public static class KeyMgmt {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int DPP = 17;
         public static final int FILS_SHA256 = 15;
         public static final int FILS_SHA384 = 16;
@@ -292,7 +292,7 @@ public class WifiConfiguration implements android.os.Parcelable {
         protected KeyMgmt() {}
     }
     public static class NetworkSelectionStatus {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int DISABLED_ASSOCIATION_REJECTION = 1;
         public static final int DISABLED_AUTHENTICATION_FAILURE = 2;
         public static final int DISABLED_AUTHENTICATION_NO_CREDENTIALS = 5;
@@ -325,55 +325,55 @@ public class WifiConfiguration implements android.os.Parcelable {
         public void clearDisableReasonCounter() {}
         public void clearDisableReasonCounter(int p0) {}
         public void copy(android.net.wifi.WifiConfiguration.NetworkSelectionStatus p0) {}
-        public android.net.wifi.ScanResult getCandidate() { return (android.net.wifi.ScanResult) huskProps.get("Candidate"); }
-        public int getCandidateScore() { return (huskProps.get("CandidateScore") instanceof Integer ? (Integer) huskProps.get("CandidateScore") : 0); }
-        public android.net.wifi.SecurityParams getCandidateSecurityParams() { return (android.net.wifi.SecurityParams) huskProps.get("CandidateSecurityParams"); }
-        public java.lang.String getConnectChoice() { return (java.lang.String) huskProps.get("ConnectChoice"); }
-        public int getConnectChoiceRssi() { return (huskProps.get("ConnectChoiceRssi") instanceof Integer ? (Integer) huskProps.get("ConnectChoiceRssi") : 0); }
-        public long getDisableEndTime() { return (huskProps.get("DisableEndTime") instanceof Long ? (Long) huskProps.get("DisableEndTime") : 0L); }
+        public android.net.wifi.ScanResult getCandidate() { return (android.net.wifi.ScanResult) appleDroidProps.get("Candidate"); }
+        public int getCandidateScore() { return (appleDroidProps.get("CandidateScore") instanceof Integer ? (Integer) appleDroidProps.get("CandidateScore") : 0); }
+        public android.net.wifi.SecurityParams getCandidateSecurityParams() { return (android.net.wifi.SecurityParams) appleDroidProps.get("CandidateSecurityParams"); }
+        public java.lang.String getConnectChoice() { return (java.lang.String) appleDroidProps.get("ConnectChoice"); }
+        public int getConnectChoiceRssi() { return (appleDroidProps.get("ConnectChoiceRssi") instanceof Integer ? (Integer) appleDroidProps.get("ConnectChoiceRssi") : 0); }
+        public long getDisableEndTime() { return (appleDroidProps.get("DisableEndTime") instanceof Long ? (Long) appleDroidProps.get("DisableEndTime") : 0L); }
         public int getDisableReasonCounter(int p0) { return 0; }
-        public long getDisableTime() { return (huskProps.get("DisableTime") instanceof Long ? (Long) huskProps.get("DisableTime") : 0L); }
-        public android.net.wifi.SecurityParams getLastUsedSecurityParams() { return (android.net.wifi.SecurityParams) huskProps.get("LastUsedSecurityParams"); }
-        public java.lang.String getNetworkSelectionBSSID() { return (java.lang.String) huskProps.get("NetworkSelectionBSSID"); }
-        public int getNetworkSelectionDisableReason() { return (huskProps.get("NetworkSelectionDisableReason") instanceof Integer ? (Integer) huskProps.get("NetworkSelectionDisableReason") : 0); }
-        public java.lang.String getNetworkSelectionDisableReasonString() { return (java.lang.String) huskProps.get("NetworkSelectionDisableReasonString"); }
-        public int getNetworkSelectionStatus() { return (huskProps.get("NetworkSelectionStatus") instanceof Integer ? (Integer) huskProps.get("NetworkSelectionStatus") : 0); }
-        public java.lang.String getNetworkStatusString() { return (java.lang.String) huskProps.get("NetworkStatusString"); }
-        public boolean getSeenInLastQualifiedNetworkSelection() { return (huskProps.get("SeenInLastQualifiedNetworkSelection") instanceof Boolean ? (Boolean) huskProps.get("SeenInLastQualifiedNetworkSelection") : false); }
+        public long getDisableTime() { return (appleDroidProps.get("DisableTime") instanceof Long ? (Long) appleDroidProps.get("DisableTime") : 0L); }
+        public android.net.wifi.SecurityParams getLastUsedSecurityParams() { return (android.net.wifi.SecurityParams) appleDroidProps.get("LastUsedSecurityParams"); }
+        public java.lang.String getNetworkSelectionBSSID() { return (java.lang.String) appleDroidProps.get("NetworkSelectionBSSID"); }
+        public int getNetworkSelectionDisableReason() { return (appleDroidProps.get("NetworkSelectionDisableReason") instanceof Integer ? (Integer) appleDroidProps.get("NetworkSelectionDisableReason") : 0); }
+        public java.lang.String getNetworkSelectionDisableReasonString() { return (java.lang.String) appleDroidProps.get("NetworkSelectionDisableReasonString"); }
+        public int getNetworkSelectionStatus() { return (appleDroidProps.get("NetworkSelectionStatus") instanceof Integer ? (Integer) appleDroidProps.get("NetworkSelectionStatus") : 0); }
+        public java.lang.String getNetworkStatusString() { return (java.lang.String) appleDroidProps.get("NetworkStatusString"); }
+        public boolean getSeenInLastQualifiedNetworkSelection() { return (appleDroidProps.get("SeenInLastQualifiedNetworkSelection") instanceof Boolean ? (Boolean) appleDroidProps.get("SeenInLastQualifiedNetworkSelection") : false); }
         public boolean hasEverConnected() { return false; }
         public boolean hasEverValidatedInternetAccess() { return false; }
         public boolean hasNeverDetectedCaptivePortal() { return false; }
         public void incrementDisableReasonCounter(int p0) {}
-        public boolean isNetworkEnabled() { return (huskProps.get("NetworkEnabled") instanceof Boolean ? (Boolean) huskProps.get("NetworkEnabled") : false); }
-        public boolean isNetworkPermanentlyDisabled() { return (huskProps.get("NetworkPermanentlyDisabled") instanceof Boolean ? (Boolean) huskProps.get("NetworkPermanentlyDisabled") : false); }
-        public boolean isNetworkTemporaryDisabled() { return (huskProps.get("NetworkTemporaryDisabled") instanceof Boolean ? (Boolean) huskProps.get("NetworkTemporaryDisabled") : false); }
+        public boolean isNetworkEnabled() { return (appleDroidProps.get("NetworkEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("NetworkEnabled") : false); }
+        public boolean isNetworkPermanentlyDisabled() { return (appleDroidProps.get("NetworkPermanentlyDisabled") instanceof Boolean ? (Boolean) appleDroidProps.get("NetworkPermanentlyDisabled") : false); }
+        public boolean isNetworkTemporaryDisabled() { return (appleDroidProps.get("NetworkTemporaryDisabled") instanceof Boolean ? (Boolean) appleDroidProps.get("NetworkTemporaryDisabled") : false); }
         public void readFromParcel(android.os.Parcel p0) {}
-        public void setCandidate(android.net.wifi.ScanResult p0) { huskProps.put("Candidate", p0); }
-        public void setCandidateScore(int p0) { huskProps.put("CandidateScore", Integer.valueOf(p0)); }
-        public void setCandidateSecurityParams(android.net.wifi.SecurityParams p0) { huskProps.put("CandidateSecurityParams", p0); }
-        public void setConnectChoice(java.lang.String p0) { huskProps.put("ConnectChoice", p0); }
-        public void setConnectChoiceRssi(int p0) { huskProps.put("ConnectChoiceRssi", Integer.valueOf(p0)); }
-        public void setDisableEndTime(long p0) { huskProps.put("DisableEndTime", Long.valueOf(p0)); }
+        public void setCandidate(android.net.wifi.ScanResult p0) { appleDroidProps.put("Candidate", p0); }
+        public void setCandidateScore(int p0) { appleDroidProps.put("CandidateScore", Integer.valueOf(p0)); }
+        public void setCandidateSecurityParams(android.net.wifi.SecurityParams p0) { appleDroidProps.put("CandidateSecurityParams", p0); }
+        public void setConnectChoice(java.lang.String p0) { appleDroidProps.put("ConnectChoice", p0); }
+        public void setConnectChoiceRssi(int p0) { appleDroidProps.put("ConnectChoiceRssi", Integer.valueOf(p0)); }
+        public void setDisableEndTime(long p0) { appleDroidProps.put("DisableEndTime", Long.valueOf(p0)); }
         public void setDisableReasonCounter(int p0, int p1) {}
-        public void setDisableTime(long p0) { huskProps.put("DisableTime", Long.valueOf(p0)); }
-        public void setHasEverConnected(boolean p0) { huskProps.put("HasEverConnected", Boolean.valueOf(p0)); }
-        public void setHasEverValidatedInternetAccess(boolean p0) { huskProps.put("HasEverValidatedInternetAccess", Boolean.valueOf(p0)); }
-        public void setHasNeverDetectedCaptivePortal(boolean p0) { huskProps.put("HasNeverDetectedCaptivePortal", Boolean.valueOf(p0)); }
-        public void setLastUsedSecurityParams(android.net.wifi.SecurityParams p0) { huskProps.put("LastUsedSecurityParams", p0); }
-        public void setNetworkSelectionBSSID(java.lang.String p0) { huskProps.put("NetworkSelectionBSSID", p0); }
-        public void setNetworkSelectionDisableReason(int p0) { huskProps.put("NetworkSelectionDisableReason", Integer.valueOf(p0)); }
-        public void setNetworkSelectionStatus(int p0) { huskProps.put("NetworkSelectionStatus", Integer.valueOf(p0)); }
-        public void setSeenInLastQualifiedNetworkSelection(boolean p0) { huskProps.put("SeenInLastQualifiedNetworkSelection", Boolean.valueOf(p0)); }
+        public void setDisableTime(long p0) { appleDroidProps.put("DisableTime", Long.valueOf(p0)); }
+        public void setHasEverConnected(boolean p0) { appleDroidProps.put("HasEverConnected", Boolean.valueOf(p0)); }
+        public void setHasEverValidatedInternetAccess(boolean p0) { appleDroidProps.put("HasEverValidatedInternetAccess", Boolean.valueOf(p0)); }
+        public void setHasNeverDetectedCaptivePortal(boolean p0) { appleDroidProps.put("HasNeverDetectedCaptivePortal", Boolean.valueOf(p0)); }
+        public void setLastUsedSecurityParams(android.net.wifi.SecurityParams p0) { appleDroidProps.put("LastUsedSecurityParams", p0); }
+        public void setNetworkSelectionBSSID(java.lang.String p0) { appleDroidProps.put("NetworkSelectionBSSID", p0); }
+        public void setNetworkSelectionDisableReason(int p0) { appleDroidProps.put("NetworkSelectionDisableReason", Integer.valueOf(p0)); }
+        public void setNetworkSelectionStatus(int p0) { appleDroidProps.put("NetworkSelectionStatus", Integer.valueOf(p0)); }
+        public void setSeenInLastQualifiedNetworkSelection(boolean p0) { appleDroidProps.put("SeenInLastQualifiedNetworkSelection", Boolean.valueOf(p0)); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         public static final class Builder {
-            private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+            private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
             public Builder() {}
-            public android.net.wifi.WifiConfiguration.NetworkSelectionStatus build() { android.net.wifi.WifiConfiguration.NetworkSelectionStatus x = new android.net.wifi.WifiConfiguration.NetworkSelectionStatus(); x.huskProps.putAll(huskProps); return x; }
-            public android.net.wifi.WifiConfiguration.NetworkSelectionStatus.Builder setNetworkSelectionDisableReason(int p0) { huskProps.put("NetworkSelectionDisableReason", Integer.valueOf(p0)); return this; }
-            public android.net.wifi.WifiConfiguration.NetworkSelectionStatus.Builder setNetworkSelectionStatus(int p0) { huskProps.put("NetworkSelectionStatus", Integer.valueOf(p0)); return this; }
+            public android.net.wifi.WifiConfiguration.NetworkSelectionStatus build() { android.net.wifi.WifiConfiguration.NetworkSelectionStatus x = new android.net.wifi.WifiConfiguration.NetworkSelectionStatus(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+            public android.net.wifi.WifiConfiguration.NetworkSelectionStatus.Builder setNetworkSelectionDisableReason(int p0) { appleDroidProps.put("NetworkSelectionDisableReason", Integer.valueOf(p0)); return this; }
+            public android.net.wifi.WifiConfiguration.NetworkSelectionStatus.Builder setNetworkSelectionStatus(int p0) { appleDroidProps.put("NetworkSelectionStatus", Integer.valueOf(p0)); return this; }
         }
         public static final class DisableReasonInfo {
-            private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+            private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
             public static final int PERMANENT_DISABLE_TIMEOUT = -1;
             public int mDisableThreshold;
             public int mDisableTimeoutMillis;
@@ -383,7 +383,7 @@ public class WifiConfiguration implements android.os.Parcelable {
         }
     }
     public static class PairwiseCipher {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int CCMP = 2;
         public static final int GCMP_128 = 5;
         public static final int GCMP_256 = 3;
@@ -395,7 +395,7 @@ public class WifiConfiguration implements android.os.Parcelable {
         protected PairwiseCipher() {}
     }
     public static class Protocol {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int OSEN = 2;
         public static final int RSN = 1;
         public static final int WAPI = 3;
@@ -405,15 +405,15 @@ public class WifiConfiguration implements android.os.Parcelable {
         protected Protocol() {}
     }
     public static class RecentFailure {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public void clear() {}
-        public int getAssociationStatus() { return (huskProps.get("AssociationStatus") instanceof Integer ? (Integer) huskProps.get("AssociationStatus") : 0); }
-        public long getLastUpdateTimeSinceBootMillis() { return (huskProps.get("LastUpdateTimeSinceBootMillis") instanceof Long ? (Long) huskProps.get("LastUpdateTimeSinceBootMillis") : 0L); }
+        public int getAssociationStatus() { return (appleDroidProps.get("AssociationStatus") instanceof Integer ? (Integer) appleDroidProps.get("AssociationStatus") : 0); }
+        public long getLastUpdateTimeSinceBootMillis() { return (appleDroidProps.get("LastUpdateTimeSinceBootMillis") instanceof Long ? (Long) appleDroidProps.get("LastUpdateTimeSinceBootMillis") : 0L); }
         public void setAssociationStatus(int p0, long p1) {}
         protected RecentFailure() {}
     }
     public static class Status {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int CURRENT = 0;
         public static final int DISABLED = 1;
         public static final int ENABLED = 2;
@@ -421,7 +421,7 @@ public class WifiConfiguration implements android.os.Parcelable {
         protected Status() {}
     }
     public static class SuiteBCipher {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int ECDHE_ECDSA = 0;
         public static final int ECDHE_RSA = 1;
         public static java.lang.String[] strings;

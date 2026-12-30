@@ -3,7 +3,7 @@ package android.net;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class UrlQuerySanitizer {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public UrlQuerySanitizer() {}
     public UrlQuerySanitizer(java.lang.String p0) {}
     public static android.net.UrlQuerySanitizer.ValueSanitizer getAllButNulAndAngleBracketsLegal() { return null; }
@@ -18,12 +18,12 @@ public class UrlQuerySanitizer {
     protected void addSanitizedEntry(java.lang.String p0, java.lang.String p1) {}
     protected void clear() {}
     protected int decodeHexDigit(char p0) { return 0; }
-    public boolean getAllowUnregisteredParamaters() { return (huskProps.get("AllowUnregisteredParamaters") instanceof Boolean ? (Boolean) huskProps.get("AllowUnregisteredParamaters") : false); }
+    public boolean getAllowUnregisteredParamaters() { return (appleDroidProps.get("AllowUnregisteredParamaters") instanceof Boolean ? (Boolean) appleDroidProps.get("AllowUnregisteredParamaters") : false); }
     public android.net.UrlQuerySanitizer.ValueSanitizer getEffectiveValueSanitizer(java.lang.String p0) { return null; }
-    public java.util.List getParameterList() { return (huskProps.get("ParameterList") != null ? (java.util.List) huskProps.get("ParameterList") : new java.util.ArrayList()); }
-    public java.util.Set getParameterSet() { return (huskProps.get("ParameterSet") != null ? (java.util.Set) huskProps.get("ParameterSet") : new java.util.HashSet()); }
-    public boolean getPreferFirstRepeatedParameter() { return (huskProps.get("PreferFirstRepeatedParameter") instanceof Boolean ? (Boolean) huskProps.get("PreferFirstRepeatedParameter") : false); }
-    public android.net.UrlQuerySanitizer.ValueSanitizer getUnregisteredParameterValueSanitizer() { return (android.net.UrlQuerySanitizer.ValueSanitizer) huskProps.get("UnregisteredParameterValueSanitizer"); }
+    public java.util.List getParameterList() { return (appleDroidProps.get("ParameterList") != null ? (java.util.List) appleDroidProps.get("ParameterList") : new java.util.ArrayList()); }
+    public java.util.Set getParameterSet() { return (appleDroidProps.get("ParameterSet") != null ? (java.util.Set) appleDroidProps.get("ParameterSet") : new java.util.HashSet()); }
+    public boolean getPreferFirstRepeatedParameter() { return (appleDroidProps.get("PreferFirstRepeatedParameter") instanceof Boolean ? (Boolean) appleDroidProps.get("PreferFirstRepeatedParameter") : false); }
+    public android.net.UrlQuerySanitizer.ValueSanitizer getUnregisteredParameterValueSanitizer() { return (android.net.UrlQuerySanitizer.ValueSanitizer) appleDroidProps.get("UnregisteredParameterValueSanitizer"); }
     public java.lang.String getValue(java.lang.String p0) { return null; }
     public android.net.UrlQuerySanitizer.ValueSanitizer getValueSanitizer(java.lang.String p0) { return null; }
     public boolean hasParameter(java.lang.String p0) { return false; }
@@ -33,12 +33,12 @@ public class UrlQuerySanitizer {
     public void parseUrl(java.lang.String p0) {}
     public void registerParameter(java.lang.String p0, android.net.UrlQuerySanitizer.ValueSanitizer p1) {}
     public void registerParameters(java.lang.String[] p0, android.net.UrlQuerySanitizer.ValueSanitizer p1) {}
-    public void setAllowUnregisteredParamaters(boolean p0) { huskProps.put("AllowUnregisteredParamaters", Boolean.valueOf(p0)); }
-    public void setPreferFirstRepeatedParameter(boolean p0) { huskProps.put("PreferFirstRepeatedParameter", Boolean.valueOf(p0)); }
-    public void setUnregisteredParameterValueSanitizer(android.net.UrlQuerySanitizer.ValueSanitizer p0) { huskProps.put("UnregisteredParameterValueSanitizer", p0); }
+    public void setAllowUnregisteredParamaters(boolean p0) { appleDroidProps.put("AllowUnregisteredParamaters", Boolean.valueOf(p0)); }
+    public void setPreferFirstRepeatedParameter(boolean p0) { appleDroidProps.put("PreferFirstRepeatedParameter", Boolean.valueOf(p0)); }
+    public void setUnregisteredParameterValueSanitizer(android.net.UrlQuerySanitizer.ValueSanitizer p0) { appleDroidProps.put("UnregisteredParameterValueSanitizer", p0); }
     public java.lang.String unescape(java.lang.String p0) { return null; }
     public static class IllegalCharacterValueSanitizer implements android.net.UrlQuerySanitizer.ValueSanitizer {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int ALL_BUT_NUL_AND_ANGLE_BRACKETS_LEGAL = 1439;
         public static final int ALL_BUT_NUL_LEGAL = 1535;
         public static final int ALL_BUT_WHITESPACE_LEGAL = 1532;
@@ -66,7 +66,7 @@ public class UrlQuerySanitizer {
         IllegalCharacterValueSanitizer() { this((int) 0); }
     }
     public static class ParameterValuePair {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public java.lang.String mParameter;
         public java.lang.String mValue;
         public ParameterValuePair(android.net.UrlQuerySanitizer p0, java.lang.String p1, java.lang.String p2) {}

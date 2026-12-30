@@ -3,24 +3,24 @@ package android.net.vcn;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class VcnConfig implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(VcnConfig.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(VcnConfig.class);
     public VcnConfig(android.os.PersistableBundle p0) {}
     public int describeContents() { return 0; }
-    public java.util.Set getGatewayConnectionConfigs() { return (huskProps.get("GatewayConnectionConfigs") != null ? (java.util.Set) huskProps.get("GatewayConnectionConfigs") : new java.util.HashSet()); }
-    public java.lang.String getProvisioningPackageName() { return (java.lang.String) huskProps.get("ProvisioningPackageName"); }
-    public java.util.Set getRestrictedUnderlyingNetworkTransports() { return (huskProps.get("RestrictedUnderlyingNetworkTransports") != null ? (java.util.Set) huskProps.get("RestrictedUnderlyingNetworkTransports") : new java.util.HashSet()); }
-    public boolean isTestModeProfile() { return (huskProps.get("TestModeProfile") instanceof Boolean ? (Boolean) huskProps.get("TestModeProfile") : false); }
+    public java.util.Set getGatewayConnectionConfigs() { return (appleDroidProps.get("GatewayConnectionConfigs") != null ? (java.util.Set) appleDroidProps.get("GatewayConnectionConfigs") : new java.util.HashSet()); }
+    public java.lang.String getProvisioningPackageName() { return (java.lang.String) appleDroidProps.get("ProvisioningPackageName"); }
+    public java.util.Set getRestrictedUnderlyingNetworkTransports() { return (appleDroidProps.get("RestrictedUnderlyingNetworkTransports") != null ? (java.util.Set) appleDroidProps.get("RestrictedUnderlyingNetworkTransports") : new java.util.HashSet()); }
+    public boolean isTestModeProfile() { return (appleDroidProps.get("TestModeProfile") instanceof Boolean ? (Boolean) appleDroidProps.get("TestModeProfile") : false); }
     public android.os.PersistableBundle toPersistableBundle() { return null; }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     VcnConfig() { this((android.os.PersistableBundle) null); }
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder(android.content.Context p0) {}
         public android.net.vcn.VcnConfig.Builder addGatewayConnectionConfig(android.net.vcn.VcnGatewayConnectionConfig p0) { return this; }
-        public android.net.vcn.VcnConfig build() { android.net.vcn.VcnConfig x = new android.net.vcn.VcnConfig(); x.huskProps.putAll(huskProps); return x; }
+        public android.net.vcn.VcnConfig build() { android.net.vcn.VcnConfig x = new android.net.vcn.VcnConfig(); x.appleDroidProps.putAll(appleDroidProps); return x; }
         public android.net.vcn.VcnConfig.Builder setIsTestModeProfile() { return this; }
-        public android.net.vcn.VcnConfig.Builder setRestrictedUnderlyingNetworkTransports(java.util.Set p0) { huskProps.put("RestrictedUnderlyingNetworkTransports", p0); return this; }
+        public android.net.vcn.VcnConfig.Builder setRestrictedUnderlyingNetworkTransports(java.util.Set p0) { appleDroidProps.put("RestrictedUnderlyingNetworkTransports", p0); return this; }
         Builder() { this((android.content.Context) null); }
     }
 }

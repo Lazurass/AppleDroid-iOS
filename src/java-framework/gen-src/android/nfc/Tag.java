@@ -3,18 +3,18 @@ package android.nfc;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class Tag implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(Tag.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(Tag.class);
     public Tag(byte[] p0, int[] p1, android.os.Bundle[] p2, int p3, long p4, android.nfc.INfcTag p5) {}
     public static android.nfc.Tag createMockTag(byte[] p0, int[] p1, android.os.Bundle[] p2, long p3) { return new Tag(); }
     public int describeContents() { return 0; }
-    public int getConnectedTechnology() { return (huskProps.get("ConnectedTechnology") instanceof Integer ? (Integer) huskProps.get("ConnectedTechnology") : 0); }
-    public byte[] getId() { return (byte[]) huskProps.get("Id"); }
-    public int getServiceHandle() { return (huskProps.get("ServiceHandle") instanceof Integer ? (Integer) huskProps.get("ServiceHandle") : 0); }
-    public android.nfc.INfcTag getTagService() { return (android.nfc.INfcTag) huskProps.get("TagService"); }
-    public int[] getTechCodeList() { return (int[]) huskProps.get("TechCodeList"); }
+    public int getConnectedTechnology() { return (appleDroidProps.get("ConnectedTechnology") instanceof Integer ? (Integer) appleDroidProps.get("ConnectedTechnology") : 0); }
+    public byte[] getId() { return (byte[]) appleDroidProps.get("Id"); }
+    public int getServiceHandle() { return (appleDroidProps.get("ServiceHandle") instanceof Integer ? (Integer) appleDroidProps.get("ServiceHandle") : 0); }
+    public android.nfc.INfcTag getTagService() { return (android.nfc.INfcTag) appleDroidProps.get("TagService"); }
+    public int[] getTechCodeList() { return (int[]) appleDroidProps.get("TechCodeList"); }
     public android.os.Bundle getTechExtras(int p0) { return null; }
-    public java.lang.String[] getTechList() { return (java.lang.String[]) huskProps.get("TechList"); }
+    public java.lang.String[] getTechList() { return (java.lang.String[]) appleDroidProps.get("TechList"); }
     public boolean hasTech(int p0) { return false; }
     public android.nfc.Tag rediscover() { return this; }
     public boolean setConnectedTechnology(int p0) { return false; }

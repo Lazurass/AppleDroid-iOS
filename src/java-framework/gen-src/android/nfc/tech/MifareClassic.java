@@ -3,7 +3,7 @@ package android.nfc.tech;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class MifareClassic extends android.nfc.tech.BasicTagTechnology {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int BLOCK_SIZE = 16;
     public static byte[] KEY_DEFAULT;
     public static byte[] KEY_MIFARE_APPLICATION_DIRECTORY;
@@ -24,22 +24,22 @@ public abstract class MifareClassic extends android.nfc.tech.BasicTagTechnology 
     public void close() {}
     public void connect() {}
     public void decrement(int p0, int p1) {}
-    public int getBlockCount() { return (huskProps.get("BlockCount") instanceof Integer ? (Integer) huskProps.get("BlockCount") : 0); }
+    public int getBlockCount() { return (appleDroidProps.get("BlockCount") instanceof Integer ? (Integer) appleDroidProps.get("BlockCount") : 0); }
     public int getBlockCountInSector(int p0) { return 0; }
-    public int getMaxTransceiveLength() { return (huskProps.get("MaxTransceiveLength") instanceof Integer ? (Integer) huskProps.get("MaxTransceiveLength") : 0); }
-    public int getSectorCount() { return (huskProps.get("SectorCount") instanceof Integer ? (Integer) huskProps.get("SectorCount") : 0); }
-    public int getSize() { return (huskProps.get("Size") instanceof Integer ? (Integer) huskProps.get("Size") : 0); }
-    public android.nfc.Tag getTag() { return (android.nfc.Tag) huskProps.get("Tag"); }
-    public int getTimeout() { return (huskProps.get("Timeout") instanceof Integer ? (Integer) huskProps.get("Timeout") : 0); }
-    public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
+    public int getMaxTransceiveLength() { return (appleDroidProps.get("MaxTransceiveLength") instanceof Integer ? (Integer) appleDroidProps.get("MaxTransceiveLength") : 0); }
+    public int getSectorCount() { return (appleDroidProps.get("SectorCount") instanceof Integer ? (Integer) appleDroidProps.get("SectorCount") : 0); }
+    public int getSize() { return (appleDroidProps.get("Size") instanceof Integer ? (Integer) appleDroidProps.get("Size") : 0); }
+    public android.nfc.Tag getTag() { return (android.nfc.Tag) appleDroidProps.get("Tag"); }
+    public int getTimeout() { return (appleDroidProps.get("Timeout") instanceof Integer ? (Integer) appleDroidProps.get("Timeout") : 0); }
+    public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
     public void increment(int p0, int p1) {}
-    public boolean isConnected() { return (huskProps.get("Connected") instanceof Boolean ? (Boolean) huskProps.get("Connected") : false); }
-    public boolean isEmulated() { return (huskProps.get("Emulated") instanceof Boolean ? (Boolean) huskProps.get("Emulated") : false); }
+    public boolean isConnected() { return (appleDroidProps.get("Connected") instanceof Boolean ? (Boolean) appleDroidProps.get("Connected") : false); }
+    public boolean isEmulated() { return (appleDroidProps.get("Emulated") instanceof Boolean ? (Boolean) appleDroidProps.get("Emulated") : false); }
     public byte[] readBlock(int p0) { return null; }
     public void reconnect() {}
     public void restore(int p0) {}
     public int sectorToBlock(int p0) { return 0; }
-    public void setTimeout(int p0) { huskProps.put("Timeout", Integer.valueOf(p0)); }
+    public void setTimeout(int p0) { appleDroidProps.put("Timeout", Integer.valueOf(p0)); }
     public byte[] transceive(byte[] p0) { return null; }
     public void transfer(int p0) {}
     public void writeBlock(int p0, byte[] p1) {}

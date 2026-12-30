@@ -3,45 +3,45 @@ package android.net.http;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class DnsOptions {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int DNS_OPTION_DISABLED = 2;
     public static final int DNS_OPTION_ENABLED = 1;
     public static int DNS_OPTION_UNSPECIFIED;
     public static android.net.http.DnsOptions.Builder builder() { return new android.net.http.DnsOptions.Builder(); }
-    public int getPersistHostCache() { return (huskProps.get("PersistHostCache") instanceof Integer ? (Integer) huskProps.get("PersistHostCache") : 0); }
-    public java.time.Duration getPersistHostCachePeriod() { return (java.time.Duration) huskProps.get("PersistHostCachePeriod"); }
-    public int getPreestablishConnectionsToStaleDnsResults() { return (huskProps.get("PreestablishConnectionsToStaleDnsResults") instanceof Integer ? (Integer) huskProps.get("PreestablishConnectionsToStaleDnsResults") : 0); }
-    public int getStaleDns() { return (huskProps.get("StaleDns") instanceof Integer ? (Integer) huskProps.get("StaleDns") : 0); }
-    public android.net.http.DnsOptions.StaleDnsOptions getStaleDnsOptions() { return (android.net.http.DnsOptions.StaleDnsOptions) huskProps.get("StaleDnsOptions"); }
-    public int getUseHttpStackDnsResolver() { return (huskProps.get("UseHttpStackDnsResolver") instanceof Integer ? (Integer) huskProps.get("UseHttpStackDnsResolver") : 0); }
+    public int getPersistHostCache() { return (appleDroidProps.get("PersistHostCache") instanceof Integer ? (Integer) appleDroidProps.get("PersistHostCache") : 0); }
+    public java.time.Duration getPersistHostCachePeriod() { return (java.time.Duration) appleDroidProps.get("PersistHostCachePeriod"); }
+    public int getPreestablishConnectionsToStaleDnsResults() { return (appleDroidProps.get("PreestablishConnectionsToStaleDnsResults") instanceof Integer ? (Integer) appleDroidProps.get("PreestablishConnectionsToStaleDnsResults") : 0); }
+    public int getStaleDns() { return (appleDroidProps.get("StaleDns") instanceof Integer ? (Integer) appleDroidProps.get("StaleDns") : 0); }
+    public android.net.http.DnsOptions.StaleDnsOptions getStaleDnsOptions() { return (android.net.http.DnsOptions.StaleDnsOptions) appleDroidProps.get("StaleDnsOptions"); }
+    public int getUseHttpStackDnsResolver() { return (appleDroidProps.get("UseHttpStackDnsResolver") instanceof Integer ? (Integer) appleDroidProps.get("UseHttpStackDnsResolver") : 0); }
     protected DnsOptions() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.net.http.DnsOptions build() { android.net.http.DnsOptions x = new android.net.http.DnsOptions(); x.huskProps.putAll(huskProps); return x; }
-        public android.net.http.DnsOptions.Builder setPersistHostCache(int p0) { huskProps.put("PersistHostCache", Integer.valueOf(p0)); return this; }
-        public android.net.http.DnsOptions.Builder setPersistHostCachePeriod(java.time.Duration p0) { huskProps.put("PersistHostCachePeriod", p0); return this; }
-        public android.net.http.DnsOptions.Builder setPreestablishConnectionsToStaleDnsResults(int p0) { huskProps.put("PreestablishConnectionsToStaleDnsResults", Integer.valueOf(p0)); return this; }
-        public android.net.http.DnsOptions.Builder setStaleDns(int p0) { huskProps.put("StaleDns", Integer.valueOf(p0)); return this; }
-        public android.net.http.DnsOptions.Builder setStaleDnsOptions(android.net.http.DnsOptions.StaleDnsOptions p0) { huskProps.put("StaleDnsOptions", p0); return this; }
-        public android.net.http.DnsOptions.Builder setUseHttpStackDnsResolver(int p0) { huskProps.put("UseHttpStackDnsResolver", Integer.valueOf(p0)); return this; }
+        public android.net.http.DnsOptions build() { android.net.http.DnsOptions x = new android.net.http.DnsOptions(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.net.http.DnsOptions.Builder setPersistHostCache(int p0) { appleDroidProps.put("PersistHostCache", Integer.valueOf(p0)); return this; }
+        public android.net.http.DnsOptions.Builder setPersistHostCachePeriod(java.time.Duration p0) { appleDroidProps.put("PersistHostCachePeriod", p0); return this; }
+        public android.net.http.DnsOptions.Builder setPreestablishConnectionsToStaleDnsResults(int p0) { appleDroidProps.put("PreestablishConnectionsToStaleDnsResults", Integer.valueOf(p0)); return this; }
+        public android.net.http.DnsOptions.Builder setStaleDns(int p0) { appleDroidProps.put("StaleDns", Integer.valueOf(p0)); return this; }
+        public android.net.http.DnsOptions.Builder setStaleDnsOptions(android.net.http.DnsOptions.StaleDnsOptions p0) { appleDroidProps.put("StaleDnsOptions", p0); return this; }
+        public android.net.http.DnsOptions.Builder setUseHttpStackDnsResolver(int p0) { appleDroidProps.put("UseHttpStackDnsResolver", Integer.valueOf(p0)); return this; }
     }
     public static class StaleDnsOptions {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static android.net.http.DnsOptions.StaleDnsOptions.Builder builder() { return new android.net.http.DnsOptions.StaleDnsOptions.Builder(); }
-        public int getAllowCrossNetworkUsage() { return (huskProps.get("AllowCrossNetworkUsage") instanceof Integer ? (Integer) huskProps.get("AllowCrossNetworkUsage") : 0); }
-        public java.time.Duration getFreshLookupTimeout() { return (java.time.Duration) huskProps.get("FreshLookupTimeout"); }
-        public java.time.Duration getMaxExpiredDelay() { return (java.time.Duration) huskProps.get("MaxExpiredDelay"); }
-        public int getUseStaleOnNameNotResolved() { return (huskProps.get("UseStaleOnNameNotResolved") instanceof Integer ? (Integer) huskProps.get("UseStaleOnNameNotResolved") : 0); }
+        public int getAllowCrossNetworkUsage() { return (appleDroidProps.get("AllowCrossNetworkUsage") instanceof Integer ? (Integer) appleDroidProps.get("AllowCrossNetworkUsage") : 0); }
+        public java.time.Duration getFreshLookupTimeout() { return (java.time.Duration) appleDroidProps.get("FreshLookupTimeout"); }
+        public java.time.Duration getMaxExpiredDelay() { return (java.time.Duration) appleDroidProps.get("MaxExpiredDelay"); }
+        public int getUseStaleOnNameNotResolved() { return (appleDroidProps.get("UseStaleOnNameNotResolved") instanceof Integer ? (Integer) appleDroidProps.get("UseStaleOnNameNotResolved") : 0); }
         protected StaleDnsOptions() {}
         public static final class Builder {
-            private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+            private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
             public Builder() {}
-            public android.net.http.DnsOptions.StaleDnsOptions build() { android.net.http.DnsOptions.StaleDnsOptions x = new android.net.http.DnsOptions.StaleDnsOptions(); x.huskProps.putAll(huskProps); return x; }
-            public android.net.http.DnsOptions.StaleDnsOptions.Builder setAllowCrossNetworkUsage(int p0) { huskProps.put("AllowCrossNetworkUsage", Integer.valueOf(p0)); return this; }
-            public android.net.http.DnsOptions.StaleDnsOptions.Builder setFreshLookupTimeout(java.time.Duration p0) { huskProps.put("FreshLookupTimeout", p0); return this; }
-            public android.net.http.DnsOptions.StaleDnsOptions.Builder setMaxExpiredDelay(java.time.Duration p0) { huskProps.put("MaxExpiredDelay", p0); return this; }
-            public android.net.http.DnsOptions.StaleDnsOptions.Builder setUseStaleOnNameNotResolved(int p0) { huskProps.put("UseStaleOnNameNotResolved", Integer.valueOf(p0)); return this; }
+            public android.net.http.DnsOptions.StaleDnsOptions build() { android.net.http.DnsOptions.StaleDnsOptions x = new android.net.http.DnsOptions.StaleDnsOptions(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+            public android.net.http.DnsOptions.StaleDnsOptions.Builder setAllowCrossNetworkUsage(int p0) { appleDroidProps.put("AllowCrossNetworkUsage", Integer.valueOf(p0)); return this; }
+            public android.net.http.DnsOptions.StaleDnsOptions.Builder setFreshLookupTimeout(java.time.Duration p0) { appleDroidProps.put("FreshLookupTimeout", p0); return this; }
+            public android.net.http.DnsOptions.StaleDnsOptions.Builder setMaxExpiredDelay(java.time.Duration p0) { appleDroidProps.put("MaxExpiredDelay", p0); return this; }
+            public android.net.http.DnsOptions.StaleDnsOptions.Builder setUseStaleOnNameNotResolved(int p0) { appleDroidProps.put("UseStaleOnNameNotResolved", Integer.valueOf(p0)); return this; }
         }
     }
 }

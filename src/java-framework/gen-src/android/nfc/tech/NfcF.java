@@ -3,21 +3,21 @@ package android.nfc.tech;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class NfcF extends android.nfc.tech.BasicTagTechnology {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String EXTRA_PMM = "pmm";
     public static final java.lang.String EXTRA_SC = "systemcode";
     public NfcF(android.nfc.Tag p0) { super(); }
     public static android.nfc.tech.NfcF get(android.nfc.Tag p0) { return null; }
     public void close() {}
     public void connect() {}
-    public byte[] getManufacturer() { return (byte[]) huskProps.get("Manufacturer"); }
-    public int getMaxTransceiveLength() { return (huskProps.get("MaxTransceiveLength") instanceof Integer ? (Integer) huskProps.get("MaxTransceiveLength") : 0); }
-    public byte[] getSystemCode() { return (byte[]) huskProps.get("SystemCode"); }
-    public android.nfc.Tag getTag() { return (android.nfc.Tag) huskProps.get("Tag"); }
-    public int getTimeout() { return (huskProps.get("Timeout") instanceof Integer ? (Integer) huskProps.get("Timeout") : 0); }
-    public boolean isConnected() { return (huskProps.get("Connected") instanceof Boolean ? (Boolean) huskProps.get("Connected") : false); }
+    public byte[] getManufacturer() { return (byte[]) appleDroidProps.get("Manufacturer"); }
+    public int getMaxTransceiveLength() { return (appleDroidProps.get("MaxTransceiveLength") instanceof Integer ? (Integer) appleDroidProps.get("MaxTransceiveLength") : 0); }
+    public byte[] getSystemCode() { return (byte[]) appleDroidProps.get("SystemCode"); }
+    public android.nfc.Tag getTag() { return (android.nfc.Tag) appleDroidProps.get("Tag"); }
+    public int getTimeout() { return (appleDroidProps.get("Timeout") instanceof Integer ? (Integer) appleDroidProps.get("Timeout") : 0); }
+    public boolean isConnected() { return (appleDroidProps.get("Connected") instanceof Boolean ? (Boolean) appleDroidProps.get("Connected") : false); }
     public void reconnect() {}
-    public void setTimeout(int p0) { huskProps.put("Timeout", Integer.valueOf(p0)); }
+    public void setTimeout(int p0) { appleDroidProps.put("Timeout", Integer.valueOf(p0)); }
     public byte[] transceive(byte[] p0) { return null; }
     NfcF() { this((android.nfc.Tag) null); }
 }

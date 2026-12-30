@@ -3,15 +3,15 @@ package android.text.style;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class SuggestionRangeSpan extends android.text.style.CharacterStyle implements android.text.ParcelableSpan {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(SuggestionRangeSpan.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(SuggestionRangeSpan.class);
     public SuggestionRangeSpan() { super(); }
     public SuggestionRangeSpan(android.os.Parcel p0) { super(); }
     public int describeContents() { return 0; }
-    public int getBackgroundColor() { return (huskProps.get("BackgroundColor") instanceof Integer ? (Integer) huskProps.get("BackgroundColor") : 0); }
-    public int getSpanTypeId() { return (huskProps.get("SpanTypeId") instanceof Integer ? (Integer) huskProps.get("SpanTypeId") : 0); }
-    public int getSpanTypeIdInternal() { return (huskProps.get("SpanTypeIdInternal") instanceof Integer ? (Integer) huskProps.get("SpanTypeIdInternal") : 0); }
-    public void setBackgroundColor(int p0) { huskProps.put("BackgroundColor", Integer.valueOf(p0)); }
+    public int getBackgroundColor() { return (appleDroidProps.get("BackgroundColor") instanceof Integer ? (Integer) appleDroidProps.get("BackgroundColor") : 0); }
+    public int getSpanTypeId() { return (appleDroidProps.get("SpanTypeId") instanceof Integer ? (Integer) appleDroidProps.get("SpanTypeId") : 0); }
+    public int getSpanTypeIdInternal() { return (appleDroidProps.get("SpanTypeIdInternal") instanceof Integer ? (Integer) appleDroidProps.get("SpanTypeIdInternal") : 0); }
+    public void setBackgroundColor(int p0) { appleDroidProps.put("BackgroundColor", Integer.valueOf(p0)); }
     public void updateDrawState(android.text.TextPaint p0) {}
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     public void writeToParcelInternal(android.os.Parcel p0, int p1) {}

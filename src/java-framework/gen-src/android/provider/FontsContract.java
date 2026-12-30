@@ -3,7 +3,7 @@ package android.provider;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class FontsContract {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static android.graphics.Typeface buildTypeface(android.content.Context p0, android.os.CancellationSignal p1, android.provider.FontsContract.FontInfo[] p2) { return null; }
     public static android.provider.FontsContract.FontFamilyResult fetchFonts(android.content.Context p0, android.os.CancellationSignal p1, android.provider.FontRequest p2) { return null; }
     public static android.provider.FontsContract.FontInfo[] getFontFromProvider(android.content.Context p0, android.provider.FontRequest p1, java.lang.String p2, android.os.CancellationSignal p3) { return null; }
@@ -13,7 +13,7 @@ public class FontsContract {
     public static void setApplicationContextForResources(android.content.Context p0) {}
     protected FontsContract() {}
     public static final class Columns implements android.provider.BaseColumns {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final java.lang.String FILE_ID = "file_id";
         public static final java.lang.String ITALIC = "font_italic";
         public static final java.lang.String RESULT_CODE = "result_code";
@@ -27,29 +27,29 @@ public class FontsContract {
         protected Columns() {}
     }
     public static class FontFamilyResult {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int STATUS_OK = 0;
         public static final int STATUS_REJECTED = 3;
         public static final int STATUS_UNEXPECTED_DATA_PROVIDED = 2;
         public static final int STATUS_WRONG_CERTIFICATES = 1;
         public FontFamilyResult(int p0, android.provider.FontsContract.FontInfo[] p1) {}
-        public android.provider.FontsContract.FontInfo[] getFonts() { return (android.provider.FontsContract.FontInfo[]) huskProps.get("Fonts"); }
-        public int getStatusCode() { return (huskProps.get("StatusCode") instanceof Integer ? (Integer) huskProps.get("StatusCode") : 0); }
+        public android.provider.FontsContract.FontInfo[] getFonts() { return (android.provider.FontsContract.FontInfo[]) appleDroidProps.get("Fonts"); }
+        public int getStatusCode() { return (appleDroidProps.get("StatusCode") instanceof Integer ? (Integer) appleDroidProps.get("StatusCode") : 0); }
         FontFamilyResult() { this((int) 0, (android.provider.FontsContract.FontInfo[]) null); }
     }
     public static class FontInfo {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public FontInfo(android.net.Uri p0, int p1, android.graphics.fonts.FontVariationAxis[] p2, int p3, boolean p4, int p5) {}
-        public android.graphics.fonts.FontVariationAxis[] getAxes() { return (android.graphics.fonts.FontVariationAxis[]) huskProps.get("Axes"); }
-        public int getResultCode() { return (huskProps.get("ResultCode") instanceof Integer ? (Integer) huskProps.get("ResultCode") : 0); }
-        public int getTtcIndex() { return (huskProps.get("TtcIndex") instanceof Integer ? (Integer) huskProps.get("TtcIndex") : 0); }
-        public android.net.Uri getUri() { return (android.net.Uri) huskProps.get("Uri"); }
-        public int getWeight() { return (huskProps.get("Weight") instanceof Integer ? (Integer) huskProps.get("Weight") : 0); }
-        public boolean isItalic() { return (huskProps.get("Italic") instanceof Boolean ? (Boolean) huskProps.get("Italic") : false); }
+        public android.graphics.fonts.FontVariationAxis[] getAxes() { return (android.graphics.fonts.FontVariationAxis[]) appleDroidProps.get("Axes"); }
+        public int getResultCode() { return (appleDroidProps.get("ResultCode") instanceof Integer ? (Integer) appleDroidProps.get("ResultCode") : 0); }
+        public int getTtcIndex() { return (appleDroidProps.get("TtcIndex") instanceof Integer ? (Integer) appleDroidProps.get("TtcIndex") : 0); }
+        public android.net.Uri getUri() { return (android.net.Uri) appleDroidProps.get("Uri"); }
+        public int getWeight() { return (appleDroidProps.get("Weight") instanceof Integer ? (Integer) appleDroidProps.get("Weight") : 0); }
+        public boolean isItalic() { return (appleDroidProps.get("Italic") instanceof Boolean ? (Boolean) appleDroidProps.get("Italic") : false); }
         FontInfo() { this((android.net.Uri) null, (int) 0, (android.graphics.fonts.FontVariationAxis[]) null, (int) 0, (boolean) false, (int) 0); }
     }
     public static class FontRequestCallback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static final int FAIL_REASON_FONT_LOAD_ERROR = -3;
         public static final int FAIL_REASON_FONT_NOT_FOUND = 1;
         public static final int FAIL_REASON_FONT_UNAVAILABLE = 2;

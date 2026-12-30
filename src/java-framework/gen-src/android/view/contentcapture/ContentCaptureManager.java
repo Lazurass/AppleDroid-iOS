@@ -3,7 +3,7 @@ package android.view.contentcapture;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class ContentCaptureManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final int DATA_SHARE_ERROR_CONCURRENT_REQUEST = 2;
     public static final int DATA_SHARE_ERROR_TIMEOUT_INTERRUPTED = 3;
     public static final int DATA_SHARE_ERROR_UNKNOWN = 1;
@@ -58,19 +58,19 @@ public final class ContentCaptureManager {
     public static void setTemporaryService(int p0, java.lang.String p1, int p2) {}
     public void addDumpable(android.app.Activity p0) {}
     public void flush(int p0) {}
-    public java.util.Set getContentCaptureConditions() { return (huskProps.get("ContentCaptureConditions") != null ? (java.util.Set) huskProps.get("ContentCaptureConditions") : new java.util.HashSet()); }
-    public boolean getFlushViewTreeAppearingEventDisabled() { return (huskProps.get("FlushViewTreeAppearingEventDisabled") instanceof Boolean ? (Boolean) huskProps.get("FlushViewTreeAppearingEventDisabled") : false); }
-    public android.view.contentcapture.ContentCaptureSession getMainContentCaptureSession() { return (android.view.contentcapture.ContentCaptureSession) huskProps.get("MainContentCaptureSession"); }
-    public android.content.ComponentName getServiceComponentName() { return (android.content.ComponentName) huskProps.get("ServiceComponentName"); }
-    public boolean isContentCaptureEnabled() { return (huskProps.get("ContentCaptureEnabled") instanceof Boolean ? (Boolean) huskProps.get("ContentCaptureEnabled") : false); }
-    public boolean isContentCaptureFeatureEnabled() { return (huskProps.get("ContentCaptureFeatureEnabled") instanceof Boolean ? (Boolean) huskProps.get("ContentCaptureFeatureEnabled") : false); }
+    public java.util.Set getContentCaptureConditions() { return (appleDroidProps.get("ContentCaptureConditions") != null ? (java.util.Set) appleDroidProps.get("ContentCaptureConditions") : new java.util.HashSet()); }
+    public boolean getFlushViewTreeAppearingEventDisabled() { return (appleDroidProps.get("FlushViewTreeAppearingEventDisabled") instanceof Boolean ? (Boolean) appleDroidProps.get("FlushViewTreeAppearingEventDisabled") : false); }
+    public android.view.contentcapture.ContentCaptureSession getMainContentCaptureSession() { return (android.view.contentcapture.ContentCaptureSession) appleDroidProps.get("MainContentCaptureSession"); }
+    public android.content.ComponentName getServiceComponentName() { return (android.content.ComponentName) appleDroidProps.get("ServiceComponentName"); }
+    public boolean isContentCaptureEnabled() { return (appleDroidProps.get("ContentCaptureEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("ContentCaptureEnabled") : false); }
+    public boolean isContentCaptureFeatureEnabled() { return (appleDroidProps.get("ContentCaptureFeatureEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("ContentCaptureFeatureEnabled") : false); }
     public void onActivityCreated(android.os.IBinder p0, android.os.IBinder p1, android.content.ComponentName p2) {}
     public void onActivityDestroyed() {}
     public void onActivityPaused() {}
     public void onActivityResumed() {}
     public void removeData(android.view.contentcapture.DataRemovalRequest p0) {}
-    public void setContentCaptureEnabled(boolean p0) { huskProps.put("ContentCaptureEnabled", Boolean.valueOf(p0)); }
-    public void setFlushViewTreeAppearingEventDisabled(boolean p0) { huskProps.put("FlushViewTreeAppearingEventDisabled", Boolean.valueOf(p0)); }
+    public void setContentCaptureEnabled(boolean p0) { appleDroidProps.put("ContentCaptureEnabled", Boolean.valueOf(p0)); }
+    public void setFlushViewTreeAppearingEventDisabled(boolean p0) { appleDroidProps.put("FlushViewTreeAppearingEventDisabled", Boolean.valueOf(p0)); }
     public void shareData(android.view.contentcapture.DataShareRequest p0, java.util.concurrent.Executor p1, android.view.contentcapture.DataShareWriteAdapter p2) {}
     public void updateWindowAttributes(android.view.WindowManager.LayoutParams p0) {}
     ContentCaptureManager() { this((android.content.Context) null, (android.view.contentcapture.IContentCaptureManager) null, (android.content.ContentCaptureOptions) null); }
@@ -78,10 +78,10 @@ public final class ContentCaptureManager {
         android.content.ComponentName contentCaptureClientGetComponentName();
     }
     public static class StrippedContext {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public StrippedContext(android.content.Context p0) {}
-        public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
-        public int getUserId() { return (huskProps.get("UserId") instanceof Integer ? (Integer) huskProps.get("UserId") : 0); }
+        public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
+        public int getUserId() { return (appleDroidProps.get("UserId") instanceof Integer ? (Integer) appleDroidProps.get("UserId") : 0); }
         StrippedContext() { this((android.content.Context) null); }
     }
 }

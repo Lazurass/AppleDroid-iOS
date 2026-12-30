@@ -3,12 +3,12 @@ package android.print;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class PrinterId implements android.os.Parcelable {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(PrinterId.class);
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(PrinterId.class);
     public PrinterId(android.content.ComponentName p0, java.lang.String p1) {}
     public int describeContents() { return 0; }
-    public java.lang.String getLocalId() { return (java.lang.String) huskProps.get("LocalId"); }
-    public android.content.ComponentName getServiceName() { return (android.content.ComponentName) huskProps.get("ServiceName"); }
+    public java.lang.String getLocalId() { return (java.lang.String) appleDroidProps.get("LocalId"); }
+    public android.content.ComponentName getServiceName() { return (android.content.ComponentName) appleDroidProps.get("ServiceName"); }
     public void writeToParcel(android.os.Parcel p0, int p1) {}
     PrinterId() { this((android.content.ComponentName) null, (java.lang.String) null); }
 }

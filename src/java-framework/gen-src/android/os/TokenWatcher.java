@@ -3,14 +3,14 @@ package android.os;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public abstract class TokenWatcher {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public TokenWatcher(android.os.Handler p0, java.lang.String p1) {}
     public void acquire(android.os.IBinder p0, java.lang.String p1) {}
     public abstract void acquired();
     public void cleanup(android.os.IBinder p0, boolean p1) {}
     public void dump() {}
     public void dump(java.io.PrintWriter p0) {}
-    public boolean isAcquired() { return (huskProps.get("Acquired") instanceof Boolean ? (Boolean) huskProps.get("Acquired") : false); }
+    public boolean isAcquired() { return (appleDroidProps.get("Acquired") instanceof Boolean ? (Boolean) appleDroidProps.get("Acquired") : false); }
     public void release(android.os.IBinder p0) {}
     public abstract void released();
     TokenWatcher() { this((android.os.Handler) null, (java.lang.String) null); }

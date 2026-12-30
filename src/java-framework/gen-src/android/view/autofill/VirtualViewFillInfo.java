@@ -3,13 +3,13 @@ package android.view.autofill;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public final class VirtualViewFillInfo {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-    public java.lang.String[] getAutofillHints() { return (java.lang.String[]) huskProps.get("AutofillHints"); }
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+    public java.lang.String[] getAutofillHints() { return (java.lang.String[]) appleDroidProps.get("AutofillHints"); }
     protected VirtualViewFillInfo() {}
     public static final class Builder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Builder() {}
-        public android.view.autofill.VirtualViewFillInfo build() { android.view.autofill.VirtualViewFillInfo x = new android.view.autofill.VirtualViewFillInfo(); x.huskProps.putAll(huskProps); return x; }
-        public android.view.autofill.VirtualViewFillInfo.Builder setAutofillHints(java.lang.String[] p0) { huskProps.put("AutofillHints", p0); return this; }
+        public android.view.autofill.VirtualViewFillInfo build() { android.view.autofill.VirtualViewFillInfo x = new android.view.autofill.VirtualViewFillInfo(); x.appleDroidProps.putAll(appleDroidProps); return x; }
+        public android.view.autofill.VirtualViewFillInfo.Builder setAutofillHints(java.lang.String[] p0) { appleDroidProps.put("AutofillHints", p0); return this; }
     }
 }
