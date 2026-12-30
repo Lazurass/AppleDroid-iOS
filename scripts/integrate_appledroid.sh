@@ -10,10 +10,10 @@ Q="$APPLEDROID_ROOT/third_party/build/qemu-10.0.12-utm"
 # Migrate a cached QEMU tree integrated before the husk -> AppleDroid rename:
 # upstream QEMU contains no "husk" of its own, so every occurrence in the tree
 # is ours. Rename files and symbols in place; fresh trees skip this entirely.
-if grep -rqi "husk" "$Q/tcg/region.c" "$Q/tcg/meson.build" 2>/dev/null; then
+if grep -rqi "husk" "$Q/tcg/region.c" "$Q/tcg/meson.build" "$Q/system/qemu.symbols" 2>/dev/null; then
     echo "[migrate] cached QEMU tree: husk -> appledroid"
     grep -rlI -i "husk" "$Q" --include="*.c" --include="*.h" --include="*.S" \
-        --include="meson.build" --include="*.py" 2>/dev/null | while read -r f; do
+        --include="meson.build" --include="*.py" --include="qemu.symbols" --include="*.json" 2>/dev/null | while read -r f; do
         LC_ALL=C sed -i '' -e 's/HUSK/APPLEDROID/g' -e 's/Husk/AppleDroid/g' -e 's/husk/appledroid/g' "$f"
     done
     find "$Q" -depth -name "*husk*" | while read -r f; do
