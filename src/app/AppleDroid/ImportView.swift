@@ -22,6 +22,7 @@ struct ImportView: View {
                         format("APK")
                         format("Split APK (.xapk, .apkm, .apks)")
                         format("OBB / Asset Packs")
+                        format("ZIP containing APKs")
                     }
                     .padding(16)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -36,6 +37,10 @@ struct ImportView: View {
                 .padding(20)
             }
             .background(Console.page.ignoresSafeArea())
+            .onAppear {
+                TranslationLayerStore.shared.reload()
+                TranslationLayerStore.shared.adoptDroppedAPKs()
+            }
             .navigationTitle("Import")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { if !embedded { Button("Close") { dismiss() } } } }
@@ -62,12 +67,19 @@ struct ImportView: View {
                 .font(.system(size: 15)).foregroundStyle(Console.textDim)
             if UIDevice.current.userInterfaceIdiom == .pad { Text("or").font(.system(size: 13)).foregroundStyle(Console.textDim) }
             Button {
-                // The picker must not be presented from this sheet: dismissing it would take
-                // the picker with it, and iOS 27 then never delivers the file.
-                dismiss()
-                Task { @MainActor in
-                    try? await Task.sleep(nanoseconds: 450_000_000)
+                if embedded {
+                    // Import tab: there is no sheet to dismiss. Calling dismiss() here
+                    // tore down the presenting surface and the pick was never delivered,
+                    // so the APK silently never showed up.
                     Router.shared.addSomething()
+                } else {
+                    // The picker must not be presented from this sheet: dismissing it would take
+                    // the picker with it, and iOS 27 then never delivers the file.
+                    dismiss()
+                    Task { @MainActor in
+                        try? await Task.sleep(nanoseconds: 450_000_000)
+                        Router.shared.addSomething()
+                    }
                 }
             } label: {
                 Text("Select File").font(.system(size: 16, weight: .semibold)).foregroundStyle(.white)

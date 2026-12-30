@@ -29,7 +29,7 @@ final class IncomingFiles: ObservableObject {
         try? FileManager.default.removeItem(at: folder)
     }
 
-    static let extensions: Set<String> = ["apk", "xapk", "apkm", "apks", "obb"]
+    static let extensions: Set<String> = ["apk", "xapk", "apkm", "apks", "obb", "zip"]
 
     /// Copies under way, said in one line while they last.
     @Published private(set) var preparing: String?
@@ -67,7 +67,14 @@ final class IncomingFiles: ObservableObject {
             + (ps4.isEmpty ? "" : "; \(ps4.count) PS4 game folder(s)") + (packages.isEmpty ? "" : "; \(packages.count) package(s)"))
         guard !wanted.isEmpty else {
             AppleDroidLog.log("ui", "incoming: nothing among these is an APK, a bundle, or an OBB")
+            AndroidHost.shared.say("That file can't be added",
+                "AppleDroid takes .apk, .xapk, .apkm, .apks, .zip and .obb files. You picked: "
+                + urls.map(\.lastPathComponent).joined(separator: ", "), good: false)
             return
+        }
+        if !skipped.isEmpty {
+            AndroidHost.shared.say("Some files were skipped",
+                "Not APKs, so left alone: " + skipped.map(\.lastPathComponent).joined(separator: ", "), good: false)
         }
         take(wanted) { self.waiting += $0 }
     }
@@ -223,7 +230,16 @@ final class IncomingFiles: ObservableObject {
             await MainActor.run {
                 self.preparing = nil
                 AppleDroidLog.log("ui", "took in \(copies.count) of \(urls.count)")
-                if !copies.isEmpty { then(copies) }
+                if copies.isEmpty {
+                    AndroidHost.shared.say("Could not read that file",
+                        "AppleDroid could not copy it in. If it is in iCloud, download it in Files first, then add it again.", good: false)
+                } else {
+                    if copies.count < urls.count {
+                        AndroidHost.shared.say("Some files could not be read",
+                            "\(urls.count - copies.count) of \(urls.count) files failed to copy in.", good: false)
+                    }
+                    then(copies)
+                }
             }
         }
     }
@@ -238,6 +254,7 @@ final class IncomingFiles: ObservableObject {
         }
         // Moved, not copied: the copy here is AppleDroid's own, and a game can be gigabytes.
         AppleDroidLog.log("ui", "choice: translation layer for \(urls.map(\.lastPathComponent)) -> \(TranslationLayer.root.path)")
+        Router.shared.tab = .home
         TranslationLayerStore.shared.add(urls, move: true)
     }
 

@@ -292,6 +292,8 @@ final class TranslationLayerStore: ObservableObject {
         }
         guard busy == nil else {
             AppleDroidLog.log("tl", "add: refused, already \(busy ?? "") for \(urls.map(\.lastPathComponent))")
+            AndroidHost.shared.say("Still adding the last one",
+                "Wait for it to finish, then add \(urls[0].lastPathComponent) again.", good: false)
             return
         }
         let root = TranslationLayer.root
@@ -311,6 +313,12 @@ final class TranslationLayerStore: ObservableObject {
                 self.busy = nil
                 self.lastError = failure
                 self.reload()
+                if let failure {
+                    AndroidHost.shared.say("Could not add it", failure, good: false)
+                } else {
+                    AndroidHost.shared.say("Added to your library",
+                        "It is on the Library tab now.")
+                }
                 AppleDroidLog.log("tl", "store now holds \(self.apps.count) app(s): \(self.apps.map(\.label))")
                 if failure == nil, move { self.adoptDroppedAPKs() }      // the next one waiting, if several were put there
             }
@@ -429,6 +437,13 @@ final class TranslationLayerStore: ObservableObject {
         let apks = orderedAPKs(((try? fm.contentsOfDirectory(atPath: dir.path)) ?? [])
             .filter { $0.lowercased().hasSuffix(".apk") }
             .map { dir.appendingPathComponent($0).path })
+        guard !apks.isEmpty else {
+            // A bundle/zip with no APK inside used to leave an empty folder the
+            // library silently skipped: added, but never showed up.
+            try? fm.removeItem(at: dir)
+            AppleDroidLog.log("tl", "FAILED to add: no APK inside \(urls.map(\.lastPathComponent))")
+            return "No APK was found inside that file. Pick the .apk itself, or a .xapk/.apkm/.apks bundle."
+        }
         describe(apks, into: dir)
         let json = scan(apks)
         try? Data(json.utf8).write(to: dir.appendingPathComponent("report.json"))

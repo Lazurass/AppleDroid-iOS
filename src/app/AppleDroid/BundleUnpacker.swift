@@ -7,7 +7,7 @@ import Foundation
 /// Only what is needed is read: the zip's central directory, then each APK's bytes copied across in chunks. An APK inside a bundle is usually stored, not compressed (it is
 /// already a zip); a deflated one is inflated as it streams. Either way a 200 MB asset pack costs a few megabytes of memory, not 200.
 enum BundleUnpacker {
-    static let extensions: Set<String> = ["xapk", "apkm", "apks"]
+    static let extensions: Set<String> = ["xapk", "apkm", "apks", "zip"]
 
     enum Failure: LocalizedError {
         case notAZip, unsupported(String)

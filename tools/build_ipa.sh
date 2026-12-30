@@ -116,9 +116,9 @@ if [ "${GITHUB_ACTIONS:-}" = "true" ] && [ -n "${GH_TOKEN:-}" ]; then
     TAG="beta-${GITHUB_RUN_NUMBER:-0}"
     NOTES=/tmp/appledroid-notes.md
     printf '%s\n' \
-        "AppleDroid v0.3 ($TAG) — Android apps and games on iPhone." \
+        "AppleDroid v0.4 ($TAG) — Android apps and games on iPhone." \
         "" \
-        "What is new in v0.3: deep performance pass (Metal presenter lock/serialization, persistent per-game ANGLE shader cache, FPS cap fixes incl. true Unlimited, thermal-aware pacing and resolution ceiling, bounded icon cache, no per-frame color-space allocation), full husk to AppleDroid rename across files, symbols, targets, URL scheme and settings keys. Includes v0.2: FPS overlay, FPS cap, battery saver, storage cleaner, screenshot button, engine/architecture info." \
+        "What is new in v0.4: fixed APKs added from the Import tab not showing up in the library, visible success/error messages for every import (no more silent failures), .zip bundles accepted, library refreshes and adopts APKs dropped in the AppleDroid folder whenever it opens. Includes v0.3: deep performance pass (Metal presenter lock/serialization, persistent per-game ANGLE shader cache, FPS cap fixes incl. true Unlimited, thermal-aware pacing and resolution ceiling, bounded icon cache, no per-frame color-space allocation), full husk to AppleDroid rename across files, symbols, targets, URL scheme and settings keys. Includes v0.2: FPS overlay, FPS cap, battery saver, storage cleaner, screenshot button, engine/architecture info." \
         "Note: settings keys and the URL scheme were renamed (appledroid://), so per-game settings from v0.2 reset once. Dead pre-rename husk duplicate files removed from the repo." \
         "" \
         "Fork of Husk by Leviidev (GPL-2.0-or-later), based on Husk 3.5.1." \
@@ -129,13 +129,13 @@ if [ "${GITHUB_ACTIONS:-}" = "true" ] && [ -n "${GH_TOKEN:-}" ]; then
     if [ "${GITHUB_REF:-}" = "refs/heads/main" ]; then
         gh release create "$TAG" "$OUT" \
             --repo "${GITHUB_REPOSITORY}" \
-            --title "AppleDroid v0.3 ($TAG)" \
+            --title "AppleDroid v0.4 ($TAG)" \
             --notes-file "$NOTES" \
             --latest
     else
         gh release create "$TAG" "$OUT" \
             --repo "${GITHUB_REPOSITORY}" \
-            --title "AppleDroid v0.3 ($TAG)" \
+            --title "AppleDroid v0.4 ($TAG)" \
             --notes-file "$NOTES" \
             --prerelease
     fi

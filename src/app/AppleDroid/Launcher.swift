@@ -289,6 +289,10 @@ struct HomeView: View {
             .background(Console.page.ignoresSafeArea())
             .appleDroidNavigationBar(hidden: true)
             .libraryDestinations()
+            .onAppear {
+                store.reload()
+                store.adoptDroppedAPKs()
+            }
         }
     }
 
