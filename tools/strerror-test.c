@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /* macOS: tools/regress/build.sh tools/strerror-test.c build/strerror-test && build/strerror-test */
-#include "husk-tl-bionic.h"
+#include "appledroid-tl-bionic.h"
 
 #include <assert.h>
 #include <errno.h>

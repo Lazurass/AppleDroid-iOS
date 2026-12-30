@@ -3,15 +3,15 @@
 #
 # Each game runs in its harness for a while, a screenshot is taken, and the run passes if the game did not crash, the
 # screenshot is not black, and it looks like ref/<name>.png. --update makes the screenshots the new references (look at
-# them first). Output goes to $HUSK_REGRESS_OUT (default /tmp/husk-regress): the screenshots, each game's log and a
+# them first). Output goes to $APPLEDROID_REGRESS_OUT (default /tmp/appledroid-regress): the screenshots, each game's log and a
 # summary. Takes a few minutes; Minecraft is most of it.
 #
-# HUSK_REGRESS_JITLESS=1: Husk 3.2's JIT-less mode. Each game's libraries (and the Java runtime's) are converted into dylibs first
+# APPLEDROID_REGRESS_JITLESS=1: AppleDroid 3.2's JIT-less mode. Each game's libraries (and the Java runtime's) are converted into dylibs first
 # (elf2macho-test --prepare, cached in $CACHE/aot), and the game runs from them with no executable memory at all (TL_NO_XMEM=1).
-# HUSK_REGRESS_NO_ALIAS=1 also leaves out the step iOS refuses (sharing data pages with the code view), as on a phone.
+# APPLEDROID_REGRESS_NO_ALIAS=1 also leaves out the step iOS refuses (sharing data pages with the code view), as on a phone.
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"; R="$(cd "$HERE/../.." && pwd)"
-OUT="${HUSK_REGRESS_OUT:-/tmp/husk-regress}"; CACHE="${HUSK_REGRESS_CACHE:-$HOME/Library/Caches/husk-regress}"
+OUT="${APPLEDROID_REGRESS_OUT:-/tmp/appledroid-regress}"; CACHE="${APPLEDROID_REGRESS_CACHE:-$HOME/Library/Caches/appledroid-regress}"
 UPDATE=0; [ "${1:-}" = "--update" ] && { UPDATE=1; shift; }
 ONLY=" $* "
 mkdir -p "$OUT" "$CACHE"
@@ -47,7 +47,7 @@ while IFS='|' read -r name harness apk secs size env expect; do
     fi
 
     jitless=""
-    if [ "${HUSK_REGRESS_JITLESS:-0}" = 1 ]; then
+    if [ "${APPLEDROID_REGRESS_JITLESS:-0}" = 1 ]; then
         if [[ "$BUILT" != *" elf2macho-test "* ]]; then
             bash "$HERE/build.sh" tools/elf2macho-test.c "$OUT/elf2macho-test" > "$OUT/build-elf2macho-test.log" 2>&1 || { echo "elf2macho-test did not build"; exit 1; }
             BUILT="${BUILT}elf2macho-test "
@@ -58,12 +58,12 @@ while IFS='|' read -r name harness apk secs size env expect; do
             fails=$((fails + 1)); continue
         fi
         jitless="TL_NO_XMEM=1 TL_AOT_DIR=$CACHE/aot"
-        [ "${HUSK_REGRESS_NO_ALIAS:-0}" = 1 ] && jitless="$jitless TL_AOT_NO_ALIAS=1"
+        [ "${APPLEDROID_REGRESS_NO_ALIAS:-0}" = 1 ] && jitless="$jitless TL_AOT_NO_ALIAS=1"
         # JIT-less runs reach their first screen more slowly (dylibs mapped from disk, nothing warmed up); give them more time
         secs=$((secs * 3 / 2 + 10))
     fi
     shot="$OUT/$name.png"; log="$OUT/$name.log"; ctl="$OUT/$name.ctl"; rm -f "$shot"
-    data=$(mktemp -d /tmp/husk-regress-data.XXXXXX)
+    data=$(mktemp -d /tmp/appledroid-regress-data.XXXXXX)
     # one run of the game: the harness is left running for secs, which takes a screenshot (and its log) at the end
     play() {
         printf "wait %d\nshot %s\nquit\n" $((secs * 1000)) "$shot" > "$ctl"
@@ -80,7 +80,7 @@ while IFS='|' read -r name harness apk secs size env expect; do
        && [ "$(python3 -I "$HERE/compare.py" "$shot" "$HERE/ref/$name.png")" = black ]; then
         mv "$log" "$OUT/$name.first.log"; play; retried=" (after a second run)"
     fi
-    rm -rf "$data" /tmp/husk-frames-* /tmp/husk-mframes-* /tmp/husk-unity-* /tmp/husk-mc-* 2>/dev/null
+    rm -rf "$data" /tmp/appledroid-frames-* /tmp/appledroid-mframes-* /tmp/appledroid-unity-* /tmp/appledroid-mc-* 2>/dev/null
 
     if grep -q "=== CRASH\|\*\*\* FATAL" "$log"; then
         result=FAILED; detail="crashed: $(grep -m1 '=== CRASH\|\*\*\* FATAL' "$log")$retried"

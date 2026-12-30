@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Integration test against the real DVM/libcore. Set HUSK_DVM_TEST to tools/java-test's built executable.
+"""Integration test against the real DVM/libcore. Set APPLEDROID_DVM_TEST to tools/java-test's built executable.
 
-HUSK_FRAMEWORK names a freshly built framework DEX; TL_ART supplies the runtime libraries. TL_NO_XMEM/TL_AOT_DIR
+APPLEDROID_FRAMEWORK names a freshly built framework DEX; TL_ART supplies the runtime libraries. TL_NO_XMEM/TL_AOT_DIR
 may select the same AOT runtime as the iPhone build. No graphics, personal APK, certificate or account is required.
 """
 import os
@@ -14,11 +14,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 
 class ProcessNamespaceTests(unittest.TestCase):
-    @unittest.skipUnless(os.environ.get("HUSK_DVM_TEST") and os.environ.get("HUSK_FRAMEWORK"),
-                         "Set HUSK_DVM_TEST and HUSK_FRAMEWORK for the native integration test")
+    @unittest.skipUnless(os.environ.get("APPLEDROID_DVM_TEST") and os.environ.get("APPLEDROID_FRAMEWORK"),
+                         "Set APPLEDROID_DVM_TEST and APPLEDROID_FRAMEWORK for the native integration test")
     def test_namespace_identity_and_parcelable_transport(self):
-        jdk = pathlib.Path(os.environ.get("HUSK_JDK", "/opt/homebrew/opt/openjdk@17")) / "bin"
-        d8 = os.environ.get("HUSK_D8", "/opt/homebrew/share/android-commandlinetools/cmdline-tools/latest/lib/r8.jar")
+        jdk = pathlib.Path(os.environ.get("APPLEDROID_JDK", "/opt/homebrew/opt/openjdk@17")) / "bin"
+        d8 = os.environ.get("APPLEDROID_D8", "/opt/homebrew/share/android-commandlinetools/cmdline-tools/latest/lib/r8.jar")
         framework = ROOT / "src/java-framework"
         with tempfile.TemporaryDirectory() as directory:
             work = pathlib.Path(directory)
@@ -37,8 +37,8 @@ class ProcessNamespaceTests(unittest.TestCase):
             run([jdk / "jar", "cf", jar, "-C", fixture, "."])
             run([jdk / "java", "-cp", d8, "com.android.tools.r8.D8", "--min-api", "26", "--output", dex, jar])
             env = os.environ.copy()
-            env["TL_FRAMEWORK"] = env["HUSK_FRAMEWORK"]
-            result = run([os.environ["HUSK_DVM_TEST"], dex / "classes.dex", "ProcessNamespaces", "run"],
+            env["TL_FRAMEWORK"] = env["APPLEDROID_FRAMEWORK"]
+            result = run([os.environ["APPLEDROID_DVM_TEST"], dex / "classes.dex", "ProcessNamespaces", "run"],
                          env=env, timeout=60)
             self.assertIn('RESULT "PASS process namespaces and Parcelable transport"', result.stdout,
                           result.stdout + result.stderr)

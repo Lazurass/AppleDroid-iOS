@@ -63,7 +63,7 @@ extern int pthread_detach(void *);
 extern void *memcpy(void *, const void *, unsigned long);
 extern void usleep(unsigned int);
 
-#define LOG(...) __android_log_print(4, "husk-guest", __VA_ARGS__)
+#define LOG(...) __android_log_print(4, "appledroid-guest", __VA_ARGS__)
 
 /* --- the guest's own state ------------------------------------------- */
 

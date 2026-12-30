@@ -23,13 +23,13 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-#include "husk-tl-gameactivity.h"
-#include "husk-tl-gtasa.h"
-#include "husk-tl-gamepad.h"
-#include "husk-tl-audio.h"
-#include "husk-tl-xmem.h"
-#include "husk-tl-jni.h"
-#include "husk-tl-ld.h"
+#include "appledroid-tl-gameactivity.h"
+#include "appledroid-tl-gtasa.h"
+#include "appledroid-tl-gamepad.h"
+#include "appledroid-tl-audio.h"
+#include "appledroid-tl-xmem.h"
+#include "appledroid-tl-jni.h"
+#include "appledroid-tl-ld.h"
 
 void tl_log_line(const char *fmt, ...)
 {
@@ -428,12 +428,12 @@ int main(int argc, char **argv)
 
     tl_ld_set_verbosity(getenv("TL_VERBOSE") ? atoi(getenv("TL_VERBOSE")) : 1);
     tl_jni_set_trace(getenv("TL_JNI_TRACE") ? atoi(getenv("TL_JNI_TRACE")) : 1);
-    char tmp[300] = "/Volumes/GTAV/husk2/tmp/husk-sdl-XXXXXX";
+    char tmp[300] = "/Volumes/GTAV/appledroid2/tmp/appledroid-sdl-XXXXXX";
     if (getenv("TL_DATA")) { snprintf(tmp, sizeof(tmp), "%s", getenv("TL_DATA")); mkdir(tmp, 0755); }     /* a data directory that outlives the run */
     else mkdtemp(tmp);
     const char *cef = "/Users/davi/Library/Application Support/Steam/Steam.AppBundle/Steam/Contents/MacOS/Frameworks/Chromium Embedded Framework.framework/Versions/A/Libraries";
     char egl[600], gles[600]; snprintf(egl, sizeof(egl), "%s/libEGL.dylib", cef); snprintf(gles, sizeof(gles), "%s/libGLESv2.dylib", cef);
-    char frames[] = "/Volumes/GTAV/husk2/tmp/husk-sdlframes-XXXXXX"; mkdtemp(frames);
+    char frames[] = "/Volumes/GTAV/appledroid2/tmp/appledroid-sdlframes-XXXXXX"; mkdtemp(frames);
     fprintf(stderr, "frames: %s\ndata: %s\n", frames, tmp);
     int w = argc > 4 ? atoi(argv[3]) : 1200, h = argc > 4 ? atoi(argv[4]) : 552;
     /* TL_SPLITS: the app's split APKs, colon-separated (a Google Play install keeps libraries and asset packs in their own APKs) */
@@ -442,7 +442,7 @@ int main(int argc, char **argv)
                          .angle_egl = getenv("TL_ANGLE_EGL") ? getenv("TL_ANGLE_EGL") : egl, .angle_gles = getenv("TL_ANGLE_GLES") ? getenv("TL_ANGLE_GLES") : gles,
                          .frame_dir = frames, .frame_every = getenv("TL_FRAMES") ? atoi(getenv("TL_FRAMES")) : -6 };
     g_frame_dir = frames;
-    if (getenv("TL_STRESS_ENV")) for (int i = 0; i < 400; i++) { char k[32], v[8]; snprintf(k, sizeof(k), "HUSK_STRESS_%d", i); snprintf(v, sizeof(v), "%d", i); setenv(k, v, 1); }   /* reallocates the process environment, as the app's own setenv calls do */
+    if (getenv("TL_STRESS_ENV")) for (int i = 0; i < 400; i++) { char k[32], v[8]; snprintf(k, sizeof(k), "APPLEDROID_STRESS_%d", i); snprintf(v, sizeof(v), "%d", i); setenv(k, v, 1); }   /* reallocates the process environment, as the app's own setenv calls do */
     if (getenv("TL_AUDIO")) tl_audio_install();
     if (getenv("TL_PAD")) tl_pad_connect(0, "Xbox Wireless Controller");
     if (!tl_gta_start(&cfg)) { fprintf(stderr, "ue4: start failed\n"); return 1; }

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
 """
-Serve a folder to Husk's Downloads tab over the local network.
+Serve a folder to AppleDroid's Downloads tab over the local network.
 
     python3 tools/serve-folder.py <folder> [port]
 
-Husk is given the address this prints. GET / is the manifest, a JSON list of every file under the folder with its size;
-GET /f/<path> is one file, with Range requests honoured so an interrupted download resumes where it stopped. Husk puts the
+AppleDroid is given the address this prints. GET / is the manifest, a JSON list of every file under the folder with its size;
+GET /f/<path> is one file, with Range requests honoured so an interrupted download resumes where it stopped. AppleDroid puts the
 files in its Shared Storage folder at the same paths, so serve the folder whose contents belong at the top of /sdcard.
 """
 import json
@@ -122,7 +122,7 @@ if __name__ == "__main__":
     m = manifest()
     total = sum(f["size"] for f in m["files"])
     print("Serving %s: %d files, %.1f GB" % (ROOT, len(m["files"]), total / 1e9))
-    print("In Husk, Downloads > Add, enter:  http://%s:%d/" % (lan_address(), PORT))
+    print("In AppleDroid, Downloads > Add, enter:  http://%s:%d/" % (lan_address(), PORT))
     class Server(ThreadingHTTPServer):
         daemon_threads = True
         def server_bind(self):

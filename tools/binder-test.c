@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
-/* Two threads exchange one Binder transaction in-process (Husk 3.3 /dev/binder). */
-#include "husk-tl-binder.h"
+/* Two threads exchange one Binder transaction in-process (AppleDroid 3.3 /dev/binder). */
+#include "appledroid-tl-binder.h"
 
 #include <pthread.h>
 #include <stdio.h>
@@ -46,7 +46,7 @@ static int wr_ioctl(int fd, const void *w, size_t wn, void *r, size_t rn, size_t
     uint8_t rbuf[4096];
     wr_t wr = { .write_size = wn, .write_buffer = (uint64_t)(uintptr_t)w,
                 .read_size = rn ? rn : sizeof(rbuf), .read_buffer = (uint64_t)(uintptr_t)(r ? r : rbuf) };
-    if (husk_binder_ioctl(fd, BINDER_WRITE_READ, &wr) != 0) return -1;
+    if (appledroid_binder_ioctl(fd, BINDER_WRITE_READ, &wr) != 0) return -1;
     if (got) *got = (size_t)wr.read_consumed;
     if (r && wr.read_consumed) memcpy(r, (void *)(uintptr_t)wr.read_buffer, (size_t)wr.read_consumed);
     return 0;
@@ -58,8 +58,8 @@ static void *server(void *arg)
 {
     (void)arg;
     int32_t dummy = 0;
-    if (husk_binder_ioctl(g_srv, BINDER_SET_CONTEXT_MGR, &dummy) != 0) return NULL;
-    husk_binder_mmap(g_srv, 1 << 16);
+    if (appledroid_binder_ioctl(g_srv, BINDER_SET_CONTEXT_MGR, &dummy) != 0) return NULL;
+    appledroid_binder_mmap(g_srv, 1 << 16);
     uint32_t enter = BC_ENTER_LOOPER;
     uint8_t in[512];
     size_t n = 0;
@@ -97,15 +97,15 @@ static void *server(void *arg)
 
 int main(void)
 {
-    g_srv = husk_binder_open();
-    int cli = husk_binder_open();
+    g_srv = appledroid_binder_open();
+    int cli = appledroid_binder_open();
     if (g_srv < 0 || cli < 0) { fprintf(stderr, "open failed\n"); return 1; }
     int32_t ver = 0;
-    if (husk_binder_ioctl(cli, BINDER_VERSION, &ver) != 0 || ver != 8) {
+    if (appledroid_binder_ioctl(cli, BINDER_VERSION, &ver) != 0 || ver != 8) {
         fprintf(stderr, "BINDER_VERSION %d\n", ver);
         return 1;
     }
-    husk_binder_mmap(cli, 1 << 16);
+    appledroid_binder_mmap(cli, 1 << 16);
     pthread_t th;
     pthread_create(&th, NULL, server, NULL);
     usleep(50000);
@@ -136,8 +136,8 @@ int main(void)
         if (!saw_reply) wr_ioctl(cli, NULL, 0, in, sizeof(in), &n);
     }
     pthread_join(th, NULL);
-    husk_binder_close(cli);
-    husk_binder_close(g_srv);
+    appledroid_binder_close(cli);
+    appledroid_binder_close(g_srv);
     close(cli);
     close(g_srv);
     if (!saw_reply || !g_ok) { fprintf(stderr, "no ping/pong\n"); return 1; }

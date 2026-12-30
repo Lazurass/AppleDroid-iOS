@@ -38,7 +38,7 @@ public class WebOcclusionTest {
     }
     static void check(Group group, View web, int count) {
         ArrayList<Rect> rects = new ArrayList<>();
-        group.huskTouchOccluders(web, rects);
+        group.appleDroidTouchOccluders(web, rects);
         if (rects.size() != count) throw new AssertionError("regions " + rects.size() + " expected " + count);
         if (count > 0 && !rects.get(0).equals(new Rect(0, 60, 48, 108))) throw new AssertionError("screen coordinates " + rects);
     }

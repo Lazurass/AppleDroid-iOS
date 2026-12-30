@@ -13,7 +13,7 @@ static struct dirent *host_readdir(DIR *dir)
 }
 
 #define readdir host_readdir
-#include "husk-tl-bionic-io.c"
+#include "appledroid-tl-bionic-io.c"
 #undef readdir
 
 typedef int (*read_fn)(void *, guest_dirent *, guest_dirent **);

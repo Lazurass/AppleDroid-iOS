@@ -12,9 +12,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 work = pathlib.Path(sys.argv[1])
 app = work / "GestureProbe.app"
 app.mkdir(parents=True, exist_ok=True)
-compat = (ROOT / "src/app/Husk/Compat15.swift").read_text()
+compat = (ROOT / "src/app/AppleDroid/Compat15.swift").read_text()
 wrappers = ""
-for name in ("huskHideSystemOverlays", "huskDefersSystemGestures"):
+for name in ("appleDroidHideSystemOverlays", "appleDroidDefersSystemGestures"):
     start = compat.index("    @ViewBuilder\n    func " + name)
     end = compat.index("\n    }", start) + 6
     wrappers += compat[start:end] + "\n"
@@ -65,15 +65,15 @@ struct Running: View {
     @ObservedObject var model = Probe.model
     var body: some View {
         Color.black
-            .huskDefersSystemGestures(on:model.game ? .all : [])
+            .appleDroidDefersSystemGestures(on:model.game ? .all : [])
             .statusBarHidden(true)
-            .huskHideSystemOverlays(model.game)
+            .appleDroidHideSystemOverlays(model.game)
     }
 }
 struct Root: View {
     @ObservedObject var model = Probe.model
     var body: some View {
-        Color.white.huskHideSystemOverlays(false).fullScreenCover(isPresented:$model.presented) { Running() }
+        Color.white.appleDroidHideSystemOverlays(false).fullScreenCover(isPresented:$model.presented) { Running() }
     }
 }
 @main struct Main: App {
@@ -89,7 +89,7 @@ struct Root: View {
 }
 '''
 (work / "GestureProbe.swift").write_text(source + "\nextension View {\n" + wrappers + "\n}\n")
-info = dict(CFBundleIdentifier="com.husk.gesture-probe", CFBundleExecutable="GestureProbe", CFBundleName="GestureProbe",
+info = dict(CFBundleIdentifier="com.appledroid.gesture-probe", CFBundleExecutable="GestureProbe", CFBundleName="GestureProbe",
             CFBundlePackageType="APPL", CFBundleVersion="1", CFBundleShortVersionString="1", MinimumOSVersion="17.0",
             UIDeviceFamily=[1], UILaunchScreen={}, UIApplicationSceneManifest={"UIApplicationSupportsMultipleScenes": False, "UISceneConfigurations": {}})
 (app / "Info.plist").write_bytes(plistlib.dumps(info))

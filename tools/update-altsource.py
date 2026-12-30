@@ -6,7 +6,7 @@ Regenerate the AltStore/SideStore source from GitHub releases.
     python3 tools/update-altsource.py
 
 Writes altsource.json here (old address still works) and, when present,
-../husk-work/site/web/public/repo.json (or $SITE_REPO_JSON) — that file is https://itslevii.dev/repo.json.
+../appledroid-work/site/web/public/repo.json (or $SITE_REPO_JSON) — that file is https://itslevii.dev/repo.json.
 """
 import json
 import os
@@ -14,19 +14,19 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "altsource.json")
-SITE = os.environ.get("SITE_REPO_JSON") or os.path.expanduser("~/husk-work/site/web/public/repo.json")
+SITE = os.environ.get("SITE_REPO_JSON") or os.path.expanduser("~/appledroid-work/site/web/public/repo.json")
 # Henge keeps its own source (made by HengeVM's tools/update-source.py); its app entry is copied from there.
 HENGE_LOCAL = os.path.expanduser("~/Documents/Coding/HengeVM/repo.json")
 HENGE_RAW = "https://raw.githubusercontent.com/Leviidev/Henge/main/repo.json"
 
-HUSK_RAW = "https://raw.githubusercontent.com/Leviidev/Husk/main"
+APPLEDROID_RAW = "https://raw.githubusercontent.com/Leviidev/Husk/main"
 KEEP = 10
 
 
 def gh(path):
     req = urllib.request.Request(
         "https://api.github.com" + path,
-        headers={"User-Agent": "husk-altsource", "Accept": "application/vnd.github+json"},
+        headers={"User-Agent": "appledroid-altsource", "Accept": "application/vnd.github+json"},
     )
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
@@ -60,7 +60,7 @@ def henge_app():
     if os.path.isfile(HENGE_LOCAL):
         with open(HENGE_LOCAL) as f:
             return json.load(f)["apps"][0]
-    req = urllib.request.Request(HENGE_RAW, headers={"User-Agent": "husk-altsource"})
+    req = urllib.request.Request(HENGE_RAW, headers={"User-Agent": "appledroid-altsource"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)["apps"][0]
 
@@ -74,40 +74,40 @@ def with_min(versions, min_os):
 def shots():
     folder = os.path.join(ROOT, "Screenshots")
     names = sorted(f for f in os.listdir(folder) if f.lower().endswith((".png", ".jpeg", ".jpg")))
-    return [f"{HUSK_RAW}/Screenshots/{s}" for s in names]
+    return [f"{APPLEDROID_RAW}/Screenshots/{s}" for s in names]
 
 
 def main():
-    husk_icon = f"{HUSK_RAW}/src/app/Husk/Assets.xcassets/AppIcon.appiconset/Icon-Default.png"
-    husk_versions = with_min(ipa_versions("Husk"), "15.5")
-    # Older Husk builds were 16.4 until 1.0.0
-    for v in husk_versions:
+    appledroid_icon = f"{APPLEDROID_RAW}/src/app/AppleDroid/Assets.xcassets/AppIcon.appiconset/Icon-Default.png"
+    appledroid_versions = with_min(ipa_versions("AppleDroid"), "15.5")
+    # Older AppleDroid builds were 16.4 until 1.0.0
+    for v in appledroid_versions:
         parts = [int(p) for p in v["version"].replace("-", ".").split(".") if p.isdigit()] + [0, 0, 0]
         if parts[:3] < [1, 0, 0]:
             v["minOSVersion"] = "16.4"
     # AltStore and SideStore compare these to the app's CFBundleVersion: add each release's here
     builds = {"3.5.1": "151", "3.5": "150", "3.4": "149", "3.3": "148"}
-    for v in husk_versions:
+    for v in appledroid_versions:
         if v["version"] in builds:
             v["buildVersion"] = builds[v["version"]]
 
     apps = [
         {
-            "name": "Husk",
-            "bundleIdentifier": "com.husk.app",
+            "name": "AppleDroid",
+            "bundleIdentifier": "com.appledroid.app",
             "developerName": "Leviidev",
             "subtitle": "Android apps and PS4 games on your iPhone.",
             "localizedDescription": (
-                "Husk runs Android apps and games, and PlayStation 4 games, on iPhone. "
+                "AppleDroid runs Android apps and games, and PlayStation 4 games, on iPhone. "
                 "Its Translation Layer runs games made with Unity, Unreal, Godot, Flutter, cocos2d-x, SDL and more natively, "
                 "a full Android system is there for everything else, and its PS4 layer plays fake packages and game folders (iOS 17.4+). "
-                "Husk needs JIT: StikDebug, its built-in StikJIT, TrollStore or a jailbreak — or Play without JIT after you import a certificate."
+                "AppleDroid needs JIT: StikDebug, its built-in StikJIT, TrollStore or a jailbreak — or Play without JIT after you import a certificate."
             ),
-            "iconURL": husk_icon,
+            "iconURL": appledroid_icon,
             "tintColor": "#5865F2",
             "category": "utilities",
             "screenshots": shots(),
-            "versions": husk_versions,
+            "versions": appledroid_versions,
             "appPermissions": {
                 "entitlements": [
                     "get-task-allow",
@@ -116,7 +116,7 @@ def main():
                     "com.apple.developer.kernel.extended-virtual-addressing",
                 ],
                 "privacy": {
-                    "NSLocalNetworkUsageDescription": "Husk uses the local network to pair with this iPhone for JIT, without a computer.",
+                    "NSLocalNetworkUsageDescription": "AppleDroid uses the local network to pair with this iPhone for JIT, without a computer.",
                 },
             },
         },
@@ -180,12 +180,12 @@ def main():
     source = {
         "name": "itslevii",
         "identifier": "dev.itslevii.source",
-        "subtitle": "Husk, AetherPS4, Utsuro, Podium, Fathom and Henge.",
+        "subtitle": "AppleDroid, AetherPS4, Utsuro, Podium, Fathom and Henge.",
         "description": "Leviidev's apps. Add this source in SideStore or AltStore to install them and get updates.",
-        "iconURL": husk_icon,
+        "iconURL": appledroid_icon,
         "website": "https://itslevii.dev",
         "tintColor": "#5865F2",
-        "featuredApps": ["com.husk.app", "com.henge.app"] + [a["bundleIdentifier"] for a in apps if a["bundleIdentifier"] not in ("com.husk.app", "com.henge.app")],
+        "featuredApps": ["com.appledroid.app", "com.henge.app"] + [a["bundleIdentifier"] for a in apps if a["bundleIdentifier"] not in ("com.appledroid.app", "com.henge.app")],
         "apps": apps,
         "news": [],
     }

@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /* Include the production allocator to exercise its reservation/trim seam. */
-#include "../../src/translation-layer-next/husk-tl-bionic-io.c"
+#include "../../src/translation-layer-next/appledroid-tl-bionic-io.c"
 #include <assert.h>
 void tl_log_line(const char *fmt, ...) { (void)fmt; }
 int main(int argc, char **argv) {
@@ -10,11 +10,11 @@ int main(int argc, char **argv) {
     assert(compressed_heap_request(2 * PHANTOM_HALF));
     assert(!compressed_heap_request(len - getpagesize()));
     if (!late) {
-        husk_prepare_compressed_heap(); assert(g_compressed_heap);
+        appledroid_prepare_compressed_heap(); assert(g_compressed_heap);
         vm_address_t first = g_compressed_heap;
-        husk_prepare_compressed_heap(); assert(g_compressed_heap == first);
-        husk_release_unused_compressed_heap(); assert(!g_compressed_heap);
-        husk_prepare_compressed_heap(); assert(g_compressed_heap);
+        appledroid_prepare_compressed_heap(); assert(g_compressed_heap == first);
+        appledroid_release_unused_compressed_heap(); assert(!g_compressed_heap);
+        appledroid_prepare_compressed_heap(); assert(g_compressed_heap);
     }
     vm_address_t alias = 0;
     assert(vm_map(mach_task_self(), &alias, (vm_size_t)512 << 20, 0,
@@ -27,7 +27,7 @@ int main(int argc, char **argv) {
     } else {
         assert(p != MAP_FAILED && !((uintptr_t)p % PHANTOM_HALF));
         assert(!g_compressed_heap);
-        husk_release_unused_compressed_heap(); /* consumed cage must survive */
+        appledroid_release_unused_compressed_heap(); /* consumed cage must survive */
         assert(phantom_clamp((uintptr_t)p + PHANTOM_HALF, len - PHANTOM_HALF) == 0);
         assert(phantom_clamp((uintptr_t)p, len) == PHANTOM_HALF);
         assert(!mprotect(p, getpagesize(), PROT_READ | PROT_WRITE));

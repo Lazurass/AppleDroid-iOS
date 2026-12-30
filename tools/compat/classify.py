@@ -10,7 +10,7 @@ from playsweep import summarise
 
 def signature(log):
     """The first thing in a log that explains a failure, reduced to something shared across apps."""
-    # Google Play's own protection (PairIP): a license check Husk can't pass, or its VM refusing to run. Not a Husk bug.
+    # Google Play's own protection (PairIP): a license check AppleDroid can't pass, or its VM refusing to run. Not a AppleDroid bug.
     # nothing to open: a tile, widget or keyboard with no launcher icon, on a phone too
     if 'the manifest names no launcher activity' in log:
         return 'not launchable: no launcher activity'

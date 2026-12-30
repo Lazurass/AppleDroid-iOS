@@ -5,10 +5,10 @@ import WebKit
 
 struct TLReport { let engine: String? }
 struct TLApp { let id: String; let label: String; let apks: [String]; let packageName: String?; let report: TLReport? }
-enum TranslationLayer { static var root = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("husk-webapp") }
-enum HuskLog { static func log(_ tag: String, _ s: String) { print("[\(tag)] \(s)") } }
+enum TranslationLayer { static var root = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("appledroid-webapp") }
+enum AppleDroidLog { static func log(_ tag: String, _ s: String) { print("[\(tag)] \(s)") } }
 
-func husk_tl_extract(_ apk: String, _ prefix: String, _ out: String) -> Int32 {
+func appledroid_tl_extract(_ apk: String, _ prefix: String, _ out: String) -> Int32 {
     let p = Process()
     p.executableURL = URL(fileURLWithPath: "/usr/bin/unzip")
     let tmp = out + ".unzip"

@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// playdl: Husk's own Play Store client (src/app/Husk/Play) on the Mac, for compatibility testing.
+// playdl: AppleDroid's own Play Store client (src/app/AppleDroid/Play) on the Mac, for compatibility testing.
 //   playdl get <out-dir> <package>...   base APK + splits into <out-dir>/<package>/
 //   playdl search <query>                package names and titles
 //   playdl browse                        the store's front page
 //   playdl login                         sign in with a Google account (a window shows Google's page) instead of the anonymous dispenser
-// An anonymous session from Aurora's token dispenser, cached in ~/.husk-playdl.json.
+// An anonymous session from Aurora's token dispenser, cached in ~/.appledroid-playdl.json.
 import Foundation
 
-let sessionCache = URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent(".husk-playdl.json")
+let sessionCache = URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent(".appledroid-playdl.json")
 
 func save(_ s: PlaySession) {
     guard let d = try? JSONEncoder().encode(s) else { return }

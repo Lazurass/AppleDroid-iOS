@@ -10,7 +10,7 @@
 #include <stdarg.h>
 #include <time.h>
 #include <unistd.h>
-#include "husk-tl-unity-app.h"
+#include "appledroid-tl-unity-app.h"
 
 extern int tl_log_sink_fd;
 int tl_log_sink_fd = -1;
@@ -43,23 +43,23 @@ int main(int argc, char **argv)
         layer.contentsScale = 2;
         layer.bounds = CGRectMake(0, 0, 874, 402);
         layer.drawableSize = CGSizeMake(1748, 804);
-        NSString *data = [NSTemporaryDirectory() stringByAppendingPathComponent:@"husk-ga-layer-data"];
+        NSString *data = [NSTemporaryDirectory() stringByAppendingPathComponent:@"appledroid-ga-layer-data"];
         [[NSFileManager defaultManager] createDirectoryAtPath:data withIntermediateDirectories:YES attributes:nil error:nil];
-        if (!husk_gameactivity_launch(argv[1], data.UTF8String, (__bridge void *)layer, 1748, 804, argv[3], argv[2])) { fprintf(stderr, "launch refused\n"); return 1; }
+        if (!appledroid_gameactivity_launch(argv[1], data.UTF8String, (__bridge void *)layer, 1748, 804, argv[3], argv[2])) { fprintf(stderr, "launch refused\n"); return 1; }
         for (int i = 0; i < secs; i++) {
             [[NSRunLoop currentRunLoop] runUntilDate:[NSDate dateWithTimeIntervalSinceNow:1]];
-            husk_unity_perf perf; husk_unity_perf_snapshot(&perf);
-            fprintf(stderr, "main: t=%ds state %d, %lu frames, %.0f fps, %.1f ms (max %.0f)\n", i + 1, husk_unity_state(), husk_unity_frames(), perf.fps, perf.mean_ms, perf.max_ms);
+            appledroid_unity_perf perf; appledroid_unity_perf_snapshot(&perf);
+            fprintf(stderr, "main: t=%ds state %d, %lu frames, %.0f fps, %.1f ms (max %.0f)\n", i + 1, appledroid_unity_state(), appledroid_unity_frames(), perf.fps, perf.mean_ms, perf.max_ms);
             /* The new-player flow: Get started, Survival, Peaceful, Next, Play -- by position, as the layout scales with the surface. */
             float W = 1748, H = 804;
             struct { int t; float x, y; } taps[] = { { 80, 0.50f, 0.594f }, { 86, 0.333f, 0.471f }, { 92, 0.133f, 0.471f }, { 98, 0.592f, 0.768f }, { 104, 0.598f, 0.703f } };
             for (size_t k = 0; k < sizeof(taps) / sizeof(taps[0]); k++)
-                if (i == taps[k].t) { husk_unity_touch(0, 0, W * taps[k].x, H * taps[k].y); usleep(80000); husk_unity_touch(2, 0, W * taps[k].x, H * taps[k].y); }
-            if (i == 140) { husk_unity_touch(0, 0, 400, 600); for (int m = 1; m <= 20; m++) { usleep(16000); husk_unity_touch(1, 0, 400 + m * 15, 600 - m * 5); } husk_unity_touch(2, 0, 700, 500); }
-            if (i == 150) husk_unity_set_paused(true);
-            if (i == 154) husk_unity_set_paused(false);
+                if (i == taps[k].t) { appledroid_unity_touch(0, 0, W * taps[k].x, H * taps[k].y); usleep(80000); appledroid_unity_touch(2, 0, W * taps[k].x, H * taps[k].y); }
+            if (i == 140) { appledroid_unity_touch(0, 0, 400, 600); for (int m = 1; m <= 20; m++) { usleep(16000); appledroid_unity_touch(1, 0, 400 + m * 15, 600 - m * 5); } appledroid_unity_touch(2, 0, 700, 500); }
+            if (i == 150) appledroid_unity_set_paused(true);
+            if (i == 154) appledroid_unity_set_paused(false);
         }
-        fprintf(stderr, "main: state %d, %lu frames\n", husk_unity_state(), husk_unity_frames());
+        fprintf(stderr, "main: state %d, %lu frames\n", appledroid_unity_state(), appledroid_unity_frames());
     }
     return 0;
 }

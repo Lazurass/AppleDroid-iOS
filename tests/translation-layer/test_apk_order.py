@@ -65,8 +65,8 @@ precondition(reads == paths.count, "read each manifest exactly once")
 for path in ordered { print((path as NSString).lastPathComponent) }
 ''', encoding="utf-8")
         cls.exe = cls.work / "apk-order"
-        subprocess.run([compiler, str(ROOT / "src/app/Husk/ApkMetadata.swift"),
-                        str(ROOT / "src/app/Husk/BundleUnpacker.swift"), str(main),
+        subprocess.run([compiler, str(ROOT / "src/app/AppleDroid/ApkMetadata.swift"),
+                        str(ROOT / "src/app/AppleDroid/BundleUnpacker.swift"), str(main),
                         "-o", str(cls.exe)], check=True)
 
     def order(self, fixtures):

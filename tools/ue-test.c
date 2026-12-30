@@ -23,14 +23,14 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-#include "husk-tl-gameactivity.h"
-#include "husk-tl-nativeactivity.h"
-#include "husk-tl-gamepad.h"
-#include "husk-tl-audio.h"
-#include "husk-tl-xmem.h"
-#include "husk-tl-vulkan.h"
-#include "husk-tl-jni.h"
-#include "husk-tl-ld.h"
+#include "appledroid-tl-gameactivity.h"
+#include "appledroid-tl-nativeactivity.h"
+#include "appledroid-tl-gamepad.h"
+#include "appledroid-tl-audio.h"
+#include "appledroid-tl-xmem.h"
+#include "appledroid-tl-vulkan.h"
+#include "appledroid-tl-jni.h"
+#include "appledroid-tl-ld.h"
 
 void tl_log_line(const char *fmt, ...)
 {
@@ -405,12 +405,12 @@ int main(int argc, char **argv)
 
     tl_ld_set_verbosity(getenv("TL_VERBOSE") ? atoi(getenv("TL_VERBOSE")) : 1);
     tl_jni_set_trace(getenv("TL_JNI_TRACE") ? atoi(getenv("TL_JNI_TRACE")) : 1);
-    char tmp[300] = "/Volumes/GTAV/husk2/tmp/husk-ue-XXXXXX";
+    char tmp[300] = "/Volumes/GTAV/appledroid2/tmp/appledroid-ue-XXXXXX";
     if (getenv("TL_DATA")) { snprintf(tmp, sizeof(tmp), "%s", getenv("TL_DATA")); mkdir(tmp, 0755); }     /* a data directory that outlives the run: saves, first-run choices */
     else mkdtemp(tmp);
     const char *cef = "/Users/davi/Library/Application Support/Steam/Steam.AppBundle/Steam/Contents/MacOS/Frameworks/Chromium Embedded Framework.framework/Versions/A/Libraries";
     char egl[600], gles[600]; snprintf(egl, sizeof(egl), "%s/libEGL.dylib", cef); snprintf(gles, sizeof(gles), "%s/libGLESv2.dylib", cef);
-    char frames[] = "/Volumes/GTAV/husk2/tmp/husk-ueframes-XXXXXX"; mkdtemp(frames);
+    char frames[] = "/Volumes/GTAV/appledroid2/tmp/appledroid-ueframes-XXXXXX"; mkdtemp(frames);
     fprintf(stderr, "frames: %s\ndata: %s\n", frames, tmp);
     int w = argc > 4 ? atoi(argv[3]) : 1200, h = argc > 4 ? atoi(argv[4]) : 552;
     tl_ga_config cfg = { .apk_path = argv[1], .data_dir = tmp, .package_name = getenv("TL_PKG") ? getenv("TL_PKG") : "com.studiowildcard.arkuse", .width = w, .height = h,

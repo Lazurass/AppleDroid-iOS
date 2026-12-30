@@ -7,7 +7,7 @@ Compatibility sweep: run every APK in a folder through the translation layer on 
 
 For each APK it asks the app's own scan which engine the APK is (tools/compat/scan.c), runs it in that engine's Mac harness for a
 while, and records whether it crashed, how many frames it drew, which missing libc functions it called and which Java methods it
-reached that Husk does not implement, plus a screenshot. The result is <out>/report.html (a table to look through) and
+reached that AppleDroid does not implement, plus a screenshot. The result is <out>/report.html (a table to look through) and
 <out>/summary.json (to diff between runs). What an APK needs next is in its row: that is the to-do list for compatibility.
 """
 import argparse
@@ -42,7 +42,7 @@ def build_scan(work):
     out = os.path.join(work, 'tl-scan')
     if not os.path.exists(out):
         r = run(['clang', '-O1', '-I' + TL, os.path.join(ROOT, 'tools/compat/scan.c')]
-                + [os.path.join(TL, f) for f in ('husk-tl-scan.c', 'husk-tl-zip.c', 'husk-tl-elf.c', 'husk-tl-json.c')]
+                + [os.path.join(TL, f) for f in ('appledroid-tl-scan.c', 'appledroid-tl-zip.c', 'appledroid-tl-elf.c', 'appledroid-tl-json.c')]
                 + ['-lz', '-o', out])
         if r.returncode:
             sys.exit('building the scan tool failed:\n' + r.stderr)
@@ -94,7 +94,7 @@ def analyse(log_text):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('folder')
-    ap.add_argument('--out', default='/tmp/husk-compat')
+    ap.add_argument('--out', default='/tmp/appledroid-compat')
     ap.add_argument('--secs', type=int, default=20)
     ap.add_argument('--only', nargs='*')
     a = ap.parse_args()
@@ -173,11 +173,11 @@ def main():
         rows.append(f'<tr class="{html.escape(r["status"].split(",")[0].replace(" ", "-"))}"><td>{html.escape(r["apk"])}</td>'
                     f'<td>{html.escape(r["engine"])}</td><td><b>{html.escape(r["status"])}</b><br><small>{html.escape(r.get("crash", ""))}</small></td>'
                     f'<td>{r.get("frames") or ""}</td><td><small>{html.escape(needs)}</small></td><td><small>{java}</small></td><td>{img}</td></tr>')
-    page = f"""<!doctype html><meta charset=utf-8><title>Husk compatibility</title>
+    page = f"""<!doctype html><meta charset=utf-8><title>AppleDroid compatibility</title>
 <style>body{{font:14px -apple-system,system-ui;margin:24px;background:#fafafa;color:#111}}table{{border-collapse:collapse;width:100%}}
 td,th{{border-bottom:1px solid #ddd;padding:8px;vertical-align:top;text-align:left}}img{{max-width:240px;border-radius:6px}}
 tr.runs td:nth-child(3){{color:#167a36}}tr.crashes td:nth-child(3){{color:#b3261e}}small{{color:#555}}</style>
-<h1>Husk compatibility sweep</h1><p>{len(results)} APKs: {', '.join(f'{v} {k}' for k, v in sorted(counts.items()))}</p>
+<h1>AppleDroid compatibility sweep</h1><p>{len(results)} APKs: {', '.join(f'{v} {k}' for k, v in sorted(counts.items()))}</p>
 <table><tr><th>APK</th><th>Engine</th><th>Result</th><th>Frames</th><th>Missing libc called</th><th>Java not implemented</th><th>Screen</th></tr>
 {''.join(rows)}</table>"""
     with open(os.path.join(a.out, 'report.html'), 'w') as f:

@@ -19,10 +19,10 @@
 #include <sys/ucontext.h>
 #include <unistd.h>
 
-#include "husk-tl-flutter.h"
-#include "husk-tl-flutter-text.h"
-#include "husk-tl-jni.h"
-#include "husk-tl-ld.h"
+#include "appledroid-tl-flutter.h"
+#include "appledroid-tl-flutter-text.h"
+#include "appledroid-tl-jni.h"
+#include "appledroid-tl-ld.h"
 
 void tl_log_line(const char *fmt, ...)
 {
@@ -118,11 +118,11 @@ int main(int argc, char **argv)
 
     tl_ld_set_verbosity(getenv("TL_VERBOSE") ? atoi(getenv("TL_VERBOSE")) : 1);
     tl_jni_set_trace(getenv("TL_JNI_TRACE") ? atoi(getenv("TL_JNI_TRACE")) : 1);
-    char tmp[600] = "/Volumes/GTAV/husk2/tmp/husk-flutter-XXXXXX";
+    char tmp[600] = "/Volumes/GTAV/appledroid2/tmp/appledroid-flutter-XXXXXX";
     if (getenv("TL_DATA")) snprintf(tmp, sizeof(tmp), "%s", getenv("TL_DATA")); else mkdtemp(tmp);
     const char *cef = "/Users/davi/Library/Application Support/Steam/Steam.AppBundle/Steam/Contents/MacOS/Frameworks/Chromium Embedded Framework.framework/Versions/A/Libraries";
     char egl[600], gles[600]; snprintf(egl, sizeof(egl), "%s/libEGL.dylib", cef); snprintf(gles, sizeof(gles), "%s/libGLESv2.dylib", cef);
-    char frames[] = "/Volumes/GTAV/husk2/tmp/husk-flutterframes-XXXXXX"; mkdtemp(frames);
+    char frames[] = "/Volumes/GTAV/appledroid2/tmp/appledroid-flutterframes-XXXXXX"; mkdtemp(frames);
     fprintf(stderr, "frames: %s\ndata: %s\n", frames, tmp);
     int w = argc > 4 ? atoi(argv[3]) : 720, h = argc > 4 ? atoi(argv[4]) : 1560;
     /* TL_SPLITS: the app's split APKs, colon-separated (a Google Play install keeps libraries and asset packs in their own APKs) */
@@ -131,9 +131,9 @@ int main(int argc, char **argv)
                          .angle_egl = getenv("TL_ANGLE_EGL") ? getenv("TL_ANGLE_EGL") : egl, .angle_gles = getenv("TL_ANGLE_GLES") ? getenv("TL_ANGLE_GLES") : gles,
                          .frame_dir = frames, .frame_every = getenv("TL_FRAMES") ? atoi(getenv("TL_FRAMES")) : 10 };
     void tl_set_cacerts_dir(const char *dir);
-    tl_set_cacerts_dir(getenv("TL_CACERTS") ? getenv("TL_CACERTS") : "/Volumes/GTAV/husk2/root/apex/com.android.conscrypt/cacerts");
+    tl_set_cacerts_dir(getenv("TL_CACERTS") ? getenv("TL_CACERTS") : "/Volumes/GTAV/appledroid2/root/apex/com.android.conscrypt/cacerts");
     void tl_set_system_fonts_dir(const char *dir);
-    tl_set_system_fonts_dir(getenv("TL_SYSFONTS") ? getenv("TL_SYSFONTS") : "/Volumes/GTAV/husk2/root/system");
+    tl_set_system_fonts_dir(getenv("TL_SYSFONTS") ? getenv("TL_SYSFONTS") : "/Volumes/GTAV/appledroid2/root/system");
     tl_flutter_set_pixel_ratio(getenv("TL_RATIO") ? (float)atof(getenv("TL_RATIO")) : 2.0f);
     if (!tl_flutter_start(&cfg)) { fprintf(stderr, "flutter: start failed\n"); return 1; }
     if (getenv("TL_PROBE")) {

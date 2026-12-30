@@ -21,13 +21,13 @@
 #include <sys/ucontext.h>
 #include <unistd.h>
 
-#include "husk-tl-jni.h"
-#include "husk-tl-ld.h"
-#include "husk-tl-unity.h"
-#include "husk-tl-gamepad.h"
-#include "husk-tl-xmem.h"
-#include "husk-tl-audio.h"
-#include "husk-tl-bionic.h"
+#include "appledroid-tl-jni.h"
+#include "appledroid-tl-ld.h"
+#include "appledroid-tl-unity.h"
+#include "appledroid-tl-gamepad.h"
+#include "appledroid-tl-xmem.h"
+#include "appledroid-tl-audio.h"
+#include "appledroid-tl-bionic.h"
 
 static void dump_pushes(void);
 
@@ -406,13 +406,13 @@ int main(int argc, char **argv)
     { struct sigaction sd; memset(&sd, 0, sizeof(sd)); sd.sa_sigaction = on_dump; sd.sa_flags = SA_SIGINFO | SA_ONSTACK; sigemptyset(&sd.sa_mask); sigaction(SIGUSR2, &sd, NULL); }
     tl_ld_set_verbosity(getenv("TL_VERBOSE") ? atoi(getenv("TL_VERBOSE")) : 1);
     tl_jni_set_trace(getenv("TL_JNI_TRACE") ? atoi(getenv("TL_JNI_TRACE")) : 1);
-    char tmp_buf[] = "/tmp/husk-unity-XXXXXX";
+    char tmp_buf[] = "/tmp/appledroid-unity-XXXXXX";
     const char *tmp = getenv("TL_DATA");
     if (!tmp) { mkdtemp(tmp_buf); tmp = tmp_buf; }
     const char *cef = "/Users/davi/Library/Application Support/Steam/Steam.AppBundle/Steam/Contents/MacOS/Frameworks/Chromium Embedded Framework.framework/Versions/A/Libraries";
     char egl[600], gles[600]; snprintf(egl, sizeof(egl), "%s/libEGL.dylib", cef); snprintf(gles, sizeof(gles), "%s/libGLESv2.dylib", cef);
-    static char frames[64] = "/Volumes/GTAV/husk2/tmp/husk-frames-XXXXXX";
-    if (!mkdtemp(frames)) { snprintf(frames, sizeof(frames), "/tmp/husk-frames-XXXXXX"); mkdtemp(frames); }
+    static char frames[64] = "/Volumes/GTAV/appledroid2/tmp/appledroid-frames-XXXXXX";
+    if (!mkdtemp(frames)) { snprintf(frames, sizeof(frames), "/tmp/appledroid-frames-XXXXXX"); mkdtemp(frames); }
     fprintf(stderr, "frames: %s\n", frames);
     /* TL_SPLITS: the app's split APKs, colon-separated (a Google Play install: libraries and asset packs in their own APKs) */
     if (getenv("TL_SPLITS")) { char *l = strdup(getenv("TL_SPLITS")); for (char *t = strtok(l, ":"); t; t = strtok(NULL, ":")) tl_ld_queue_split(t); }

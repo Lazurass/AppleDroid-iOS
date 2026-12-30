@@ -1,13 +1,13 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /*
- * elf2macho-test: an arm64 Android library (.so) as a Mach-O dylib, for running Android code with no JIT (Husk 3.2; see
- * Husk_3.2.MD and 3.2-progress.md). The work is in the translation layer (husk-tl-aot.c, tl_ld_aot_build in husk-tl-ld.c), which
+ * elf2macho-test: an arm64 Android library (.so) as a Mach-O dylib, for running Android code with no JIT (AppleDroid 3.2; see
+ * AppleDroid_3.2.MD and 3.2-progress.md). The work is in the translation layer (appledroid-tl-aot.c, tl_ld_aot_build in appledroid-tl-ld.c), which
  * the app uses too; this is the Mac harness for it.
  *
  *   tools/regress/build.sh tools/elf2macho-test.c <out>           (it links the translation layer)
  *   elf2macho-test <lib.so> <out.dylib> [--ios]       write it (macOS: also ad-hoc signed; --ios marks it for iOS, unsigned);
  *                                                     an output ending in / names it aot-<hash>-<lib>.dylib there, as the app wants
- *   elf2macho-test --prepare <cache dir> <apk>...      what the app does before a JIT-less launch (husk_aot_prepare), ad-hoc signed
+ *   elf2macho-test --prepare <cache dir> <apk>...      what the app does before a JIT-less launch (appledroid_aot_prepare), ad-hoc signed
  *                                                     (or with TL_P12=<file> TL_P12_PASSWORD=<password>)
  *   elf2macho-test --load <out.dylib> <lib.so> [fn [arg]]   dlopen it, check it against a fresh build, call fn(arg) from the
  *                                                     dylib's code (a leaf that needs no relocation: mpg123_plain_strerror -1)
@@ -27,8 +27,8 @@
 #include <string.h>
 #include <stdarg.h>
 
-#include "husk-tl-aot.h"
-#include "husk-tl-codesign.h"
+#include "appledroid-tl-aot.h"
+#include "appledroid-tl-codesign.h"
 
 #define PAGE ((uint64_t)16384)
 #define ROUND_DOWN(x) ((x) & ~(PAGE - 1))
@@ -180,7 +180,7 @@ static int check(const char *dylib, const char *so, const char *fn, long arg)
     size_t msz = 0;
     uint8_t *rx = (uint8_t *)(uintptr_t)mh + PAGE;      /* the image starts on the page after the header */
     uint8_t *rw = rx;                                   /* its data pages are writable there, at their own addresses */
-    const tl_aot_manifest *M = (const tl_aot_manifest *)getsectiondata(mh, "__TEXT", "__husk_manifest", &msz);
+    const tl_aot_manifest *M = (const tl_aot_manifest *)getsectiondata(mh, "__TEXT", "__appledroid_manifest", &msz);
     const uint64_t S = A.size;
     printf("dlopen ok: header %p, image %p (%zu pages, %llu KiB), %u segments\n", (void *)mh, (void *)rx, A.page_count,
            (unsigned long long)(S >> 10), mh->ncmds);
@@ -278,7 +278,7 @@ int main(int argc, char **argv)
         uint8_t *p12 = NULL; size_t p12len = 0;
         if (getenv("TL_P12") && !(p12 = slurp(getenv("TL_P12"), &p12len))) return 1;
         char err[300] = "";
-        int n = husk_aot_prepare((const char *const *)argv + 3, argc - 3, argv[2], p12, p12len, getenv("TL_P12_PASSWORD") ? getenv("TL_P12_PASSWORD") : "",
+        int n = appledroid_aot_prepare((const char *const *)argv + 3, argc - 3, argv[2], p12, p12len, getenv("TL_P12_PASSWORD") ? getenv("TL_P12_PASSWORD") : "",
                                  p12 ? "test-p12" : "adhoc", getenv("TL_SIGN_IDENT"), NULL, NULL, err, sizeof(err));
         if (n < 0) { fprintf(stderr, "prepare failed: %s\n", err); return 1; }
         printf("%d libraries ready in %s\n", n, argv[2]);

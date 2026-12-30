@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /* Host check: map a real armeabi-v7a .so and find JNI_OnLoad. */
-#include "husk-tl-arm32.h"
-#include "husk-tl-jni-internal.h"
+#include "appledroid-tl-arm32.h"
+#include "appledroid-tl-jni-internal.h"
 
 #include <stdarg.h>
 #include <stdio.h>

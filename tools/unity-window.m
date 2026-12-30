@@ -5,7 +5,7 @@
 #include <pthread.h>
 #include <stdarg.h>
 #include <time.h>
-#include "husk-tl-unity-app.h"
+#include "appledroid-tl-unity-app.h"
 
 void tl_log_line(const char *fmt, ...)
 {
@@ -45,17 +45,17 @@ static NSString *g_apk, *g_ca;
     int w = (int)(self.bounds.size.width * scale), h = (int)(self.bounds.size.height * scale);
     l.drawableSize = CGSizeMake(w, h);
     launched = YES;
-    NSString *data = [NSTemporaryDirectory() stringByAppendingPathComponent:@"husk-unity-window-data"];
+    NSString *data = [NSTemporaryDirectory() stringByAppendingPathComponent:@"appledroid-unity-window-data"];
     [[NSFileManager defaultManager] createDirectoryAtPath:data withIntermediateDirectories:YES attributes:nil error:nil];
     const char *egl = getenv("TL_ANGLE_EGL") ? getenv("TL_ANGLE_EGL") : "/Users/davi/Library/Application Support/Steam/Steam.AppBundle/Steam/Contents/MacOS/Frameworks/Chromium Embedded Framework.framework/Versions/A/Libraries/libEGL.dylib";
     fprintf(stderr, "window: launching at %dx%d\n", w, h);
-    if (!husk_unity_launch(g_apk.UTF8String, data.UTF8String, (__bridge void *)l, w, h, egl, g_ca.UTF8String)) fprintf(stderr, "window: launch refused\n");
+    if (!appledroid_unity_launch(g_apk.UTF8String, data.UTF8String, (__bridge void *)l, w, h, egl, g_ca.UTF8String)) fprintf(stderr, "window: launch refused\n");
 }
 - (void)touch:(int)phase event:(NSEvent *)e
 {
     NSPoint p = [self convertPoint:e.locationInWindow fromView:nil];
     CGFloat s = self.window.backingScaleFactor;
-    husk_unity_touch(phase, 0, (float)(p.x * s), (float)(p.y * s));
+    appledroid_unity_touch(phase, 0, (float)(p.x * s), (float)(p.y * s));
 }
 - (void)mouseDown:(NSEvent *)e { [self touch:0 event:e]; }
 - (void)mouseDragged:(NSEvent *)e { [self touch:1 event:e]; }
@@ -67,9 +67,9 @@ static NSString *g_apk, *g_ca;
     float d = 140 * (float)self.window.backingScaleFactor;
     float dx = 0, dy = 0;
     switch (e.keyCode) { case 123: dx = -d; break; case 124: dx = d; break; case 126: dy = -d; break; case 125: dy = d; break; default: return; }
-    husk_unity_touch(0, 0, cx, cy);
-    for (int i = 1; i <= 6; i++) { usleep(12000); husk_unity_touch(1, 0, cx + dx * i / 6, cy + dy * i / 6); }
-    husk_unity_touch(2, 0, cx + dx, cy + dy);
+    appledroid_unity_touch(0, 0, cx, cy);
+    for (int i = 1; i <= 6; i++) { usleep(12000); appledroid_unity_touch(1, 0, cx + dx * i / 6, cy + dy * i / 6); }
+    appledroid_unity_touch(2, 0, cx + dx, cy + dy);
 }
 @end
 
@@ -80,7 +80,7 @@ static NSString *g_apk, *g_ca;
 {
     NSRect r = NSMakeRect(200, 200, 393, 852);
     NSWindow *w = [[NSWindow alloc] initWithContentRect:r styleMask:NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable backing:NSBackingStoreBuffered defer:NO];
-    w.title = @"Husk Unity";
+    w.title = @"AppleDroid Unity";
     GameView *v = [[GameView alloc] initWithFrame:r];
     w.contentView = v;
     [w makeKeyAndOrderFront:nil];

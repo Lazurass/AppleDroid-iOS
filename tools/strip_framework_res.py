@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""strip_framework_res.py <framework-res.apk> <out.apk>: the platform's resources as Husk's Java framework uses them on an iPhone.
+"""strip_framework_res.py <framework-res.apk> <out.apk>: the platform's resources as AppleDroid's Java framework uses them on an iPhone.
 
 Kept: resources.arsc, the manifest, and every res/ file the resource table could pick on a phone at xhdpi (2x) or xxhdpi (3x).
 Dropped: watch / car / television variants (their UI modes never match), and ldpi, mdpi, hdpi and xxxhdpi images that also come in

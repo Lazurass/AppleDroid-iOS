@@ -20,9 +20,9 @@
 #include <string.h>
 #include <time.h>
 
-#include "husk-tl-internal.h"
-#include "husk-tl-ld.h"
-#include "husk-tl-xmem.h"
+#include "appledroid-tl-internal.h"
+#include "appledroid-tl-ld.h"
+#include "appledroid-tl-xmem.h"
 
 void tl_log_line(const char *fmt, ...)
 {

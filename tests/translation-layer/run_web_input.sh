@@ -3,7 +3,7 @@
 set -eu
 ROOT=$(CDPATH= cd -- "$(dirname "$0")/../.." && pwd)
 : "${TMPDIR:?Set TMPDIR to a writable test directory}"
-OUT=$(mktemp -d "$TMPDIR/husk-web-input.XXXXXX")
+OUT=$(mktemp -d "$TMPDIR/appledroid-web-input.XXXXXX")
 trap 'rm -rf "$OUT"' EXIT
 python3 "$ROOT/tests/java-framework/run.py"
 for fixture in web_hit web_scroll; do

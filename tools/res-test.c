@@ -9,8 +9,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "husk-tl-internal.h"
-#include "husk-tl-res.h"
+#include "appledroid-tl-internal.h"
+#include "appledroid-tl-res.h"
 
 int main(int argc, char **argv)
 {

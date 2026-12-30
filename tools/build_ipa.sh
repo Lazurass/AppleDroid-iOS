@@ -78,7 +78,7 @@ echo "== Build (upstream ci_build, no PS4, no Kernarium) =="
 echo "NOTE: PS4 layer not included. Kernarium Android 17 not included."
 echo "NOTE: java-runtime/android-system are not built in CI (need a LineageOS image); Java-only apps may not start."
 rm -f /tmp/appledroid-build-status
-{ HUSK_KERNARIUM=0 bash scripts/ci_build.sh "$OUT"; echo $? > /tmp/appledroid-build-status; } 2>&1 | tee /tmp/appledroid-build.log | tail -80
+{ APPLEDROID_KERNARIUM=0 bash scripts/ci_build.sh "$OUT"; echo $? > /tmp/appledroid-build-status; } 2>&1 | tee /tmp/appledroid-build.log | tail -80
 STATUS="$(cat /tmp/appledroid-build-status 2>/dev/null || echo 1)"
 if [ "$STATUS" != "0" ]; then
     # Annotations are the only failure detail readable without sign-in, and
@@ -105,26 +105,34 @@ test -f "$OUT"
 ls -lh "$OUT"
 unzip -l "$OUT" | grep -E "Payload/[^/]+\.app/Info.plist|libqemu|libANGLE" | head -10 || true
 
-echo "== Publish prerelease =="
+echo "== Publish release =="
 if [ "${GITHUB_ACTIONS:-}" = "true" ] && [ -n "${GH_TOKEN:-}" ]; then
     TAG="beta-${GITHUB_RUN_NUMBER:-0}"
     NOTES=/tmp/appledroid-notes.md
     printf '%s\n' \
-        "AppleDroid v0.2 ($TAG) — Android apps and games on iPhone." \
+        "AppleDroid v0.3 ($TAG) — Android apps and games on iPhone." \
         "" \
-        "What is new in v0.2: FPS overlay master toggle, FPS cap (30/60/120/Unlimited), battery saver (30 fps + 1.5x resolution), storage breakdown with cache cleaner, screenshot button in the game bar, engine and architecture on the game page." \
-        "Deferred: shader-cache and per-game presets (need on-device testing first)." \
+        "What is new in v0.3: deep performance pass (Metal presenter lock/serialization, persistent per-game ANGLE shader cache, FPS cap fixes incl. true Unlimited, thermal-aware pacing and resolution ceiling, bounded icon cache, no per-frame color-space allocation), full husk to AppleDroid rename across files, symbols, targets, URL scheme and settings keys. Includes v0.2: FPS overlay, FPS cap, battery saver, storage cleaner, screenshot button, engine/architecture info." \
+        "Note: settings keys and the URL scheme were renamed (appledroid://), so per-game settings from v0.2 reset once." \
         "" \
         "Fork of Husk by Leviidev (GPL-2.0-or-later), based on Husk 3.5.1." \
         "Unsigned IPA: sideload with SideStore, AltStore or TrollStore." \
         "" \
         "Not included in this build: PS4 layer, Kernarium Android 17 runtime, bundled Java runtime (Java-only apps may not start)." \
         > "$NOTES"
-    gh release create "$TAG" "$OUT" \
-        --repo "${GITHUB_REPOSITORY}" \
-        --title "AppleDroid v0.2 ($TAG)" \
-        --notes-file "$NOTES" \
-        --prerelease
+    if [ "${GITHUB_REF:-}" = "refs/heads/main" ]; then
+        gh release create "$TAG" "$OUT" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "AppleDroid v0.3 ($TAG)" \
+            --notes-file "$NOTES" \
+            --latest
+    else
+        gh release create "$TAG" "$OUT" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "AppleDroid v0.3 ($TAG)" \
+            --notes-file "$NOTES" \
+            --prerelease
+    fi
     echo "published $TAG"
 else
     echo "not in GitHub Actions; skipping release publish"

@@ -23,7 +23,7 @@ if not linker:
         linker = str(candidates[0])
 if not linker:
     raise SystemExit("Requires lld (set LD_LLD); skipped without an ELF linker")
-with tempfile.TemporaryDirectory(prefix="husk-aot-metadata-") as directory:
+with tempfile.TemporaryDirectory(prefix="appledroid-aot-metadata-") as directory:
     work = pathlib.Path(directory)
     obj = work / "metadata.o"
     subprocess.run(["clang", "-target", "aarch64-linux-android26", "-O1", "-fPIC", "-funwind-tables", "-c",
