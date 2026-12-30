@@ -3,7 +3,7 @@
 Status: **experimental, first stretch built.** Settings › Experimental › Android
 Translation Layer exists. Apps can be added there and each gets a report of
 what running it would take, and the phone can be asked the questions the design
-depends on. **Nothing opens an app yet.** The rest of Husk is unaffected either
+depends on. **Nothing opens an app yet.** The rest of AppleDroid is unaffected either
 way.
 
 Sources read for this document, September 2026:
@@ -15,7 +15,7 @@ Sources read for this document, September 2026:
 
 ## Why
 
-Husk runs an APK by booting a whole Android system under QEMU's TCG and showing
+AppleDroid runs an APK by booting a whole Android system under QEMU's TCG and showing
 one app's surface. It works, and before the first frame it costs a kernel, an
 init, `system_server`, zygote and minutes of emulated CPU, all translated through
 a software MMU (see [00-architecture.md](00-architecture.md)).
@@ -33,15 +33,15 @@ Read from the sources, not from its README:
 
 | Piece | What it is | Licence | On iOS |
 |---|---|---|---|
-| `art_standalone` | ART, libcore and their dependencies, "frankenstained" onto AOSP's android-6.0.1 dalvik branch and built for glibc/musl hosts. About 20,000 files. | Apache-2.0 (AOSP); libcore's OpenJDK parts GPLv2 + Classpath Exception | **Port.** `kPageSize` is a compile-time `4096` (`libartbase/base/globals.h`), and iOS pages are 16 KiB. The JIT code cache already supports a dual RW/RX view (`jit_code_cache.cc`: `exec_pages_` / `non_exec_pages_`), which is exactly the shape of Husk's `vm_remap` pair. Only its `memfd_create` allocation has to change. |
+| `art_standalone` | ART, libcore and their dependencies, "frankenstained" onto AOSP's android-6.0.1 dalvik branch and built for glibc/musl hosts. About 20,000 files. | Apache-2.0 (AOSP); libcore's OpenJDK parts GPLv2 + Classpath Exception | **Port.** `kPageSize` is a compile-time `4096` (`libartbase/base/globals.h`), and iOS pages are 16 KiB. The JIT code cache already supports a dual RW/RX view (`jit_code_cache.cc`: `exec_pages_` / `non_exec_pages_`), which is exactly the shape of AppleDroid's `vm_remap` pair. Only its `memfd_create` allocation has to change. |
 | `bionic_translation` | Loads bionic-linked `.so` files on glibc/musl: the old AOSP linker (BSD), plus libc and pthread wrappers from android2gnulinux | Linker BSD; the wrappers carry **no licence notice at all** | **Replace.** Its libc shim targets glibc/musl structure layouts, and the wrappers cannot be used anyway: an unlicensed file is not something a GPL project can take (compare BreakpointJIT in [01-licensing.md](01-licensing.md)). |
 | `src/api-impl` | The Android framework, reimplemented in Java: 819 files, 329 of them carrying AOSP's Apache header | GPL-3.0 (ATL) + Apache-2.0 | Java runs anywhere ART runs, **but see Licensing.** |
 | `src/api-impl-jni` | The framework's native half: 83 C files on GTK4, Wayland, EGL, WebKitGTK, ALSA, libavcodec, libportal | GPL-3.0 | **Rewrite** against UIKit, Metal and CoreAudio. None of GTK/Wayland exists on iOS. |
-| `src/libandroid` | The NDK's `libandroid.so` over GTK, EGL and Vulkan | GPL-3.0 | **Rewrite.** EGL/GLES comes from ANGLE, which Husk already builds for iOS. |
+| `src/libandroid` | The NDK's `libandroid.so` over GTK, EGL and Vulkan | GPL-3.0 | **Rewrite.** EGL/GLES comes from ANGLE, which AppleDroid already builds for iOS. |
 
 ## Option 1 or option 2
 
-**Option 1, an iOS-native translation layer.** Husk ships ART built for
+**Option 1, an iOS-native translation layer.** AppleDroid ships ART built for
 `arm64-apple-ios`, a framework layer whose native half is UIKit/Metal, and its
 own loader for the app's arm64 `.so` files.
 
@@ -76,40 +76,40 @@ be combined with QEMU's GPLv2 in one program:
   [01-licensing.md](01-licensing.md).)
 - ATL itself: **GPL-3.0**, also incompatible with GPLv2-only code.
 
-Husk links `libqemu-aarch64-softmmu.dylib` into its own process today. A
+AppleDroid links `libqemu-aarch64-softmmu.dylib` into its own process today. A
 process that also loads ART is one combined work containing GPLv2-only and
 Apache-2.0 code, which nobody can distribute.
 
 What this change does about it: **everything under `src/translation-layer/` is
-Husk's own code, GPL-2.0-or-later, and none of it comes from ATL or AOSP.** It is
+AppleDroid's own code, GPL-2.0-or-later, and none of it comes from ATL or AOSP.** It is
 compiled into the app, not into the QEMU library. Nothing licence-sensitive
 ships yet. The decision is needed **before milestone 2**, the first time ART
 enters the build. The realistic choices:
 
-1. **A separate build of Husk without QEMU** for the translation layer.
+1. **A separate build of AppleDroid without QEMU** for the translation layer.
    Unambiguous.
 2. **One IPA, never both in one process lifetime.** QEMU and the runtime become
-   separately `dlopen`ed libraries, and Husk loads one or the other per launch.
+   separately `dlopen`ed libraries, and AppleDroid loads one or the other per launch.
    Whether that counts as "mere aggregation" is a legal question, not an
    engineering one, and is not decided here.
 
-Husk-written code stays GPL-2.0-or-later either way. Under GPLv3 it can go
+AppleDroid-written code stays GPL-2.0-or-later either way. Under GPLv3 it can go
 alongside ATL-derived or Apache code, and under GPLv2 alongside QEMU.
 
 ## The target
 
 ```
 ┌───────────────────────────────────────────────────────────────┐
-│ Husk.app — library, one UIView/CAMetalLayer per Activity      │
+│ AppleDroid.app — library, one UIView/CAMetalLayer per Activity      │
 ├───────────────────────────────────────────────────────────────┤
 │ framework (Java, dex)          │ framework native half         │
 │   android.app, .view, .widget  │   UIKit/Metal/CoreAudio,      │
 │                                │   ANGLE for EGL/GLES          │
 ├───────────────────────────────────────────────────────────────┤
-│ ART for arm64-apple-ios — interpreter first, JIT on Husk's    │
+│ ART for arm64-apple-ios — interpreter first, JIT on AppleDroid's    │
 │ RW/RX pair later                                              │
 ├───────────────────────────────────────────────────────────────┤
-│ Husk's loader — the app's arm64 .so files into JIT memory,    │
+│ AppleDroid's loader — the app's arm64 .so files into JIT memory,    │
 │ bionic's ABI mapped onto Darwin's libc                        │
 ├───────────────────────────────────────────────────────────────┤
 │ JIT substrate (StikDebug / MAP_JIT / TrollStore), shared with │
@@ -125,7 +125,7 @@ Each item says whether it is **measured**, **handled** or still **open**.
 
 A library's code has to execute, and its data has to be writable, a fixed
 distance away: compiled code finds its globals PC-relatively (`adrp`). So each
-library image needs ordinary memory directly beside executable memory. Husk's
+library image needs ordinary memory directly beside executable memory. AppleDroid's
 JIT memory comes in one region, granted once, so the loader has to carve
 images out of it. Two layouts are possible, and the device checks try both with
 real generated code:
@@ -142,7 +142,7 @@ where dynamic-codesigning allows MAP_JIT, TrollStore via its enable-jit fallback
 where a debugger is enough). The region a *trap-servicing*
 debugger grants belongs to the allocator compiled into the QEMU library, so that
 case is reported as not measured. Measuring it means moving
-`src/ios-jit/husk-ios-jit.c` into a small library of its own, which both modes
+`src/ios-jit/appledroid-ios-jit.c` into a small library of its own, which both modes
 link.
 
 Budget: the region is one-shot (see [02-jit-substrate.md](02-jit-substrate.md)),
@@ -154,7 +154,7 @@ IL2CPP game's `libil2cpp.so` alone is tens of megabytes.
 iOS pages are 16 KiB. A library linked for 4 KiB pages can have code and
 writable data in the same 16 KiB page, which would have to be executable and
 writable at once. The scanner lays every arm64 library out on 16 KiB pages
-exactly as the loader will (`tl_page_plan` in `husk-tl-elf.c`) and counts those
+exactly as the loader will (`tl_page_plan` in `appledroid-tl-elf.c`) and counts those
 pages. Writable bytes under `PT_GNU_RELRO` are not counted: they are written only
 while relocating, which the loader does through the RW alias. Since November 2025
 Google Play has required 16 KiB-compatible native code in new apps and updates
@@ -208,7 +208,7 @@ Apple's CPUs have not executed AArch32 code since the A11. An APK with only
 Built for `arm64-apple-ios`, with `kPageSize` = 16 KiB. It starts
 interpreter-only: `-Xusejit:false`, and no boot-image dex2oat (ATL's README
 gives the same workaround for Apple Silicon Linux). The JIT follows once the
-code cache sits on Husk's RW/RX pair.
+code cache sits on AppleDroid's RW/RX pair.
 
 ## Milestones
 
@@ -217,7 +217,7 @@ code cache sits on Husk's RW/RX pair.
 | M0 | Setting, the translation layer's own APK store, per-app reports, device checks | **built** — host-tested; not yet run on a phone |
 | M1 | Device checks pass on hardware; the JIT substrate becomes its own library so the trap-servicer case can be measured too | not started |
 | M2 | ART for `arm64-apple-ios`, interpreter only, runs a `main()` from a Dex file in-process. **Licensing decision first.** | not started |
-| M3 | Husk's loader: an arm64 `.so` into JIT memory, relocated against a first bionic shim; `JNI_OnLoad` runs | not started |
+| M3 | AppleDroid's loader: an arm64 `.so` into JIT memory, relocated against a first bionic shim; `JNI_OnLoad` runs | not started |
 | M4 | Framework with a UIKit native half: a pure-Java app shows an Activity with text and buttons | not started |
 | M5 | GLES through ANGLE: a NativeActivity game draws | not started |
 | M6 | Audio, input, IME, storage, network | not started |
@@ -229,13 +229,13 @@ on hardware.
 ## What exists now
 
 - `src/translation-layer/`, in C and compiled into the app:
-  - `husk-tl-zip.c`: an APK reader (ZIP, ZIP64, stored and deflated entries),
+  - `appledroid-tl-zip.c`: an APK reader (ZIP, ZIP64, stored and deflated entries),
     written for untrusted input.
-  - `husk-tl-elf.c`: ELF analysis, including the 16 KiB page planner the loader
+  - `appledroid-tl-elf.c`: ELF analysis, including the 16 KiB page planner the loader
     will reuse, and decoders for Android's packed relocations (APS2) and RELR.
-  - `husk-tl-scan.c`: the per-app report.
-  - `husk-tl-probe.c`: the device checks.
-- `src/app/Husk/TranslationLayer.swift`: the setting, the APK store
+  - `appledroid-tl-scan.c`: the per-app report.
+  - `appledroid-tl-probe.c`: the device checks.
+- `src/app/AppleDroid/TranslationLayer.swift`: the setting, the APK store
   (`Documents/TranslationLayer/`, apart from Android's), the reports and the
   checks screen.
 - `tests/translation-layer/run.sh`:

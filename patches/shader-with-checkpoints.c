@@ -86,14 +86,14 @@ static GLuint qemu_gl_create_compile_shader(GLenum type, const GLchar *src)
     GLint status, length;
     char *errmsg;
 
-    fprintf(stderr, "[husk-shader] glCreateShader(%s)\n",
+    fprintf(stderr, "[appledroid-shader] glCreateShader(%s)\n",
             type == GL_VERTEX_SHADER ? "vertex" : "fragment");
     shader = glCreateShader(type);
-    fprintf(stderr, "[husk-shader] shader=%u, glShaderSource\n", shader);
+    fprintf(stderr, "[appledroid-shader] shader=%u, glShaderSource\n", shader);
     glShaderSource(shader, 1, &src, 0);
-    fprintf(stderr, "[husk-shader] glCompileShader\n");
+    fprintf(stderr, "[appledroid-shader] glCompileShader\n");
     glCompileShader(shader);
-    fprintf(stderr, "[husk-shader] compiled\n");
+    fprintf(stderr, "[appledroid-shader] compiled\n");
 
     glGetShaderiv(shader, GL_COMPILE_STATUS, &status);
     if (!status) {
@@ -158,9 +158,9 @@ QemuGLShader *qemu_gl_init_shader(void)
 {
     QemuGLShader *gls = g_new0(QemuGLShader, 1);
     const char *header;
-    fprintf(stderr, "[husk-shader] init_shader: asking epoxy_is_desktop_gl\n");
+    fprintf(stderr, "[appledroid-shader] init_shader: asking epoxy_is_desktop_gl\n");
     header = epoxy_is_desktop_gl() ? "#version 140\n" : "#version 300 es\n";
-    fprintf(stderr, "[husk-shader] header=%s", header);
+    fprintf(stderr, "[appledroid-shader] header=%s", header);
     char vert_src[256];
     char frag_src[256];
     char *vert_src_body = stpcpy(vert_src, header);
@@ -177,10 +177,10 @@ QemuGLShader *qemu_gl_init_shader(void)
         exit(1);
     }
 
-    fprintf(stderr, "[husk-shader] programs linked; init_texture_blit\n");
+    fprintf(stderr, "[appledroid-shader] programs linked; init_texture_blit\n");
     gls->texture_blit_vao =
         qemu_gl_init_texture_blit(gls->texture_blit_prog);
-    fprintf(stderr, "[husk-shader] init_texture_blit done\n");
+    fprintf(stderr, "[appledroid-shader] init_texture_blit done\n");
 
     return gls;
 }

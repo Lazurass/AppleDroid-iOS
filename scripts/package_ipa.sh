@@ -1,8 +1,8 @@
 #!/bin/bash
-# Build Husk and package one IPA for every installer, validating the bundle before shipping it.
+# Build AppleDroid and package one IPA for every installer, validating the bundle before shipping it.
 #
 # No signing team is needed: AltStore / SideStore re-sign at install with the
-# user's own profile. The IPA is signed ad hoc with Husk.entitlements embedded
+# user's own profile. The IPA is signed ad hoc with AppleDroid.entitlements embedded
 # anyway.
 #
 # When packaging for TrollStore, use the `--trollstore` option (or specify a
@@ -19,8 +19,8 @@
 # this project is set up.
 set -euo pipefail
 
-HUSK_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-DD="${DD:-/tmp/husk_ipa}"
+APPLEDROID_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+DD="${DD:-/tmp/appledroid_ipa}"
 TROLLSTORE=false
 OUT=""
 for arg in "$@"; do
@@ -31,7 +31,7 @@ for arg in "$@"; do
 done
 [[ "$OUT" == *.tipa ]] && TROLLSTORE=true
 if [ -z "$OUT" ]; then
-    OUT="$HOME/Desktop/Husk.$([ "$TROLLSTORE" = true ] && echo tipa || echo ipa)"
+    OUT="$HOME/Desktop/AppleDroid.$([ "$TROLLSTORE" = true ] && echo tipa || echo ipa)"
 fi
 mkdir -p "$DD"
 
@@ -40,8 +40,8 @@ mkdir -p "$DD"
 # stage -- so rebuilding QEMU with plain ninja produces a new dylib that never
 # reaches the app, and the IPA ships the previous one with no warning at all.
 # That happened once and looked exactly like a fix that did not work.
-BUILT="$HUSK_ROOT/third_party/build/qemu-10.0.12-utm/_husk_build/libqemu-aarch64-softmmu.dylib"
-STAGED="$HUSK_ROOT/build/ios-arm64/lib/libqemu-aarch64-softmmu.dylib"
+BUILT="$APPLEDROID_ROOT/third_party/build/qemu-10.0.12-utm/_appledroid_build/libqemu-aarch64-softmmu.dylib"
+STAGED="$APPLEDROID_ROOT/build/ios-arm64/lib/libqemu-aarch64-softmmu.dylib"
 if [ -f "$BUILT" ] && [ "$BUILT" -nt "$STAGED" ]; then
     echo "==> staged dylib is older than the built one; restaging"
     cp "$BUILT" "$STAGED"
@@ -49,20 +49,20 @@ fi
 
 # Regenerate the project first.
 #
-# project.yml globs src/app/Husk, so adding a source file there is meant to be
+# project.yml globs src/app/AppleDroid, so adding a source file there is meant to be
 # all it takes -- but the checked-in .pbxproj is a build artefact of that glob,
 # and nothing was regenerating it. A new file was therefore silently absent from
 # the target, and the only symptom was "cannot find X in scope" for a type that
 # is plainly right there on disk.
 if command -v xcodegen >/dev/null 2>&1; then
     echo "==> regenerating the project from project.yml"
-    (cd "$HUSK_ROOT/src/app" && xcodegen generate --quiet)
+    (cd "$APPLEDROID_ROOT/src/app" && xcodegen generate --quiet)
 else
     echo "==> xcodegen not installed; using the checked-in project as-is" >&2
 fi
 
 echo "==> building"
-xcodebuild -project "$HUSK_ROOT/src/app/Husk.xcodeproj" -scheme Husk \
+xcodebuild -project "$APPLEDROID_ROOT/src/app/AppleDroid.xcodeproj" -scheme AppleDroid \
     -sdk iphoneos -configuration Release -derivedDataPath "$DD" \
     CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
     build 2>&1 | tee "$DD/build.log" | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
@@ -77,18 +77,18 @@ if ! grep -q "BUILD SUCCEEDED" "$DD/build.log"; then
     exit 1
 fi
 
-APP="$DD/Build/Products/Release-iphoneos/Husk.app"
+APP="$DD/Build/Products/Release-iphoneos/AppleDroid.app"
 
 # The Java runtime in the app must be the one just built (build_java_runtime.sh): copied again here, and checked, so an IPA can
 # never carry an older one -- which looks exactly like Java fixes that did not work.
-JRT="$HUSK_ROOT/build/java-runtime"
-if [ -f "$JRT/husk-framework.dex" ]; then
+JRT="$APPLEDROID_ROOT/build/java-runtime"
+if [ -f "$JRT/appledroid-framework.dex" ]; then
     rsync -a --delete "$JRT/" "$APP/java-runtime/"
-    if ! cmp -s "$JRT/husk-framework.dex" "$APP/java-runtime/husk-framework.dex"; then
+    if ! cmp -s "$JRT/appledroid-framework.dex" "$APP/java-runtime/appledroid-framework.dex"; then
         echo "the app's Java framework is not build/java-runtime's; refusing to package" >&2
         exit 1
     fi
-    echo "==> java runtime: $(stat -f '%z bytes, %Sm' "$JRT/husk-framework.dex")"
+    echo "==> java runtime: $(stat -f '%z bytes, %Sm' "$JRT/appledroid-framework.dex")"
 fi
 [ -d "$APP" ] || { echo "no app bundle at $APP" >&2; exit 1; }
 # Do not copy build/aot/*.dylib into the IPA. Those are converted Android game
@@ -97,10 +97,10 @@ fi
 # Stamp the build's identity into the bundle so its logs can name themselves.
 # A log from a stale install is otherwise indistinguishable from a log proving a
 # fix did not work.
-APP_PLIST="$DD/Build/Products/Release-iphoneos/Husk.app/Info.plist"
+APP_PLIST="$DD/Build/Products/Release-iphoneos/AppleDroid.app/Info.plist"
 if [ -f "$APP_PLIST" ]; then
-    COMMIT="$(git -C "$HUSK_ROOT" rev-parse --short HEAD 2>/dev/null || echo unknown)"
-    git -C "$HUSK_ROOT" diff --quiet 2>/dev/null || COMMIT="$COMMIT-dirty"
+    COMMIT="$(git -C "$APPLEDROID_ROOT" rev-parse --short HEAD 2>/dev/null || echo unknown)"
+    git -C "$APPLEDROID_ROOT" diff --quiet 2>/dev/null || COMMIT="$COMMIT-dirty"
     plutil -replace AppleDroidBuildCommit -string "$COMMIT" "$APP_PLIST"
     plutil -replace AppleDroidBuildDate -string "$(date -u '+%Y-%m-%d %H:%M UTC')" "$APP_PLIST"
     echo "==> stamped build $COMMIT"
@@ -149,12 +149,12 @@ done
 
 # AppleDroid ships without the PS4 layer on purpose (see project.yml). Say so
 # loudly in the build log; never pretend it is in there.
-if [ ! -f "$APP/Frameworks/libhuskps4.dylib" ]; then
-    echo "  NOTE     libhuskps4.dylib absent: PS4 layer not included in AppleDroid (Android only)"
+if [ ! -f "$APP/Frameworks/libappledroidps4.dylib" ]; then
+    echo "  NOTE     libappledroidps4.dylib absent: PS4 layer not included in AppleDroid (Android only)"
 fi
 
 # Guest images, firmware, and blank disk seeds required by first launch.
-for f in vmlinuz-virt initramfs-virt husk-jit.js \
+for f in vmlinuz-virt initramfs-virt appledroid-jit.js \
          edk2-aarch64-code.fd lineage-efi-vars-seed.fd lineage-vdb-seed.qcow2; do
     if [ ! -f "$APP/$f" ]; then
         echo "  MISSING  $f" >&2
@@ -167,8 +167,8 @@ done
 # Built-in StikJIT's helper (without it the app still installs and runs with
 # StikDebug, but its JIT setup would offer a method that can only fail), and the
 # widget that draws the download Live Activity.
-for f in "$APP/PlugIns/HuskJITHelper.appex/HuskJITHelper" \
-         "$APP/PlugIns/HuskDownloadsWidget.appex/HuskDownloadsWidget" \
+for f in "$APP/PlugIns/AppleDroidJITHelper.appex/AppleDroidJITHelper" \
+         "$APP/PlugIns/AppleDroidDownloadsWidget.appex/AppleDroidDownloadsWidget" \
          "$APP/Frameworks/StikJIT.framework/StikJIT" \
          "$APP/Frameworks/StikJIT.framework/Info.plist"; do
     if [ ! -f "$f" ]; then
@@ -190,7 +190,7 @@ cp -R "$APP" "$STAGE/Payload/"
 
 # Ad hoc, inside out: loose dylibs and frameworks, then app extensions, then the
 # app with its entitlements (see the top of this file for why).
-ENT_BASE="$HUSK_ROOT/src/app/Husk/Husk.entitlements"
+ENT_BASE="$APPLEDROID_ROOT/src/app/AppleDroid/AppleDroid.entitlements"
 ENT="$STAGE/entitlements.plist"
 cp "$ENT_BASE" "$ENT"
 # Entitlements that cause launch crashes on TrollStore under PPL/TXM

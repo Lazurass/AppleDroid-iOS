@@ -1,10 +1,10 @@
 #!/bin/bash
-# Download + unpack every Husk dependency into third_party/sources and third_party/build.
+# Download + unpack every AppleDroid dependency into third_party/sources and third_party/build.
 set -u
-HUSK_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-. "$HUSK_ROOT/scripts/sources.sh"
-DL="$HUSK_ROOT/third_party/sources"
-SRC="$HUSK_ROOT/third_party/build"
+APPLEDROID_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+. "$APPLEDROID_ROOT/scripts/sources.sh"
+DL="$APPLEDROID_ROOT/third_party/sources"
+SRC="$APPLEDROID_ROOT/third_party/build"
 mkdir -p "$DL" "$SRC"
 
 fetch() {

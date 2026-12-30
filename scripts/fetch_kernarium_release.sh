@@ -8,7 +8,7 @@
 # kernel's config, Magisk) is dropped as it streams past. The archive itself is never written
 # to disk: the tarball and the system disk together would be 2.2 GiB.
 #
-# guests/ is ignored by git: nothing here is redistributed by Husk's repository.
+# guests/ is ignored by git: nothing here is redistributed by AppleDroid's repository.
 #
 # Usage: scripts/fetch_kernarium_release.sh [--tag andarium-1.2] [--dest DIR]
 set -eu

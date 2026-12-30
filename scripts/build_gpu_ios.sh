@@ -10,14 +10,14 @@
 # Upstream libepoxy 1.5.10 does not build for iOS at all -- dispatch_egl.c fails
 # with "use of undeclared identifier 'EGLDisplay'" -- and the Darwin and Metal
 # support in both projects lives in these forks. They are MIT, so linking them
-# with Husk's GPLv2+ code is fine; it is only UTM's own Apache-2.0 app code that
+# with AppleDroid's GPLv2+ code is fine; it is only UTM's own Apache-2.0 app code that
 # has to be left alone.
 set -euo pipefail
 
-HUSK_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-GPU="$HUSK_ROOT/third_party/gpu"
-PREFIX="$HUSK_ROOT/build/ios-arm64/sysroot"
-LOGS="$HUSK_ROOT/build/logs"
+APPLEDROID_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+GPU="$APPLEDROID_ROOT/third_party/gpu"
+PREFIX="$APPLEDROID_ROOT/build/ios-arm64/sysroot"
+LOGS="$APPLEDROID_ROOT/build/logs"
 MESON="${MESON:-$(command -v meson)}"
 NINJA="${NINJA:-$(command -v ninja)}"
 mkdir -p "$GPU" "$LOGS"
@@ -40,15 +40,15 @@ export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig"
 
 echo "==> libepoxy"
 # epoxy dlopens EGL by a hardcoded per-platform name, and on iOS that is
-# "EGL.framework/EGL". UTM satisfies it by packaging ANGLE as a framework; Husk
+# "EGL.framework/EGL". UTM satisfies it by packaging ANGLE as a framework; AppleDroid
 # embeds plain dylibs, so the name is repointed at ours instead. dlopen resolves
 # @rpath against the loading image's LC_RPATH, which for an iOS app is its own
 # Frameworks directory -- exactly how the QEMU dylib beside it is found.
 ( cd "$GPU/epoxy"
   git checkout -q -- src/dispatch_common.c 2>/dev/null || true
-  patch -p1 --silent < "$HUSK_ROOT/patches/husk-epoxy-ios-egl-path.patch"
+  patch -p1 --silent < "$APPLEDROID_ROOT/patches/appledroid-epoxy-ios-egl-path.patch"
   rm -rf _build
-  $MESON setup _build --cross-file "$HUSK_ROOT/build/ios-arm64/cross-ios.meson" \
+  $MESON setup _build --cross-file "$APPLEDROID_ROOT/build/ios-arm64/cross-ios.meson" \
       --prefix "$PREFIX" --default-library=static \
       -Dtests=false -Dglx=no -Degl=yes -Dx11=false
   $NINJA -C _build install ) > "$LOGS/epoxy.log" 2>&1 \
@@ -68,7 +68,7 @@ echo "==> virglrenderer (render server in thread mode)"
 # on macOS and thread mode everywhere else for exactly this reason.
 ( cd "$GPU/virgl"
   rm -rf _build
-  $MESON setup _build --cross-file "$HUSK_ROOT/build/ios-arm64/cross-ios-darwin.meson" \
+  $MESON setup _build --cross-file "$APPLEDROID_ROOT/build/ios-arm64/cross-ios-darwin.meson" \
       --prefix "$PREFIX" --default-library=static \
       -Dtests=false -Dcheck-gl-errors=false -Dvenus=false -Dvulkan-dload=false \
       -Drender-server-mode=thread

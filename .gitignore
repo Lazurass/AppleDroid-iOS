@@ -27,6 +27,6 @@ third_party/gpu/
 .freebuff/
 
 # local notes and editor rules, never part of the repo
-/Husk_*.MD
+/AppleDroid_*.MD
 /.cursor/
 .idea/

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Build the SAME patched QEMU for macOS, purely to validate the display bridge.
 #
-# husk-display.c is platform-neutral, and husk-ios-jit.c compiles to stubs off
+# appledroid-display.c is platform-neutral, and appledroid-ios-jit.c compiles to stubs off
 # iOS (region.c's iOS branch is guarded on TARGET_OS_IPHONE, so macOS keeps
 # QEMU's normal vmremap splitwx). That means a macOS build exercises the exact
 # DisplayChangeListener code the iPhone will run, and can be driven headless
@@ -10,13 +10,13 @@
 # Uses Homebrew's glib/pixman rather than our iOS sysroot -- this build is a test
 # fixture, not a shipping artifact.
 set -euo pipefail
-HUSK_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-Q="$HUSK_ROOT/third_party/build/qemu-10.0.12-utm"
-BUILD="$Q/_husk_macos"
-LOG="$HUSK_ROOT/build/logs/qemu-macos.log"
-mkdir -p "$HUSK_ROOT/build/logs"
+APPLEDROID_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+Q="$APPLEDROID_ROOT/third_party/build/qemu-10.0.12-utm"
+BUILD="$Q/_appledroid_macos"
+LOG="$APPLEDROID_ROOT/build/logs/qemu-macos.log"
+mkdir -p "$APPLEDROID_ROOT/build/logs"
 
-"$HUSK_ROOT/scripts/integrate_husk.sh" >/dev/null
+"$APPLEDROID_ROOT/scripts/integrate_appledroid.sh" >/dev/null
 
 if [ ! -f "$BUILD/build.ninja" ]; then
     echo "configuring macOS validation build..."

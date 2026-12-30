@@ -11,7 +11,7 @@
 # IPA.
 #
 # Device-only, as the release is: there is no Simulator slice in it, so a Simulator build of
-# Husk cannot load this runtime. Nothing here is committed -- src/app/Frameworks/Kernarium is
+# AppleDroid cannot load this runtime. Nothing here is committed -- src/app/Frameworks/Kernarium is
 # ignored by git and copied into the app by the project's "Copy Kernarium Runtime" phase,
 # which does nothing when the directory is absent.
 #
@@ -114,6 +114,6 @@ PY
 
 [ -n "$LISTING" ] || (cd "$DEST" && shasum -a 256 -c "$SUMS") || {
 	rm -rf "$DEST"
-	echo "the fetched frameworks are not the ones Husk was made with" >&2
+	echo "the fetched frameworks are not the ones AppleDroid was made with" >&2
 	exit 1
 }

@@ -9,7 +9,7 @@ host. This is what remains, and it needs the phone.
 |---|---|
 | QEMU + deps cross-compile for arm64-apple-ios | `otool -l` on the dylib: `platform 2` (iOS), minos 16.0, SDK 27.0 |
 | QEMU builds as an in-process library | `libqemu-aarch64-softmmu.dylib` exports `qemu_init`, `qemu_main_loop`, `qemu_cleanup` |
-| Husk's JIT + display API is reachable from the app | all 9 `husk_*` symbols show as `T` in `nm -gU` |
+| AppleDroid's JIT + display API is reachable from the app | all 9 `appledroid_*` symbols show as `T` in `nm -gU` |
 | The brk trap sequences are correct | `otool -tV` output is byte-identical to BreakpointJIT.framework |
 | The guest boots under pure TCG | booted on the host: Linux 6.18.35 to userspace in ~5 s |
 | The guest gives us a framebuffer and a pointer | host dmesg: `fb0: virtio_gpudrmfb`, `QEMU Virtio Tablet`, `QEMU Virtio Keyboard` |
@@ -56,19 +56,19 @@ The dual-mapping `diff` is negative (`rx` sits below `rw`), which is fine --
 cd src/app && xcodegen generate
 ```
 
-Then open `src/app/Husk.xcodeproj`, set your signing team on the Husk target, and
+Then open `src/app/AppleDroid.xcodeproj`, set your signing team on the AppleDroid target, and
 build to the device. Sideload the IPA the same way AetherPS4 ships if you prefer.
 
-On the phone: install StikDebug, launch Husk, tap **Enable JIT with StikDebug**.
-Husk hands the JIT script over inline, so nothing needs configuring inside
-StikDebug. It attaches, prepares the region, and relaunches Husk; the second
+On the phone: install StikDebug, launch AppleDroid, tap **Enable JIT with StikDebug**.
+AppleDroid hands the JIT script over inline, so nothing needs configuring inside
+StikDebug. It attaches, prepares the region, and relaunches AppleDroid; the second
 launch should find JIT live and boot the guest.
 
 ## Reading what happens
 
-Everything lands in **one chronological file**: `Documents/husk.log`. Before
-anything else runs, `HuskLog.start()` redirects stdout and stderr into a pipe and
-drains it on its own thread, so QEMU's diagnostics, Husk's C-side logging and the
+Everything lands in **one chronological file**: `Documents/appledroid.log`. Before
+anything else runs, `AppleDroidLog.start()` redirects stdout and stderr into a pipe and
+drains it on its own thread, so QEMU's diagnostics, AppleDroid's C-side logging and the
 Swift layer all interleave in the order they actually happened — which is the
 ordering that matters when the question is "did the JIT region get set up before
 TCG tried to use it".
@@ -78,10 +78,10 @@ Three ways to read it, in order of convenience:
 1. **In-app.** Tap *View logs* on the setup screen, or the magnifier button in
    the top-right once the guest is running. It tails live, colour-coded by source
    (green = JIT, cyan = display, yellow = guest kernel, red = failures), and the
-   share button exports both `husk.log` and `guest-serial.log`.
-2. **Console.app** with the device attached, filtered to `subsystem:com.husk.app`.
+   share button exports both `appledroid.log` and `guest-serial.log`.
+2. **Console.app** with the device attached, filtered to `subsystem:com.appledroid.app`.
 3. **Files app** — `UIFileSharingEnabled` is set, so both logs are visible under
-   Husk's Documents.
+   AppleDroid's Documents.
 
 ### The guest's own kernel console
 
@@ -89,7 +89,7 @@ Three ways to read it, in order of convenience:
 is executing translated code at all, its kernel says so. QEMU writes it through a
 file chardev (not stdio, which would have QEMU reach for a stdin that does not
 exist on iOS and fail during init), and a tailer thread folds it back into
-`husk.log` as it appears, so it is both a standalone file and part of the unified
+`appledroid.log` as it appears, so it is both a standalone file and part of the unified
 timeline.
 
 ### The sequence to look for
@@ -97,23 +97,23 @@ timeline.
 ```
 [boot ] device      : iPhoneNN,N
 [boot ] TXM expected: YES
-[husk-jit] trap guard installed (SIGTRAP, SIGBUS)
-[husk-jit] #1: StikDebug attach probe OK (0xe0000069)
-[husk-jit] #1: requesting execute-capable region, size=268435456 (256.0 MiB), attempt 1/3
-[husk-jit] #1: BreakGetJITMapping returned 0x...
-[husk-jit] #1: dual mapping established: rw=0x... rx=0x... size=268435456 diff=...
-[husk-jit] footprint[after-jit-alloc]: phys=... MiB
-[husk-jit] selftest: RX alias reflects RW writes (0x52800540 0xd65f03c0) -- aliasing OK
-[husk-jit] selftest: CALLING generated code at 0x... 
-[husk-jit] selftest: PASS -- executed generated code from the RX alias, got 42. JIT is genuinely live.
-[husk-dpy] init: console[0]=0x... graphic=1
-[husk-dpy] gfx_switch gen=1 surface=0x... 1280x800 stride=5120 bpp=32
+[appledroid-jit] trap guard installed (SIGTRAP, SIGBUS)
+[appledroid-jit] #1: StikDebug attach probe OK (0xe0000069)
+[appledroid-jit] #1: requesting execute-capable region, size=268435456 (256.0 MiB), attempt 1/3
+[appledroid-jit] #1: BreakGetJITMapping returned 0x...
+[appledroid-jit] #1: dual mapping established: rw=0x... rx=0x... size=268435456 diff=...
+[appledroid-jit] footprint[after-jit-alloc]: phys=... MiB
+[appledroid-jit] selftest: RX alias reflects RW writes (0x52800540 0xd65f03c0) -- aliasing OK
+[appledroid-jit] selftest: CALLING generated code at 0x... 
+[appledroid-jit] selftest: PASS -- executed generated code from the RX alias, got 42. JIT is genuinely live.
+[appledroid-dpy] init: console[0]=0x... graphic=1
+[appledroid-dpy] gfx_switch gen=1 surface=0x... 1280x800 stride=5120 bpp=32
 [guest ] Booting Linux on physical CPU 0x0000000000
 ```
 
 ### The self-test is the important line
 
-`husk_jit_selftest()` writes `movz w0, #42 ; ret` through the RW alias, flushes
+`appledroid_jit_selftest()` writes `movz w0, #42 ; ret` through the RW alias, flushes
 the icache on the RX alias, reads it back to prove the two views share pages, and
 then **calls it**. Getting 42 back means JIT genuinely works — not "StikDebug
 returned an address", which is a much weaker claim.
@@ -128,7 +128,7 @@ and refuses to hand the region to TCG rather than letting QEMU crash on it.
 ## Failure modes, and what each one means
 
 **Probe returns `0x0` instead of `0xe0000069`.** StikDebug never attached, or it
-attached and detached before we asked. Not a Husk bug — check StikDebug actually
+attached and detached before we asked. Not a AppleDroid bug — check StikDebug actually
 ran the script.
 
 **Probe is fine, `BreakGetJITMapping` returns 0 three times.** StikDebug attached
@@ -151,7 +151,7 @@ compare; this is the first number to tune on real hardware.
 every phase — compare the last one against the device's limit, and reduce `-m
 1024` first, since Alpine needs nothing like that much.
 
-**Black screen, no crash.** Check `[husk-dpy] init:` — if it says
+**Black screen, no crash.** Check `[appledroid-dpy] init:` — if it says
 `qemu_console_lookup_by_index(0) returned NULL`, there is no graphics console to
 attach to and nothing downstream can work. If it registered fine but no
 `gfx_switch` ever appears, the guest is not driving the GPU. If `gfx_switch`
@@ -169,6 +169,6 @@ will do.
   Phase 0, because it cannot be renegotiated after StikDebug detaches.
 - `-cpu cortex-a72` is an ARMv8.0 baseline. Android may want ARMv8.2; that is a
   Phase 1 question.
-- Nothing calls `husk_ios_jit_detach()` yet. Holding the debugger open costs
+- Nothing calls `appledroid_ios_jit_detach()` yet. Holding the debugger open costs
   nothing in Phase 0 and keeps the option of a second allocation while the sizing
   is still being learned.

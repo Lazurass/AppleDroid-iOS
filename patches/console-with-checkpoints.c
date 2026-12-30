@@ -277,13 +277,13 @@ static void displaychangelistener_display_console(DisplayChangeListener *dcl,
         return;
     }
 
-    fprintf(stderr, "[husk-dcl] display_console: surface=%p scanout.kind=%d\n",
+    fprintf(stderr, "[appledroid-dcl] display_console: surface=%p scanout.kind=%d\n",
             (void *)con->surface, (int)con->scanout.kind);
     dpy_gfx_create_texture(con, con->surface);
-    fprintf(stderr, "[husk-dcl] created texture; gfx_switch\n");
+    fprintf(stderr, "[appledroid-dcl] created texture; gfx_switch\n");
     displaychangelistener_gfx_switch(dcl, con->surface,
                                      con->scanout.kind == SCANOUT_SURFACE);
-    fprintf(stderr, "[husk-dcl] gfx_switch done\n");
+    fprintf(stderr, "[appledroid-dcl] gfx_switch done\n");
 
     if (con->scanout.kind == SCANOUT_DMABUF &&
         displaychangelistener_has_dmabuf(dcl)) {

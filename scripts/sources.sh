@@ -1,14 +1,14 @@
 #!/bin/sh
-# Husk dependency pins.
+# AppleDroid dependency pins.
 #
 # Versions deliberately match UTM's patches/sources where they overlap, because those
-# exact versions are known to cross-compile for arm64-apple-ios. Husk needs only the
+# exact versions are known to cross-compile for arm64-apple-ios. AppleDroid needs only the
 # subset required for a headless system-mode aarch64 QEMU: no spice, no gstreamer,
 # no virglrenderer, no MoltenVK, no usb, no tpm.
 
 # QEMU: UTM's fork release. Chosen over upstream v11.1.1 because this tarball already
 # carries --enable-shared-lib (QEMU built as a dylib rather than an executable), which
-# upstream does not have and which Husk requires -- iOS apps cannot spawn processes,
+# upstream does not have and which AppleDroid requires -- iOS apps cannot spawn processes,
 # so QEMU must live in-process. Its TCG is stock upstream: UTM's separate
 # qemu-10.0.12-utm.patch touches 28 files and not one of them is under tcg/.
 QEMU_SRC="https://github.com/utmapp/qemu/releases/download/v10.0.12-utm/qemu-10.0.12-utm.tar.xz"

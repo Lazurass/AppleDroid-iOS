@@ -1,6 +1,6 @@
-# Husk architecture
+# AppleDroid architecture
 
-Husk runs unmodified Android APKs on iOS by booting a real ARM64 Android guest
+AppleDroid runs unmodified Android APKs on iOS by booting a real ARM64 Android guest
 under QEMU's TCG, inside the host app's own process, and presenting one app's
 rendered surface full-screen with no Android chrome visible.
 
@@ -14,7 +14,7 @@ Android at all, is planned in [04-translation-layer.md](04-translation-layer.md)
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│ Husk.app (Swift/ObjC, GPL-2.0-or-later)                     │
+│ AppleDroid.app (Swift/ObjC, GPL-2.0-or-later)                     │
 │   library grid · full-screen presentation · Metal blit      │
 │   touch -> qemu_input_queue_abs/btn                         │
 ├─────────────────────────────────────────────────────────────┤
@@ -24,7 +24,7 @@ Android at all, is planned in [04-translation-layer.md](04-translation-layer.md)
 │   qemu_init() / qemu_main_loop() on a pthread               │
 │   TCG, MTTCG, split-W^X via tcg_splitwx_diff                │
 ├─────────────────────────────────────────────────────────────┤
-│ husk-ios-jit.c + husk-brk.S     RX from StikDebug,          │
+│ appledroid-ios-jit.c + appledroid-brk.S     RX from StikDebug,          │
 │                                 RW alias via vm_remap       │
 ├─────────────────────────────────────────────────────────────┤
 │ StikDebug (separate app, AGPL-3.0) attached as debugger     │
@@ -36,7 +36,7 @@ Android at all, is planned in [04-translation-layer.md](04-translation-layer.md)
 **No hypervisor.** Hypervisor.framework is unavailable to third-party iOS apps
 (UTM's own `Documentation/Architecture.md` says so). UTM does ship a
 `build_hypervisor` step for iOS using a decompiled Hypervisor framework, but that
-needs `com.apple.private.hypervisor`, which means a jailbreak. Husk targets
+needs `com.apple.private.hypervisor`, which means a jailbreak. AppleDroid targets
 sideloading, so TCG it is. This is the single largest performance constraint and
 it is not negotiable.
 
@@ -53,7 +53,7 @@ capability forward buys nothing Phase 0 needs.
 "tcg: implement bulletproof JIT" commit in `utmapp/qemu` — written for exactly
 this problem, "on iOS, we cannot allocate RWX pages without special
 entitlements" — was upstreamed as `tcg_splitwx_diff`. UTM's current 107 KB iOS
-patch touches 28 files and **none of them are under `tcg/`**. Husk's only TCG
+patch touches 28 files and **none of them are under `tcg/`**. AppleDroid's only TCG
 change is a single new allocator function.
 
 **Same-ISA does not mean free.** The brief says ARM64-on-ARM64 means "no
@@ -68,7 +68,7 @@ only option — but Phase 1 timings should be predicted accordingly, and MTTCG
 
 Fully documented in [02-jit-substrate.md](02-jit-substrate.md). In brief: on
 iOS 27 every target device enforces TXM, so executable memory can only be
-granted by an attached debugger. Husk traps to StikDebug with `brk #0xf00d`
+granted by an attached debugger. AppleDroid traps to StikDebug with `brk #0xf00d`
 (x16 = 1), receives a debugger-allocated RX region whose pages have each been
 individually touched through the debugger, and makes its own RW alias with
 `vm_remap`. QEMU then uses the pair directly as `tcg_splitwx_diff`.
@@ -98,9 +98,9 @@ is incompatible with GPLv2. See [01-licensing.md](01-licensing.md).
 |---|---|
 | Dependency set cross-compiled for arm64-apple-ios | **built** — libffi, glib 2.83, pixman, libucontext, libslirp |
 | `libqemu-aarch64-softmmu.dylib` for iOS | **built** — verified `platform 2` (iOS), minos 16.0, SDK 27.0 |
-| `husk-brk.S` | **built** — disassembly byte-identical to BreakpointJIT.framework |
-| `husk-ios-jit.c` | **compiles clean** (`-Wall -Wextra`), iOS arm64 |
-| TCG splitwx diverted to the iOS allocator | **patched**, `patches/husk-qemu-ios-jit.patch` |
+| `appledroid-brk.S` | **built** — disassembly byte-identical to BreakpointJIT.framework |
+| `appledroid-ios-jit.c` | **compiles clean** (`-Wall -Wextra`), iOS arm64 |
+| TCG splitwx diverted to the iOS allocator | **patched**, `patches/appledroid-qemu-ios-jit.patch` |
 | Phase 0 guest (Alpine 3.24.1 aarch64) | **fetched**, sha256 verified |
 | JIT allocation + execute self-test on device | **PASS** — iPhone18,1 / iOS 27.0, 749 ms for 256 MiB |
 | Guest boots under TCG on device | in progress |

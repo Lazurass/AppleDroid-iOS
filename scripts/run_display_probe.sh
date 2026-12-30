@@ -1,17 +1,17 @@
 #!/bin/bash
 # Build and run the display-bridge probe against the macOS validation QEMU.
 set -euo pipefail
-HUSK_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-DYLIB="$HUSK_ROOT/third_party/build/qemu-10.0.12-utm/_husk_macos/libqemu-aarch64-softmmu.dylib"
-GUEST="$HUSK_ROOT/guests/phase0"
-BIN="$HUSK_ROOT/build/husk_display_probe"
+APPLEDROID_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+DYLIB="$APPLEDROID_ROOT/third_party/build/qemu-10.0.12-utm/_appledroid_macos/libqemu-aarch64-softmmu.dylib"
+GUEST="$APPLEDROID_ROOT/guests/phase0"
+BIN="$APPLEDROID_ROOT/build/appledroid_display_probe"
 SECONDS_TO_RUN="${1:-45}"
 
 [ -f "$DYLIB" ] || { echo "missing $DYLIB -- run scripts/build_macos_validation.sh" >&2; exit 1; }
 
-mkdir -p "$HUSK_ROOT/build"
+mkdir -p "$APPLEDROID_ROOT/build"
 echo "compiling probe..."
-clang -O1 -Wall -Wextra -o "$BIN" "$HUSK_ROOT/tests/husk_display_probe.c"
+clang -O1 -Wall -Wextra -o "$BIN" "$APPLEDROID_ROOT/tests/appledroid_display_probe.c"
 
 echo "running probe for ${SECONDS_TO_RUN}s..."
 # Same guest and the same device set the iOS app uses -- see

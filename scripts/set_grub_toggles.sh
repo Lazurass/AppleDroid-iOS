@@ -9,7 +9,7 @@
 #
 # That matters because the kernel command line is the only channel that can
 # change Android's behaviour before Android exists, and every remaining blocker
-# in Husk is an SELinux denial: `ctl.stop` from the bridge (which is what gates
+# in AppleDroid is an SELinux denial: `ctl.stop` from the bridge (which is what gates
 # saving a GPU machine), init's exec of /system/bin/settings for provisioning,
 # and crash_dump's ptrace. This is a supported toggle with its own boot-menu
 # entry, not a patched image.
@@ -21,7 +21,7 @@
 #   usage: set_grub_toggles.sh [image.qcow2]
 set -euo pipefail
 
-IMG="${1:-$HOME/husk-snap/vda.qcow2}"
+IMG="${1:-$HOME/appledroid-snap/vda.qcow2}"
 [ -f "$IMG" ] || { echo "no image at $IMG" >&2; exit 1; }
 
 # Byte offset and length of the `persist` partition, from the image's GPT.
