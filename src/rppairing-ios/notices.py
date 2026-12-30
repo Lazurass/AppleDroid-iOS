@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Write the licence notices of every crate compiled into libhusk_rppairing.a.
+"""Write the licence notices of every crate compiled into libappledroid_rppairing.a.
 
 Walks the normal (non-build, non-dev) dependency graph for aarch64-apple-ios
 from Cargo.lock, skips proc-macro crates (they run at compile time and are not
@@ -33,7 +33,7 @@ while todo:
             shipped.add(dep['pkg'])
             todo.append(dep['pkg'])
 
-out = ['Third-party notices for libhusk_rppairing.a (src/rppairing-ios), generated',
+out = ['Third-party notices for libappledroid_rppairing.a (src/rppairing-ios), generated',
        'by src/rppairing-ios/notices.py from Cargo.lock. Each crate is listed with the',
        'licence it declares and the licence files it ships.', '']
 missing, seen = [], {}
