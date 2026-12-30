@@ -8,8 +8,8 @@ public class ApplicationInfo extends PackageItemInfo implements android.os.Parce
         FLAG_USES_CLEARTEXT_TRAFFIC = 134217728, FLAG_EXTRACT_NATIVE_LIBS = 268435456, FLAG_HARDWARE_ACCELERATED = 536870912, FLAG_SUSPENDED = 1073741824, FLAG_MULTIARCH = 0x80000000;
     public static final int CATEGORY_UNDEFINED = -1, CATEGORY_GAME = 0, CATEGORY_AUDIO = 1, CATEGORY_VIDEO = 2, CATEGORY_IMAGE = 3, CATEGORY_SOCIAL = 4, CATEGORY_NEWS = 5,
         CATEGORY_MAPS = 6, CATEGORY_PRODUCTIVITY = 7, CATEGORY_ACCESSIBILITY = 8;
-    private static final java.util.Map<husk.Processes.State,ApplicationInfo> sRecords = new java.util.HashMap<>();
-    public static synchronized void huskReset() { sRecords.clear(); }
+    private static final java.util.Map<appledroid.Processes.State,ApplicationInfo> sRecords = new java.util.HashMap<>();
+    public static synchronized void appleDroidReset() { sRecords.clear(); }
     public String taskAffinity, permission, processName, className, sourceDir, publicSourceDir, dataDir, nativeLibraryDir, deviceProtectedDataDir, manageSpaceActivityName,
         backupAgentName, appComponentFactory, nativeLibraryRootDir, primaryCpuAbi;
     public String[] splitSourceDirs, splitPublicSourceDirs, splitNames, sharedLibraryFiles, resourceDirs;
@@ -20,10 +20,10 @@ public class ApplicationInfo extends PackageItemInfo implements android.os.Parce
     public ApplicationInfo() {}
     public ApplicationInfo(ApplicationInfo o) { super(o); taskAffinity = o.taskAffinity; processName = o.processName; className = o.className; sourceDir = o.sourceDir; publicSourceDir = o.publicSourceDir; dataDir = o.dataDir; nativeLibraryDir = o.nativeLibraryDir; theme = o.theme; flags = o.flags; uid = o.uid; targetSdkVersion = o.targetSdkVersion; minSdkVersion = o.minSdkVersion; enabled = o.enabled; }
     /** A split under the name Android installs it as (split_config.arm64_v8a.apk): SoLoader picks the split holding native code
-     *  by that name. A link to the file Husk has, in the app's data folder; the file itself when a link cannot be made. */
+     *  by that name. A link to the file AppleDroid has, in the app's data folder; the file itself when a link cannot be made. */
     private static String androidSplitPath(String dataDir, String real, String name) {
         try {
-            java.io.File dir = new java.io.File(dataDir, ".husk-splits"); dir.mkdirs();
+            java.io.File dir = new java.io.File(dataDir, ".appledroid-splits"); dir.mkdirs();
             java.io.File link = new java.io.File(dir, "split_" + name + ".apk");
             java.nio.file.Path target = java.nio.file.Paths.get(real);
             if (java.nio.file.Files.isSymbolicLink(link.toPath())) {
@@ -35,16 +35,16 @@ public class ApplicationInfo extends PackageItemInfo implements android.os.Parce
         } catch (Throwable t) { return real; }
     }
     public static synchronized ApplicationInfo self() {
-        husk.Processes.State process = husk.Processes.current();
+        appledroid.Processes.State process = appledroid.Processes.current();
         ApplicationInfo sSelf = sRecords.get(process);
         if (sSelf == null) {
-            husk.Manifest.read();
+            appledroid.Manifest.read();
             ApplicationInfo a = new ApplicationInfo();
-            a.packageName = husk.Native.packageName(); a.processName = husk.Manifest.processName(null);
-            a.dataDir = a.deviceProtectedDataDir = husk.Native.dataDir();
-            a.sourceDir = a.publicSourceDir = husk.Native.apkPath();
+            a.packageName = appledroid.Native.packageName(); a.processName = appledroid.Manifest.processName(null);
+            a.dataDir = a.deviceProtectedDataDir = appledroid.Native.dataDir();
+            a.sourceDir = a.publicSourceDir = appledroid.Native.apkPath();
             // the splits, as Android lists them: SoLoader and Play's libraries look for native code and assets in them
-            String[] sp = husk.Native.splitPaths();
+            String[] sp = appledroid.Native.splitPaths();
             if (sp != null && sp.length > 0) {
                 a.splitSourceDirs = new String[sp.length];
                 a.splitNames = new String[sp.length];
@@ -65,14 +65,14 @@ public class ApplicationInfo extends PackageItemInfo implements android.os.Parce
                 a.splitPublicSourceDirs = a.splitSourceDirs.clone();
             }
             a.nativeLibraryDir = a.dataDir + "/lib";
-            a.className = husk.Manifest.applicationClass;
-            a.name = husk.Manifest.applicationClass;
-            a.theme = husk.Manifest.appTheme; a.labelRes = husk.Manifest.appLabel; a.icon = husk.Manifest.appIcon;
-            a.targetSdkVersion = husk.Manifest.targetSdk; a.minSdkVersion = husk.Manifest.minSdk;
-            a.flags = FLAG_HAS_CODE | FLAG_INSTALLED | (husk.Manifest.allowBackup ? FLAG_ALLOW_BACKUP : 0) | FLAG_SUPPORTS_RTL | FLAG_HARDWARE_ACCELERATED | (husk.Manifest.debuggable ? FLAG_DEBUGGABLE : 0) | (husk.Manifest.largeHeap ? FLAG_LARGE_HEAP : 0)
-                | (husk.Manifest.extractNativeLibs ? FLAG_EXTRACT_NATIVE_LIBS : 0);   /* Qt looks for its plugins in nativeLibraryDir then */
-            a.metaData = husk.Manifest.appMetaData;
-            a.appComponentFactory = husk.Manifest.appComponentFactory;
+            a.className = appledroid.Manifest.applicationClass;
+            a.name = appledroid.Manifest.applicationClass;
+            a.theme = appledroid.Manifest.appTheme; a.labelRes = appledroid.Manifest.appLabel; a.icon = appledroid.Manifest.appIcon;
+            a.targetSdkVersion = appledroid.Manifest.targetSdk; a.minSdkVersion = appledroid.Manifest.minSdk;
+            a.flags = FLAG_HAS_CODE | FLAG_INSTALLED | (appledroid.Manifest.allowBackup ? FLAG_ALLOW_BACKUP : 0) | FLAG_SUPPORTS_RTL | FLAG_HARDWARE_ACCELERATED | (appledroid.Manifest.debuggable ? FLAG_DEBUGGABLE : 0) | (appledroid.Manifest.largeHeap ? FLAG_LARGE_HEAP : 0)
+                | (appledroid.Manifest.extractNativeLibs ? FLAG_EXTRACT_NATIVE_LIBS : 0);   /* Qt looks for its plugins in nativeLibraryDir then */
+            a.metaData = appledroid.Manifest.appMetaData;
+            a.appComponentFactory = appledroid.Manifest.appComponentFactory;
             a.uid = android.os.Process.myUid();
             sSelf = a;
             sRecords.put(process, a);
@@ -86,11 +86,11 @@ public class ApplicationInfo extends PackageItemInfo implements android.os.Parce
     public int describeContents() { return 0; }
     public static CharSequence getCategoryTitle(android.content.Context c, int cat) { return null; }
     // ---- generated by tools/compat/fillmembers.py: the platform's members this class does not write (signatures only)
-    private final java.util.HashMap<String, Object> huskFill = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidFill = new java.util.HashMap<>();
     public static final int AUTO_REVOKE_ALLOWED = 0;
     public static final int AUTO_REVOKE_DISALLOWED = 2;
     public static final int AUTO_REVOKE_DISCOURAGED = 1;
-    public static android.os.Parcelable.Creator CREATOR = husk.StubCreator.of(ApplicationInfo.class);
+    public static android.os.Parcelable.Creator CREATOR = appledroid.StubCreator.of(ApplicationInfo.class);
     public static final int GWP_ASAN_ALWAYS = 1;
     public static final int GWP_ASAN_DEFAULT = -1;
     public static final int GWP_ASAN_NEVER = 0;
@@ -201,22 +201,22 @@ public class ApplicationInfo extends PackageItemInfo implements android.os.Parce
     public void dumpDebug(android.util.proto.ProtoOutputStream p0, long p1, int p2) {}
     public java.lang.String[] getAllApkPaths() { return null; }
     public android.content.pm.ApplicationInfo getApplicationInfo() { return this; }
-    public java.lang.String getBaseCodePath() { return (java.lang.String) huskFill.get("BaseCodePath"); }
-    public java.lang.String getBaseResourcePath() { return (java.lang.String) huskFill.get("BaseResourcePath"); }
-    public java.lang.String getCodePath() { return (java.lang.String) huskFill.get("CodePath"); }
+    public java.lang.String getBaseCodePath() { return (java.lang.String) appleDroidFill.get("BaseCodePath"); }
+    public java.lang.String getBaseResourcePath() { return (java.lang.String) appleDroidFill.get("BaseResourcePath"); }
+    public java.lang.String getCodePath() { return (java.lang.String) appleDroidFill.get("CodePath"); }
     public java.lang.String getCustomApplicationClassNameForProcess(java.lang.String p0) { return null; }
-    public int getHiddenApiEnforcementPolicy() { return (huskFill.get("HiddenApiEnforcementPolicy") instanceof Integer ? (Integer) huskFill.get("HiddenApiEnforcementPolicy") : 0); }
-    public java.util.Set getKnownActivityEmbeddingCerts() { return (huskFill.get("KnownActivityEmbeddingCerts") != null ? (java.util.Set) huskFill.get("KnownActivityEmbeddingCerts") : new java.util.HashSet()); }
-    public int getLocaleConfigRes() { return (huskFill.get("LocaleConfigRes") instanceof Integer ? (Integer) huskFill.get("LocaleConfigRes") : 0); }
-    public int getMemtagMode() { return (huskFill.get("MemtagMode") instanceof Integer ? (Integer) huskFill.get("MemtagMode") : 0); }
-    public int getNativeHeapZeroInitialized() { return (huskFill.get("NativeHeapZeroInitialized") instanceof Integer ? (Integer) huskFill.get("NativeHeapZeroInitialized") : 0); }
+    public int getHiddenApiEnforcementPolicy() { return (appleDroidFill.get("HiddenApiEnforcementPolicy") instanceof Integer ? (Integer) appleDroidFill.get("HiddenApiEnforcementPolicy") : 0); }
+    public java.util.Set getKnownActivityEmbeddingCerts() { return (appleDroidFill.get("KnownActivityEmbeddingCerts") != null ? (java.util.Set) appleDroidFill.get("KnownActivityEmbeddingCerts") : new java.util.HashSet()); }
+    public int getLocaleConfigRes() { return (appleDroidFill.get("LocaleConfigRes") instanceof Integer ? (Integer) appleDroidFill.get("LocaleConfigRes") : 0); }
+    public int getMemtagMode() { return (appleDroidFill.get("MemtagMode") instanceof Integer ? (Integer) appleDroidFill.get("MemtagMode") : 0); }
+    public int getNativeHeapZeroInitialized() { return (appleDroidFill.get("NativeHeapZeroInitialized") instanceof Integer ? (Integer) appleDroidFill.get("NativeHeapZeroInitialized") : 0); }
     public int getNetworkSecurityConfigResourceId() { return 0; }
     public java.util.List getOptionalSharedLibraryInfos() { return new java.util.ArrayList(); }
-    public int getRequestRawExternalStorageAccess() { return (huskFill.get("RequestRawExternalStorageAccess") instanceof Integer ? (Integer) huskFill.get("RequestRawExternalStorageAccess") : 0); }
-    public java.lang.String getResourcePath() { return (java.lang.String) huskFill.get("ResourcePath"); }
+    public int getRequestRawExternalStorageAccess() { return (appleDroidFill.get("RequestRawExternalStorageAccess") instanceof Integer ? (Integer) appleDroidFill.get("RequestRawExternalStorageAccess") : 0); }
+    public java.lang.String getResourcePath() { return (java.lang.String) appleDroidFill.get("ResourcePath"); }
     public java.util.List getSharedLibraryInfos() { return new java.util.ArrayList(); }
-    public java.lang.String[] getSplitCodePaths() { return (java.lang.String[]) huskFill.get("SplitCodePaths"); }
-    public java.lang.String[] getSplitResourcePaths() { return (java.lang.String[]) huskFill.get("SplitResourcePaths"); }
+    public java.lang.String[] getSplitCodePaths() { return (java.lang.String[]) appleDroidFill.get("SplitCodePaths"); }
+    public java.lang.String[] getSplitResourcePaths() { return (java.lang.String[]) appleDroidFill.get("SplitResourcePaths"); }
     public boolean hasCode() { return false; }
     public boolean hasFragileUserData() { return false; }
     public boolean hasRequestForegroundServiceExemption() { return false; }
@@ -253,21 +253,21 @@ public class ApplicationInfo extends PackageItemInfo implements android.os.Parce
     public void maybeUpdateHiddenApiEnforcementPolicy(int p0) {}
     public boolean requestsIsolatedSplitLoading() { return false; }
     public void setAppClassNamesByProcess(android.util.ArrayMap p0) {}
-    public void setBaseCodePath(java.lang.String p0) { huskFill.put("BaseCodePath", p0); }
-    public void setBaseResourcePath(java.lang.String p0) { huskFill.put("BaseResourcePath", p0); }
-    public void setCodePath(java.lang.String p0) { huskFill.put("CodePath", p0); }
+    public void setBaseCodePath(java.lang.String p0) { appleDroidFill.put("BaseCodePath", p0); }
+    public void setBaseResourcePath(java.lang.String p0) { appleDroidFill.put("BaseResourcePath", p0); }
+    public void setCodePath(java.lang.String p0) { appleDroidFill.put("CodePath", p0); }
     public void setEnableOnBackInvokedCallback(boolean p0) {}
     public void setGwpAsanMode(int p0) {}
-    public void setHiddenApiEnforcementPolicy(int p0) { huskFill.put("HiddenApiEnforcementPolicy", Integer.valueOf(p0)); }
-    public void setKnownActivityEmbeddingCerts(java.util.Set p0) { huskFill.put("KnownActivityEmbeddingCerts", p0); }
-    public void setLocaleConfigRes(int p0) { huskFill.put("LocaleConfigRes", Integer.valueOf(p0)); }
-    public void setMemtagMode(int p0) { huskFill.put("MemtagMode", Integer.valueOf(p0)); }
-    public void setNativeHeapZeroInitialized(int p0) { huskFill.put("NativeHeapZeroInitialized", Integer.valueOf(p0)); }
+    public void setHiddenApiEnforcementPolicy(int p0) { appleDroidFill.put("HiddenApiEnforcementPolicy", Integer.valueOf(p0)); }
+    public void setKnownActivityEmbeddingCerts(java.util.Set p0) { appleDroidFill.put("KnownActivityEmbeddingCerts", p0); }
+    public void setLocaleConfigRes(int p0) { appleDroidFill.put("LocaleConfigRes", Integer.valueOf(p0)); }
+    public void setMemtagMode(int p0) { appleDroidFill.put("MemtagMode", Integer.valueOf(p0)); }
+    public void setNativeHeapZeroInitialized(int p0) { appleDroidFill.put("NativeHeapZeroInitialized", Integer.valueOf(p0)); }
     public void setPageSizeAppCompatFlags(int p0) {}
-    public void setRequestRawExternalStorageAccess(java.lang.Boolean p0) { huskFill.put("RequestRawExternalStorageAccess", p0); }
-    public void setResourcePath(java.lang.String p0) { huskFill.put("ResourcePath", p0); }
-    public void setSplitCodePaths(java.lang.String[] p0) { huskFill.put("SplitCodePaths", p0); }
-    public void setSplitResourcePaths(java.lang.String[] p0) { huskFill.put("SplitResourcePaths", p0); }
+    public void setRequestRawExternalStorageAccess(java.lang.Boolean p0) { appleDroidFill.put("RequestRawExternalStorageAccess", p0); }
+    public void setResourcePath(java.lang.String p0) { appleDroidFill.put("ResourcePath", p0); }
+    public void setSplitCodePaths(java.lang.String[] p0) { appleDroidFill.put("SplitCodePaths", p0); }
+    public void setSplitResourcePaths(java.lang.String[] p0) { appleDroidFill.put("SplitResourcePaths", p0); }
     public void setVersionCode(long p0) {}
     public boolean shouldRunInPccSandbox() { return false; }
     public boolean usesCompatibilityMode() { return false; }
@@ -275,7 +275,7 @@ public class ApplicationInfo extends PackageItemInfo implements android.os.Parce
     // ---- end of generated members
     // ---- generated by tools/compat/genstubs.py: the platform's nested classes this class does not write
     public static class DisplayNameComparator implements java.util.Comparator {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public DisplayNameComparator(android.content.pm.PackageManager p0) {}
         public int compare(android.content.pm.ApplicationInfo p0, android.content.pm.ApplicationInfo p1) { return 0; }
         public int compare(java.lang.Object p0, java.lang.Object p1) { return 0; }

@@ -19,7 +19,7 @@ import android.view.animation.Transformation;
 import java.util.ArrayList;
 
 /**
- * A view, as Android has it: measured, laid out and drawn by its window's root (husk.ViewRoot), which draws the whole tree into one
+ * A view, as Android has it: measured, laid out and drawn by its window's root (appledroid.ViewRoot), which draws the whole tree into one
  * bitmap with a Canvas each frame something changed. Transforms, alpha and clipping are applied by the parent as it draws its children.
  */
 public class View implements Drawable.Callback, KeyEvent.Callback {
@@ -124,7 +124,7 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
 
     protected Context mContext;
     ViewGroup mParent;
-    husk.ViewRoot mRoot;
+    appledroid.ViewRoot mRoot;
     int mPrivateFlags = PFLAG_FORCE_LAYOUT | PFLAG_DRAWABLE_STATE_DIRTY;
     private int mID = NO_ID;
     private Object mTag;
@@ -195,7 +195,7 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     public View(Context c, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         this(c);
         if (attrs == null && defStyleAttr == 0 && defStyleRes == 0) return;
-        TypedArray a = c.obtainStyledAttributes(attrs, husk.S.View, defStyleAttr, defStyleRes);
+        TypedArray a = c.obtainStyledAttributes(attrs, appledroid.S.View, defStyleAttr, defStyleRes);
         try { readViewAttributes(a); } finally { a.recycle(); }
     }
     private void readViewAttributes(TypedArray a) {
@@ -204,69 +204,69 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
         for (int i = 0, n = a.getIndexCount(); i < n; i++) {
             int at = a.getIndex(i);
             switch (at) {
-            case husk.S.View_id: mID = a.getResourceId(at, NO_ID); break;
-            case husk.S.View_tag: mTag = a.getText(at); break;
-            case husk.S.View_background: mBackground = a.getDrawable(at); break;
-            case husk.S.View_padding: pad = a.getDimensionPixelSize(at, -1); break;
-            case husk.S.View_paddingLeft: pl = a.getDimensionPixelSize(at, -1); break;
-            case husk.S.View_paddingTop: pt = a.getDimensionPixelSize(at, -1); break;
-            case husk.S.View_paddingRight: pr = a.getDimensionPixelSize(at, -1); break;
-            case husk.S.View_paddingBottom: pb = a.getDimensionPixelSize(at, -1); break;
-            case husk.S.View_paddingStart: ps = a.getDimensionPixelSize(at, Integer.MIN_VALUE); break;
-            case husk.S.View_paddingEnd: pe = a.getDimensionPixelSize(at, Integer.MIN_VALUE); break;
-            case husk.S.View_paddingHorizontal: ph = a.getDimensionPixelSize(at, -1); break;
-            case husk.S.View_paddingVertical: pv = a.getDimensionPixelSize(at, -1); break;
-            case husk.S.View_visibility: { int v = a.getInt(at, 0); mVisibility = v == 1 ? INVISIBLE : v == 2 ? GONE : VISIBLE; break; }
-            case husk.S.View_alpha: mAlpha = a.getFloat(at, 1); break;
-            case husk.S.View_clickable: mClickable = a.getBoolean(at, false); break;
-            case husk.S.View_longClickable: mLongClickable = a.getBoolean(at, false); break;
-            case husk.S.View_contextClickable: mContextClickable = a.getBoolean(at, false); break;
-            case husk.S.View_focusable: { android.util.TypedValue v = a.peekValue(at); mFocusable = v != null && v.data != 0; break; }
-            case husk.S.View_focusableInTouchMode: mFocusableInTouchMode = a.getBoolean(at, false); if (mFocusableInTouchMode) mFocusable = true; break;
-            case husk.S.View_enabled: mEnabled = a.getBoolean(at, true); break;
-            case husk.S.View_minWidth: mMinWidth = a.getDimensionPixelSize(at, 0); break;
-            case husk.S.View_minHeight: mMinHeight = a.getDimensionPixelSize(at, 0); break;
-            case husk.S.View_translationX: tx = a.getDimension(at, 0); break;
-            case husk.S.View_translationY: ty = a.getDimension(at, 0); break;
-            case husk.S.View_translationZ: tz = a.getDimension(at, 0); break;
-            case husk.S.View_elevation: mElevation = a.getDimension(at, 0); break;
-            case husk.S.View_rotation: rot = a.getFloat(at, 0); break;
-            case husk.S.View_rotationX: rx = a.getFloat(at, 0); break;
-            case husk.S.View_rotationY: ry = a.getFloat(at, 0); break;
-            case husk.S.View_scaleX: sx = a.getFloat(at, 1); break;
-            case husk.S.View_scaleY: sy = a.getFloat(at, 1); break;
-            case husk.S.View_transformPivotX: setPivotX(a.getDimension(at, 0)); break;
-            case husk.S.View_transformPivotY: setPivotY(a.getDimension(at, 0)); break;
-            case husk.S.View_contentDescription: mContentDescription = a.getText(at); break;
-            case husk.S.View_tooltipText: mTooltip = a.getText(at); break;
-            case husk.S.View_foreground: mForeground = a.getDrawable(at); break;
-            case husk.S.View_foregroundGravity: mForegroundGravity = a.getInt(at, Gravity.FILL); break;
-            case husk.S.View_backgroundTint: mBackgroundTint = a.getColorStateList(at); break;
-            case husk.S.View_backgroundTintMode: mBackgroundTintMode = parseTintMode(a.getInt(at, -1)); break;
-            case husk.S.View_fitsSystemWindows: mFitsSystemWindows = a.getBoolean(at, false); break;
-            case husk.S.View_clipToOutline: if (a.getBoolean(at, false)) mPrivateFlags |= PFLAG_CLIP_TO_OUTLINE; break;
-            case husk.S.View_keepScreenOn: mKeepScreenOn = a.getBoolean(at, false); break;
-            case husk.S.View_soundEffectsEnabled: mSoundEnabled = a.getBoolean(at, true); break;
-            case husk.S.View_hapticFeedbackEnabled: mHapticEnabled = a.getBoolean(at, true); break;
-            case husk.S.View_saveEnabled: if (!a.getBoolean(at, true)) mPrivateFlags |= PFLAG_SAVE_DISABLED; break;
-            case husk.S.View_duplicateParentState: if (a.getBoolean(at, false)) mPrivateFlags |= PFLAG_DUPLICATE_PARENT_STATE; break;
-            case husk.S.View_textAlignment: mTextAlignment = a.getInt(at, TEXT_ALIGNMENT_GRAVITY); break;
-            case husk.S.View_textDirection: mTextDirection = a.getInt(at, 0); break;
-            case husk.S.View_overScrollMode: mOverScrollMode = a.getInt(at, OVER_SCROLL_IF_CONTENT_SCROLLS); break;
-            case husk.S.View_importantForAccessibility: mImportantForAccessibility = a.getInt(at, 0); break;
-            case husk.S.View_scrollX: mScrollX = a.getDimensionPixelOffset(at, 0); break;
-            case husk.S.View_scrollY: mScrollY = a.getDimensionPixelOffset(at, 0); break;
-            case husk.S.View_scrollbars: { int s = a.getInt(at, 0); mHorizontalScrollBar = (s & 0x100) != 0; mVerticalScrollBar = (s & 0x200) != 0; break; }
-            case husk.S.View_nextFocusDown: mNextFocusDown = a.getResourceId(at, NO_ID); break;
-            case husk.S.View_nextFocusUp: mNextFocusUp = a.getResourceId(at, NO_ID); break;
-            case husk.S.View_nextFocusLeft: mNextFocusLeft = a.getResourceId(at, NO_ID); break;
-            case husk.S.View_nextFocusRight: mNextFocusRight = a.getResourceId(at, NO_ID); break;
-            case husk.S.View_onClick: {
+            case appledroid.S.View_id: mID = a.getResourceId(at, NO_ID); break;
+            case appledroid.S.View_tag: mTag = a.getText(at); break;
+            case appledroid.S.View_background: mBackground = a.getDrawable(at); break;
+            case appledroid.S.View_padding: pad = a.getDimensionPixelSize(at, -1); break;
+            case appledroid.S.View_paddingLeft: pl = a.getDimensionPixelSize(at, -1); break;
+            case appledroid.S.View_paddingTop: pt = a.getDimensionPixelSize(at, -1); break;
+            case appledroid.S.View_paddingRight: pr = a.getDimensionPixelSize(at, -1); break;
+            case appledroid.S.View_paddingBottom: pb = a.getDimensionPixelSize(at, -1); break;
+            case appledroid.S.View_paddingStart: ps = a.getDimensionPixelSize(at, Integer.MIN_VALUE); break;
+            case appledroid.S.View_paddingEnd: pe = a.getDimensionPixelSize(at, Integer.MIN_VALUE); break;
+            case appledroid.S.View_paddingHorizontal: ph = a.getDimensionPixelSize(at, -1); break;
+            case appledroid.S.View_paddingVertical: pv = a.getDimensionPixelSize(at, -1); break;
+            case appledroid.S.View_visibility: { int v = a.getInt(at, 0); mVisibility = v == 1 ? INVISIBLE : v == 2 ? GONE : VISIBLE; break; }
+            case appledroid.S.View_alpha: mAlpha = a.getFloat(at, 1); break;
+            case appledroid.S.View_clickable: mClickable = a.getBoolean(at, false); break;
+            case appledroid.S.View_longClickable: mLongClickable = a.getBoolean(at, false); break;
+            case appledroid.S.View_contextClickable: mContextClickable = a.getBoolean(at, false); break;
+            case appledroid.S.View_focusable: { android.util.TypedValue v = a.peekValue(at); mFocusable = v != null && v.data != 0; break; }
+            case appledroid.S.View_focusableInTouchMode: mFocusableInTouchMode = a.getBoolean(at, false); if (mFocusableInTouchMode) mFocusable = true; break;
+            case appledroid.S.View_enabled: mEnabled = a.getBoolean(at, true); break;
+            case appledroid.S.View_minWidth: mMinWidth = a.getDimensionPixelSize(at, 0); break;
+            case appledroid.S.View_minHeight: mMinHeight = a.getDimensionPixelSize(at, 0); break;
+            case appledroid.S.View_translationX: tx = a.getDimension(at, 0); break;
+            case appledroid.S.View_translationY: ty = a.getDimension(at, 0); break;
+            case appledroid.S.View_translationZ: tz = a.getDimension(at, 0); break;
+            case appledroid.S.View_elevation: mElevation = a.getDimension(at, 0); break;
+            case appledroid.S.View_rotation: rot = a.getFloat(at, 0); break;
+            case appledroid.S.View_rotationX: rx = a.getFloat(at, 0); break;
+            case appledroid.S.View_rotationY: ry = a.getFloat(at, 0); break;
+            case appledroid.S.View_scaleX: sx = a.getFloat(at, 1); break;
+            case appledroid.S.View_scaleY: sy = a.getFloat(at, 1); break;
+            case appledroid.S.View_transformPivotX: setPivotX(a.getDimension(at, 0)); break;
+            case appledroid.S.View_transformPivotY: setPivotY(a.getDimension(at, 0)); break;
+            case appledroid.S.View_contentDescription: mContentDescription = a.getText(at); break;
+            case appledroid.S.View_tooltipText: mTooltip = a.getText(at); break;
+            case appledroid.S.View_foreground: mForeground = a.getDrawable(at); break;
+            case appledroid.S.View_foregroundGravity: mForegroundGravity = a.getInt(at, Gravity.FILL); break;
+            case appledroid.S.View_backgroundTint: mBackgroundTint = a.getColorStateList(at); break;
+            case appledroid.S.View_backgroundTintMode: mBackgroundTintMode = parseTintMode(a.getInt(at, -1)); break;
+            case appledroid.S.View_fitsSystemWindows: mFitsSystemWindows = a.getBoolean(at, false); break;
+            case appledroid.S.View_clipToOutline: if (a.getBoolean(at, false)) mPrivateFlags |= PFLAG_CLIP_TO_OUTLINE; break;
+            case appledroid.S.View_keepScreenOn: mKeepScreenOn = a.getBoolean(at, false); break;
+            case appledroid.S.View_soundEffectsEnabled: mSoundEnabled = a.getBoolean(at, true); break;
+            case appledroid.S.View_hapticFeedbackEnabled: mHapticEnabled = a.getBoolean(at, true); break;
+            case appledroid.S.View_saveEnabled: if (!a.getBoolean(at, true)) mPrivateFlags |= PFLAG_SAVE_DISABLED; break;
+            case appledroid.S.View_duplicateParentState: if (a.getBoolean(at, false)) mPrivateFlags |= PFLAG_DUPLICATE_PARENT_STATE; break;
+            case appledroid.S.View_textAlignment: mTextAlignment = a.getInt(at, TEXT_ALIGNMENT_GRAVITY); break;
+            case appledroid.S.View_textDirection: mTextDirection = a.getInt(at, 0); break;
+            case appledroid.S.View_overScrollMode: mOverScrollMode = a.getInt(at, OVER_SCROLL_IF_CONTENT_SCROLLS); break;
+            case appledroid.S.View_importantForAccessibility: mImportantForAccessibility = a.getInt(at, 0); break;
+            case appledroid.S.View_scrollX: mScrollX = a.getDimensionPixelOffset(at, 0); break;
+            case appledroid.S.View_scrollY: mScrollY = a.getDimensionPixelOffset(at, 0); break;
+            case appledroid.S.View_scrollbars: { int s = a.getInt(at, 0); mHorizontalScrollBar = (s & 0x100) != 0; mVerticalScrollBar = (s & 0x200) != 0; break; }
+            case appledroid.S.View_nextFocusDown: mNextFocusDown = a.getResourceId(at, NO_ID); break;
+            case appledroid.S.View_nextFocusUp: mNextFocusUp = a.getResourceId(at, NO_ID); break;
+            case appledroid.S.View_nextFocusLeft: mNextFocusLeft = a.getResourceId(at, NO_ID); break;
+            case appledroid.S.View_nextFocusRight: mNextFocusRight = a.getResourceId(at, NO_ID); break;
+            case appledroid.S.View_onClick: {
                 final String handler = a.getString(at);
                 if (handler != null) setOnClickListener(new DeclaredOnClickListener(this, handler));
                 break;
             }
-            case husk.S.View_outlineProvider: { int o = a.getInt(at, 0); mOutlineProvider = o == 1 ? null : o == 2 ? ViewOutlineProvider.BOUNDS : o == 3 ? ViewOutlineProvider.PADDED_BOUNDS : ViewOutlineProvider.BACKGROUND; break; }
+            case appledroid.S.View_outlineProvider: { int o = a.getInt(at, 0); mOutlineProvider = o == 1 ? null : o == 2 ? ViewOutlineProvider.BOUNDS : o == 3 ? ViewOutlineProvider.PADDED_BOUNDS : ViewOutlineProvider.BACKGROUND; break; }
             }
         }
         if (pad >= 0) { mPaddingLeft = mPaddingTop = mPaddingRight = mPaddingBottom = pad; }
@@ -319,7 +319,7 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     public Resources getResources() { return mContext.getResources(); }
     public int getId() { return mID; }
     public void setId(int id) { mID = id; }
-    public static int generateViewId() { return husk.ViewRoot.nextViewId(); }
+    public static int generateViewId() { return appledroid.ViewRoot.nextViewId(); }
     public Object getTag() { return mTag; }
     public void setTag(Object t) { mTag = t; }
     public Object getTag(int key) { return mKeyedTags == null ? null : mKeyedTags.get(key); }
@@ -357,7 +357,7 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
         return mFloatingObserver;
     }
     public Handler getHandler() { return mRoot != null ? mRoot.handler() : null; }
-    private Handler anyHandler() { Handler h = getHandler(); return h != null ? h : husk.ViewRoot.mainHandler(); }
+    private Handler anyHandler() { Handler h = getHandler(); return h != null ? h : appledroid.ViewRoot.mainHandler(); }
     public boolean post(Runnable r) { return anyHandler().post(r); }
     public boolean postDelayed(Runnable r, long ms) { return anyHandler().postDelayed(r, ms); }
     public void postOnAnimation(Runnable r) { Choreographer.getMainThreadInstance().postCallback(Choreographer.CALLBACK_ANIMATION, r, null); }
@@ -367,10 +367,10 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
         return true;
     }
 
-    /** For husk.ViewRoot: the tree is in a window now / no longer. */
-    public final void huskAttach(husk.ViewRoot root) { dispatchAttachedToWindow(root, VISIBLE); }
-    public final void huskDetach() { dispatchDetachedFromWindow(); }
-    void dispatchAttachedToWindow(husk.ViewRoot root, int visibility) {
+    /** For appledroid.ViewRoot: the tree is in a window now / no longer. */
+    public final void appleDroidAttach(appledroid.ViewRoot root) { dispatchAttachedToWindow(root, VISIBLE); }
+    public final void appleDroidDetach() { dispatchDetachedFromWindow(); }
+    void dispatchAttachedToWindow(appledroid.ViewRoot root, int visibility) {
         /* already attached: a child the app added while its parent was being attached (RNScreens' TabsContainer) is reached
            by addView and by the parent's pass both, and must hear onAttachedToWindow once */
         if (mRoot != null) return;
@@ -384,11 +384,11 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
         onWindowVisibilityChanged(VISIBLE);
         if (mPrivateFlags != 0 && (mPrivateFlags & PFLAG_DRAWABLE_STATE_DIRTY) != 0) refreshDrawableState();
         if (mKeepScreenOn) root.keepScreenOn(true);
-        if (mOverlay != null) mOverlay.huskAttached(root);
+        if (mOverlay != null) mOverlay.appleDroidAttached(root);
     }
     void dispatchDetachedFromWindow() {
         if (mRoot == null) return;                  /* never attached (or already detached): listeners must not hear a second detach */
-        if (mOverlay != null) mOverlay.huskDetached();
+        if (mOverlay != null) mOverlay.appleDroidDetached();
         if (mAnimator != null) mAnimator.cancel();
         onWindowVisibilityChanged(GONE);
         onDetachedFromWindow();
@@ -414,7 +414,7 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     public void removeOnAttachStateChangeListener(OnAttachStateChangeListener l) { if (mOnAttach != null) mOnAttach.remove(l); }
     public int getWindowAttachCount() { return mWindowAttachCount; }
     public void onFinishInflate() {}
-    protected void onFinishInflateHusk() { onFinishInflate(); }
+    protected void onFinishInflateAppleDroid() { onFinishInflate(); }
 
     // ---- visibility and state
     public int getVisibility() { return mVisibility; }
@@ -479,7 +479,7 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     public boolean isLayoutRequested() { return (mPrivateFlags & PFLAG_FORCE_LAYOUT) != 0; }
     public boolean isInLayout() { return mRoot != null && mRoot.isInLayout(); }
     public boolean isTemporarilyDetached() { return false; }
-    public boolean isAttachedToWindowHusk() { return mRoot != null; }
+    public boolean isAttachedToWindowAppleDroid() { return mRoot != null; }
     public boolean isLayoutDirectionResolved() { return true; }
     public boolean isPaddingRelative() { return mUserPaddingStart != Integer.MIN_VALUE || mUserPaddingEnd != Integer.MIN_VALUE; }
     public boolean isVerticalScrollBarEnabled() { return mVerticalScrollBar; }
@@ -533,7 +533,7 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
         Bitmap b = mDrawingCache;
         if (b == null || b.isRecycled() || b.getWidth() != getWidth() || b.getHeight() != getHeight()) { destroyDrawingCache(); b = mDrawingCache = Bitmap.createBitmap(getWidth(), getHeight(), Bitmap.Config.ARGB_8888); }
         else b.eraseColor(0);
-        Canvas c = new Canvas(b); draw(c); c.huskRelease();
+        Canvas c = new Canvas(b); draw(c); c.appleDroidRelease();
         return b;
     }
     public void setWillNotDraw(boolean w) { if (w) mPrivateFlags |= PFLAG_WILL_NOT_DRAW; else mPrivateFlags &= ~PFLAG_WILL_NOT_DRAW; }
@@ -551,7 +551,7 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     public void setHapticFeedbackEnabled(boolean e) { mHapticEnabled = e; }
     public boolean isHapticFeedbackEnabled() { return mHapticEnabled; }
     public boolean performHapticFeedback(int c) { return performHapticFeedback(c, 0); }
-    public boolean performHapticFeedback(int c, int flags) { if (!mHapticEnabled && (flags & 1) == 0) return false; husk.Native.vibrate(c == HapticFeedbackConstants.LONG_PRESS ? 30 : 10); return true; }
+    public boolean performHapticFeedback(int c, int flags) { if (!mHapticEnabled && (flags & 1) == 0) return false; appledroid.Native.vibrate(c == HapticFeedbackConstants.LONG_PRESS ? 30 : 10); return true; }
     public void setContentDescription(CharSequence c) { mContentDescription = c; }
     public CharSequence getContentDescription() { return mContentDescription; }
     public void setTooltipText(CharSequence t) { mTooltip = t; }
@@ -641,8 +641,8 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     public void drawableHotspotChanged(float x, float y) { if (mBackground != null) mBackground.setHotspot(x, y); if (mForeground != null) mForeground.setHotspot(x, y); }
     public void dispatchDrawableHotspotChanged(float x, float y) {}
     public void jumpDrawablesToCurrentState() { if (mBackground != null) mBackground.jumpToCurrentState(); if (mForeground != null) mForeground.jumpToCurrentState(); }
-    protected boolean verifyDrawable(Drawable who) { return who == mBackground || who == mForeground || (mOverlay != null && mOverlay.huskHas(who)); }
-    public void invalidateDrawable(Drawable d) { if (verifyDrawable(d)) invalidateHusk(); }
+    protected boolean verifyDrawable(Drawable who) { return who == mBackground || who == mForeground || (mOverlay != null && mOverlay.appleDroidHas(who)); }
+    public void invalidateDrawable(Drawable d) { if (verifyDrawable(d)) invalidateAppleDroid(); }
     public void scheduleDrawable(Drawable who, Runnable what, long when) { if (verifyDrawable(who) && what != null) anyHandler().postAtTime(what, when); }
     public void unscheduleDrawable(Drawable who, Runnable what) { if (verifyDrawable(who) && what != null) anyHandler().removeCallbacks(what); }
     public void unscheduleDrawable(Drawable who) {}
@@ -772,7 +772,7 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
         out[0] = Math.round(p[0]); out[1] = Math.round(p[1]);
     }
     public void getLocationInSurface(int[] out) { getLocationInWindow(out); }
-    public void getWindowVisibleDisplayFrame(Rect r) { if (mRoot != null) mRoot.visibleDisplayFrame(r); else r.set(0, 0, husk.Native.screenWidth(), husk.Native.screenHeight()); }
+    public void getWindowVisibleDisplayFrame(Rect r) { if (mRoot != null) mRoot.visibleDisplayFrame(r); else r.set(0, 0, appledroid.Native.screenWidth(), appledroid.Native.screenHeight()); }
     public void getWindowDisplayFrame(Rect r) { getWindowVisibleDisplayFrame(r); }
     public void setClipBounds(Rect r) { mClipBounds = r == null ? null : new Rect(r); invalidate(); }
     public Rect getClipBounds() { return mClipBounds == null ? null : new Rect(mClipBounds); }
@@ -946,8 +946,8 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
         return mOnApplyInsets != null ? mOnApplyInsets.onApplyWindowInsets(this, i) : onApplyWindowInsets(i);
     }
     public void setOnApplyWindowInsetsListener(OnApplyWindowInsetsListener l) { mOnApplyInsets = l; }
-    /* null on Android only before the view is attached; Unity reads it from a posted runnable that can run before Husk attaches its view */
-    public WindowInsets getRootWindowInsets() { return mRoot != null ? mRoot.insets() : husk.ViewRoot.screenInsets(); }
+    /* null on Android only before the view is attached; Unity reads it from a posted runnable that can run before AppleDroid attaches its view */
+    public WindowInsets getRootWindowInsets() { return mRoot != null ? mRoot.insets() : appledroid.ViewRoot.screenInsets(); }
     public WindowInsets computeSystemWindowInsets(WindowInsets in, Rect outLocal) { outLocal.set(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(), in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom()); return in.consumeSystemWindowInsets(); }
     public void requestApplyInsets() { if (mRoot != null) mRoot.requestApplyInsets(); }
     @Deprecated public void requestFitSystemWindows() { requestApplyInsets(); }
@@ -969,20 +969,20 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     // ---- drawing
     /* As Android's invalidateInternal: the rectangle forms do not call the overridable invalidate(), which subclasses often
        override to invalidate their drawables (whose invalidateSelf comes back through invalidateDrawable) */
-    private void invalidateHusk() {
+    private void invalidateAppleDroid() {
         mPrivateFlags |= PFLAG_DIRTY;
         if (mRoot != null) mRoot.invalidate();
     }
-    public void invalidate() { invalidateHusk(); }
-    public void invalidate(Rect dirty) { invalidateHusk(); }
-    public void invalidate(int l, int t, int r, int b) { invalidateHusk(); }
+    public void invalidate() { invalidateAppleDroid(); }
+    public void invalidate(Rect dirty) { invalidateAppleDroid(); }
+    public void invalidate(int l, int t, int r, int b) { invalidateAppleDroid(); }
     void invalidateParent() { if (mRoot != null) mRoot.invalidate(); }
     public void postInvalidate() { if (mRoot != null) mRoot.invalidateFromAnyThread(); }
     public void postInvalidate(int l, int t, int r, int b) { postInvalidate(); }
     public void postInvalidateDelayed(long ms) { postDelayed(this::invalidate, ms); }
     public void postInvalidateOnAnimation() { postInvalidate(); }
     public void postInvalidateOnAnimation(int l, int t, int r, int b) { postInvalidate(); }
-    public void invalidateDrawableHusk() { invalidate(); }
+    public void invalidateDrawableAppleDroid() { invalidate(); }
     protected void onDraw(Canvas c) {}
     protected void dispatchDraw(Canvas c) {}
     public void onDrawForeground(Canvas c) {
@@ -1003,7 +1003,7 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
         if ((mPrivateFlags & PFLAG_WILL_NOT_DRAW) == 0 || !(this instanceof ViewGroup)) onDraw(c);
         dispatchDraw(c);
         onDrawForeground(c);
-        if (mOverlay != null && !mOverlay.isEmpty()) mOverlay.huskDraw(c);
+        if (mOverlay != null && !mOverlay.isEmpty()) mOverlay.appleDroidDraw(c);
     }
     private void drawBackground(Canvas c) {
         Drawable bg = mBackground;
@@ -1347,7 +1347,7 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
 
     // ---- odds
     public void bringToFront() { if (mParent != null) mParent.bringChildToFront(this); }
-    public void setTranslationXHusk(float x) { setTranslationX(x); }
+    public void setTranslationXAppleDroid(float x) { setTranslationX(x); }
     public void onStartTemporaryDetach() {}
     public void onFinishTemporaryDetach() {}
     public void dispatchStartTemporaryDetach() {}
@@ -1371,9 +1371,9 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     public void setPreferKeepClear(boolean b) {}
     public void setHandwritingDelegatorCallback(Runnable r) {}
     public void setAutoHandwritingEnabled(boolean b) {}
-    public void setKeyboardNavigationClusterHusk(boolean b) {}
+    public void setKeyboardNavigationClusterAppleDroid(boolean b) {}
     public boolean dispatchNestedPrePerformAccessibilityAction(int a, Bundle b) { return false; }
-    public boolean onTouchEventHusk(MotionEvent e) { return onTouchEvent(e); }
+    public boolean onTouchEventAppleDroid(MotionEvent e) { return onTouchEvent(e); }
     public void transformMatrixToGlobal(Matrix m) {
         if (mParent != null) { mParent.transformMatrixToGlobal(m); m.preTranslate(-mParent.mScrollX, -mParent.mScrollY); }
         m.preTranslate(mLeft, mTop);
@@ -1384,7 +1384,7 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
         m.postTranslate(-mLeft, -mTop);
         if (!hasIdentityMatrix()) m.postConcat(inverseMatrix());
     }
-    public Bitmap huskSnapshot() { return getDrawingCache(); }
+    public Bitmap appleDroidSnapshot() { return getDrawingCache(); }
     public boolean isAggregatedVisible() { return isShown(); }
     public void onCancelPendingInputEvents() {}
     public void setOnReceiveContentListener(String[] mime, OnReceiveContentListener l) {}
@@ -1392,18 +1392,18 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     public ContentInfo onReceiveContent(ContentInfo c) { return c; }
     public void requestUnbufferedDispatch(MotionEvent e) {}
     public void requestUnbufferedDispatch(int sources) {}
-    public void setSystemUiVisibilityHusk(int v) { setSystemUiVisibility(v); }
+    public void setSystemUiVisibilityAppleDroid(int v) { setSystemUiVisibility(v); }
     public void setForceDarkAllowed(boolean b) {}
-    public void setVisibilityHusk(int v) { setVisibility(v); }
+    public void setVisibilityAppleDroid(int v) { setVisibility(v); }
     public static View inflate(Context c, int resource, ViewGroup root) { return LayoutInflater.from(c).inflate(resource, root); }
     // ---- the overlay: drawables (and a ViewGroup's, views) drawn over the view
     ViewOverlay mOverlay;
     public ViewOverlay getOverlay() {
-        if (mOverlay == null) { mOverlay = new ViewOverlay(getContext(), this); if (mRoot != null) mOverlay.huskAttached(mRoot); }
+        if (mOverlay == null) { mOverlay = new ViewOverlay(getContext(), this); if (mRoot != null) mOverlay.appleDroidAttached(mRoot); }
         return mOverlay;
     }
     // ---- generated by tools/compat/fillmembers.py: the platform's members this class does not write (signatures only)
-    private final java.util.HashMap<String, Object> huskFill = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidFill = new java.util.HashMap<>();
     public static final int ACCESSIBILITY_CURSOR_POSITION_UNDEFINED = -1;
     public static final int ACCESSIBILITY_DATA_SENSITIVE_AUTO = 0;
     public static final int ACCESSIBILITY_DATA_SENSITIVE_NO = 2;
@@ -1613,8 +1613,8 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     public void getBoundsOnScreen(android.graphics.Rect p0) {}
     public void getBoundsOnScreen(android.graphics.Rect p0, boolean p1) {}
     public void getBoundsOnScreen(android.graphics.RectF p0, boolean p1) {}
-    public android.view.contentcapture.ContentCaptureSession getContentCaptureSession() { return (android.view.contentcapture.ContentCaptureSession) huskFill.get("ContentCaptureSession"); }
-    public int getContentSensitivity() { return (huskFill.get("ContentSensitivity") instanceof Integer ? (Integer) huskFill.get("ContentSensitivity") : 0); }
+    public android.view.contentcapture.ContentCaptureSession getContentCaptureSession() { return (android.view.contentcapture.ContentCaptureSession) appleDroidFill.get("ContentCaptureSession"); }
+    public int getContentSensitivity() { return (appleDroidFill.get("ContentSensitivity") instanceof Integer ? (Integer) appleDroidFill.get("ContentSensitivity") : 0); }
     public boolean getDefaultFocusHighlightEnabled() { return false; }
     public int getDrawingCacheBackgroundColor() { return 0; }
     public int getDrawingCacheQuality() { return 0; }
@@ -1622,24 +1622,24 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     protected int getFadeTop(boolean p0) { return 0; }
     public int getFadingEdge() { return 0; }
     public int getFadingEdgeLength() { return 0; }
-    public boolean getFilterTouchesWhenObscured() { return (huskFill.get("FilterTouchesWhenObscured") instanceof Boolean ? (Boolean) huskFill.get("FilterTouchesWhenObscured") : false); }
+    public boolean getFilterTouchesWhenObscured() { return (appleDroidFill.get("FilterTouchesWhenObscured") instanceof Boolean ? (Boolean) appleDroidFill.get("FilterTouchesWhenObscured") : false); }
     public void getFocusedRect(android.graphics.Rect p0) {}
-    public android.graphics.BlendMode getForegroundTintBlendMode() { return (android.graphics.BlendMode) huskFill.get("ForegroundTintBlendMode"); }
+    public android.graphics.BlendMode getForegroundTintBlendMode() { return (android.graphics.BlendMode) appleDroidFill.get("ForegroundTintBlendMode"); }
     public android.content.res.ColorStateList getForegroundTintList() { return null; }
-    public android.graphics.PorterDuff.Mode getForegroundTintMode() { return (android.graphics.PorterDuff.Mode) huskFill.get("ForegroundTintMode"); }
-    public float getFrameContentVelocity() { return (huskFill.get("FrameContentVelocity") instanceof Float ? (Float) huskFill.get("FrameContentVelocity") : 0f); }
-    public android.graphics.Rect getHandwritingArea() { return (android.graphics.Rect) huskFill.get("HandwritingArea"); }
+    public android.graphics.PorterDuff.Mode getForegroundTintMode() { return (android.graphics.PorterDuff.Mode) appleDroidFill.get("ForegroundTintMode"); }
+    public float getFrameContentVelocity() { return (appleDroidFill.get("FrameContentVelocity") instanceof Float ? (Float) appleDroidFill.get("FrameContentVelocity") : 0f); }
+    public android.graphics.Rect getHandwritingArea() { return (android.graphics.Rect) appleDroidFill.get("HandwritingArea"); }
     public float getHandwritingBoundsOffsetBottom() { return 0f; }
     public float getHandwritingBoundsOffsetLeft() { return 0f; }
     public float getHandwritingBoundsOffsetRight() { return 0f; }
     public float getHandwritingBoundsOffsetTop() { return 0f; }
-    public int getHandwritingDelegateFlags() { return (huskFill.get("HandwritingDelegateFlags") instanceof Integer ? (Integer) huskFill.get("HandwritingDelegateFlags") : 0); }
+    public int getHandwritingDelegateFlags() { return (appleDroidFill.get("HandwritingDelegateFlags") instanceof Integer ? (Integer) appleDroidFill.get("HandwritingDelegateFlags") : 0); }
     public java.lang.Runnable getHandwritingDelegatorCallback() { return null; }
     public boolean getHasOverlappingRendering() { return false; }
     protected float getHorizontalScrollFactor() { return 0f; }
     protected int getHorizontalScrollbarHeight() { return 0; }
     public android.graphics.drawable.Drawable getHorizontalScrollbarThumbDrawable() { return null; }
-    public android.graphics.drawable.Drawable getHorizontalScrollbarTrackDrawable() { return (android.graphics.drawable.Drawable) huskFill.get("HorizontalScrollbarTrackDrawable"); }
+    public android.graphics.drawable.Drawable getHorizontalScrollbarTrackDrawable() { return (android.graphics.drawable.Drawable) appleDroidFill.get("HorizontalScrollbarTrackDrawable"); }
     public void getHotspotBounds(android.graphics.Rect p0) {}
     public int getImportantForContentCapture() { return 0; }
     public android.graphics.Matrix getInverseMatrix() { return null; }
@@ -1651,37 +1651,37 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     public int getNextClusterForwardId() { return 0; }
     protected boolean getNotifiedContentCaptureAppeared() { return false; }
     public android.view.View.OnLongClickListener getOnLongClickListener() { return null; }
-    public android.graphics.Insets getOpticalInsets() { return (android.graphics.Insets) huskFill.get("OpticalInsets"); }
+    public android.graphics.Insets getOpticalInsets() { return (android.graphics.Insets) appleDroidFill.get("OpticalInsets"); }
     public int getOutlineAmbientShadowColor() { return 0; }
     public int getOutlineSpotShadowColor() { return 0; }
     public android.os.OutcomeReceiver getPendingCredentialCallback() { return null; }
-    public android.credentials.GetCredentialRequest getPendingCredentialRequest() { return (android.credentials.GetCredentialRequest) huskFill.get("PendingCredentialRequest"); }
-    public java.util.List getPreferKeepClearRects() { return (huskFill.get("PreferKeepClearRects") != null ? (java.util.List) huskFill.get("PreferKeepClearRects") : new java.util.ArrayList()); }
+    public android.credentials.GetCredentialRequest getPendingCredentialRequest() { return (android.credentials.GetCredentialRequest) appleDroidFill.get("PendingCredentialRequest"); }
+    public java.util.List getPreferKeepClearRects() { return (appleDroidFill.get("PreferKeepClearRects") != null ? (java.util.List) appleDroidFill.get("PreferKeepClearRects") : new java.util.ArrayList()); }
     public int getRawTextAlignment() { return 0; }
     public int getRawTextDirection() { return 0; }
     public java.lang.String[] getReceiveContentMimeTypes() { return null; }
-    public float getRequestedFrameRate() { return (huskFill.get("RequestedFrameRate") instanceof Float ? (Float) huskFill.get("RequestedFrameRate") : 0f); }
+    public float getRequestedFrameRate() { return (appleDroidFill.get("RequestedFrameRate") instanceof Float ? (Float) appleDroidFill.get("RequestedFrameRate") : 0f); }
     protected float getRightFadingEdgeStrength() { return 0f; }
     protected int getRightPaddingOffset() { return 0; }
     public android.view.AttachedSurfaceControl getRootSurfaceControl() { return null; }
-    public int getScrollBarDefaultDelayBeforeFade() { return (huskFill.get("ScrollBarDefaultDelayBeforeFade") instanceof Integer ? (Integer) huskFill.get("ScrollBarDefaultDelayBeforeFade") : 0); }
-    public int getScrollBarFadeDuration() { return (huskFill.get("ScrollBarFadeDuration") instanceof Integer ? (Integer) huskFill.get("ScrollBarFadeDuration") : 0); }
+    public int getScrollBarDefaultDelayBeforeFade() { return (appleDroidFill.get("ScrollBarDefaultDelayBeforeFade") instanceof Integer ? (Integer) appleDroidFill.get("ScrollBarDefaultDelayBeforeFade") : 0); }
+    public int getScrollBarFadeDuration() { return (appleDroidFill.get("ScrollBarFadeDuration") instanceof Integer ? (Integer) appleDroidFill.get("ScrollBarFadeDuration") : 0); }
     public int getScrollBarSize() { return 0; }
     public int getScrollCaptureHint() { return 0; }
     public int getSourceLayoutResId() { return 0; }
     public java.lang.CharSequence getStateDescription() { return null; }
-    public java.lang.CharSequence getSupplementalDescription() { return (java.lang.CharSequence) huskFill.get("SupplementalDescription"); }
+    public java.lang.CharSequence getSupplementalDescription() { return (java.lang.CharSequence) appleDroidFill.get("SupplementalDescription"); }
     public java.util.List getSystemGestureExclusionRects() { return new java.util.ArrayList(); }
     public java.lang.CharSequence getTooltip() { return null; }
     public android.view.View getTooltipView() { return this; }
     protected int getTopPaddingOffset() { return 0; }
     public long getUniqueDrawingId() { return 0L; }
-    public java.util.List getUnrestrictedPreferKeepClearRects() { return (huskFill.get("UnrestrictedPreferKeepClearRects") != null ? (java.util.List) huskFill.get("UnrestrictedPreferKeepClearRects") : new java.util.ArrayList()); }
+    public java.util.List getUnrestrictedPreferKeepClearRects() { return (appleDroidFill.get("UnrestrictedPreferKeepClearRects") != null ? (java.util.List) appleDroidFill.get("UnrestrictedPreferKeepClearRects") : new java.util.ArrayList()); }
     protected float getVerticalScrollFactor() { return 0f; }
     public int getVerticalScrollbarPosition() { return 0; }
     public android.graphics.drawable.Drawable getVerticalScrollbarThumbDrawable() { return null; }
-    public android.graphics.drawable.Drawable getVerticalScrollbarTrackDrawable() { return (android.graphics.drawable.Drawable) huskFill.get("VerticalScrollbarTrackDrawable"); }
-    public android.view.translation.ViewTranslationCallback getViewTranslationCallback() { return (android.view.translation.ViewTranslationCallback) huskFill.get("ViewTranslationCallback"); }
+    public android.graphics.drawable.Drawable getVerticalScrollbarTrackDrawable() { return (android.graphics.drawable.Drawable) appleDroidFill.get("VerticalScrollbarTrackDrawable"); }
+    public android.view.translation.ViewTranslationCallback getViewTranslationCallback() { return (android.view.translation.ViewTranslationCallback) appleDroidFill.get("ViewTranslationCallback"); }
     public android.view.translation.ViewTranslationResponse getViewTranslationResponse() { return null; }
     protected android.view.IWindow getWindow() { return null; }
     protected boolean handleScrollBarDragging(android.view.MotionEvent p0) { return false; }
@@ -1704,13 +1704,13 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     protected void invalidateParentCaches() {}
     protected void invalidateParentIfNeeded() {}
     protected void invalidateParentIfNeededAndWasQuickRejected() {}
-    public boolean isAccessibilityDataSensitive() { return (huskFill.get("AccessibilityDataSensitive") instanceof Boolean ? (Boolean) huskFill.get("AccessibilityDataSensitive") : false); }
+    public boolean isAccessibilityDataSensitive() { return (appleDroidFill.get("AccessibilityDataSensitive") instanceof Boolean ? (Boolean) appleDroidFill.get("AccessibilityDataSensitive") : false); }
     public boolean isAccessibilityHeading() { return false; }
     public boolean isAccessibilitySelectionExtendable() { return false; }
     public boolean isActionableForAccessibility() { return false; }
-    public boolean isAssistBlocked() { return (huskFill.get("AssistBlocked") instanceof Boolean ? (Boolean) huskFill.get("AssistBlocked") : false); }
+    public boolean isAssistBlocked() { return (appleDroidFill.get("AssistBlocked") instanceof Boolean ? (Boolean) appleDroidFill.get("AssistBlocked") : false); }
     public boolean isAutoHandwritingEnabled() { return false; }
-    public boolean isAutofilled() { return (huskFill.get("Autofilled") instanceof Boolean ? (Boolean) huskFill.get("Autofilled") : false); }
+    public boolean isAutofilled() { return (appleDroidFill.get("Autofilled") instanceof Boolean ? (Boolean) appleDroidFill.get("Autofilled") : false); }
     public boolean isContentSensitive() { return false; }
     public boolean isCredential() { return false; }
     public boolean isDefaultFocusHighlightNeeded(android.graphics.drawable.Drawable p0, android.graphics.drawable.Drawable p1) { return false; }
@@ -1808,47 +1808,47 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     public boolean restoreFocusInCluster(int p0) { return false; }
     public boolean restoreFocusNotInCluster() { return false; }
     public void sendAccessibilityEventUncheckedInternal(android.view.accessibility.AccessibilityEvent p0) {}
-    public void setAccessibilityDataSensitive(int p0) { huskFill.put("AccessibilityDataSensitive", Integer.valueOf(p0)); }
+    public void setAccessibilityDataSensitive(int p0) { appleDroidFill.put("AccessibilityDataSensitive", Integer.valueOf(p0)); }
     public void setAccessibilitySelection(int p0, int p1) {}
     public void setAllowedHandwritingDelegatePackage(java.lang.String p0) {}
     public void setAllowedHandwritingDelegatorPackage(java.lang.String p0) {}
-    public void setAssistBlocked(boolean p0) { huskFill.put("AssistBlocked", Boolean.valueOf(p0)); }
+    public void setAssistBlocked(boolean p0) { appleDroidFill.put("AssistBlocked", Boolean.valueOf(p0)); }
     public void setAutofilled(boolean p0, boolean p1) {}
     public void setBackdropRenderEffect(android.graphics.RenderEffect p0) {}
-    public void setContentCaptureSession(android.view.contentcapture.ContentCaptureSession p0) { huskFill.put("ContentCaptureSession", p0); }
-    public void setContentSensitivity(int p0) { huskFill.put("ContentSensitivity", Integer.valueOf(p0)); }
+    public void setContentCaptureSession(android.view.contentcapture.ContentCaptureSession p0) { appleDroidFill.put("ContentCaptureSession", p0); }
+    public void setContentSensitivity(int p0) { appleDroidFill.put("ContentSensitivity", Integer.valueOf(p0)); }
     protected void setDetached(boolean p0) {}
     public void setDisabledSystemUiVisibility(int p0) {}
-    public void setFilterTouchesWhenObscured(boolean p0) { huskFill.put("FilterTouchesWhenObscured", Boolean.valueOf(p0)); }
-    public void setForegroundTintBlendMode(android.graphics.BlendMode p0) { huskFill.put("ForegroundTintBlendMode", p0); }
-    public void setForegroundTintMode(android.graphics.PorterDuff.Mode p0) { huskFill.put("ForegroundTintMode", p0); }
-    public void setFrameContentVelocity(float p0) { huskFill.put("FrameContentVelocity", Float.valueOf(p0)); }
-    public void setHandwritingArea(android.graphics.Rect p0) { huskFill.put("HandwritingArea", p0); }
+    public void setFilterTouchesWhenObscured(boolean p0) { appleDroidFill.put("FilterTouchesWhenObscured", Boolean.valueOf(p0)); }
+    public void setForegroundTintBlendMode(android.graphics.BlendMode p0) { appleDroidFill.put("ForegroundTintBlendMode", p0); }
+    public void setForegroundTintMode(android.graphics.PorterDuff.Mode p0) { appleDroidFill.put("ForegroundTintMode", p0); }
+    public void setFrameContentVelocity(float p0) { appleDroidFill.put("FrameContentVelocity", Float.valueOf(p0)); }
+    public void setHandwritingArea(android.graphics.Rect p0) { appleDroidFill.put("HandwritingArea", p0); }
     public void setHandwritingBoundsOffsets(float p0, float p1, float p2, float p3) {}
-    public void setHandwritingDelegateFlags(int p0) { huskFill.put("HandwritingDelegateFlags", Integer.valueOf(p0)); }
+    public void setHandwritingDelegateFlags(int p0) { appleDroidFill.put("HandwritingDelegateFlags", Integer.valueOf(p0)); }
     public void setHasTranslationTransientState(boolean p0) {}
-    public void setHorizontalScrollbarTrackDrawable(android.graphics.drawable.Drawable p0) { huskFill.put("HorizontalScrollbarTrackDrawable", p0); }
+    public void setHorizontalScrollbarTrackDrawable(android.graphics.drawable.Drawable p0) { appleDroidFill.put("HorizontalScrollbarTrackDrawable", p0); }
     public void setIsCredential(boolean p0) {}
     public void setIsHandwritingDelegate(boolean p0) {}
     public void setIsRootNamespace(boolean p0) {}
     public void setNotifyAutofillManagerOnClick(boolean p0) {}
-    public void setOpticalInsets(android.graphics.Insets p0) { huskFill.put("OpticalInsets", p0); }
+    public void setOpticalInsets(android.graphics.Insets p0) { appleDroidFill.put("OpticalInsets", p0); }
     public void setPendingCredentialRequest(android.credentials.GetCredentialRequest p0, android.os.OutcomeReceiver p1) {}
-    public void setPreferKeepClearRects(java.util.List p0) { huskFill.put("PreferKeepClearRects", p0); }
+    public void setPreferKeepClearRects(java.util.List p0) { appleDroidFill.put("PreferKeepClearRects", p0); }
     public void setRenderEffect(android.graphics.RenderEffect p0) {}
-    public void setRequestedFrameRate(float p0) { huskFill.put("RequestedFrameRate", Float.valueOf(p0)); }
+    public void setRequestedFrameRate(float p0) { appleDroidFill.put("RequestedFrameRate", Float.valueOf(p0)); }
     public void setRevealClip(boolean p0, float p1, float p2, float p3) {}
-    public void setScrollBarDefaultDelayBeforeFade(int p0) { huskFill.put("ScrollBarDefaultDelayBeforeFade", Integer.valueOf(p0)); }
-    public void setScrollBarFadeDuration(int p0) { huskFill.put("ScrollBarFadeDuration", Integer.valueOf(p0)); }
+    public void setScrollBarDefaultDelayBeforeFade(int p0) { appleDroidFill.put("ScrollBarDefaultDelayBeforeFade", Integer.valueOf(p0)); }
+    public void setScrollBarFadeDuration(int p0) { appleDroidFill.put("ScrollBarFadeDuration", Integer.valueOf(p0)); }
     public void setScrollCaptureCallback(android.view.ScrollCaptureCallback p0) {}
     public void setShowingLayoutBounds(boolean p0) {}
-    public void setSupplementalDescription(java.lang.CharSequence p0) { huskFill.put("SupplementalDescription", p0); }
+    public void setSupplementalDescription(java.lang.CharSequence p0) { appleDroidFill.put("SupplementalDescription", p0); }
     public void setTagInternal(int p0, java.lang.Object p1) {}
     public void setTransitionVisibility(int p0) {}
-    public void setUnrestrictedPreferKeepClearRects(java.util.List p0) { huskFill.put("UnrestrictedPreferKeepClearRects", p0); }
+    public void setUnrestrictedPreferKeepClearRects(java.util.List p0) { appleDroidFill.put("UnrestrictedPreferKeepClearRects", p0); }
     public void setUsageHint(int p0) {}
-    public void setVerticalScrollbarTrackDrawable(android.graphics.drawable.Drawable p0) { huskFill.put("VerticalScrollbarTrackDrawable", p0); }
-    public void setViewTranslationCallback(android.view.translation.ViewTranslationCallback p0) { huskFill.put("ViewTranslationCallback", p0); }
+    public void setVerticalScrollbarTrackDrawable(android.graphics.drawable.Drawable p0) { appleDroidFill.put("VerticalScrollbarTrackDrawable", p0); }
+    public void setViewTranslationCallback(android.view.translation.ViewTranslationCallback p0) { appleDroidFill.put("ViewTranslationCallback", p0); }
     public boolean shouldTrackHandwritingArea() { return false; }
     public android.view.ActionMode startActionMode(android.view.ActionMode.Callback p0) { return null; }
     public android.view.ActionMode startActionMode(android.view.ActionMode.Callback p0, int p1) { return null; }
@@ -1863,14 +1863,14 @@ public class View implements Drawable.Callback, KeyEvent.Callback {
     // ---- end of generated members
     // ---- generated by tools/compat/genstubs.py: the platform's nested classes this class does not write
     public static final class InspectionCompanion implements android.view.inspector.InspectionCompanion {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public InspectionCompanion() {}
         public void mapProperties(android.view.inspector.PropertyMapper p0) {}
         public void readProperties(android.view.View p0, android.view.inspector.PropertyReader p1) {}
         public void readProperties(java.lang.Object p0, android.view.inspector.PropertyReader p1) {}
     }
     public static final class NoPreloadHolder {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public NoPreloadHolder() {}
         public static int[][] parseFrameRateMapping(java.lang.String p0) { return null; }
     }

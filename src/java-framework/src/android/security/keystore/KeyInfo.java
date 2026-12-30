@@ -3,7 +3,7 @@ package android.security.keystore;
 
 import java.util.Date;
 
-/** What the key store knows about a key, as AOSP's: the values it was made with. Husk's keys are software keys (husk.KeyStoreProvider). */
+/** What the key store knows about a key, as AOSP's: the values it was made with. AppleDroid's keys are software keys (appledroid.KeyStoreProvider). */
 public class KeyInfo implements java.security.spec.KeySpec {
     private final String mAlias;
     private final boolean mInsideSecureHardware, mUserAuthenticationRequired, mUserAuthenticationRequirementEnforcedBySecureHardware,

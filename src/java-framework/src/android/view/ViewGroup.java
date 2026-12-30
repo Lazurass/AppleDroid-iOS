@@ -23,8 +23,8 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
         public int width, height;
         public LayoutAnimationController.AnimationParameters layoutAnimationParameters;
         public LayoutParams(Context c, AttributeSet attrs) {
-            TypedArray a = c.obtainStyledAttributes(attrs, husk.S.ViewGroup_Layout);
-            setBaseAttributes(a, husk.S.ViewGroup_Layout_layout_width, husk.S.ViewGroup_Layout_layout_height);
+            TypedArray a = c.obtainStyledAttributes(attrs, appledroid.S.ViewGroup_Layout);
+            setBaseAttributes(a, appledroid.S.ViewGroup_Layout_layout_width, appledroid.S.ViewGroup_Layout_layout_height);
             a.recycle();
         }
         public LayoutParams(int w, int h) { width = w; height = h; }
@@ -42,18 +42,18 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
         public int leftMargin, topMargin, rightMargin, bottomMargin;
         private int mStart = Integer.MIN_VALUE, mEnd = Integer.MIN_VALUE;
         public MarginLayoutParams(Context c, AttributeSet attrs) {
-            TypedArray a = c.obtainStyledAttributes(attrs, husk.S.ViewGroup_MarginLayout);
-            setBaseAttributes(a, husk.S.ViewGroup_MarginLayout_layout_width, husk.S.ViewGroup_MarginLayout_layout_height);
-            int m = a.getDimensionPixelSize(husk.S.ViewGroup_MarginLayout_layout_margin, -1);
+            TypedArray a = c.obtainStyledAttributes(attrs, appledroid.S.ViewGroup_MarginLayout);
+            setBaseAttributes(a, appledroid.S.ViewGroup_MarginLayout_layout_width, appledroid.S.ViewGroup_MarginLayout_layout_height);
+            int m = a.getDimensionPixelSize(appledroid.S.ViewGroup_MarginLayout_layout_margin, -1);
             if (m >= 0) leftMargin = topMargin = rightMargin = bottomMargin = m;
             else {
-                int h = a.getDimensionPixelSize(husk.S.ViewGroup_MarginLayout_layout_marginHorizontal, -1), v = a.getDimensionPixelSize(husk.S.ViewGroup_MarginLayout_layout_marginVertical, -1);
+                int h = a.getDimensionPixelSize(appledroid.S.ViewGroup_MarginLayout_layout_marginHorizontal, -1), v = a.getDimensionPixelSize(appledroid.S.ViewGroup_MarginLayout_layout_marginVertical, -1);
                 if (h >= 0) leftMargin = rightMargin = h;
                 if (v >= 0) topMargin = bottomMargin = v;
-                if (h < 0) { leftMargin = a.getDimensionPixelSize(husk.S.ViewGroup_MarginLayout_layout_marginLeft, 0); rightMargin = a.getDimensionPixelSize(husk.S.ViewGroup_MarginLayout_layout_marginRight, 0); }
-                if (v < 0) { topMargin = a.getDimensionPixelSize(husk.S.ViewGroup_MarginLayout_layout_marginTop, 0); bottomMargin = a.getDimensionPixelSize(husk.S.ViewGroup_MarginLayout_layout_marginBottom, 0); }
-                mStart = a.getDimensionPixelSize(husk.S.ViewGroup_MarginLayout_layout_marginStart, Integer.MIN_VALUE);
-                mEnd = a.getDimensionPixelSize(husk.S.ViewGroup_MarginLayout_layout_marginEnd, Integer.MIN_VALUE);
+                if (h < 0) { leftMargin = a.getDimensionPixelSize(appledroid.S.ViewGroup_MarginLayout_layout_marginLeft, 0); rightMargin = a.getDimensionPixelSize(appledroid.S.ViewGroup_MarginLayout_layout_marginRight, 0); }
+                if (v < 0) { topMargin = a.getDimensionPixelSize(appledroid.S.ViewGroup_MarginLayout_layout_marginTop, 0); bottomMargin = a.getDimensionPixelSize(appledroid.S.ViewGroup_MarginLayout_layout_marginBottom, 0); }
+                mStart = a.getDimensionPixelSize(appledroid.S.ViewGroup_MarginLayout_layout_marginStart, Integer.MIN_VALUE);
+                mEnd = a.getDimensionPixelSize(appledroid.S.ViewGroup_MarginLayout_layout_marginEnd, Integer.MIN_VALUE);
                 if (mStart != Integer.MIN_VALUE) leftMargin = mStart;
                 if (mEnd != Integer.MIN_VALUE) rightMargin = mEnd;
             }
@@ -107,14 +107,14 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
         super(c, a, defStyleAttr, defStyleRes);
         init();
         if (a == null && defStyleAttr == 0 && defStyleRes == 0) return;
-        TypedArray t = c.obtainStyledAttributes(a, husk.S.ViewGroup, defStyleAttr, defStyleRes);
-        mClipChildren = t.getBoolean(husk.S.ViewGroup_clipChildren, true);
-        mClipToPadding = t.getBoolean(husk.S.ViewGroup_clipToPadding, true);
-        int df = t.getInt(husk.S.ViewGroup_descendantFocusability, 0);
+        TypedArray t = c.obtainStyledAttributes(a, appledroid.S.ViewGroup, defStyleAttr, defStyleRes);
+        mClipChildren = t.getBoolean(appledroid.S.ViewGroup_clipChildren, true);
+        mClipToPadding = t.getBoolean(appledroid.S.ViewGroup_clipToPadding, true);
+        int df = t.getInt(appledroid.S.ViewGroup_descendantFocusability, 0);
         mDescendantFocusability = df == 1 ? FOCUS_AFTER_DESCENDANTS : df == 2 ? FOCUS_BLOCK_DESCENDANTS : FOCUS_BEFORE_DESCENDANTS;
-        mAddStatesFromChildren = t.getBoolean(husk.S.ViewGroup_addStatesFromChildren, false);
-        mMotionSplit = t.getBoolean(husk.S.ViewGroup_splitMotionEvents, true);
-        if (t.getBoolean(husk.S.ViewGroup_animateLayoutChanges, false)) mTransition = new android.animation.LayoutTransition();
+        mAddStatesFromChildren = t.getBoolean(appledroid.S.ViewGroup_addStatesFromChildren, false);
+        mMotionSplit = t.getBoolean(appledroid.S.ViewGroup_splitMotionEvents, true);
+        if (t.getBoolean(appledroid.S.ViewGroup_animateLayoutChanges, false)) mTransition = new android.animation.LayoutTransition();
         t.recycle();
     }
     private void init() { setWillNotDraw(true); }
@@ -255,7 +255,7 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     public void setStaticTransformationsEnabled(boolean e) {}
     protected boolean getChildStaticTransformation(View child, android.view.animation.Transformation t) { return false; }
 
-    @Override void dispatchAttachedToWindow(husk.ViewRoot root, int visibility) {
+    @Override void dispatchAttachedToWindow(appledroid.ViewRoot root, int visibility) {
         if (isAttachedToWindow()) return;
         super.dispatchAttachedToWindow(root, visibility);
         for (int i = 0; i < mChildrenCount; i++) mChildren[i].dispatchAttachedToWindow(root, visibility);
@@ -421,7 +421,7 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     }
 
     // ---- drawing
-    private int[] huskDrawingOrder() {
+    private int[] appleDroidDrawingOrder() {
         int n = mChildrenCount;
         Integer[] order = new Integer[n];
         for (int i = 0; i < n; i++) order[i] = mChildrenDrawingOrder ? getChildDrawingOrder(n, i) : i;
@@ -432,15 +432,15 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     }
 
     /** @hide Native web pages must yield touches to Android controls drawn above them. */
-    public void huskTouchOccluders(View child, ArrayList<Rect> out) {
+    public void appleDroidTouchOccluders(View child, ArrayList<Rect> out) {
         boolean above = false;
-        for (int index : huskDrawingOrder()) {
+        for (int index : appleDroidDrawingOrder()) {
             View sibling = mChildren[index];
             if (sibling == child) { above = true; continue; }
-            if (above) huskCollectTouchBounds(sibling, out);
+            if (above) appleDroidCollectTouchBounds(sibling, out);
         }
     }
-    private static void huskCollectTouchBounds(View view, ArrayList<Rect> out) {
+    private static void appleDroidCollectTouchBounds(View view, ArrayList<Rect> out) {
         if (view.getVisibility() != VISIBLE) return;
         if (view.isClickable() || view.isLongClickable() || view.isContextClickable()) {
             Rect rect = new Rect();
@@ -455,7 +455,7 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
         }
         if (view instanceof ViewGroup) {
             ViewGroup group = (ViewGroup)view;
-            for (int i = 0; i < group.mChildrenCount; i++) huskCollectTouchBounds(group.mChildren[i], out);
+            for (int i = 0; i < group.mChildrenCount; i++) appleDroidCollectTouchBounds(group.mChildren[i], out);
         }
     }
 
@@ -540,7 +540,7 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
             float x = e.getX(ai), y = e.getY(ai);
             View target = null;
             // a pointer down where a child already has pointers joins that child (split touches); otherwise the topmost child under it
-            int[] order = huskDrawingOrder();
+            int[] order = appleDroidDrawingOrder();
             for (int i = mChildrenCount - 1; i >= 0 && target == null; i--) {
                 int ci = order[i];
                 View c = mChildren[ci];
@@ -625,18 +625,18 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
             v = v.mParent;
         }
     }
-    public void transformMatrixToGlobalHusk(Matrix m) { transformMatrixToGlobal(m); }
+    public void transformMatrixToGlobalAppleDroid(Matrix m) { transformMatrixToGlobal(m); }
     @Override public boolean dispatchUnhandledMove(View f, int dir) { return mFocused != null && mFocused.dispatchUnhandledMove(f, dir); }
-    public void setTouchscreenBlocksFocusHusk(boolean b) {}
-    public static int getChildMeasureSpecHusk(int s, int p, int d) { return getChildMeasureSpec(s, p, d); }
-    public void dispatchStartTemporaryDetachHusk() {}
-    public boolean shouldDelayChildPressedStateHusk() { return shouldDelayChildPressedState(); }
+    public void setTouchscreenBlocksFocusAppleDroid(boolean b) {}
+    public static int getChildMeasureSpecAppleDroid(int s, int p, int d) { return getChildMeasureSpec(s, p, d); }
+    public void dispatchStartTemporaryDetachAppleDroid() {}
+    public boolean shouldDelayChildPressedStateAppleDroid() { return shouldDelayChildPressedState(); }
     @Override public ViewGroupOverlay getOverlay() {
-        if (mOverlay == null) { mOverlay = new ViewGroupOverlay(getContext(), this); if (mRoot != null) mOverlay.huskAttached(mRoot); }
+        if (mOverlay == null) { mOverlay = new ViewGroupOverlay(getContext(), this); if (mRoot != null) mOverlay.appleDroidAttached(mRoot); }
         return (ViewGroupOverlay) mOverlay;
     }
     // ---- generated by tools/compat/fillmembers.py: the platform's members this class does not write (signatures only)
-    private final java.util.HashMap<String, Object> huskFill = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidFill = new java.util.HashMap<>();
     protected static final int FLAG_DISALLOW_INTERCEPT = 524288;
     public static int LAYOUT_MODE_DEFAULT;
     protected java.util.ArrayList mDisappearingChildren;
@@ -690,7 +690,7 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     protected void internalSetPadding(int p0, int p1, int p2, int p3) {}
     public boolean isAlwaysDrawnWithCacheEnabled() { return false; }
     public boolean isAnimationCacheEnabled() { return false; }
-    protected boolean isChildrenDrawnWithCacheEnabled() { return (huskFill.get("ChildrenDrawnWithCacheEnabled") instanceof Boolean ? (Boolean) huskFill.get("ChildrenDrawnWithCacheEnabled") : false); }
+    protected boolean isChildrenDrawnWithCacheEnabled() { return (appleDroidFill.get("ChildrenDrawnWithCacheEnabled") instanceof Boolean ? (Boolean) appleDroidFill.get("ChildrenDrawnWithCacheEnabled") : false); }
     public boolean isShowingContextMenuWithCoords() { return false; }
     public void makeFrameworkOptionalFitsSystemWindows() {}
     public void makeOptionalFitsSystemWindows() {}
@@ -718,14 +718,14 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
     public boolean resolveTextDirection() { return false; }
     public boolean restoreFocusInCluster(int p0) { return false; }
     public boolean restoreFocusNotInCluster() { return false; }
-    protected void setChildrenDrawnWithCacheEnabled(boolean p0) { huskFill.put("ChildrenDrawnWithCacheEnabled", Boolean.valueOf(p0)); }
+    protected void setChildrenDrawnWithCacheEnabled(boolean p0) { appleDroidFill.put("ChildrenDrawnWithCacheEnabled", Boolean.valueOf(p0)); }
     public void setRequestedFrameRate(float p0) {}
     public void subtractObscuredTouchableRegion(android.graphics.Region p0, android.view.View p1) {}
     public void transformPointToViewLocal(float[] p0, android.view.View p1) {}
     // ---- end of generated members
     // ---- generated by tools/compat/genstubs.py: the platform's nested classes this class does not write
     public static final class InspectionCompanion implements android.view.inspector.InspectionCompanion {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public InspectionCompanion() {}
         public void mapProperties(android.view.inspector.PropertyMapper p0) {}
         public void readProperties(android.view.ViewGroup p0, android.view.inspector.PropertyReader p1) {}

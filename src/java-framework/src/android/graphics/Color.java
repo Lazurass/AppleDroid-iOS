@@ -37,7 +37,7 @@ public class Color {
     public static float alpha(long c) { return alpha(toArgb(c)) / 255f; }
     public static boolean isSrgb(long c) { return true; }
     public static boolean isWideGamut(long c) { return false; }
-    static int[] huskInts(long[] c) { int[] o = new int[c.length]; for (int i = 0; i < c.length; i++) o[i] = toArgb(c[i]); return o; }
+    static int[] appleDroidInts(long[] c) { int[] o = new int[c.length]; for (int i = 0; i < c.length; i++) o[i] = toArgb(c[i]); return o; }
     public static float luminance(int c) {
         double r = lin(red(c) / 255.0), g = lin(green(c) / 255.0), b = lin(blue(c) / 255.0);
         return (float) (0.2126 * r + 0.7152 * g + 0.0722 * b);
@@ -84,7 +84,7 @@ public class Color {
         else if (h < 240) { r = 0; g = x; b = c; } else if (h < 300) { r = x; g = 0; b = c; } else { r = c; g = 0; b = x; }
         return argb(alpha, Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255));
     }
-    /* Colour spaces: Husk draws in sRGB, so every space is taken as sRGB and a colour's components are its sRGB ones (Android Eggs
+    /* Colour spaces: AppleDroid draws in sRGB, so every space is taken as sRGB and a colour's components are its sRGB ones (Android Eggs
        packs its backgrounds through these; null here was a NullPointerException on every draw). */
     private static final ColorSpace SRGB_SPACE = ColorSpace.get(ColorSpace.Named.SRGB);
     public static android.graphics.ColorSpace colorSpace(long p0) { return SRGB_SPACE; }

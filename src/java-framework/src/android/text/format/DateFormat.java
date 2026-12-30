@@ -1,8 +1,8 @@
 package android.text.format;
 public class DateFormat {
-    public static boolean is24HourFormat(android.content.Context c) { return husk.Native.is24Hour(); }
-    public static boolean is24HourFormat(android.content.Context c, int userHandle) { return husk.Native.is24Hour(); }
-    public static java.text.DateFormat getTimeFormat(android.content.Context c) { return new java.text.SimpleDateFormat(husk.Native.is24Hour() ? "HH:mm" : "h:mm a"); }
+    public static boolean is24HourFormat(android.content.Context c) { return appledroid.Native.is24Hour(); }
+    public static boolean is24HourFormat(android.content.Context c, int userHandle) { return appledroid.Native.is24Hour(); }
+    public static java.text.DateFormat getTimeFormat(android.content.Context c) { return new java.text.SimpleDateFormat(appledroid.Native.is24Hour() ? "HH:mm" : "h:mm a"); }
     public static java.text.DateFormat getDateFormat(android.content.Context c) { return java.text.DateFormat.getDateInstance(java.text.DateFormat.SHORT); }
     public static java.text.DateFormat getLongDateFormat(android.content.Context c) { return java.text.DateFormat.getDateInstance(java.text.DateFormat.LONG); }
     public static java.text.DateFormat getMediumDateFormat(android.content.Context c) { return java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM); }

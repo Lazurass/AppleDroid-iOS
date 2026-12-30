@@ -4,7 +4,7 @@ import java.util.IdentityHashMap;
 import javax.microedition.khronos.egl.EGL10;
 
 /**
- * EGL 1.4 for Java: the same EGL as EGL10's (javax.microedition.khronos.egl, Husk's contexts and surfaces from husk.EGLNative),
+ * EGL 1.4 for Java: the same EGL as EGL10's (javax.microedition.khronos.egl, AppleDroid's contexts and surfaces from appledroid.EGLNative),
  * with android.opengl handles. Each EGL10 object gets one handle object for as long as it lives.
  */
 public class EGL14 {
@@ -135,15 +135,15 @@ public class EGL14 {
         if (h == null) {
             long id = sNext; sNext += 8;
             h = kind == EGLContext.class ? new EGLContext(id) : kind == EGLSurface.class ? new EGLSurface(id) : kind == EGLDisplay.class ? new EGLDisplay(id) : new EGLConfig(id);
-            h.husk = o; sHandles.put(o, h);
+            h.appledroid = o; sHandles.put(o, h);
         }
         return kind.cast(h);
     }
-    private static synchronized void forget(EGLObjectHandle h) { if (h != null && h.husk != null) sHandles.remove(h.husk); }
-    private static javax.microedition.khronos.egl.EGLDisplay d(EGLDisplay x) { return x != null && x.husk != null ? (javax.microedition.khronos.egl.EGLDisplay) x.husk : E.eglGetDisplay(EGL10.EGL_DEFAULT_DISPLAY); }
-    private static javax.microedition.khronos.egl.EGLConfig c(EGLConfig x) { return x != null ? (javax.microedition.khronos.egl.EGLConfig) x.husk : null; }
-    private static javax.microedition.khronos.egl.EGLContext ctx(EGLContext x) { return x != null && x.husk != null ? (javax.microedition.khronos.egl.EGLContext) x.husk : EGL10.EGL_NO_CONTEXT; }
-    private static javax.microedition.khronos.egl.EGLSurface s(EGLSurface x) { return x != null && x.husk != null ? (javax.microedition.khronos.egl.EGLSurface) x.husk : EGL10.EGL_NO_SURFACE; }
+    private static synchronized void forget(EGLObjectHandle h) { if (h != null && h.appledroid != null) sHandles.remove(h.appledroid); }
+    private static javax.microedition.khronos.egl.EGLDisplay d(EGLDisplay x) { return x != null && x.appledroid != null ? (javax.microedition.khronos.egl.EGLDisplay) x.appledroid : E.eglGetDisplay(EGL10.EGL_DEFAULT_DISPLAY); }
+    private static javax.microedition.khronos.egl.EGLConfig c(EGLConfig x) { return x != null ? (javax.microedition.khronos.egl.EGLConfig) x.appledroid : null; }
+    private static javax.microedition.khronos.egl.EGLContext ctx(EGLContext x) { return x != null && x.appledroid != null ? (javax.microedition.khronos.egl.EGLContext) x.appledroid : EGL10.EGL_NO_CONTEXT; }
+    private static javax.microedition.khronos.egl.EGLSurface s(EGLSurface x) { return x != null && x.appledroid != null ? (javax.microedition.khronos.egl.EGLSurface) x.appledroid : EGL10.EGL_NO_SURFACE; }
     private static int[] tail(int[] a, int off) { if (a == null) return null; int[] r = new int[a.length - off]; System.arraycopy(a, off, r, 0, r.length); return r; }
 
     public static int eglGetError() { return E.eglGetError(); }

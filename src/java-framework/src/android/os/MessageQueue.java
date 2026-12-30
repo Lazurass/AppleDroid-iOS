@@ -1,6 +1,6 @@
 package android.os;
 
-/** Messages by time; next() waits for the first that is due. Also polls Husk's input queue, so touches reach the UI thread. */
+/** Messages by time; next() waits for the first that is due. Also polls AppleDroid's input queue, so touches reach the UI thread. */
 public final class MessageQueue {
     private Message head;
     private boolean quitting;
@@ -38,9 +38,9 @@ public final class MessageQueue {
     private boolean mNativeLooper;
     Message next(boolean main) {
         for (;;) {
-            if (husk.Native.sessionEnded()) { synchronized (this) { quitting = true; } return null; }
+            if (appledroid.Native.sessionEnded()) { synchronized (this) { quitting = true; } return null; }
             if (main) Looper.deliverInput();
-            mNativeLooper = husk.Native.nativeLooperPoll();
+            mNativeLooper = appledroid.Native.nativeLooperPoll();
             synchronized (this) {
                 if (quitting) return null;
                 long now = SystemClock.uptimeMillis();

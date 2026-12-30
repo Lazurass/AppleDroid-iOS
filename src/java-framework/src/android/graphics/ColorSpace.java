@@ -39,10 +39,10 @@ public abstract class ColorSpace {
         BRADFORD, CIECAT02, VON_KRIES;
     }
     public static class Connector {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
-        public android.graphics.ColorSpace getDestination() { return (android.graphics.ColorSpace) huskProps.get("Destination"); }
-        public android.graphics.ColorSpace.RenderIntent getRenderIntent() { return (android.graphics.ColorSpace.RenderIntent) huskProps.get("RenderIntent"); }
-        public android.graphics.ColorSpace getSource() { return (android.graphics.ColorSpace) huskProps.get("Source"); }
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
+        public android.graphics.ColorSpace getDestination() { return (android.graphics.ColorSpace) appleDroidProps.get("Destination"); }
+        public android.graphics.ColorSpace.RenderIntent getRenderIntent() { return (android.graphics.ColorSpace.RenderIntent) appleDroidProps.get("RenderIntent"); }
+        public android.graphics.ColorSpace getSource() { return (android.graphics.ColorSpace) appleDroidProps.get("Source"); }
         public float[] transform(float p0, float p1, float p2) { return null; }
         public float[] transform(float[] p0) { return null; }
         protected Connector() {}
@@ -55,7 +55,7 @@ public abstract class ColorSpace {
         ABSOLUTE, PERCEPTUAL, RELATIVE, SATURATION;
     }
     public static class Rgb extends android.graphics.ColorSpace {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public Rgb(java.lang.String p0, float[] p1, double p2) { super(); }
         public Rgb(java.lang.String p0, float[] p1, android.graphics.ColorSpace.Rgb.TransferParameters p2) { super(); }
         public Rgb(java.lang.String p0, float[] p1, java.util.function.DoubleUnaryOperator p2, java.util.function.DoubleUnaryOperator p3) { super(); }
@@ -65,27 +65,27 @@ public abstract class ColorSpace {
         public float[] fromLinear(float p0, float p1, float p2) { return null; }
         public float[] fromLinear(float[] p0) { return null; }
         public float[] fromXyz(float[] p0) { return null; }
-        public java.util.function.DoubleUnaryOperator getEotf() { return (java.util.function.DoubleUnaryOperator) huskProps.get("Eotf"); }
-        public float[] getInverseTransform() { return (float[]) huskProps.get("InverseTransform"); }
+        public java.util.function.DoubleUnaryOperator getEotf() { return (java.util.function.DoubleUnaryOperator) appleDroidProps.get("Eotf"); }
+        public float[] getInverseTransform() { return (float[]) appleDroidProps.get("InverseTransform"); }
         public float[] getInverseTransform(float[] p0) { return null; }
         public float getMaxValue(int p0) { return 0f; }
         public float getMinValue(int p0) { return 0f; }
-        public java.util.function.DoubleUnaryOperator getOetf() { return (java.util.function.DoubleUnaryOperator) huskProps.get("Oetf"); }
-        public float[] getPrimaries() { return (float[]) huskProps.get("Primaries"); }
+        public java.util.function.DoubleUnaryOperator getOetf() { return (java.util.function.DoubleUnaryOperator) appleDroidProps.get("Oetf"); }
+        public float[] getPrimaries() { return (float[]) appleDroidProps.get("Primaries"); }
         public float[] getPrimaries(float[] p0) { return null; }
-        public android.graphics.ColorSpace.Rgb.TransferParameters getTransferParameters() { return (android.graphics.ColorSpace.Rgb.TransferParameters) huskProps.get("TransferParameters"); }
-        public float[] getTransform() { return (float[]) huskProps.get("Transform"); }
+        public android.graphics.ColorSpace.Rgb.TransferParameters getTransferParameters() { return (android.graphics.ColorSpace.Rgb.TransferParameters) appleDroidProps.get("TransferParameters"); }
+        public float[] getTransform() { return (float[]) appleDroidProps.get("Transform"); }
         public float[] getTransform(float[] p0) { return null; }
-        public float[] getWhitePoint() { return (float[]) huskProps.get("WhitePoint"); }
+        public float[] getWhitePoint() { return (float[]) appleDroidProps.get("WhitePoint"); }
         public float[] getWhitePoint(float[] p0) { return null; }
-        public boolean isSrgb() { return (huskProps.get("Srgb") instanceof Boolean ? (Boolean) huskProps.get("Srgb") : false); }
-        public boolean isWideGamut() { return (huskProps.get("WideGamut") instanceof Boolean ? (Boolean) huskProps.get("WideGamut") : false); }
+        public boolean isSrgb() { return (appleDroidProps.get("Srgb") instanceof Boolean ? (Boolean) appleDroidProps.get("Srgb") : false); }
+        public boolean isWideGamut() { return (appleDroidProps.get("WideGamut") instanceof Boolean ? (Boolean) appleDroidProps.get("WideGamut") : false); }
         public float[] toLinear(float p0, float p1, float p2) { return null; }
         public float[] toLinear(float[] p0) { return null; }
         public float[] toXyz(float[] p0) { return null; }
         Rgb() { this((java.lang.String) null, (float[]) null, (double) 0d); }
         public static class TransferParameters {
-            private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+            private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
             public double a;
             public double b;
             public double c;

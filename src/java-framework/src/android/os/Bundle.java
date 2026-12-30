@@ -19,9 +19,9 @@ public final class Bundle extends BaseBundle implements Cloneable, Parcelable {
     public Bundle deepCopy() { return new Bundle(this); }
     public void setClassLoader(ClassLoader l) { mLoader = l; }
     public ClassLoader getClassLoader() { return mLoader; }
-    public Bundle huskCopy(ClassLoader loader) {
+    public Bundle appleDroidCopy(ClassLoader loader) {
         Bundle b = new Bundle(loader);
-        for (java.util.Map.Entry<String,Object> e : map.entrySet()) b.map.put(e.getKey(), husk.Processes.copy(e.getValue(), loader));
+        for (java.util.Map.Entry<String,Object> e : map.entrySet()) b.map.put(e.getKey(), appledroid.Processes.copy(e.getValue(), loader));
         return b;
     }
     public boolean hasFileDescriptors() { return false; }
