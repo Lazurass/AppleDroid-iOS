@@ -8,7 +8,6 @@
 
 <p align="center">
   <a href="https://github.com/Lazurass/AppleDroid-iOS/releases"><img src="https://img.shields.io/github/downloads/Lazurass/AppleDroid-iOS/total?style=flat-square&color=3DDC84&labelColor=111111" alt="Downloads"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0--or--later-3DDC84?style=flat-square&labelColor=111111" alt="GPL-2.0-or-later"></a>
   <img src="https://img.shields.io/badge/iOS-15.5%2B-3DDC84?style=flat-square&labelColor=111111" alt="iOS 15.5+">
 </p>
 
