@@ -138,16 +138,24 @@ final class HuskMetalPresenter {
     }
 
     /// Called from QEMU's thread, once per guest frame.
+    ///
+    /// Only snapshot/update presenter state while holding the lock. Drawable
+    /// acquisition and command encoding can take appreciable time; keeping
+    /// them outside the lock prevents view attachment/orientation updates from
+    /// waiting behind the GPU submission path.
     func present(texture: MTLTexture, flip: Bool) {
         lock.lock()
-        defer { lock.unlock() }
+        guard let layer,
+              prepare(for: texture, layer),
+              let queue, let pipeline, let sampler else {
+            lock.unlock()
+            return
+        }
+        let shouldRotate = rotated
+        lock.unlock()
 
-        guard let layer else { return }
-        guard prepare(for: texture, layer),
-              let queue, let pipeline, let sampler else { return }
-
-        // nextDrawable returns nil when the pool is exhausted -- a dropped
-        // frame, not an error, and the guest will send another.
+        // Do not hold the presenter lock across nextDrawable(). It may wait
+        // for the drawable pool, and no shared presenter state is needed below.
         guard let drawable = layer.nextDrawable() else { return }
 
         let pass = MTLRenderPassDescriptor()
@@ -162,8 +170,8 @@ final class HuskMetalPresenter {
         // Letterbox rather than stretch. The guest occupies effW x effH on
         // screen once any turn is applied; whichever axis runs out first sets
         // the scale, and the other is inset.
-        let effW = Float(rotated ? texture.height : texture.width)
-        let effH = Float(rotated ? texture.width  : texture.height)
+        let effW = Float(shouldRotate ? texture.height : texture.width)
+        let effH = Float(shouldRotate ? texture.width  : texture.height)
         let layerW = Float(layer.drawableSize.width)
         let layerH = Float(layer.drawableSize.height)
         var sx: Float = 1, sy: Float = 1
@@ -174,7 +182,7 @@ final class HuskMetalPresenter {
             else                         { sx = guestAspect / layerAspect }
         }
 
-        var params = (flip: Float(flip ? 1 : 0), rotate: Float(rotated ? 1 : 0),
+        var params = (flip: Float(flip ? 1 : 0), rotate: Float(shouldRotate ? 1 : 0),
                       sx: sx, sy: sy)
         encoder.setRenderPipelineState(pipeline)
         encoder.setVertexBytes(&params, length: MemoryLayout<Float>.size * 4, index: 0)
@@ -183,15 +191,17 @@ final class HuskMetalPresenter {
         encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
         encoder.endEncoding()
 
-        // No manual retain of `texture`: a command buffer keeps every resource
-        // it references alive until it completes, which is exactly the window
-        // in which the GPU reads it.
+        // No manual retain of texture: the command buffer retains referenced
+        // resources until GPU execution completes.
         buffer.present(drawable)
         buffer.commit()
 
+        lock.lock()
         presented &+= 1
-        if presented == 1 || presented % 1800 == 0 {
-            HuskLog.log("gl", "metal: presented \(presented) frames "
+        let count = presented
+        lock.unlock()
+        if count == 1 || count % 1800 == 0 {
+            HuskLog.log("gl", "metal: presented \(count) frames "
                             + "(\(texture.width)x\(texture.height), flip=\(flip))")
         }
     }
