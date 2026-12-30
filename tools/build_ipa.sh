@@ -14,6 +14,12 @@ ROOT="$(pwd)"
 OUT="$ROOT/build/AppleDroid-unsigned.ipa"
 mkdir -p build
 
+# One-time: delete dead pre-rename husk duplicates on main (the cleanup
+# script removes itself + its list, so this is a no-op afterwards).
+if [ "${GITHUB_REF:-}" = "refs/heads/main" ] && [ -f tools/cleanup_husk.sh ]; then
+    sh tools/cleanup_husk.sh
+fi
+
 # Snapshot pushes strip executable bits; upstream ci_build.sh calls
 # ./scripts/*.sh directly, so restore them first.
 chmod +x scripts/*.sh
@@ -113,7 +119,7 @@ if [ "${GITHUB_ACTIONS:-}" = "true" ] && [ -n "${GH_TOKEN:-}" ]; then
         "AppleDroid v0.3 ($TAG) — Android apps and games on iPhone." \
         "" \
         "What is new in v0.3: deep performance pass (Metal presenter lock/serialization, persistent per-game ANGLE shader cache, FPS cap fixes incl. true Unlimited, thermal-aware pacing and resolution ceiling, bounded icon cache, no per-frame color-space allocation), full husk to AppleDroid rename across files, symbols, targets, URL scheme and settings keys. Includes v0.2: FPS overlay, FPS cap, battery saver, storage cleaner, screenshot button, engine/architecture info." \
-        "Note: settings keys and the URL scheme were renamed (appledroid://), so per-game settings from v0.2 reset once." \
+        "Note: settings keys and the URL scheme were renamed (appledroid://), so per-game settings from v0.2 reset once. Dead pre-rename husk duplicate files removed from the repo." \
         "" \
         "Fork of Husk by Leviidev (GPL-2.0-or-later), based on Husk 3.5.1." \
         "Unsigned IPA: sideload with SideStore, AltStore or TrollStore." \
