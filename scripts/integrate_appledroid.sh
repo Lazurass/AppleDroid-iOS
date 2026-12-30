@@ -7,6 +7,18 @@ Q="$APPLEDROID_ROOT/third_party/build/qemu-10.0.12-utm"
 
 [ -d "$Q" ] || { echo "QEMU source tree missing; run fetch_sources.sh first" >&2; exit 1; }
 
+# Migrate a cached QEMU tree integrated before the husk -> AppleDroid rename:
+# upstream QEMU contains no "husk" of its own, so every occurrence in the tree
+# is ours. Rename files and symbols in place; fresh trees skip this entirely.
+if grep -rqi "husk" "$Q/tcg/region.c" "$Q/tcg/meson.build" 2>/dev/null; then
+    echo "[migrate] cached QEMU tree: husk -> appledroid"
+    find "$Q" -type f \( -name "*.c" -o -name "*.h" -o -name "*.S" -o -name "meson.build" -o -name "*.py" \) \
+        -exec sed -i '' -e 's/HUSK/APPLEDROID/g' -e 's/Husk/AppleDroid/g' -e 's/husk/appledroid/g' {} +
+    find "$Q" -depth -name "*husk*" | while read -r f; do
+        mv "$f" "$(dirname "$f")/$(basename "$f" | sed 's/husk/appledroid/g; s/Husk/AppleDroid/g')"
+    done
+fi
+
 echo "[cp  ] JIT substrate -> tcg/"
 cp "$APPLEDROID_ROOT/src/ios-jit/appledroid-ios-jit.c" \
    "$APPLEDROID_ROOT/src/ios-jit/appledroid-ios-jit.h" \
