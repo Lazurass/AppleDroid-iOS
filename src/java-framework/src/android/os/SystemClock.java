@@ -2,14 +2,14 @@ package android.os;
 
 public final class SystemClock {
     private SystemClock() {}
-    public static long uptimeMillis() { return husk.Native.uptimeNanos() / 1000000L; }
-    public static long elapsedRealtime() { return husk.Native.uptimeNanos() / 1000000L; }
-    public static long elapsedRealtimeNanos() { return husk.Native.uptimeNanos(); }
+    public static long uptimeMillis() { return appledroid.Native.uptimeNanos() / 1000000L; }
+    public static long elapsedRealtime() { return appledroid.Native.uptimeNanos() / 1000000L; }
+    public static long elapsedRealtimeNanos() { return appledroid.Native.uptimeNanos(); }
     public static long currentThreadTimeMillis() { return uptimeMillis(); }
     public static void sleep(long ms) { try { Thread.sleep(ms); } catch (InterruptedException e) { } }
     public static boolean setCurrentTimeMillis(long ms) { return false; }
-    public static long uptimeNanos() { return husk.Native.uptimeNanos(); }
-    public static long currentThreadTimeMicro() { return husk.Native.uptimeNanos() / 1000L; }
+    public static long uptimeNanos() { return appledroid.Native.uptimeNanos(); }
+    public static long currentThreadTimeMicro() { return appledroid.Native.uptimeNanos() / 1000L; }
     public static long currentTimeMicro() { return System.currentTimeMillis() * 1000L; }
     public static long currentNetworkTimeMillis() { return System.currentTimeMillis(); }
     public static java.time.Clock currentNetworkTimeClock() { return java.time.Clock.systemUTC(); }

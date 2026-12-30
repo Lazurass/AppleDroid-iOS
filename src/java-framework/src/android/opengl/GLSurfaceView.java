@@ -8,7 +8,7 @@ import javax.microedition.khronos.egl.EGLDisplay;
 import javax.microedition.khronos.egl.EGLSurface;
 import javax.microedition.khronos.opengles.GL10;
 
-/** The renderer runs on Husk's GL thread (husk-tl-dvm-android.c), which owns the EGL context on the app's screen. */
+/** The renderer runs on AppleDroid's GL thread (appledroid-tl-dvm-android.c), which owns the EGL context on the app's screen. */
 public class GLSurfaceView extends android.view.SurfaceView implements android.view.SurfaceHolder.Callback2 {
     public static final int RENDERMODE_WHEN_DIRTY = 0, RENDERMODE_CONTINUOUSLY = 1, DEBUG_CHECK_GL_ERROR = 1, DEBUG_LOG_GL_CALLS = 2;
     public interface Renderer { void onSurfaceCreated(GL10 gl, EGLConfig config); void onSurfaceChanged(GL10 gl, int w, int h); void onDrawFrame(GL10 gl); }
@@ -30,8 +30,8 @@ public class GLSurfaceView extends android.view.SurfaceView implements android.v
     /** A new size for the surface (the view was laid out again: bars hidden, rotated): the GL thread tells the renderer. */
     public void surfaceChanged(android.view.SurfaceHolder h, int format, int w, int ht) { if (w > 0 && ht > 0) { resized = ((long) w << 32) | ht; requestRender(); } }
     private volatile long resized;
-    /** @hide Husk's GL thread: the size to give onSurfaceChanged, once (0: none new). */
-    public final long huskTakeResize() { long r = resized; resized = 0; return r; }
+    /** @hide AppleDroid's GL thread: the size to give onSurfaceChanged, once (0: none new). */
+    public final long appleDroidTakeResize() { long r = resized; resized = 0; return r; }
     public void surfaceDestroyed(android.view.SurfaceHolder h) {}
     public void surfaceRedrawNeeded(android.view.SurfaceHolder h) { requestRender(); }
     public void surfaceRedrawNeededAsync(android.view.SurfaceHolder h, Runnable done) { requestRender(); done.run(); }
@@ -49,19 +49,19 @@ public class GLSurfaceView extends android.view.SurfaceView implements android.v
     public boolean getPreserveEGLContextOnPause() { return true; }
     public void setRenderMode(int m) { renderMode = m; dirty = true; }
     public int getRenderMode() { return renderMode; }
-    public void requestRender() { dirty = true; husk.Native.requestRender(); }
+    public void requestRender() { dirty = true; appledroid.Native.requestRender(); }
     public void onPause() { paused = true; }
     /* the process this view belongs to was killed (Process.killProcess with a new activity of the app's own on its way): on Android
        its GL thread dies with it, so its renderer never draws again -- a paused GameMaker runner blocks in onDrawFrame for good,
-       and with it Husk's one render thread */
+       and with it AppleDroid's one render thread */
     private static volatile int sProcessGeneration;
     private final int mGeneration = sProcessGeneration;
     /** @hide */
-    public static void huskProcessKilled() { sProcessGeneration++; }
-    /** @hide Husk's GL thread: one frame, unless the view is paused or its process is gone. */
-    public final void huskDrawFrame(GL10 gl) { if (paused || renderer == null || mGeneration != sProcessGeneration) return; renderer.onDrawFrame(gl); }
+    public static void appleDroidProcessKilled() { sProcessGeneration++; }
+    /** @hide AppleDroid's GL thread: one frame, unless the view is paused or its process is gone. */
+    public final void appleDroidDrawFrame(GL10 gl) { if (paused || renderer == null || mGeneration != sProcessGeneration) return; renderer.onDrawFrame(gl); }
     public void onResume() { paused = false; dirty = true; }
-    public void queueEvent(Runnable r) { synchronized (queue) { queue.add(r); } husk.Native.requestRender(); }
+    public void queueEvent(Runnable r) { synchronized (queue) { queue.add(r); } appledroid.Native.requestRender(); }
     @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); start(); }
     private void start() {
         if (renderer == null || started) return;
@@ -74,7 +74,7 @@ public class GLSurfaceView extends android.view.SurfaceView implements android.v
                 EGLConfig[] cfg = new EGLConfig[1];
                 egl.eglChooseConfig(d, null, cfg, 1, new int[1]);
                 EGLContext probe = contextFactory.createContext(egl, d, cfg[0]);
-                version = Math.max(1, EGLContext.huskRequestedVersion());
+                version = Math.max(1, EGLContext.appleDroidRequestedVersion());
                 // made off the render thread, that is a real context of its own: the render thread makes the one the app draws with
                 if (probe != null && probe != EGL10.EGL_NO_CONTEXT) try { contextFactory.destroyContext(egl, d, probe); } catch (RuntimeException e) { }
             } catch (RuntimeException e) {
@@ -82,16 +82,16 @@ public class GLSurfaceView extends android.view.SurfaceView implements android.v
                 version = 2;
             }
         }
-        husk.Native.startGL(this, renderer, version);
-        husk.ViewRoot.huskGLTakesScreen();
+        appledroid.Native.startGL(this, renderer, version);
+        appledroid.ViewRoot.appleDroidGLTakesScreen();
     }
 
-    private static HuskGL10 sGL;
+    private static AppleDroidGL10 sGL;
     /** @hide The GL10 object EGLContext.getGL() hands out. */
-    public static synchronized javax.microedition.khronos.opengles.GL huskGL() { if (sGL == null) sGL = new HuskGL10(); return sGL; }
+    public static synchronized javax.microedition.khronos.opengles.GL appleDroidGL() { if (sGL == null) sGL = new AppleDroidGL10(); return sGL; }
 
-    /** Husk's GL thread, each frame: queued events, then whether to draw. */
-    public final boolean huskBeginFrame() {
+    /** AppleDroid's GL thread, each frame: queued events, then whether to draw. */
+    public final boolean appleDroidBeginFrame() {
         ArrayList<Runnable> run;
         synchronized (queue) { run = new ArrayList<>(queue); queue.clear(); }
         /* a killed process's GL thread is gone: what it queued never runs (a paused GameMaker runner's pause event waits for good) */

@@ -74,15 +74,15 @@ public class AnimatedVectorDrawable extends Drawable implements Animatable2, Dra
     public interface VectorDrawableAnimator {
     }
     public static class VectorDrawableAnimatorRT implements android.graphics.drawable.AnimatedVectorDrawable.VectorDrawableAnimator, android.view.NativeVectorDrawableAnimator {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public boolean canReverse() { return false; }
         public void end() {}
-        public long getAnimatorNativePtr() { return (huskProps.get("AnimatorNativePtr") instanceof Long ? (Long) huskProps.get("AnimatorNativePtr") : 0L); }
-        public long getTotalDuration() { return (huskProps.get("TotalDuration") instanceof Long ? (Long) huskProps.get("TotalDuration") : 0L); }
+        public long getAnimatorNativePtr() { return (appleDroidProps.get("AnimatorNativePtr") instanceof Long ? (Long) appleDroidProps.get("AnimatorNativePtr") : 0L); }
+        public long getTotalDuration() { return (appleDroidProps.get("TotalDuration") instanceof Long ? (Long) appleDroidProps.get("TotalDuration") : 0L); }
         public void init(android.animation.AnimatorSet p0) {}
-        public boolean isInfinite() { return (huskProps.get("Infinite") instanceof Boolean ? (Boolean) huskProps.get("Infinite") : false); }
-        public boolean isRunning() { return (huskProps.get("Running") instanceof Boolean ? (Boolean) huskProps.get("Running") : false); }
-        public boolean isStarted() { return (huskProps.get("Started") instanceof Boolean ? (Boolean) huskProps.get("Started") : false); }
+        public boolean isInfinite() { return (appleDroidProps.get("Infinite") instanceof Boolean ? (Boolean) appleDroidProps.get("Infinite") : false); }
+        public boolean isRunning() { return (appleDroidProps.get("Running") instanceof Boolean ? (Boolean) appleDroidProps.get("Running") : false); }
+        public boolean isStarted() { return (appleDroidProps.get("Started") instanceof Boolean ? (Boolean) appleDroidProps.get("Started") : false); }
         public void onDraw(android.graphics.Canvas p0) {}
         public void pause() {}
         protected void recordLastSeenTarget(android.graphics.RecordingCanvas p0) {}
@@ -90,8 +90,8 @@ public class AnimatedVectorDrawable extends Drawable implements Animatable2, Dra
         public void reset() {}
         public void resume() {}
         public void reverse() {}
-        public void setListener(android.animation.Animator.AnimatorListener p0) { huskProps.put("Listener", p0); }
-        public void setThreadedRendererAnimatorListener(android.animation.Animator.AnimatorListener p0) { huskProps.put("ThreadedRendererAnimatorListener", p0); }
+        public void setListener(android.animation.Animator.AnimatorListener p0) { appleDroidProps.put("Listener", p0); }
+        public void setThreadedRendererAnimatorListener(android.animation.Animator.AnimatorListener p0) { appleDroidProps.put("ThreadedRendererAnimatorListener", p0); }
         public void start() {}
         protected VectorDrawableAnimatorRT() {}
     }

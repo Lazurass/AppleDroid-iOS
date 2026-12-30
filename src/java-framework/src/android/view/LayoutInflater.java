@@ -19,7 +19,7 @@ public abstract class LayoutInflater {
     private static final String TAG_MERGE = "merge", TAG_INCLUDE = "include", TAG_1995 = "blink", TAG_REQUEST_FOCUS = "requestFocus", TAG_TAG = "tag";
     private static final int[] ATTRS_THEME = { android.R.attr.theme };
     private static final java.util.Map<ClassLoader, HashMap<String, Constructor<? extends View>>> sConstructors = new java.util.WeakHashMap<>();
-    public static void huskReset() { synchronized (sConstructors) { sConstructors.clear(); } }
+    public static void appleDroidReset() { synchronized (sConstructors) { sConstructors.clear(); } }
     static final Class<?>[] mConstructorSignature = { Context.class, AttributeSet.class };
 
     protected final Context mContext;

@@ -5,8 +5,8 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * A codec the device has. Husk decodes H.264 and HEVC video through VideoToolbox and AAC (and MP3) audio through AudioToolbox
- * (husk-tl-dvm-media.c); MediaCodecList lists those, with capabilities like a phone's hardware decoders.
+ * A codec the device has. AppleDroid decodes H.264 and HEVC video through VideoToolbox and AAC (and MP3) audio through AudioToolbox
+ * (appledroid-tl-dvm-media.c); MediaCodecList lists those, with capabilities like a phone's hardware decoders.
  */
 @SuppressWarnings({"unchecked", "rawtypes"})
 public final class MediaCodecInfo {

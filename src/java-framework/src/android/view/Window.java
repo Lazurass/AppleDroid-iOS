@@ -5,7 +5,7 @@ import android.content.res.TypedArray;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 
-/** A window, as PhoneWindow is: the decor (husk.DecorView) holding the content, its look from the theme, its events to the callback. */
+/** A window, as PhoneWindow is: the decor (appledroid.DecorView) holding the content, its look from the theme, its events to the callback. */
 public class Window {
     public static final int FEATURE_OPTIONS_PANEL = 0, FEATURE_NO_TITLE = 1, FEATURE_PROGRESS = 2, FEATURE_LEFT_ICON = 3, FEATURE_RIGHT_ICON = 4,
         FEATURE_INDETERMINATE_PROGRESS = 5, FEATURE_CONTEXT_MENU = 6, FEATURE_CUSTOM_TITLE = 7, FEATURE_ACTION_BAR = 8, FEATURE_ACTION_BAR_OVERLAY = 9,
@@ -46,7 +46,7 @@ public class Window {
     private final Context mContext;
     private Callback mCallback;
     private final WindowManager.LayoutParams mAttrs = new WindowManager.LayoutParams();
-    private husk.DecorView mDecor;
+    private appledroid.DecorView mDecor;
     private ViewGroup mContentParent;
     private int mFeatures, mLocalFeatures;
     private WindowManager mWindowManager;
@@ -64,45 +64,45 @@ public class Window {
         if (mStyled) return;
         mStyled = true;
         Context c = mContext;
-        TypedArray a = c.obtainStyledAttributes(husk.S.Window);
-        mFloating = a.getBoolean(husk.S.Window_windowIsFloating, false);
-        if (a.getBoolean(husk.S.Window_windowNoTitle, false)) mFeatures |= 1 << FEATURE_NO_TITLE;
-        else if (a.getBoolean(husk.S.Window_windowActionBar, false) && (mFeatures & (1 << FEATURE_NO_TITLE)) == 0) mFeatures |= 1 << FEATURE_ACTION_BAR;
-        if (a.getBoolean(husk.S.Window_windowFullscreen, false)) mAttrs.flags |= WindowManager.LayoutParams.FLAG_FULLSCREEN;
-        if (a.getBoolean(husk.S.Window_windowTranslucentStatus, false)) mAttrs.flags |= WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS;
-        if (a.getBoolean(husk.S.Window_windowTranslucentNavigation, false)) mAttrs.flags |= WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION;
-        if (a.getBoolean(husk.S.Window_windowDrawsSystemBarBackgrounds, false)) mAttrs.flags |= WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS;
-        if (!mStatusBarColorSet) mStatusBarColor = a.getColor(husk.S.Window_statusBarColor, 0xFF000000);
-        if (!mNavigationBarColorSet) mNavigationBarColor = a.getColor(husk.S.Window_navigationBarColor, 0xFF000000);
-        if (!mBackgroundSet) mBackground = a.getDrawable(husk.S.Window_windowBackground);
+        TypedArray a = c.obtainStyledAttributes(appledroid.S.Window);
+        mFloating = a.getBoolean(appledroid.S.Window_windowIsFloating, false);
+        if (a.getBoolean(appledroid.S.Window_windowNoTitle, false)) mFeatures |= 1 << FEATURE_NO_TITLE;
+        else if (a.getBoolean(appledroid.S.Window_windowActionBar, false) && (mFeatures & (1 << FEATURE_NO_TITLE)) == 0) mFeatures |= 1 << FEATURE_ACTION_BAR;
+        if (a.getBoolean(appledroid.S.Window_windowFullscreen, false)) mAttrs.flags |= WindowManager.LayoutParams.FLAG_FULLSCREEN;
+        if (a.getBoolean(appledroid.S.Window_windowTranslucentStatus, false)) mAttrs.flags |= WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS;
+        if (a.getBoolean(appledroid.S.Window_windowTranslucentNavigation, false)) mAttrs.flags |= WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION;
+        if (a.getBoolean(appledroid.S.Window_windowDrawsSystemBarBackgrounds, false)) mAttrs.flags |= WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS;
+        if (!mStatusBarColorSet) mStatusBarColor = a.getColor(appledroid.S.Window_statusBarColor, 0xFF000000);
+        if (!mNavigationBarColorSet) mNavigationBarColor = a.getColor(appledroid.S.Window_navigationBarColor, 0xFF000000);
+        if (!mBackgroundSet) mBackground = a.getDrawable(appledroid.S.Window_windowBackground);
         if (System.getenv("TL_VIEW_DUMP") != null) {
-            android.util.TypedValue tv = a.peekValue(husk.S.Window_windowBackground), r = new android.util.TypedValue();
+            android.util.TypedValue tv = a.peekValue(appledroid.S.Window_windowBackground), r = new android.util.TypedValue();
             boolean ok = c.getTheme().resolveAttribute(android.R.attr.windowBackground, r, false);
             android.util.Log.d("ViewDump", "window background " + (tv == null ? "none" : "type=0x" + Integer.toHexString(tv.type) + " data=0x" + Integer.toHexString(tv.data)) + " theme(" + c.getTheme() + ") says " + (ok ? "type=0x" + Integer.toHexString(r.type) + " data=0x" + Integer.toHexString(r.data) : "nothing") + " -> " + mBackground + "; context " + c.getClass().getName());
         }
-        mDefaultSoftInput = a.getInt(husk.S.Window_windowSoftInputMode, 0);
+        mDefaultSoftInput = a.getInt(appledroid.S.Window_windowSoftInputMode, 0);
         if (!mSoftInputSet) mAttrs.softInputMode = mDefaultSoftInput;
-        mAttrs.layoutInDisplayCutoutMode = a.getInt(husk.S.Window_windowLayoutInDisplayCutoutMode, 0);
+        mAttrs.layoutInDisplayCutoutMode = a.getInt(appledroid.S.Window_windowLayoutInDisplayCutoutMode, 0);
         if (mFloating) {
             if (!mLayoutSet) { mAttrs.width = WindowManager.LayoutParams.WRAP_CONTENT; mAttrs.height = WindowManager.LayoutParams.WRAP_CONTENT; }
             if (!mGravitySet) mAttrs.gravity = Gravity.CENTER;
-            if (a.getBoolean(husk.S.Window_backgroundDimEnabled, true)) { mAttrs.flags |= WindowManager.LayoutParams.FLAG_DIM_BEHIND; mAttrs.dimAmount = a.getFloat(husk.S.Window_backgroundDimAmount, 0.6f); }
+            if (a.getBoolean(appledroid.S.Window_backgroundDimEnabled, true)) { mAttrs.flags |= WindowManager.LayoutParams.FLAG_DIM_BEHIND; mAttrs.dimAmount = a.getFloat(appledroid.S.Window_backgroundDimAmount, 0.6f); }
         }
         a.recycle();
     }
     private boolean mStatusBarColorSet, mNavigationBarColorSet, mBackgroundSet, mSoftInputSet, mLayoutSet, mGravitySet;
     public final Context getContext() { return mContext; }
-    public final TypedArray getWindowStyle() { return mContext.obtainStyledAttributes(husk.S.Window); }
+    public final TypedArray getWindowStyle() { return mContext.obtainStyledAttributes(appledroid.S.Window); }
     public void setCallback(Callback cb) { mCallback = cb; }
     public final Callback getCallback() { return mCallback; }
-    public void huskSetActivityWindow(boolean a) { mIsActivityWindow = a; if (a) mAttrs.type = WindowManager.LayoutParams.TYPE_BASE_APPLICATION; }
-    public boolean huskIsActivityWindow() { return mIsActivityWindow; }
+    public void appleDroidSetActivityWindow(boolean a) { mIsActivityWindow = a; if (a) mAttrs.type = WindowManager.LayoutParams.TYPE_BASE_APPLICATION; }
+    public boolean appleDroidIsActivityWindow() { return mIsActivityWindow; }
     public void setWindowManager(WindowManager wm, android.os.IBinder token, String name) { setWindowManager(wm, token, name, false); }
     public void setWindowManager(WindowManager wm, android.os.IBinder token, String name, boolean hw) { mWindowManager = wm; mAttrs.token = token; }
     public WindowManager getWindowManager() { if (mWindowManager == null) mWindowManager = (WindowManager) mContext.getSystemService(Context.WINDOW_SERVICE); return mWindowManager; }
     public final WindowManager.LayoutParams getAttributes() { ensureStyle(); return mAttrs; }
     public void setAttributes(WindowManager.LayoutParams a) { mAttrs.copyFrom(a); dispatchAttrs(); }
-    private void dispatchAttrs() { if (mCallback != null) mCallback.onWindowAttributesChanged(mAttrs); if (mDecor != null) { husk.ViewRoot r = husk.ViewRoot.of(mDecor); if (r != null) r.setLayoutParams(mAttrs); mDecor.requestApplyInsets(); } }
+    private void dispatchAttrs() { if (mCallback != null) mCallback.onWindowAttributesChanged(mAttrs); if (mDecor != null) { appledroid.ViewRoot r = appledroid.ViewRoot.of(mDecor); if (r != null) r.setLayoutParams(mAttrs); mDecor.requestApplyInsets(); } }
     public void addFlags(int f) { setFlags(f, f); }
     public void clearFlags(int f) { setFlags(0, f); }
     public void setFlags(int f, int mask) { mAttrs.flags = (mAttrs.flags & ~mask) | (f & mask); dispatchAttrs(); }
@@ -126,13 +126,13 @@ public class Window {
     public boolean requestFeature(int f) {
         /* only once content was set (PhoneWindow's mContentParentExplicitlySet): getDecorView() alone installs the decor, and
            apps (Voice Memos, edge-to-edge setups) ask for features after that */
-        if (mContentExplicitlySet && f != FEATURE_NO_TITLE) throw new AndroidRuntimeExceptionHusk("requestFeature() must be called before adding content");
+        if (mContentExplicitlySet && f != FEATURE_NO_TITLE) throw new AndroidRuntimeExceptionAppleDroid("requestFeature() must be called before adding content");
         if (f == FEATURE_NO_TITLE) mFeatures &= ~(1 << FEATURE_ACTION_BAR);
         if (f == FEATURE_ACTION_BAR) mFeatures &= ~(1 << FEATURE_NO_TITLE);
         mFeatures |= 1 << f;
         return true;
     }
-    static final class AndroidRuntimeExceptionHusk extends android.util.AndroidRuntimeException { AndroidRuntimeExceptionHusk(String s) { super(s); } }
+    static final class AndroidRuntimeExceptionAppleDroid extends android.util.AndroidRuntimeException { AndroidRuntimeExceptionAppleDroid(String s) { super(s); } }
     public boolean hasFeature(int f) { return (mFeatures & (1 << f)) != 0; }
     protected final int getFeatures() { return mFeatures; }
     public final int getLocalFeatures() { return mFeatures; }
@@ -143,7 +143,7 @@ public class Window {
     public boolean isActive() { return mActive; }
     public void makeActive() { mActive = true; }
     public final boolean isDestroyed() { return mDestroyed; }
-    public void huskDestroy() { mDestroyed = true; }
+    public void appleDroidDestroy() { mDestroyed = true; }
     public boolean isWideColorGamut() { return false; }
 
     // ---- the decor
@@ -151,7 +151,7 @@ public class Window {
     public View peekDecorView() { return mDecor; }
     private void installDecor() {
         ensureStyle();
-        mDecor = new husk.DecorView(mContext, this);
+        mDecor = new appledroid.DecorView(mContext, this);
         mDecor.setId(View.NO_ID);
         if (mBackground != null) mDecor.setWindowBackground(mBackground);
         mContentParent = mDecor.makeContent(hasFeature(FEATURE_ACTION_BAR) && !mFloating, mTitle != null ? mTitle : mContext instanceof android.app.Activity ? ((android.app.Activity) mContext).getTitle() : null);
@@ -195,7 +195,7 @@ public class Window {
     public boolean isStatusBarContrastEnforced() { return false; }
     public boolean isNavigationBarContrastEnforced() { return false; }
     public void setDecorFitsSystemWindows(boolean f) { mDecorFits = f; if (mDecor != null) mDecor.requestApplyInsets(); }
-    public boolean huskDecorFits() {
+    public boolean appleDroidDecorFits() {
         if (!mDecorFits) return false;
         int f = mAttrs.flags;
         if ((f & (WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS)) != 0) return false;
@@ -203,8 +203,8 @@ public class Window {
         if ((sys & (View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION)) != 0) return false;
         return true;
     }
-    public boolean huskFullscreen() { return (mAttrs.flags & WindowManager.LayoutParams.FLAG_FULLSCREEN) != 0; }
-    public WindowInsetsController getInsetsController() { View d = getDecorView(); WindowInsetsController c = d.getWindowInsetsController(); return c != null ? c : husk.DecorView.fallbackInsetsController(); }
+    public boolean appleDroidFullscreen() { return (mAttrs.flags & WindowManager.LayoutParams.FLAG_FULLSCREEN) != 0; }
+    public WindowInsetsController getInsetsController() { View d = getDecorView(); WindowInsetsController c = d.getWindowInsetsController(); return c != null ? c : appledroid.DecorView.fallbackInsetsController(); }
     public void setLocalFocus(boolean f, boolean inTouch) {}
     public void injectInputEvent(InputEvent e) {}
     public void takeKeyEvents(boolean b) {}
@@ -231,7 +231,7 @@ public class Window {
     public void setLogo(int r) {}
     public void setDefaultLogo(int r) {}
     public void setCloseOnTouchOutside(boolean c) { if (mDecor != null) mDecor.setCloseOnTouchOutside(c); }
-    public boolean shouldCloseOnTouchHusk() { return mDecor != null && mDecor.closeOnTouchOutside(); }
+    public boolean shouldCloseOnTouchAppleDroid() { return mDecor != null && mDecor.closeOnTouchOutside(); }
     public void setAllowEnterTransitionOverlap(boolean b) {}
     public void setAllowReturnTransitionOverlap(boolean b) {}
     public void setEnterTransition(android.transition.Transition t) {}
@@ -253,12 +253,12 @@ public class Window {
     public android.transition.Scene getContentScene() { return null; }
     public void addOnFrameMetricsAvailableListener(OnFrameMetricsAvailableListener l, android.os.Handler h) {}
     public void removeOnFrameMetricsAvailableListener(OnFrameMetricsAvailableListener l) {}
-    private husk.BackDispatcher mBackDispatcher;
-    public android.window.OnBackInvokedDispatcher getOnBackInvokedDispatcher() { if (mBackDispatcher == null) mBackDispatcher = new husk.BackDispatcher(); return mBackDispatcher; }
-    public boolean huskDispatchBack() { return mBackDispatcher != null && mBackDispatcher.dispatch(); }
+    private appledroid.BackDispatcher mBackDispatcher;
+    public android.window.OnBackInvokedDispatcher getOnBackInvokedDispatcher() { if (mBackDispatcher == null) mBackDispatcher = new appledroid.BackDispatcher(); return mBackDispatcher; }
+    public boolean appleDroidDispatchBack() { return mBackDispatcher != null && mBackDispatcher.dispatch(); }
     public void setRestrictedCaptionAreaListener(OnRestrictedCaptionAreaChangedListener l) {}
     public void setSystemGestureExclusionRects(java.util.List<android.graphics.Rect> r) {}
-    public android.view.WindowInsets getRootWindowInsetsHusk() { return mDecor == null ? null : mDecor.getRootWindowInsets(); }
+    public android.view.WindowInsets getRootWindowInsetsAppleDroid() { return mDecor == null ? null : mDecor.getRootWindowInsets(); }
     public void restoreHierarchyState(Bundle b) {}
     public Bundle saveHierarchyState() { return new Bundle(); }
     public android.media.session.MediaController getMediaController() { return null; }
@@ -270,7 +270,7 @@ public class Window {
     public boolean superDispatchTrackballEvent(MotionEvent e) { return false; }
     public boolean superDispatchGenericMotionEvent(MotionEvent e) { return mDecor != null && mDecor.superDispatchGenericMotionEvent(e); }
     // ---- generated by tools/compat/fillmembers.py: the platform's members this class does not write (signatures only)
-    private final java.util.HashMap<String, Object> huskFill = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidFill = new java.util.HashMap<>();
     protected static final int DEFAULT_FEATURES = 65;
     public static final int FEATURE_MAX = 13;
     public static final int PROGRESS_END = 10000;
@@ -290,22 +290,22 @@ public class Window {
     public void dispatchOnWindowSwipeDismissed() {}
     protected void dispatchWindowAttributesChanged(android.view.WindowManager.LayoutParams p0) {}
     public int getColorMode() { return 0; }
-    public android.view.Window getContainer() { return (android.view.Window) huskFill.get("Container"); }
-    public float getDesiredHdrHeadroom() { return (huskFill.get("DesiredHdrHeadroom") instanceof Float ? (Float) huskFill.get("DesiredHdrHeadroom") : 0f); }
+    public android.view.Window getContainer() { return (android.view.Window) appleDroidFill.get("Container"); }
+    public float getDesiredHdrHeadroom() { return (appleDroidFill.get("DesiredHdrHeadroom") instanceof Float ? (Float) appleDroidFill.get("DesiredHdrHeadroom") : 0f); }
     protected int getForcedWindowFlags() { return 0; }
     public boolean getFrameRateBoostOnTouchEnabled() { return false; }
     public android.view.View getNavigationBarBackgroundView() { return null; }
     public int getNavigationBarDividerColor() { return 0; }
     public android.view.AttachedSurfaceControl getRootSurfaceControl() { return null; }
     public android.view.View getStatusBarBackgroundView() { return null; }
-    public int getSystemBarAppearance() { return (huskFill.get("SystemBarAppearance") instanceof Integer ? (Integer) huskFill.get("SystemBarAppearance") : 0); }
+    public int getSystemBarAppearance() { return (appleDroidFill.get("SystemBarAppearance") instanceof Integer ? (Integer) appleDroidFill.get("SystemBarAppearance") : 0); }
     public java.util.List getSystemGestureExclusionRects() { return new java.util.ArrayList(); }
-    public android.view.Window.WindowControllerCallback getWindowControllerCallback() { return (android.view.Window.WindowControllerCallback) huskFill.get("WindowControllerCallback"); }
+    public android.view.Window.WindowControllerCallback getWindowControllerCallback() { return (android.view.Window.WindowControllerCallback) appleDroidFill.get("WindowControllerCallback"); }
     public boolean hasChildren() { return false; }
     protected boolean hasSoftInputMode() { return false; }
     protected boolean haveDimAmount() { return false; }
-    public boolean isFrameRatePowerSavingsBalanced() { return (huskFill.get("FrameRatePowerSavingsBalanced") instanceof Boolean ? (Boolean) huskFill.get("FrameRatePowerSavingsBalanced") : false); }
-    public boolean isOverlayWithDecorCaptionEnabled() { return (huskFill.get("OverlayWithDecorCaptionEnabled") instanceof Boolean ? (Boolean) huskFill.get("OverlayWithDecorCaptionEnabled") : false); }
+    public boolean isFrameRatePowerSavingsBalanced() { return (appleDroidFill.get("FrameRatePowerSavingsBalanced") instanceof Boolean ? (Boolean) appleDroidFill.get("FrameRatePowerSavingsBalanced") : false); }
+    public boolean isOverlayWithDecorCaptionEnabled() { return (appleDroidFill.get("OverlayWithDecorCaptionEnabled") instanceof Boolean ? (Boolean) appleDroidFill.get("OverlayWithDecorCaptionEnabled") : false); }
     public void notifyRestrictedCaptionAreaCallback(int p0, int p1, int p2, int p3) {}
     protected void onActive() {}
     protected void onDestroy() {}
@@ -314,22 +314,22 @@ public class Window {
     public void registerScrollCaptureCallback(android.view.ScrollCaptureCallback p0) {}
     protected void removeFeature(int p0) {}
     public void setCloseOnTouchOutsideIfNotSet(boolean p0) {}
-    public void setContainer(android.view.Window p0) { huskFill.put("Container", p0); }
+    public void setContainer(android.view.Window p0) { appleDroidFill.put("Container", p0); }
     public void setDecorCallback(android.view.Window.DecorCallback p0) {}
     public void setDecorCaptionShade(int p0) {}
     protected void setDefaultWindowFormat(int p0) {}
-    public void setDesiredHdrHeadroom(float p0) { huskFill.put("DesiredHdrHeadroom", Float.valueOf(p0)); }
+    public void setDesiredHdrHeadroom(float p0) { appleDroidFill.put("DesiredHdrHeadroom", Float.valueOf(p0)); }
     public void setFeatureDrawableAlpha(int p0, int p1) {}
     public void setFeatureDrawableUri(int p0, android.net.Uri p1) {}
-    public void setFrameRatePowerSavingsBalanced(boolean p0) { huskFill.put("FrameRatePowerSavingsBalanced", Boolean.valueOf(p0)); }
+    public void setFrameRatePowerSavingsBalanced(boolean p0) { appleDroidFill.put("FrameRatePowerSavingsBalanced", Boolean.valueOf(p0)); }
     public void setOnWindowDismissedCallback(android.view.Window.OnWindowDismissedCallback p0) {}
     public void setOnWindowSwipeDismissedCallback(android.view.Window.OnWindowSwipeDismissedCallback p0) {}
-    public void setOverlayWithDecorCaptionEnabled(boolean p0) { huskFill.put("OverlayWithDecorCaptionEnabled", Boolean.valueOf(p0)); }
+    public void setOverlayWithDecorCaptionEnabled(boolean p0) { appleDroidFill.put("OverlayWithDecorCaptionEnabled", Boolean.valueOf(p0)); }
     public void setResizingCaptionDrawable(android.graphics.drawable.Drawable p0) {}
-    public void setSystemBarAppearance(int p0) { huskFill.put("SystemBarAppearance", Integer.valueOf(p0)); }
+    public void setSystemBarAppearance(int p0) { appleDroidFill.put("SystemBarAppearance", Integer.valueOf(p0)); }
     public void setTheme(int p0) {}
     public void setUiOptions(int p0, int p1) {}
-    public void setWindowControllerCallback(android.view.Window.WindowControllerCallback p0) { huskFill.put("WindowControllerCallback", p0); }
+    public void setWindowControllerCallback(android.view.Window.WindowControllerCallback p0) { appleDroidFill.put("WindowControllerCallback", p0); }
     public void setWindowManager(android.view.WindowManager p0, android.os.IBinder p1, java.lang.String p2, boolean p3, boolean p4) {}
     public boolean shouldCloseOnTouch(android.content.Context p0, android.view.MotionEvent p1) { return false; }
     public boolean shouldCloseOnTouchOutside() { return false; }

@@ -3,7 +3,7 @@ package android.os;
 import java.util.Map;
 
 /**
- * Android's registry of system services. Hidden API, and Husk runs no system services behind binder, so it has none to give:
+ * Android's registry of system services. Hidden API, and AppleDroid runs no system services behind binder, so it has none to give:
  * every lookup finds nothing. Apps still look it up by reflection (an archiver did in its Application's static initialiser,
  * and with the class missing it called a null Method and died), so the class and its methods have to be there.
  */

@@ -13,11 +13,11 @@ public final class Looper {
     static void deliverInput() {
         InputSink s = sInput;
         if (s == null) return;
-        int[] ev = husk.Native.pollInput();
+        int[] ev = appledroid.Native.pollInput();
         if (ev != null) s.deliver(ev);
     }
 
-    public static void prepare() { if (sThreadLocal.get() == null) { sThreadLocal.set(new Looper()); husk.Native.nativeLooperPrepare(); } }
+    public static void prepare() { if (sThreadLocal.get() == null) { sThreadLocal.set(new Looper()); appledroid.Native.nativeLooperPrepare(); } }
     public static void prepareMainLooper() { prepare(); sMain = myLooper(); }
     public static Looper getMainLooper() { return sMain; }
     public static Looper myLooper() { return sThreadLocal.get(); }

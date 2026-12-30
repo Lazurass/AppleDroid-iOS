@@ -105,18 +105,18 @@ public class VectorDrawable extends Drawable {
     private static int applyAlpha(int c, float a) { return (c & 0xFFFFFF) | (Math.round((c >>> 24) * Math.max(0, Math.min(1, a))) << 24); }
 
     /** From <vector> (the parser on it): its groups, paths and clip paths. */
-    public static VectorDrawable huskInflate(Resources r, XmlPullParser p, Resources.Theme t, AttributeSet set) throws Exception {
+    public static VectorDrawable appleDroidInflate(Resources r, XmlPullParser p, Resources.Theme t, AttributeSet set) throws Exception {
         VectorDrawable v = new VectorDrawable();
-        TypedArray a = t != null ? t.obtainStyledAttributes(set, husk.S.VectorDrawable, 0, 0) : r.obtainAttributes(set, husk.S.VectorDrawable);
-        v.mW = a.getDimensionPixelSize(husk.S.VectorDrawable_width, 0);
-        v.mH = a.getDimensionPixelSize(husk.S.VectorDrawable_height, 0);
-        v.mVw = a.getFloat(husk.S.VectorDrawable_viewportWidth, v.mW);
-        v.mVh = a.getFloat(husk.S.VectorDrawable_viewportHeight, v.mH);
-        v.mTint = a.getColorStateList(husk.S.VectorDrawable_tint);
-        int tm = a.getInt(husk.S.VectorDrawable_tintMode, -1);
+        TypedArray a = t != null ? t.obtainStyledAttributes(set, appledroid.S.VectorDrawable, 0, 0) : r.obtainAttributes(set, appledroid.S.VectorDrawable);
+        v.mW = a.getDimensionPixelSize(appledroid.S.VectorDrawable_width, 0);
+        v.mH = a.getDimensionPixelSize(appledroid.S.VectorDrawable_height, 0);
+        v.mVw = a.getFloat(appledroid.S.VectorDrawable_viewportWidth, v.mW);
+        v.mVh = a.getFloat(appledroid.S.VectorDrawable_viewportHeight, v.mH);
+        v.mTint = a.getColorStateList(appledroid.S.VectorDrawable_tint);
+        int tm = a.getInt(appledroid.S.VectorDrawable_tintMode, -1);
         if (tm == 3) v.mTintMode = PorterDuff.Mode.SRC_OVER; else if (tm == 9) v.mTintMode = PorterDuff.Mode.SRC_ATOP; else if (tm == 14) v.mTintMode = PorterDuff.Mode.MULTIPLY; else if (tm == 15) v.mTintMode = PorterDuff.Mode.SCREEN;
-        v.mAlpha = Math.round(a.getFloat(husk.S.VectorDrawable_alpha, 1) * 255);
-        v.mMirror = a.getBoolean(husk.S.VectorDrawable_autoMirrored, false);
+        v.mAlpha = Math.round(a.getFloat(appledroid.S.VectorDrawable_alpha, 1) * 255);
+        v.mMirror = a.getBoolean(appledroid.S.VectorDrawable_autoMirrored, false);
         a.recycle();
         ArrayList<Group> stack = new ArrayList<>();
         stack.add(v.mRoot);
@@ -127,39 +127,39 @@ public class VectorDrawable extends Drawable {
                 AttributeSet s = android.util.Xml.asAttributeSet(p);
                 String n = p.getName();
                 if ("group".equals(n)) {
-                    TypedArray g = obtain(r, t, s, husk.S.VectorDrawableGroup);
+                    TypedArray g = obtain(r, t, s, appledroid.S.VectorDrawableGroup);
                     Group gr = new Group();
-                    gr.rotate = g.getFloat(husk.S.VectorDrawableGroup_rotation, 0); gr.px = g.getFloat(husk.S.VectorDrawableGroup_pivotX, 0); gr.py = g.getFloat(husk.S.VectorDrawableGroup_pivotY, 0);
-                    gr.sx = g.getFloat(husk.S.VectorDrawableGroup_scaleX, 1); gr.sy = g.getFloat(husk.S.VectorDrawableGroup_scaleY, 1);
-                    gr.tx = g.getFloat(husk.S.VectorDrawableGroup_translateX, 0); gr.ty = g.getFloat(husk.S.VectorDrawableGroup_translateY, 0);
-                    gr.name = g.getString(husk.S.VectorDrawableGroup_name);
+                    gr.rotate = g.getFloat(appledroid.S.VectorDrawableGroup_rotation, 0); gr.px = g.getFloat(appledroid.S.VectorDrawableGroup_pivotX, 0); gr.py = g.getFloat(appledroid.S.VectorDrawableGroup_pivotY, 0);
+                    gr.sx = g.getFloat(appledroid.S.VectorDrawableGroup_scaleX, 1); gr.sy = g.getFloat(appledroid.S.VectorDrawableGroup_scaleY, 1);
+                    gr.tx = g.getFloat(appledroid.S.VectorDrawableGroup_translateX, 0); gr.ty = g.getFloat(appledroid.S.VectorDrawableGroup_translateY, 0);
+                    gr.name = g.getString(appledroid.S.VectorDrawableGroup_name);
                     g.recycle();
                     top.kids.add(gr);
                     stack.add(gr);
                 } else if ("path".equals(n)) {
-                    TypedArray g = obtain(r, t, s, husk.S.VectorDrawablePath);
+                    TypedArray g = obtain(r, t, s, appledroid.S.VectorDrawablePath);
                     PathNode pn = new PathNode();
-                    pn.name = g.getString(husk.S.VectorDrawablePath_name);
-                    pn.path = husk.PathData.parse(g.getString(husk.S.VectorDrawablePath_pathData));
-                    pn.fill = colorOrNull(r, g, husk.S.VectorDrawablePath_fillColor, t);
-                    pn.stroke = colorOrNull(r, g, husk.S.VectorDrawablePath_strokeColor, t);
-                    pn.fillShader = gradientOrNull(r, g, husk.S.VectorDrawablePath_fillColor, t);
-                    pn.strokeShader = gradientOrNull(r, g, husk.S.VectorDrawablePath_strokeColor, t);
-                    pn.fillAlpha = g.getFloat(husk.S.VectorDrawablePath_fillAlpha, 1); pn.strokeAlpha = g.getFloat(husk.S.VectorDrawablePath_strokeAlpha, 1);
-                    pn.strokeWidth = g.getFloat(husk.S.VectorDrawablePath_strokeWidth, 0);
-                    pn.miter = g.getFloat(husk.S.VectorDrawablePath_strokeMiterLimit, 4);
-                    int cap = g.getInt(husk.S.VectorDrawablePath_strokeLineCap, 0), join = g.getInt(husk.S.VectorDrawablePath_strokeLineJoin, 0);
+                    pn.name = g.getString(appledroid.S.VectorDrawablePath_name);
+                    pn.path = appledroid.PathData.parse(g.getString(appledroid.S.VectorDrawablePath_pathData));
+                    pn.fill = colorOrNull(r, g, appledroid.S.VectorDrawablePath_fillColor, t);
+                    pn.stroke = colorOrNull(r, g, appledroid.S.VectorDrawablePath_strokeColor, t);
+                    pn.fillShader = gradientOrNull(r, g, appledroid.S.VectorDrawablePath_fillColor, t);
+                    pn.strokeShader = gradientOrNull(r, g, appledroid.S.VectorDrawablePath_strokeColor, t);
+                    pn.fillAlpha = g.getFloat(appledroid.S.VectorDrawablePath_fillAlpha, 1); pn.strokeAlpha = g.getFloat(appledroid.S.VectorDrawablePath_strokeAlpha, 1);
+                    pn.strokeWidth = g.getFloat(appledroid.S.VectorDrawablePath_strokeWidth, 0);
+                    pn.miter = g.getFloat(appledroid.S.VectorDrawablePath_strokeMiterLimit, 4);
+                    int cap = g.getInt(appledroid.S.VectorDrawablePath_strokeLineCap, 0), join = g.getInt(appledroid.S.VectorDrawablePath_strokeLineJoin, 0);
                     pn.cap = cap == 1 ? Paint.Cap.ROUND : cap == 2 ? Paint.Cap.SQUARE : Paint.Cap.BUTT;
                     pn.join = join == 1 ? Paint.Join.ROUND : join == 2 ? Paint.Join.BEVEL : Paint.Join.MITER;
-                    pn.trimStart = g.getFloat(husk.S.VectorDrawablePath_trimPathStart, 0); pn.trimEnd = g.getFloat(husk.S.VectorDrawablePath_trimPathEnd, 1);
-                    pn.evenOdd = g.getInt(husk.S.VectorDrawablePath_fillType, 0) == 1;
+                    pn.trimStart = g.getFloat(appledroid.S.VectorDrawablePath_trimPathStart, 0); pn.trimEnd = g.getFloat(appledroid.S.VectorDrawablePath_trimPathEnd, 1);
+                    pn.evenOdd = g.getInt(appledroid.S.VectorDrawablePath_fillType, 0) == 1;
                     g.recycle();
                     top.kids.add(pn);
                 } else if ("clip-path".equals(n)) {
-                    TypedArray g = obtain(r, t, s, husk.S.VectorDrawableClipPath);
+                    TypedArray g = obtain(r, t, s, appledroid.S.VectorDrawableClipPath);
                     PathNode pn = new PathNode();
                     pn.clip = true;
-                    pn.path = husk.PathData.parse(g.getString(husk.S.VectorDrawableClipPath_pathData));
+                    pn.path = appledroid.PathData.parse(g.getString(appledroid.S.VectorDrawableClipPath_pathData));
                     g.recycle();
                     top.kids.add(pn);
                 }
@@ -174,7 +174,7 @@ public class VectorDrawable extends Drawable {
         if (v.type >= android.util.TypedValue.TYPE_FIRST_INT && v.type <= android.util.TypedValue.TYPE_LAST_INT) return ColorStateList.valueOf(v.data);
         if (v.type == android.util.TypedValue.TYPE_STRING && v.string != null && v.string.toString().endsWith(".xml")) {
             try {
-                android.content.res.XmlResourceParser x = r.huskXml(v.string.toString(), v.resourceId);
+                android.content.res.XmlResourceParser x = r.appleDroidXml(v.string.toString(), v.resourceId);
                 int e; while ((e = x.next()) != XmlPullParser.START_TAG && e != XmlPullParser.END_DOCUMENT) {}
                 if ("gradient".equals(x.getName())) return null;
             } catch (Exception e) { return null; }
@@ -187,7 +187,7 @@ public class VectorDrawable extends Drawable {
         android.util.TypedValue v = a.peekValue(i);
         if (v == null || v.type != android.util.TypedValue.TYPE_STRING || v.string == null || !v.string.toString().endsWith(".xml")) return null;
         try {
-            android.content.res.XmlResourceParser x = r.huskXml(v.string.toString(), v.resourceId);
+            android.content.res.XmlResourceParser x = r.appleDroidXml(v.string.toString(), v.resourceId);
             int e; while ((e = x.next()) != XmlPullParser.START_TAG && e != XmlPullParser.END_DOCUMENT) {}
             if (!"gradient".equals(x.getName())) return null;
             int[] attrs = { android.R.attr.startColor, android.R.attr.endColor, android.R.attr.type, android.R.attr.centerColor, android.R.attr.gradientRadius,

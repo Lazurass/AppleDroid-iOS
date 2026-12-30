@@ -51,7 +51,7 @@ public class MenuInflater {
                     a.recycle();
                     last = item;
                 } else if ("menu".equals(n) && last != null) {
-                    SubMenu sm = ((husk.MenuImpl.Item) last).huskSubMenu();
+                    SubMenu sm = ((appledroid.MenuImpl.Item) last).appleDroidSubMenu();
                     menus.push(sm);
                 }
             } else if (t == XmlPullParser.END_TAG) {

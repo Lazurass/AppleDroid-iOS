@@ -1,7 +1,7 @@
 package android.security;
 
 /* OkHttp and Glide ask it before every http:// request. Apps that need cleartext allow it in their manifest or network
-   security config, which Husk does not read, so cleartext is always permitted. */
+   security config, which AppleDroid does not read, so cleartext is always permitted. */
 public class NetworkSecurityPolicy {
     private static final NetworkSecurityPolicy sInstance = new NetworkSecurityPolicy();
     private boolean mCleartext = true;

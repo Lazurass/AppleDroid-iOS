@@ -31,29 +31,29 @@ public class ProgressBar extends View {
         mMinWidth = mMinHeight = (int) (24 * d); mMaxWidth = mMaxHeight = (int) (48 * d);
         mHorizontal = s == android.R.attr.progressBarStyleHorizontal;
         if (attrs != null) for (int i = 0; i < attrs.getAttributeCount(); i++) if ("style".equals(attrs.getAttributeName(i))) { String v = attrs.getAttributeValue(i); if (v != null && v.toLowerCase().contains("horizontal")) mHorizontal = true; }
-        TypedArray a = c.obtainStyledAttributes(attrs, husk.S.ProgressBar, s, r);
+        TypedArray a = c.obtainStyledAttributes(attrs, appledroid.S.ProgressBar, s, r);
         Drawable pd = null;
-        try { pd = a.getDrawable(husk.S.ProgressBar_progressDrawable); } catch (RuntimeException e) {}
+        try { pd = a.getDrawable(appledroid.S.ProgressBar_progressDrawable); } catch (RuntimeException e) {}
         if (pd != null) { mHorizontal = true; setProgressDrawable(pd); }
         Drawable id = null;
-        try { id = a.getDrawable(husk.S.ProgressBar_indeterminateDrawable); } catch (RuntimeException e) {}
-        // the platform's own indeterminate drawables are animated vectors Husk draws itself; take the app's
+        try { id = a.getDrawable(appledroid.S.ProgressBar_indeterminateDrawable); } catch (RuntimeException e) {}
+        // the platform's own indeterminate drawables are animated vectors AppleDroid draws itself; take the app's
         if (id != null && !(id instanceof Animatable) || id instanceof AnimationDrawable) { mIndeterminateDrawable = id; mAppIndeterminate = true; id.setCallback(this); }
         mThemeIndeterminate = id;
-        mMinWidth = a.getDimensionPixelSize(husk.S.ProgressBar_minWidth, mMinWidth);
-        mMaxWidth = a.getDimensionPixelSize(husk.S.ProgressBar_maxWidth, mMaxWidth);
-        mMinHeight = a.getDimensionPixelSize(husk.S.ProgressBar_minHeight, mMinHeight);
-        mMaxHeight = a.getDimensionPixelSize(husk.S.ProgressBar_maxHeight, mMaxHeight);
-        if (mHorizontal && !a.hasValue(husk.S.ProgressBar_minHeight)) { mMinHeight = (int) (4 * d); mMaxHeight = (int) (16 * d); }
-        mMin = a.getInt(husk.S.ProgressBar_min, 0);
-        mMax = a.getInt(husk.S.ProgressBar_max, 100);
-        mProgress = a.getInt(husk.S.ProgressBar_progress, 0);
-        mSecondaryProgress = a.getInt(husk.S.ProgressBar_secondaryProgress, 0);
-        mOnlyIndeterminate = a.getBoolean(husk.S.ProgressBar_indeterminateOnly, false);
-        mIndeterminate = mOnlyIndeterminate || a.getBoolean(husk.S.ProgressBar_indeterminate, !mHorizontal);
-        mProgressTint = a.getColorStateList(husk.S.ProgressBar_progressTint);
-        mProgressBgTint = a.getColorStateList(husk.S.ProgressBar_progressBackgroundTint);
-        mIndeterminateTint = a.getColorStateList(husk.S.ProgressBar_indeterminateTint);
+        mMinWidth = a.getDimensionPixelSize(appledroid.S.ProgressBar_minWidth, mMinWidth);
+        mMaxWidth = a.getDimensionPixelSize(appledroid.S.ProgressBar_maxWidth, mMaxWidth);
+        mMinHeight = a.getDimensionPixelSize(appledroid.S.ProgressBar_minHeight, mMinHeight);
+        mMaxHeight = a.getDimensionPixelSize(appledroid.S.ProgressBar_maxHeight, mMaxHeight);
+        if (mHorizontal && !a.hasValue(appledroid.S.ProgressBar_minHeight)) { mMinHeight = (int) (4 * d); mMaxHeight = (int) (16 * d); }
+        mMin = a.getInt(appledroid.S.ProgressBar_min, 0);
+        mMax = a.getInt(appledroid.S.ProgressBar_max, 100);
+        mProgress = a.getInt(appledroid.S.ProgressBar_progress, 0);
+        mSecondaryProgress = a.getInt(appledroid.S.ProgressBar_secondaryProgress, 0);
+        mOnlyIndeterminate = a.getBoolean(appledroid.S.ProgressBar_indeterminateOnly, false);
+        mIndeterminate = mOnlyIndeterminate || a.getBoolean(appledroid.S.ProgressBar_indeterminate, !mHorizontal);
+        mProgressTint = a.getColorStateList(appledroid.S.ProgressBar_progressTint);
+        mProgressBgTint = a.getColorStateList(appledroid.S.ProgressBar_progressBackgroundTint);
+        mIndeterminateTint = a.getColorStateList(appledroid.S.ProgressBar_indeterminateTint);
         a.recycle();
         if (!mHorizontal) mIndeterminate = true;
         refreshProgress();
@@ -61,7 +61,7 @@ public class ProgressBar extends View {
     private float dp(float v) { return v * getResources().getDisplayMetrics().density; }
     public synchronized boolean isIndeterminate() { return mIndeterminate; }
     public synchronized void setIndeterminate(boolean i) { if ((!mOnlyIndeterminate || i) && i != mIndeterminate) { mIndeterminate = i; if (i) startAnimation(); else stopAnimation(); invalidate(); } }
-    /* never null, as on Android (Flipboard tints it): the one drawn, else the theme's that Husk draws its own spinner in place of */
+    /* never null, as on Android (Flipboard tints it): the one drawn, else the theme's that AppleDroid draws its own spinner in place of */
     private Drawable mThemeIndeterminate;
     public Drawable getIndeterminateDrawable() {
         if (mIndeterminateDrawable != null) return mIndeterminateDrawable;
@@ -215,32 +215,32 @@ public class ProgressBar extends View {
     }
     public int getMinWidth() { return mMinWidth; } public int getMaxWidth() { return mMaxWidth; } public int getMinHeight() { return mMinHeight; } public int getMaxHeight() { return mMaxHeight; }
     public void setMinWidth(int v) { mMinWidth = v; requestLayout(); } public void setMaxWidth(int v) { mMaxWidth = v; requestLayout(); } public void setMinHeight(int v) { mMinHeight = v; requestLayout(); } public void setMaxHeight(int v) { mMaxHeight = v; requestLayout(); }
-    boolean isHorizontalHusk() { return mHorizontal; }
+    boolean isHorizontalAppleDroid() { return mHorizontal; }
     @Override public CharSequence getAccessibilityClassName() { return ProgressBar.class.getName(); }
     // ---- generated by tools/compat/fillmembers.py: the platform's members this class does not write (signatures only)
-    private final java.util.HashMap<String, Object> huskFill = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidFill = new java.util.HashMap<>();
     protected void encodeProperties(android.view.ViewHierarchyEncoder p0) {}
-    public android.graphics.BlendMode getIndeterminateTintBlendMode() { return (android.graphics.BlendMode) huskFill.get("IndeterminateTintBlendMode"); }
+    public android.graphics.BlendMode getIndeterminateTintBlendMode() { return (android.graphics.BlendMode) appleDroidFill.get("IndeterminateTintBlendMode"); }
     public android.graphics.PorterDuff.Mode getIndeterminateTintMode() { return null; }
     public boolean getMirrorForRtl() { return false; }
-    public android.graphics.BlendMode getProgressBackgroundTintBlendMode() { return (android.graphics.BlendMode) huskFill.get("ProgressBackgroundTintBlendMode"); }
+    public android.graphics.BlendMode getProgressBackgroundTintBlendMode() { return (android.graphics.BlendMode) appleDroidFill.get("ProgressBackgroundTintBlendMode"); }
     public android.graphics.PorterDuff.Mode getProgressBackgroundTintMode() { return null; }
-    public android.graphics.BlendMode getProgressTintBlendMode() { return (android.graphics.BlendMode) huskFill.get("ProgressTintBlendMode"); }
+    public android.graphics.BlendMode getProgressTintBlendMode() { return (android.graphics.BlendMode) appleDroidFill.get("ProgressTintBlendMode"); }
     public android.graphics.PorterDuff.Mode getProgressTintMode() { return null; }
-    public android.graphics.BlendMode getSecondaryProgressTintBlendMode() { return (android.graphics.BlendMode) huskFill.get("SecondaryProgressTintBlendMode"); }
+    public android.graphics.BlendMode getSecondaryProgressTintBlendMode() { return (android.graphics.BlendMode) appleDroidFill.get("SecondaryProgressTintBlendMode"); }
     public android.content.res.ColorStateList getSecondaryProgressTintList() { return null; }
     public android.graphics.PorterDuff.Mode getSecondaryProgressTintMode() { return null; }
     public void onInitializeAccessibilityEventInternal(android.view.accessibility.AccessibilityEvent p0) {}
     public void onInitializeAccessibilityNodeInfoInternal(android.view.accessibility.AccessibilityNodeInfo p0) {}
     public void onResolveDrawables(int p0) {}
-    public void setIndeterminateTintBlendMode(android.graphics.BlendMode p0) { huskFill.put("IndeterminateTintBlendMode", p0); }
-    public void setProgressBackgroundTintBlendMode(android.graphics.BlendMode p0) { huskFill.put("ProgressBackgroundTintBlendMode", p0); }
-    public void setProgressTintBlendMode(android.graphics.BlendMode p0) { huskFill.put("ProgressTintBlendMode", p0); }
-    public void setSecondaryProgressTintBlendMode(android.graphics.BlendMode p0) { huskFill.put("SecondaryProgressTintBlendMode", p0); }
+    public void setIndeterminateTintBlendMode(android.graphics.BlendMode p0) { appleDroidFill.put("IndeterminateTintBlendMode", p0); }
+    public void setProgressBackgroundTintBlendMode(android.graphics.BlendMode p0) { appleDroidFill.put("ProgressBackgroundTintBlendMode", p0); }
+    public void setProgressTintBlendMode(android.graphics.BlendMode p0) { appleDroidFill.put("ProgressTintBlendMode", p0); }
+    public void setSecondaryProgressTintBlendMode(android.graphics.BlendMode p0) { appleDroidFill.put("SecondaryProgressTintBlendMode", p0); }
     // ---- end of generated members
     // ---- generated by tools/compat/genstubs.py: the platform's nested classes this class does not write
     public static final class InspectionCompanion implements android.view.inspector.InspectionCompanion {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public InspectionCompanion() {}
         public void mapProperties(android.view.inspector.PropertyMapper p0) {}
         public void readProperties(android.widget.ProgressBar p0, android.view.inspector.PropertyReader p1) {}

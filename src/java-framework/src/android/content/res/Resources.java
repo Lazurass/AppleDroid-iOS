@@ -10,7 +10,7 @@ import java.util.HashMap;
 
 /**
  * The app's resources: its resources.arsc and the platform's (framework-res, package 0x01), looked up for the device's configuration.
- * Files (layouts, drawables, raw) are read out of the APK they belong to. Drawable and colour inflation is in husk.ResInflate.
+ * Files (layouts, drawables, raw) are read out of the APK they belong to. Drawable and colour inflation is in appledroid.ResInflate.
  */
 public class Resources {
     public static final int ID_NULL = 0;
@@ -25,7 +25,7 @@ public class Resources {
 
     private final AssetManager mAssets;
     private final DisplayMetrics mMetrics = new DisplayMetrics();
-    private final Configuration mConfig = Configuration.huskDevice();
+    private final Configuration mConfig = Configuration.appleDroidDevice();
     private ResTable.Config mCfg;
     private final HashMap<Integer, Drawable.ConstantState> mDrawableCache = new HashMap<>();
     private final HashMap<Integer, ColorStateList> mColorCache = new HashMap<>();
@@ -59,17 +59,17 @@ public class Resources {
     private static void loadTables() {
         synchronized (sLock) {
             if (sApp == null) {
-                byte[] d = husk.Native.readApkFile(0, "resources.arsc");
+                byte[] d = appledroid.Native.readApkFile(0, "resources.arsc");
                 sApp = d != null ? new ResTable(d) : new ResTable(emptyTable());
                 // a Play install's split APKs (config.xxhdpi, config.en, feature splits) carry their own tables for the same package
                 for (int k = 2; k < 12; k++) {
-                    byte[] sd = husk.Native.readApkFile(k, "resources.arsc");
+                    byte[] sd = appledroid.Native.readApkFile(k, "resources.arsc");
                     if (sd == null) continue;
                     try { sApp.merge(new ResTable(sd)); } catch (RuntimeException e) { android.util.Log.w("Resources", "split " + k + "'s resources.arsc: " + e); }
                 }
             }
             if (sFramework == null) {
-                byte[] d = husk.Native.readApkFile(1, "resources.arsc");
+                byte[] d = appledroid.Native.readApkFile(1, "resources.arsc");
                 sFramework = d != null ? new ResTable(d) : new ResTable(emptyTable());
             }
         }
@@ -88,11 +88,11 @@ public class Resources {
         mDrawableCache.clear(); mColorCache.clear();
     }
     public final void flushLayoutCache() {}
-    public ResTable.Config huskConfig() { return mCfg; }
+    public ResTable.Config appleDroidConfig() { return mCfg; }
 
     // ---- raw lookups
     /** The entry's value, references followed (when resolveRefs), into out; false when there is none. */
-    public boolean huskValue(int id, TypedValue out, boolean resolveRefs) {
+    public boolean appleDroidValue(int id, TypedValue out, boolean resolveRefs) {
         for (int depth = 0; depth < 20; depth++) {
             ResTable t = table(id);
             ResTable.Entry e = t.find(id, mCfg);
@@ -110,14 +110,14 @@ public class Resources {
         return false;
     }
     public void getValue(int id, TypedValue out, boolean resolveRefs) throws NotFoundException {
-        if (!huskValue(id, out, resolveRefs)) throw new NotFoundException("Resource ID #0x" + Integer.toHexString(id));
+        if (!appleDroidValue(id, out, resolveRefs)) throw new NotFoundException("Resource ID #0x" + Integer.toHexString(id));
     }
     public void getValueForDensity(int id, int density, TypedValue out, boolean resolveRefs) { getValue(id, out, resolveRefs); }
     public void getValue(String name, TypedValue out, boolean resolveRefs) { int id = getIdentifier(name, "string", null); getValue(id, out, resolveRefs); }
 
     /** A bag (style, array, plurals, attr): its items with parents' first; null when the id is not a bag. */
     private static final ThreadLocal<java.util.HashSet<Integer>> sBagBusy = ThreadLocal.withInitial(java.util.HashSet::new);
-    public Bag huskBag(int id) {
+    public Bag appleDroidBag(int id) {
         if (id == 0) return null;
         HashMap<Integer, Bag> cache = bagCache();
         Bag cached = cache.get(id);
@@ -133,7 +133,7 @@ public class Resources {
         if (parent != 0 && parent != id && !busy.contains(parent)) {
             busy.add(id);
             Bag pb;
-            try { pb = huskBag(parent); } finally { busy.remove(id); }
+            try { pb = appleDroidBag(parent); } finally { busy.remove(id); }
             if (pb != null) { for (int i = 0; i < pb.n; i++) b.put(pb.keys[i], pb.types[i], pb.data[i], pb.strings[i], pb.dens[i]); }
         }
         int n = t.bagCount(e);
@@ -175,7 +175,7 @@ public class Resources {
         return id;
     }
     public String getResourceName(int id) { String t = getResourceTypeName(id), e = getResourceEntryName(id); return getResourcePackageName(id) + ":" + t + "/" + e; }
-    public String getResourcePackageName(int id) { ResTable.Package p = table(id).pkg(id); if (p == null) throw new NotFoundException("Unable to find resource ID #0x" + Integer.toHexString(id)); return (id >>> 24) == 0x7f ? husk.Native.packageName() : p.name; }
+    public String getResourcePackageName(int id) { ResTable.Package p = table(id).pkg(id); if (p == null) throw new NotFoundException("Unable to find resource ID #0x" + Integer.toHexString(id)); return (id >>> 24) == 0x7f ? appledroid.Native.packageName() : p.name; }
     public String getResourceTypeName(int id) { String s = table(id).typeName(id); if (s == null) throw new NotFoundException("Unable to find resource ID #0x" + Integer.toHexString(id)); return s; }
     public String getResourceEntryName(int id) { String s = table(id).keyName(id, mCfg); if (s == null) throw new NotFoundException("Unable to find resource ID #0x" + Integer.toHexString(id)); return s; }
 
@@ -192,7 +192,7 @@ public class Resources {
     public String getString(int id) { return getText(id).toString(); }
     public String getString(int id, Object... args) { return String.format(mConfig.locale, getString(id), args); }
     public CharSequence getQuantityText(int id, int quantity) {
-        Bag b = huskBag(id);
+        Bag b = appleDroidBag(id);
         if (b == null) return getText(id);
         int key = quantity == 1 ? 0x01000006 : quantity == 0 ? 0x01000005 : 0x01000004;
         int i = b.indexOf(key);
@@ -209,7 +209,7 @@ public class Resources {
     public String getQuantityString(int id, int quantity) { return getQuantityText(id, quantity).toString(); }
     public String getQuantityString(int id, int quantity, Object... args) { return String.format(mConfig.locale, getQuantityString(id, quantity), args); }
     public CharSequence[] getTextArray(int id) {
-        Bag b = huskBag(id);
+        Bag b = appleDroidBag(id);
         if (b == null) throw new NotFoundException("Text array resource ID #0x" + Integer.toHexString(id));
         CharSequence[] r = new CharSequence[b.n];
         for (int i = 0; i < b.n; i++) r[i] = itemText(b, i);
@@ -217,20 +217,20 @@ public class Resources {
     }
     public String[] getStringArray(int id) { CharSequence[] t = getTextArray(id); String[] r = new String[t.length]; for (int i = 0; i < t.length; i++) r[i] = t[i] == null ? null : t[i].toString(); return r; }
     public int[] getIntArray(int id) {
-        Bag b = huskBag(id);
+        Bag b = appleDroidBag(id);
         if (b == null) throw new NotFoundException("Int array resource ID #0x" + Integer.toHexString(id));
         int[] r = new int[b.n];
         for (int i = 0; i < b.n; i++) { if (b.types[i] == TypedValue.TYPE_REFERENCE) { TypedValue v = value(b.data[i]); r[i] = v.data; } else r[i] = b.data[i]; }
         return r;
     }
     public TypedArray obtainTypedArray(int id) {
-        Bag b = huskBag(id);
+        Bag b = appleDroidBag(id);
         if (b == null) throw new NotFoundException("Array resource ID #0x" + Integer.toHexString(id));
         TypedArray a = new TypedArray(this, null, b.n);
         for (int i = 0; i < b.n; i++) {
             TypedValue v = new TypedValue();
             v.type = b.types[i]; v.data = b.data[i]; v.string = b.strings[i]; v.density = b.dens[i];
-            if (v.type == TypedValue.TYPE_REFERENCE && v.data != 0) { int ref = v.data; if (huskValue(ref, v, true)) { if (v.type == TypedValue.TYPE_NULL) { v.type = TypedValue.TYPE_REFERENCE; v.data = ref; } } }
+            if (v.type == TypedValue.TYPE_REFERENCE && v.data != 0) { int ref = v.data; if (appleDroidValue(ref, v, true)) { if (v.type == TypedValue.TYPE_NULL) { v.type = TypedValue.TYPE_REFERENCE; v.data = ref; } } }
             a.set(i, v);
         }
         return a;
@@ -267,8 +267,8 @@ public class Resources {
         if (c != null) return c;
         String file = v.string.toString();
         try {
-            XmlResourceParser p = huskXml(file, (v.resourceId != 0 ? v.resourceId : id));
-            c = husk.ResInflate.colorStateList(this, p, theme);
+            XmlResourceParser p = appleDroidXml(file, (v.resourceId != 0 ? v.resourceId : id));
+            c = appledroid.ResInflate.colorStateList(this, p, theme);
         } catch (Exception e) {
             throw new NotFoundException("File " + file + " from color state list resource ID #0x" + Integer.toHexString(id), e);
         }
@@ -310,18 +310,18 @@ public class Resources {
         String file = v.string.toString();
         Drawable d;
         try {
-            if (file.endsWith(".xml")) d = husk.ResInflate.drawable(this, huskXml(file, rid), theme);
+            if (file.endsWith(".xml")) d = appledroid.ResInflate.drawable(this, appleDroidXml(file, rid), theme);
             else {
                 int dens = v.density;
                 byte[] data = null;
-                if ((rid >>> 24) == 1 && (data = husk.Native.readApkFile(1, file)) == null) {
+                if ((rid >>> 24) == 1 && (data = appledroid.Native.readApkFile(1, file)) == null) {
                     // framework-res keeps only the 2x and 3x copy of an image that has one (tools/strip_framework_res.py)
                     for (int k = 0; k < 2 && data == null; k++) {
                         String alt = file.replaceFirst("-(ldpi|mdpi|hdpi|tvdpi|xxxhdpi)(-|/)", k == 0 ? "-xhdpi$2" : "-xxhdpi$2");
-                        if (!alt.equals(file) && (data = husk.Native.readApkFile(1, alt)) != null) dens = k == 0 ? 320 : 480;
+                        if (!alt.equals(file) && (data = appledroid.Native.readApkFile(1, alt)) != null) dens = k == 0 ? 320 : 480;
                     }
                 }
-                d = husk.ResInflate.image(this, data != null ? data : huskFile(file, rid), file, dens);
+                d = appledroid.ResInflate.image(this, data != null ? data : appleDroidFile(file, rid), file, dens);
             }
         } catch (NotFoundException e) { throw e; }
         catch (Exception e) {
@@ -332,25 +332,25 @@ public class Resources {
         if (d != null && !file.endsWith(".xml")) { Drawable.ConstantState s = d.getConstantState(); if (s != null) mDrawableCache.put(rid, s); }
         return d;
     }
-    public Drawable huskInflateDrawable(org.xmlpull.v1.XmlPullParser p, Theme t) throws org.xmlpull.v1.XmlPullParserException, java.io.IOException {
-        return husk.ResInflate.drawable(this, p, t);
+    public Drawable appleDroidInflateDrawable(org.xmlpull.v1.XmlPullParser p, Theme t) throws org.xmlpull.v1.XmlPullParserException, java.io.IOException {
+        return appledroid.ResInflate.drawable(this, p, t);
     }
     public android.graphics.Movie getMovie(int id) { return null; }
 
     // ---- files
     /** The bytes of a file in the APK that holds resource id (res/...). */
-    public byte[] huskFile(String path, int id) {
-        byte[] d = husk.Native.readApkFile((id >>> 24) == 1 ? 1 : 0, path);
+    public byte[] appleDroidFile(String path, int id) {
+        byte[] d = appledroid.Native.readApkFile((id >>> 24) == 1 ? 1 : 0, path);
         if (d == null && (id >>> 24) != 1) {
             // a split APK may hold it
-            for (int k = 2; k < 12 && d == null; k++) d = husk.Native.readApkFile(k, path);
+            for (int k = 2; k < 12 && d == null; k++) d = appledroid.Native.readApkFile(k, path);
         }
         if (d == null) throw new NotFoundException("File " + path + " not found (resource ID #0x" + Integer.toHexString(id) + ")");
         return d;
     }
-    public XmlResourceParser huskXml(String path, int id) {
+    public XmlResourceParser appleDroidXml(String path, int id) {
         try {
-            XmlBlock.Parser p = new XmlBlock(huskFile(path, id), path).newParser();
+            XmlBlock.Parser p = new XmlBlock(appleDroidFile(path, id), path).newParser();
             p.mRes = this;
             return p;
         } catch (org.xmlpull.v1.XmlPullParserException e) { throw new NotFoundException(e.getMessage()); }
@@ -362,47 +362,47 @@ public class Resources {
         TypedValue v = new TypedValue();
         getValue(id, v, true);
         if (v.type != TypedValue.TYPE_STRING) throw new NotFoundException("Resource ID #0x" + Integer.toHexString(id) + " type #0x" + Integer.toHexString(v.type) + " is not valid");
-        return huskXml(v.string.toString(), v.resourceId != 0 ? v.resourceId : id);
+        return appleDroidXml(v.string.toString(), v.resourceId != 0 ? v.resourceId : id);
     }
     public InputStream openRawResource(int id) { TypedValue v = new TypedValue(); return openRawResource(id, v); }
     public InputStream openRawResource(int id, TypedValue v) {
         getValue(id, v, true);
         if (v.type != TypedValue.TYPE_STRING) throw new NotFoundException("Resource ID #0x" + Integer.toHexString(id) + " is not a file");
-        return new ByteArrayInputStream(huskFile(v.string.toString(), v.resourceId != 0 ? v.resourceId : id));
+        return new ByteArrayInputStream(appleDroidFile(v.string.toString(), v.resourceId != 0 ? v.resourceId : id));
     }
     public AssetFileDescriptor openRawResourceFd(int id) {
         TypedValue v = new TypedValue();
         getValue(id, v, true);
         String path = v.string.toString();
-        long fdoff = husk.Native.apkFileFd((id >>> 24) == 1 ? 1 : 0, path);
+        long fdoff = appledroid.Native.apkFileFd((id >>> 24) == 1 ? 1 : 0, path);
         if (fdoff == -1) throw new NotFoundException("File " + path + " is compressed and cannot be opened as a file descriptor");
         java.io.FileDescriptor fd = new java.io.FileDescriptor();
         try { java.lang.reflect.Field f = java.io.FileDescriptor.class.getDeclaredField("descriptor"); f.setAccessible(true); f.setInt(fd, (int) (fdoff >>> 40)); } catch (Exception e) {}
-        return new AssetFileDescriptor(path, fd, fdoff & 0xFFFFFFFFFFL, husk.Native.apkFileLength((id >>> 24) == 1 ? 1 : 0, path));
+        return new AssetFileDescriptor(path, fd, fdoff & 0xFFFFFFFFFFL, appledroid.Native.apkFileLength((id >>> 24) == 1 ? 1 : 0, path));
     }
     /** The density a drawable resource's image was made for. */
-    public int huskDrawableDensity(int id) { TypedValue v = new TypedValue(); return huskValue(id, v, true) ? (v.density == 0 ? 160 : v.density == 0xffff ? mMetrics.densityDpi : v.density) : 160; }
+    public int appleDroidDrawableDensity(int id) { TypedValue v = new TypedValue(); return appleDroidValue(id, v, true) ? (v.density == 0 ? 160 : v.density == 0xffff ? mMetrics.densityDpi : v.density) : 160; }
     public Typeface getFont(int id) {
         Typeface t = mFontCache.get(id);
         if (t != null) return t;
         TypedValue v = new TypedValue();
         getValue(id, v, true);
         String file = v.string == null ? "" : v.string.toString();
-        if (file.endsWith(".xml")) t = husk.ResInflate.fontFamily(this, huskXml(file, id));
-        else t = Typeface.huskFromData(huskFile(file, id));
+        if (file.endsWith(".xml")) t = appledroid.ResInflate.fontFamily(this, appleDroidXml(file, id));
+        else t = Typeface.appleDroidFromData(appleDroidFile(file, id));
         mFontCache.put(id, t);
         return t;
     }
 
-    // ---- animations (husk.ResInflate)
-    public android.view.animation.Animation huskLoadAnimation(int id) { return husk.ResInflate.animation(this, getAnimation(id)); }
-    public android.view.animation.Interpolator huskLoadInterpolator(int id) { return husk.ResInflate.interpolator(this, getAnimation(id)); }
-    public android.animation.Animator huskLoadAnimator(int id) { return husk.ResInflate.animator(this, getAnimation(id)); }
+    // ---- animations (appledroid.ResInflate)
+    public android.view.animation.Animation appleDroidLoadAnimation(int id) { return appledroid.ResInflate.animation(this, getAnimation(id)); }
+    public android.view.animation.Interpolator appleDroidLoadInterpolator(int id) { return appledroid.ResInflate.interpolator(this, getAnimation(id)); }
+    public android.animation.Animator appleDroidLoadAnimator(int id) { return appledroid.ResInflate.animator(this, getAnimation(id)); }
 
     // ---- themes and attributes
     public final Theme newTheme() { return new Theme(); }
     public TypedArray obtainAttributes(android.util.AttributeSet set, int[] attrs) { return new Theme().obtainStyledAttributes(set, attrs, 0, 0, false); }
-    public int getConfigurationChangesHusk() { return 0; }
+    public int getConfigurationChangesAppleDroid() { return 0; }
 
     /** A theme: attribute values from the styles applied to it, each later style overriding (or not, without force). */
     public final class Theme {
@@ -413,7 +413,7 @@ public class Resources {
         public Resources getResources() { return Resources.this; }
         public void applyStyle(int resId, boolean force) {
             if (resId == 0) return;
-            Bag b = huskBag(resId);
+            Bag b = appleDroidBag(resId);
             if (b == null) return;
             mApplied.add(new int[] { resId, force ? 1 : 0 });
             for (int i = 0; i < b.n; i++) {
@@ -428,13 +428,13 @@ public class Resources {
         public void rebase() {}
         @Override public String toString() {
             String probe = System.getenv("TL_RES_PROBE");
-            if (probe != null) for (String x : probe.split(",")) { int id = (int) Long.parseLong(x.replace("0x", ""), 16); ResTable t = table(id); ResTable.Entry e = t.find(id, mCfg); android.util.Log.d("ResProbe", x + ": " + t.huskDescribe(id) + " table " + (t == sFramework ? "framework" : "app") + " entry " + (e == null ? "null" : "complex=" + e.complex() + " parent=0x" + Integer.toHexString(e.complex() ? t.bagParent(e) : 0) + " count=" + (e.complex() ? t.bagCount(e) : 0)) + " bag " + (huskBag(id) == null ? "null" : huskBag(id).n)); } StringBuilder b = new StringBuilder("Theme{"); for (int[] a : mApplied) { Bag g = huskBag(a[0]); b.append("0x").append(Integer.toHexString(a[0])).append('(').append(g == null ? "missing" : g.n + " attrs").append(") "); } return b.append(mAttrs.size()).append(" attrs}").toString(); }
+            if (probe != null) for (String x : probe.split(",")) { int id = (int) Long.parseLong(x.replace("0x", ""), 16); ResTable t = table(id); ResTable.Entry e = t.find(id, mCfg); android.util.Log.d("ResProbe", x + ": " + t.appleDroidDescribe(id) + " table " + (t == sFramework ? "framework" : "app") + " entry " + (e == null ? "null" : "complex=" + e.complex() + " parent=0x" + Integer.toHexString(e.complex() ? t.bagParent(e) : 0) + " count=" + (e.complex() ? t.bagCount(e) : 0)) + " bag " + (appleDroidBag(id) == null ? "null" : appleDroidBag(id).n)); } StringBuilder b = new StringBuilder("Theme{"); for (int[] a : mApplied) { Bag g = appleDroidBag(a[0]); b.append("0x").append(Integer.toHexString(a[0])).append('(').append(g == null ? "missing" : g.n + " attrs").append(") "); } return b.append(mAttrs.size()).append(" attrs}").toString(); }
         public int getChangingConfigurations() { return 0; }
         public int[] getAttributeResolutionStack(int defStyleAttr, int defStyleRes, int explicitStyleRes) { return new int[0]; }
         public int getExplicitStyle(android.util.AttributeSet set) { return set == null ? 0 : set.getStyleAttribute(); }
         public void dump(int priority, String tag, String prefix) {}
         public Drawable getDrawable(int id) { return Resources.this.getDrawable(id, this); }
-        public int huskKey() { return mKey; }
+        public int appleDroidKey() { return mKey; }
         /** The attribute's value in this theme, attributes followed, and references when resolveRefs. */
         public boolean resolveAttribute(int attr, TypedValue out, boolean resolveRefs) {
             TypedValue v = mAttrs.get(attr);
@@ -444,7 +444,7 @@ public class Resources {
             out.resourceId = 0;
             if (resolveRefs && out.type == TypedValue.TYPE_REFERENCE && out.data != 0) {
                 int ref = out.data;
-                if (huskValue(ref, out, true)) {
+                if (appleDroidValue(ref, out, true)) {
                     if (out.type == TypedValue.TYPE_NULL) { out.type = TypedValue.TYPE_REFERENCE; out.data = ref; out.resourceId = ref; }
                 } else { out.type = TypedValue.TYPE_REFERENCE; out.data = ref; out.resourceId = ref; }
             } else if (out.type == TypedValue.TYPE_REFERENCE) out.resourceId = out.data;
@@ -467,14 +467,14 @@ public class Resources {
             Bag xmlStyle = null, defStyle = null;
             if (set != null) {
                 int st = set.getStyleAttribute();
-                if (st != 0 && xp != null && xp.huskStyleIsAttr()) { TypedValue r = new TypedValue(); st = useTheme && resolveAttribute(st, r, false) && r.type == TypedValue.TYPE_REFERENCE ? r.data : 0; }
-                if (st != 0) xmlStyle = huskBag(st);
+                if (st != 0 && xp != null && xp.appleDroidStyleIsAttr()) { TypedValue r = new TypedValue(); st = useTheme && resolveAttribute(st, r, false) && r.type == TypedValue.TYPE_REFERENCE ? r.data : 0; }
+                if (st != 0) xmlStyle = appleDroidBag(st);
             }
             if (useTheme && defStyleAttr != 0) {
                 TypedValue v = new TypedValue();
-                if (resolveAttribute(defStyleAttr, v, false) && (v.type == TypedValue.TYPE_REFERENCE)) defStyle = huskBag(v.data);
+                if (resolveAttribute(defStyleAttr, v, false) && (v.type == TypedValue.TYPE_REFERENCE)) defStyle = appleDroidBag(v.data);
             }
-            if (defStyle == null && defStyleRes != 0) defStyle = huskBag(defStyleRes);
+            if (defStyle == null && defStyleRes != 0) defStyle = appleDroidBag(defStyleRes);
             // the XML's attributes by resource id
             int[] xmlIdx = null;
             if (set != null) {
@@ -519,7 +519,7 @@ public class Resources {
                 if (v.type == TypedValue.TYPE_REFERENCE && v.data != 0) {
                     int ref = v.data;
                     TypedValue r = new TypedValue();
-                    if (huskValue(ref, r, true)) {
+                    if (appleDroidValue(ref, r, true)) {
                         if (r.type == TypedValue.TYPE_NULL) { v.resourceId = ref; }
                         else if (r.type == TypedValue.TYPE_ATTRIBUTE && useTheme) { TypedValue t2 = new TypedValue(); if (resolveAttribute(r.data, t2, true)) { v.setTo(t2); v.resourceId = t2.resourceId != 0 ? t2.resourceId : ref; } }
                         else { v.setTo(r); v.resourceId = r.resourceId != 0 ? r.resourceId : ref; }
@@ -570,7 +570,7 @@ public class Resources {
     // ---- end of generated members
     // ---- generated by tools/compat/genstubs.py: the platform's nested classes this class does not write
     public static class AssetManagerUpdateHandler implements android.content.res.Resources.UpdateCallbacks {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public AssetManagerUpdateHandler(android.content.res.Resources p0) {}
         public void onLoaderUpdated(android.content.res.loader.ResourcesLoader p0) {}
         public void onLoadersChanged(android.content.res.Resources p0, java.util.List p1) {}

@@ -1,7 +1,7 @@
 package android.graphics;
 
 /**
- * Paint keeps its state in mP, the packet husk.Gfx reads in one go (the P_* slots in husk-tl-dvm-graphics.c); the objects it is handed
+ * Paint keeps its state in mP, the packet appledroid.Gfx reads in one go (the P_* slots in appledroid-tl-dvm-graphics.c); the objects it is handed
  * (typeface, shader, filters) are kept here and their native parts passed along with it.
  */
 public class Paint {
@@ -131,8 +131,8 @@ public class Paint {
         return f;
     }
     public Xfermode getXfermode() { return mXfermode; }
-    /** Husk: the blend mode number (PorterDuff.Mode's; 3 = SRC_OVER). */
-    public int huskXfer() { return mP[P_XFER]; }
+    /** AppleDroid: the blend mode number (PorterDuff.Mode's; 3 = SRC_OVER). */
+    public int appleDroidXfer() { return mP[P_XFER]; }
     public Xfermode setXfermode(Xfermode x) { mXfermode = x; mP[P_XFER] = x == null ? 3 : x.mode; return x; }
     public void setBlendMode(BlendMode m) { mP[P_XFER] = m == null ? 3 : m.n; }
     public BlendMode getBlendMode() { return null; }
@@ -174,20 +174,20 @@ public class Paint {
     public void setEndHyphenEdit(int e) {}
     public Typeface getTypeface() { return mTypeface; }
     public Typeface setTypeface(Typeface t) { mTypeface = t; return t; }
-    /** The native face and shader husk.Gfx draws with. */
-    public long huskFace() { return mTypeface == null ? 0 : mTypeface.native_instance; }
-    public long huskShader() { return mShader == null ? 0 : mShader.huskNative(); }
+    /** The native face and shader appledroid.Gfx draws with. */
+    public long appleDroidFace() { return mTypeface == null ? 0 : mTypeface.native_instance; }
+    public long appleDroidShader() { return mShader == null ? 0 : mShader.appleDroidNative(); }
 
-    public float ascent() { husk.Gfx.txMetrics(mP, huskFace(), mMetrics); return mMetrics[1]; }
-    public float descent() { husk.Gfx.txMetrics(mP, huskFace(), mMetrics); return mMetrics[2]; }
+    public float ascent() { appledroid.Gfx.txMetrics(mP, appleDroidFace(), mMetrics); return mMetrics[1]; }
+    public float descent() { appledroid.Gfx.txMetrics(mP, appleDroidFace(), mMetrics); return mMetrics[2]; }
     public float getFontMetrics(FontMetrics m) {
-        float sp = husk.Gfx.txMetrics(mP, huskFace(), mMetrics);
+        float sp = appledroid.Gfx.txMetrics(mP, appleDroidFace(), mMetrics);
         if (m != null) { m.top = mMetrics[0]; m.ascent = mMetrics[1]; m.descent = mMetrics[2]; m.bottom = mMetrics[3]; m.leading = mMetrics[4]; }
         return sp;
     }
     public FontMetrics getFontMetrics() { FontMetrics m = new FontMetrics(); getFontMetrics(m); return m; }
     public int getFontMetricsInt(FontMetricsInt m) {
-        float sp = husk.Gfx.txMetrics(mP, huskFace(), mMetrics);
+        float sp = appledroid.Gfx.txMetrics(mP, appleDroidFace(), mMetrics);
         if (m != null) {
             m.top = (int) Math.floor(mMetrics[0]); m.ascent = Math.round(mMetrics[1]); m.descent = Math.round(mMetrics[2]);
             m.bottom = (int) Math.ceil(mMetrics[3]); m.leading = Math.round(mMetrics[4]);
@@ -197,32 +197,32 @@ public class Paint {
     public FontMetricsInt getFontMetricsInt() { FontMetricsInt m = new FontMetricsInt(); getFontMetricsInt(m); return m; }
     public float getFontSpacing() { return getFontMetrics(null); }
 
-    public float measureText(String s) { return s == null ? 0 : husk.Gfx.txMeasure(s, 0, s.length(), mP, huskFace()); }
-    public float measureText(String s, int start, int end) { return husk.Gfx.txMeasure(s, start, end, mP, huskFace()); }
+    public float measureText(String s) { return s == null ? 0 : appledroid.Gfx.txMeasure(s, 0, s.length(), mP, appleDroidFace()); }
+    public float measureText(String s, int start, int end) { return appledroid.Gfx.txMeasure(s, start, end, mP, appleDroidFace()); }
     public float measureText(CharSequence s, int start, int end) { return measureText(s.toString(), start, end); }
     public float measureText(char[] t, int index, int count) { return measureText(new String(t, index, count)); }
     public float getRunAdvance(CharSequence t, int start, int end, int cs, int ce, boolean rtl, int offset) { return measureText(t.toString(), start, offset); }
     public float getRunAdvance(char[] t, int start, int end, int cs, int ce, boolean rtl, int offset) { return measureText(new String(t), start, offset); }
     public int getOffsetForAdvance(CharSequence t, int start, int end, int cs, int ce, boolean rtl, float advance) {
         String s = t.toString();
-        return start + husk.Gfx.txBreak(s, start, end, advance, mP, huskFace(), false);
+        return start + appledroid.Gfx.txBreak(s, start, end, advance, mP, appleDroidFace(), false);
     }
     public int breakText(String s, boolean forwards, float maxWidth, float[] measured) { return breakText(s, 0, s.length(), forwards, maxWidth, measured); }
     public int breakText(CharSequence s, int start, int end, boolean forwards, float maxWidth, float[] measured) {
         String str = s.toString();
-        int n = husk.Gfx.txBreak(str, start, end, maxWidth, mP, huskFace(), false);
+        int n = appledroid.Gfx.txBreak(str, start, end, maxWidth, mP, appleDroidFace(), false);
         if (n > end - start) n = end - start;
         if (measured != null && measured.length > 0) measured[0] = measureText(str, start, start + n);
         return n;
     }
     public int breakText(char[] t, int index, int count, float maxWidth, float[] measured) { return breakText(new String(t, index, count), 0, count, true, maxWidth, measured); }
-    public int getTextWidths(String s, int start, int end, float[] widths) { husk.Gfx.txWidths(s, start, end, mP, huskFace(), widths); return end - start; }
+    public int getTextWidths(String s, int start, int end, float[] widths) { appledroid.Gfx.txWidths(s, start, end, mP, appleDroidFace(), widths); return end - start; }
     public int getTextWidths(String s, float[] widths) { return getTextWidths(s, 0, s.length(), widths); }
     public int getTextWidths(CharSequence s, int start, int end, float[] widths) { return getTextWidths(s.toString(), start, end, widths); }
     public int getTextWidths(char[] t, int index, int count, float[] widths) { return getTextWidths(new String(t, index, count), widths); }
     public void getTextBounds(String s, int start, int end, Rect bounds) {
         int[] o = new int[4];
-        husk.Gfx.txBounds(s, start, end, mP, huskFace(), o);
+        appledroid.Gfx.txBounds(s, start, end, mP, appleDroidFace(), o);
         bounds.set(o[0], o[1], o[2], o[3]);
     }
     public void getTextBounds(CharSequence s, int start, int end, Rect bounds) { getTextBounds(s.toString(), start, end, bounds); }
@@ -235,7 +235,7 @@ public class Paint {
     public float getStrikeThruThickness() { return getTextSize() / 18; }
     public boolean equalsForTextMeasurement(Paint o) { return java.util.Arrays.equals(mP, o.mP) && mTypeface == o.mTypeface; }
     // ---- generated by tools/compat/fillmembers.py: the platform's members this class does not write (signatures only)
-    private final java.util.HashMap<String, Object> huskFill = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidFill = new java.util.HashMap<>();
     public static final int AUTO_HINTING_TEXT_FLAG = 2048;
     public static final int BIDI_DEFAULT_LTR = 2;
     public static final int BIDI_DEFAULT_RTL = 3;
@@ -266,12 +266,12 @@ public class Paint {
     public static final int TEXT_RUN_FLAG_RIGHT_EDGE = 16384;
     public static final int VERTICAL_TEXT_FLAG = 4096;
     public int mBidiFlags;
-    public int getBidiFlags() { return (huskFill.get("BidiFlags") instanceof Integer ? (Integer) huskFill.get("BidiFlags") : 0); }
+    public int getBidiFlags() { return (appleDroidFill.get("BidiFlags") instanceof Integer ? (Integer) appleDroidFill.get("BidiFlags") : 0); }
     public void getFontMetricsForLocale(android.graphics.Paint.FontMetrics p0) {}
     public void getFontMetricsInt(java.lang.CharSequence p0, int p1, int p2, int p3, int p4, boolean p5, android.graphics.Paint.FontMetricsInt p6) {}
     public void getFontMetricsInt(char[] p0, int p1, int p2, int p3, int p4, boolean p5, android.graphics.Paint.FontMetricsInt p6) {}
     public void getFontMetricsIntForLocale(android.graphics.Paint.FontMetricsInt p0) {}
-    public java.lang.String getFontVariationOverride() { return (java.lang.String) huskFill.get("FontVariationOverride"); }
+    public java.lang.String getFontVariationOverride() { return (java.lang.String) appleDroidFill.get("FontVariationOverride"); }
     public long getNativeInstance() { return 0L; }
     public int getOffsetForAdvance(char[] p0, int p1, int p2, int p3, int p4, boolean p5, float p6) { return 0; }
     public float getRunCharacterAdvance(java.lang.CharSequence p0, int p1, int p2, int p3, int p4, boolean p5, int p6, float[] p7, int p8) { return 0f; }
@@ -285,16 +285,16 @@ public class Paint {
     public int getTextRunCursor(java.lang.String p0, int p1, int p2, boolean p3, int p4, int p5) { return 0; }
     public int getTextRunCursor(char[] p0, int p1, int p2, boolean p3, int p4, int p5) { return 0; }
     public boolean hasShadowLayer() { return false; }
-    public void setBidiFlags(int p0) { huskFill.put("BidiFlags", Integer.valueOf(p0)); }
+    public void setBidiFlags(int p0) { appleDroidFill.put("BidiFlags", Integer.valueOf(p0)); }
     public void setCompatibilityScaling(float p0) {}
-    public void setFontVariationOverride(java.lang.String p0) { huskFill.put("FontVariationOverride", p0); }
+    public void setFontVariationOverride(java.lang.String p0) { appleDroidFill.put("FontVariationOverride", p0); }
     // ---- end of generated members
     // ---- generated by tools/compat/genstubs.py: the platform's nested classes this class does not write
     public static final class RunInfo {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public RunInfo() {}
-        public int getClusterCount() { return (huskProps.get("ClusterCount") instanceof Integer ? (Integer) huskProps.get("ClusterCount") : 0); }
-        public void setClusterCount(int p0) { huskProps.put("ClusterCount", Integer.valueOf(p0)); }
+        public int getClusterCount() { return (appleDroidProps.get("ClusterCount") instanceof Integer ? (Integer) appleDroidProps.get("ClusterCount") : 0); }
+        public void setClusterCount(int p0) { appleDroidProps.put("ClusterCount", Integer.valueOf(p0)); }
     }
     // ---- end of generated nested classes
 }

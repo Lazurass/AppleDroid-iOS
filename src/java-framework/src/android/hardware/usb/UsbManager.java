@@ -3,7 +3,7 @@ package android.hardware.usb;
 
 @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
 public class UsbManager {
-    private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
     public static final java.lang.String ACTION_USB_ACCESSORY_ATTACHED = "android.hardware.usb.action.USB_ACCESSORY_ATTACHED";
     public static final java.lang.String ACTION_USB_ACCESSORY_DETACHED = "android.hardware.usb.action.USB_ACCESSORY_DETACHED";
     public static final java.lang.String ACTION_USB_ACCESSORY_HANDSHAKE = "android.hardware.usb.action.USB_ACCESSORY_HANDSHAKE";
@@ -83,13 +83,13 @@ public class UsbManager {
     /* no USB devices or accessories are attached here: empty, as on a phone with nothing plugged in (SDL lists them at start) */
     public android.hardware.usb.UsbAccessory[] getAccessoryList() { return null; }
     public android.os.ParcelFileDescriptor getControlFd(long p0) { return null; }
-    public long getCurrentFunctions() { return (huskProps.get("CurrentFunctions") instanceof Long ? (Long) huskProps.get("CurrentFunctions") : 0L); }
+    public long getCurrentFunctions() { return (appleDroidProps.get("CurrentFunctions") instanceof Long ? (Long) appleDroidProps.get("CurrentFunctions") : 0L); }
     public java.util.HashMap<String, android.hardware.usb.UsbDevice> getDeviceList() { return new java.util.HashMap<>(); }
-    public int getGadgetHalVersion() { return (huskProps.get("GadgetHalVersion") instanceof Integer ? (Integer) huskProps.get("GadgetHalVersion") : 0); }
-    public java.util.List getPorts() { return (huskProps.get("Ports") != null ? (java.util.List) huskProps.get("Ports") : new java.util.ArrayList()); }
-    public long getScreenUnlockedFunctions() { return (huskProps.get("ScreenUnlockedFunctions") instanceof Long ? (Long) huskProps.get("ScreenUnlockedFunctions") : 0L); }
-    public int getUsbBandwidthMbps() { return (huskProps.get("UsbBandwidthMbps") instanceof Integer ? (Integer) huskProps.get("UsbBandwidthMbps") : 0); }
-    public int getUsbHalVersion() { return (huskProps.get("UsbHalVersion") instanceof Integer ? (Integer) huskProps.get("UsbHalVersion") : 0); }
+    public int getGadgetHalVersion() { return (appleDroidProps.get("GadgetHalVersion") instanceof Integer ? (Integer) appleDroidProps.get("GadgetHalVersion") : 0); }
+    public java.util.List getPorts() { return (appleDroidProps.get("Ports") != null ? (java.util.List) appleDroidProps.get("Ports") : new java.util.ArrayList()); }
+    public long getScreenUnlockedFunctions() { return (appleDroidProps.get("ScreenUnlockedFunctions") instanceof Long ? (Long) appleDroidProps.get("ScreenUnlockedFunctions") : 0L); }
+    public int getUsbBandwidthMbps() { return (appleDroidProps.get("UsbBandwidthMbps") instanceof Integer ? (Integer) appleDroidProps.get("UsbBandwidthMbps") : 0); }
+    public int getUsbHalVersion() { return (appleDroidProps.get("UsbHalVersion") instanceof Integer ? (Integer) appleDroidProps.get("UsbHalVersion") : 0); }
     public void grantPermission(android.hardware.usb.UsbDevice p0) {}
     public void grantPermission(android.hardware.usb.UsbDevice p0, int p1) {}
     public void grantPermission(android.hardware.usb.UsbDevice p0, java.lang.String p1) {}
@@ -98,7 +98,7 @@ public class UsbManager {
     public boolean hasPermission(android.hardware.usb.UsbDevice p0) { return false; }
     public boolean hasPermission(android.hardware.usb.UsbDevice p0, java.lang.String p1, int p2, int p3) { return false; }
     public boolean isFunctionEnabled(java.lang.String p0) { return false; }
-    public boolean isUvcGadgetSupportEnabled() { return (huskProps.get("UvcGadgetSupportEnabled") instanceof Boolean ? (Boolean) huskProps.get("UvcGadgetSupportEnabled") : false); }
+    public boolean isUvcGadgetSupportEnabled() { return (appleDroidProps.get("UvcGadgetSupportEnabled") instanceof Boolean ? (Boolean) appleDroidProps.get("UvcGadgetSupportEnabled") : false); }
     public android.os.ParcelFileDescriptor openAccessory(android.hardware.usb.UsbAccessory p0) { return null; }
     public java.io.InputStream openAccessoryInputStream(android.hardware.usb.UsbAccessory p0) { return null; }
     public java.io.OutputStream openAccessoryOutputStream(android.hardware.usb.UsbAccessory p0) { return null; }
@@ -108,9 +108,9 @@ public class UsbManager {
     public void requestPermission(android.hardware.usb.UsbDevice p0, android.app.PendingIntent p1) {}
     public void resetUsbGadget() {}
     public void setCurrentFunction(java.lang.String p0, boolean p1) {}
-    public void setCurrentFunctions(long p0) { huskProps.put("CurrentFunctions", Long.valueOf(p0)); }
-    public void setScreenUnlockedFunctions(long p0) { huskProps.put("ScreenUnlockedFunctions", Long.valueOf(p0)); }
-    public void setUsbDeviceConnectionHandler(android.content.ComponentName p0) { huskProps.put("UsbDeviceConnectionHandler", p0); }
+    public void setCurrentFunctions(long p0) { appleDroidProps.put("CurrentFunctions", Long.valueOf(p0)); }
+    public void setScreenUnlockedFunctions(long p0) { appleDroidProps.put("ScreenUnlockedFunctions", Long.valueOf(p0)); }
+    public void setUsbDeviceConnectionHandler(android.content.ComponentName p0) { appleDroidProps.put("UsbDeviceConnectionHandler", p0); }
     public void unregisterDisplayPortAltModeInfoListener(android.hardware.usb.UsbManager.DisplayPortAltModeInfoListener p0) {}
     UsbManager() { this((android.content.Context) null, (android.hardware.usb.IUsbManager) null); }
     public interface DisplayPortAltModeInfoListener {

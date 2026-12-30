@@ -9,13 +9,13 @@ public class TextAppearanceSpan extends MetricAffectingSpan {
     private final String mFamily; private final int mStyle, mSize; private final ColorStateList mColor, mLinkColor;
     public TextAppearanceSpan(Context c, int appearance) { this(c, appearance, -1); }
     public TextAppearanceSpan(Context c, int appearance, int colorList) {
-        TypedArray a = c.obtainStyledAttributes(appearance, husk.S.TextAppearance);
-        ColorStateList col = a.getColorStateList(husk.S.TextAppearance_textColor);
-        mLinkColor = a.getColorStateList(husk.S.TextAppearance_textColorLink);
-        mSize = a.getDimensionPixelSize(husk.S.TextAppearance_textSize, -1);
-        mStyle = a.getInt(husk.S.TextAppearance_textStyle, 0);
-        String fam = a.getString(husk.S.TextAppearance_fontFamily);
-        if (fam == null) { int tf = a.getInt(husk.S.TextAppearance_typeface, 0); fam = tf == 1 ? "sans" : tf == 2 ? "serif" : tf == 3 ? "monospace" : null; }
+        TypedArray a = c.obtainStyledAttributes(appearance, appledroid.S.TextAppearance);
+        ColorStateList col = a.getColorStateList(appledroid.S.TextAppearance_textColor);
+        mLinkColor = a.getColorStateList(appledroid.S.TextAppearance_textColorLink);
+        mSize = a.getDimensionPixelSize(appledroid.S.TextAppearance_textSize, -1);
+        mStyle = a.getInt(appledroid.S.TextAppearance_textStyle, 0);
+        String fam = a.getString(appledroid.S.TextAppearance_fontFamily);
+        if (fam == null) { int tf = a.getInt(appledroid.S.TextAppearance_typeface, 0); fam = tf == 1 ? "sans" : tf == 2 ? "serif" : tf == 3 ? "monospace" : null; }
         mFamily = fam;
         a.recycle();
         mColor = col;

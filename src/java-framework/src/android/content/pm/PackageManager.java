@@ -36,20 +36,20 @@ public class PackageManager {
     public static class NameNotFoundException extends android.util.AndroidException { public NameNotFoundException() {} public NameNotFoundException(String s) { super(s); } }
     private static PackageManager sSelf;
     public static synchronized PackageManager self() { if (sSelf == null) sSelf = new PackageManager(); return sSelf; }
-    private static boolean mine(String pkg) { return pkg != null && pkg.equals(husk.Native.packageName()); }
+    private static boolean mine(String pkg) { return pkg != null && pkg.equals(appledroid.Native.packageName()); }
     /* the process a component names (android:process: ":x" is the app's own "<package>:x"), the app's process when it names none */
-    private static String process(husk.Manifest.Component c) {
-        return husk.Manifest.processName(c);
+    private static String process(appledroid.Manifest.Component c) {
+        return appledroid.Manifest.processName(c);
     }
-    private static ActivityInfo activity(husk.Manifest.Component c) {
+    private static ActivityInfo activity(appledroid.Manifest.Component c) {
         ActivityInfo a = new ActivityInfo();
-        a.name = c.name; a.packageName = husk.Native.packageName(); a.theme = c.theme; a.labelRes = c.label; a.icon = c.icon; a.screenOrientation = c.screenOrientation;
+        a.name = c.name; a.packageName = appledroid.Native.packageName(); a.theme = c.theme; a.labelRes = c.label; a.icon = c.icon; a.screenOrientation = c.screenOrientation;
         a.configChanges = c.configChanges; a.launchMode = c.launchMode; a.exported = c.exported; a.enabled = c.enabled; a.metaData = c.metaData; a.parentActivityName = c.parentActivity;
         a.softInputMode = c.windowSoftInputMode; a.processName = process(c); a.taskAffinity = a.packageName;
         return a;
     }
-    private static ServiceInfo service(husk.Manifest.Component c) { ServiceInfo s = new ServiceInfo(); s.name = c.name; s.packageName = husk.Native.packageName(); s.exported = c.exported; s.enabled = c.enabled; s.metaData = c.metaData; s.permission = c.permission; s.processName = process(c); return s; }
-    private static ProviderInfo provider(husk.Manifest.Component c) { ProviderInfo p = new ProviderInfo(); p.name = c.name; p.packageName = husk.Native.packageName(); p.authority = husk.Manifest.authorities(c); p.exported = c.exported; p.metaData = c.metaData; p.processName = process(c); p.applicationInfo = ApplicationInfo.self(); p.grantUriPermissions = c.grantUriPermissions; p.enabled = c.enabled; p.initOrder = c.initOrder; return p; }
+    private static ServiceInfo service(appledroid.Manifest.Component c) { ServiceInfo s = new ServiceInfo(); s.name = c.name; s.packageName = appledroid.Native.packageName(); s.exported = c.exported; s.enabled = c.enabled; s.metaData = c.metaData; s.permission = c.permission; s.processName = process(c); return s; }
+    private static ProviderInfo provider(appledroid.Manifest.Component c) { ProviderInfo p = new ProviderInfo(); p.name = c.name; p.packageName = appledroid.Native.packageName(); p.authority = appledroid.Manifest.authorities(c); p.exported = c.exported; p.metaData = c.metaData; p.processName = process(c); p.applicationInfo = ApplicationInfo.self(); p.grantUriPermissions = c.grantUriPermissions; p.enabled = c.enabled; p.initOrder = c.initOrder; return p; }
     public PackageInfo getPackageInfo(String pkg, int flags) throws NameNotFoundException {
         if ("android".equals(pkg)) {
             // the platform itself (okhttp, Play libraries and WebView checks read its version)
@@ -61,24 +61,24 @@ public class PackageManager {
             p.signatures = new Signature[] { new Signature("") };
             return p;
         }
-        if (husk.GooglePackages.is(pkg)) return husk.GooglePackages.packageInfo(pkg);
+        if (appledroid.GooglePackages.is(pkg)) return appledroid.GooglePackages.packageInfo(pkg);
         if (!mine(pkg)) {
-            husk.GuestPackages.App g = husk.GuestPackages.find(pkg);
-            if (g != null) return husk.GuestPackages.packageInfo(g, flags);
+            appledroid.GuestPackages.App g = appledroid.GuestPackages.find(pkg);
+            if (g != null) return appledroid.GuestPackages.packageInfo(g, flags);
             throw new NameNotFoundException(pkg);
         }
-        husk.Manifest.read();
+        appledroid.Manifest.read();
         PackageInfo p = new PackageInfo();
-        p.packageName = pkg; p.versionCode = husk.Manifest.versionCode; p.versionName = husk.Manifest.versionName != null ? husk.Manifest.versionName : "1.0";
-        p.firstInstallTime = p.lastUpdateTime = new java.io.File(husk.Native.apkPath()).lastModified();
-        p.installLocation = husk.Manifest.installLocation;
-        p.requestedPermissions = husk.Manifest.permissions.toArray(new String[0]);
+        p.packageName = pkg; p.versionCode = appledroid.Manifest.versionCode; p.versionName = appledroid.Manifest.versionName != null ? appledroid.Manifest.versionName : "1.0";
+        p.firstInstallTime = p.lastUpdateTime = new java.io.File(appledroid.Native.apkPath()).lastModified();
+        p.installLocation = appledroid.Manifest.installLocation;
+        p.requestedPermissions = appledroid.Manifest.permissions.toArray(new String[0]);
         p.requestedPermissionsFlags = new int[p.requestedPermissions.length];
         java.util.Arrays.fill(p.requestedPermissionsFlags, PackageInfo.REQUESTED_PERMISSION_GRANTED);
-        if ((flags & GET_ACTIVITIES) != 0) { p.activities = new ActivityInfo[husk.Manifest.activities.size()]; for (int i = 0; i < p.activities.length; i++) p.activities[i] = activity(husk.Manifest.activities.get(i)); }
-        if ((flags & GET_RECEIVERS) != 0) { p.receivers = new ActivityInfo[husk.Manifest.receivers.size()]; for (int i = 0; i < p.receivers.length; i++) p.receivers[i] = activity(husk.Manifest.receivers.get(i)); }
-        if ((flags & GET_SERVICES) != 0) { p.services = new ServiceInfo[husk.Manifest.services.size()]; for (int i = 0; i < p.services.length; i++) p.services[i] = service(husk.Manifest.services.get(i)); }
-        if ((flags & GET_PROVIDERS) != 0) { p.providers = new ProviderInfo[husk.Manifest.providers.size()]; for (int i = 0; i < p.providers.length; i++) p.providers[i] = provider(husk.Manifest.providers.get(i)); }
+        if ((flags & GET_ACTIVITIES) != 0) { p.activities = new ActivityInfo[appledroid.Manifest.activities.size()]; for (int i = 0; i < p.activities.length; i++) p.activities[i] = activity(appledroid.Manifest.activities.get(i)); }
+        if ((flags & GET_RECEIVERS) != 0) { p.receivers = new ActivityInfo[appledroid.Manifest.receivers.size()]; for (int i = 0; i < p.receivers.length; i++) p.receivers[i] = activity(appledroid.Manifest.receivers.get(i)); }
+        if ((flags & GET_SERVICES) != 0) { p.services = new ServiceInfo[appledroid.Manifest.services.size()]; for (int i = 0; i < p.services.length; i++) p.services[i] = service(appledroid.Manifest.services.get(i)); }
+        if ((flags & GET_PROVIDERS) != 0) { p.providers = new ProviderInfo[appledroid.Manifest.providers.size()]; for (int i = 0; i < p.providers.length; i++) p.providers[i] = provider(appledroid.Manifest.providers.get(i)); }
         return p;
     }
     public PackageInfo getPackageInfo(String pkg, PackageInfoFlags flags) throws NameNotFoundException { return getPackageInfo(pkg, (int) flags.getValue()); }
@@ -89,28 +89,28 @@ public class PackageManager {
     public static final class ResolveInfoFlags { private final long v; private ResolveInfoFlags(long v) { this.v = v; } public static ResolveInfoFlags of(long v) { return new ResolveInfoFlags(v); } public long getValue() { return v; } }
     public ApplicationInfo getApplicationInfo(String pkg, int flags) throws NameNotFoundException {
         if ("android".equals(pkg)) return getPackageInfo("android", flags).applicationInfo;
-        if (husk.GooglePackages.is(pkg)) return husk.GooglePackages.applicationInfo(pkg);
+        if (appledroid.GooglePackages.is(pkg)) return appledroid.GooglePackages.applicationInfo(pkg);
         if (!mine(pkg)) {
-            husk.GuestPackages.App g = husk.GuestPackages.find(pkg);
-            if (g != null) return husk.GuestPackages.applicationInfo(g);
+            appledroid.GuestPackages.App g = appledroid.GuestPackages.find(pkg);
+            if (g != null) return appledroid.GuestPackages.applicationInfo(g);
             throw new NameNotFoundException(pkg);
         }
         return ApplicationInfo.self();
     }
     public ApplicationInfo getApplicationInfo(String pkg, ApplicationInfoFlags flags) throws NameNotFoundException { return getApplicationInfo(pkg, 0); }
     public ActivityInfo getActivityInfo(ComponentName c, int flags) throws NameNotFoundException {
-        husk.Manifest.Component m = husk.Manifest.activity(c.getClassName());
-        if (m == null) for (husk.Manifest.Component a : husk.Manifest.activities) if (a.name.endsWith(c.getClassName())) m = a;
+        appledroid.Manifest.Component m = appledroid.Manifest.activity(c.getClassName());
+        if (m == null) for (appledroid.Manifest.Component a : appledroid.Manifest.activities) if (a.name.endsWith(c.getClassName())) m = a;
         if (m == null) throw new NameNotFoundException(c.toString());
         return activity(m);
     }
     public ActivityInfo getActivityInfo(ComponentName c, ComponentInfoFlags flags) throws NameNotFoundException { return getActivityInfo(c, 0); }
-    public ActivityInfo getReceiverInfo(ComponentName c, int flags) throws NameNotFoundException { for (husk.Manifest.Component r : husk.Manifest.receivers) if (r.name.equals(c.getClassName())) return activity(r); throw new NameNotFoundException(c.toString()); }
-    public ServiceInfo getServiceInfo(ComponentName c, int flags) throws NameNotFoundException { for (husk.Manifest.Component s : husk.Manifest.services) if (s.name.equals(c.getClassName())) return service(s); throw new NameNotFoundException(c.toString()); }
+    public ActivityInfo getReceiverInfo(ComponentName c, int flags) throws NameNotFoundException { for (appledroid.Manifest.Component r : appledroid.Manifest.receivers) if (r.name.equals(c.getClassName())) return activity(r); throw new NameNotFoundException(c.toString()); }
+    public ServiceInfo getServiceInfo(ComponentName c, int flags) throws NameNotFoundException { for (appledroid.Manifest.Component s : appledroid.Manifest.services) if (s.name.equals(c.getClassName())) return service(s); throw new NameNotFoundException(c.toString()); }
     public ServiceInfo getServiceInfo(ComponentName c, ComponentInfoFlags flags) throws NameNotFoundException { return getServiceInfo(c, 0); }
-    public ProviderInfo getProviderInfo(ComponentName c, int flags) throws NameNotFoundException { for (husk.Manifest.Component p : husk.Manifest.providers) if (p.name.equals(c.getClassName())) return provider(p); throw new NameNotFoundException(c.toString()); }
-    public ProviderInfo resolveContentProvider(String authority, int flags) { for (husk.Manifest.Component p : husk.Manifest.providers) if (p.authorities != null && java.util.Arrays.asList(husk.Manifest.authorities(p).split(";")).contains(authority)) return provider(p); return null; }
-    public List<ProviderInfo> queryContentProviders(String process, int uid, int flags) { ArrayList<ProviderInfo> l = new ArrayList<>(); for (husk.Manifest.Component p : husk.Manifest.providers) l.add(provider(p)); return l; }
+    public ProviderInfo getProviderInfo(ComponentName c, int flags) throws NameNotFoundException { for (appledroid.Manifest.Component p : appledroid.Manifest.providers) if (p.name.equals(c.getClassName())) return provider(p); throw new NameNotFoundException(c.toString()); }
+    public ProviderInfo resolveContentProvider(String authority, int flags) { for (appledroid.Manifest.Component p : appledroid.Manifest.providers) if (p.authorities != null && java.util.Arrays.asList(appledroid.Manifest.authorities(p).split(";")).contains(authority)) return provider(p); return null; }
+    public List<ProviderInfo> queryContentProviders(String process, int uid, int flags) { ArrayList<ProviderInfo> l = new ArrayList<>(); for (appledroid.Manifest.Component p : appledroid.Manifest.providers) l.add(provider(p)); return l; }
     public boolean hasSystemFeature(String name) { return hasSystemFeature(name, 0); }
     /* Pixel-like: apps refuse to start when a common phone feature is missing. TV/watch/car stay false. */
     private static final String[] FEATURES_YES = {
@@ -149,7 +149,7 @@ public class PackageManager {
         FeatureInfo[] f = new FeatureInfo[FEATURES_YES.length + 1];
         for (int i = 0; i < FEATURES_YES.length; i++) { f[i] = new FeatureInfo(); f[i].name = FEATURES_YES[i]; }
         f[FEATURES_YES.length] = new FeatureInfo();
-        f[FEATURES_YES.length].reqGlEsVersion = ConfigurationInfo.huskDevice().reqGlEsVersion;
+        f[FEATURES_YES.length].reqGlEsVersion = ConfigurationInfo.appleDroidDevice().reqGlEsVersion;
         return f;
     }
     public String[] getSystemSharedLibraryNames() {
@@ -168,11 +168,11 @@ public class PackageManager {
     public android.graphics.drawable.Drawable getApplicationLogo(ApplicationInfo a) { return null; }
     public android.graphics.drawable.Drawable getActivityIcon(ComponentName c) throws NameNotFoundException { return getActivityInfo(c, 0).loadIcon(this); }
     public android.graphics.drawable.Drawable getDefaultActivityIcon() { return new android.graphics.drawable.ColorDrawable(0); }
-    public android.graphics.drawable.Drawable getDrawable(String pkg, int res, ApplicationInfo a) { try { return husk.ContextImpl.app().getResources().getDrawable(res); } catch (Exception e) { return null; } }
-    public CharSequence getText(String pkg, int res, ApplicationInfo a) { try { return husk.ContextImpl.app().getResources().getText(res); } catch (Exception e) { return null; } }
-    public android.content.res.Resources getResourcesForApplication(String pkg) throws NameNotFoundException { if (!mine(pkg) && !"android".equals(pkg)) throw new NameNotFoundException(pkg); return husk.ContextImpl.app().getResources(); }
+    public android.graphics.drawable.Drawable getDrawable(String pkg, int res, ApplicationInfo a) { try { return appledroid.ContextImpl.app().getResources().getDrawable(res); } catch (Exception e) { return null; } }
+    public CharSequence getText(String pkg, int res, ApplicationInfo a) { try { return appledroid.ContextImpl.app().getResources().getText(res); } catch (Exception e) { return null; } }
+    public android.content.res.Resources getResourcesForApplication(String pkg) throws NameNotFoundException { if (!mine(pkg) && !"android".equals(pkg)) throw new NameNotFoundException(pkg); return appledroid.ContextImpl.app().getResources(); }
     public android.content.res.Resources getResourcesForApplication(ApplicationInfo a) throws NameNotFoundException { return getResourcesForApplication(a.packageName); }
-    public android.content.res.Resources getResourcesForActivity(ComponentName c) { return husk.ContextImpl.app().getResources(); }
+    public android.content.res.Resources getResourcesForActivity(ComponentName c) { return appledroid.ContextImpl.app().getResources(); }
     public String getInstallerPackageName(String pkg) { return "com.android.vending"; }
     public InstallSourceInfo getInstallSourceInfo(String pkg) throws NameNotFoundException { return new InstallSourceInfo(); }
     private static boolean launcherQuery(Intent i) {
@@ -184,7 +184,7 @@ public class PackageManager {
     }
     public List<ResolveInfo> queryIntentActivities(Intent i, int flags) {
         ArrayList<ResolveInfo> l = new ArrayList<>();
-        husk.Manifest.Component c = husk.Manifest.resolve(i);
+        appledroid.Manifest.Component c = appledroid.Manifest.resolve(i);
         if (c != null) { ResolveInfo r = new ResolveInfo(); r.activityInfo = activity(c); l.add(r); }
         else if (i.getData() != null && ("http".equals(i.getData().getScheme()) || "https".equals(i.getData().getScheme()) || "mailto".equals(i.getData().getScheme()))) {
             ResolveInfo r = new ResolveInfo(); r.activityInfo = new ActivityInfo(); r.activityInfo.name = "com.android.browser.Browser"; r.activityInfo.packageName = "com.android.browser"; r.nonLocalizedLabel = "Browser"; l.add(r);
@@ -192,10 +192,10 @@ public class PackageManager {
         if (launcherQuery(i)) {
             String want = i.getPackage();
             if (i.getComponent() != null) want = i.getComponent().getPackageName();
-            for (husk.GuestPackages.App g : husk.GuestPackages.list()) {
-                if (mine(g.pkg) || husk.GooglePackages.is(g.pkg)) continue;
+            for (appledroid.GuestPackages.App g : appledroid.GuestPackages.list()) {
+                if (mine(g.pkg) || appledroid.GooglePackages.is(g.pkg)) continue;
                 if (want != null && !want.equals(g.pkg)) continue;
-                l.add(husk.GuestPackages.resolve(g));
+                l.add(appledroid.GuestPackages.resolve(g));
             }
         }
         return l;
@@ -205,14 +205,14 @@ public class PackageManager {
     public ResolveInfo resolveActivity(Intent i, ResolveInfoFlags flags) { return resolveActivity(i, 0); }
     public ResolveInfo resolveService(Intent i, int flags) { List<ResolveInfo> l = queryIntentServices(i, flags); return l.isEmpty() ? null : l.get(0); }
     /** The app's own services the intent reaches; and an intent meant for Google Play services (push registration, its APIs)
-     *  resolves to it, as it is installed (husk.GooglePackages) -- apps take the first answer without checking for none. */
+     *  resolves to it, as it is installed (appledroid.GooglePackages) -- apps take the first answer without checking for none. */
     public List<ResolveInfo> queryIntentServices(Intent i, int flags) {
         ArrayList<ResolveInfo> l = new ArrayList<>();
-        for (husk.Manifest.Component c : husk.Manifest.match(husk.Manifest.services, i)) { ResolveInfo r = new ResolveInfo(); r.serviceInfo = service(c); l.add(r); }
+        for (appledroid.Manifest.Component c : appledroid.Manifest.match(appledroid.Manifest.services, i)) { ResolveInfo r = new ResolveInfo(); r.serviceInfo = service(c); l.add(r); }
         if (l.isEmpty() && googleService(i)) {
             ResolveInfo r = new ResolveInfo(); ServiceInfo s = new ServiceInfo();
             s.packageName = "com.google.android.gms"; s.name = "com.google.android.gms.chimera.GmsIntentOperationService"; s.exported = true; s.enabled = true;
-            try { s.applicationInfo = husk.GooglePackages.applicationInfo(s.packageName); } catch (Exception e) {}
+            try { s.applicationInfo = appledroid.GooglePackages.applicationInfo(s.packageName); } catch (Exception e) {}
             r.serviceInfo = s; l.add(r);
         }
         return l;
@@ -224,7 +224,7 @@ public class PackageManager {
     }
     public List<ResolveInfo> queryBroadcastReceivers(Intent i, int flags) {
         ArrayList<ResolveInfo> l = new ArrayList<>();
-        for (husk.Manifest.Component c : husk.Manifest.match(husk.Manifest.receivers, i)) { ResolveInfo r = new ResolveInfo(); r.activityInfo = activity(c); l.add(r); }
+        for (appledroid.Manifest.Component c : appledroid.Manifest.match(appledroid.Manifest.receivers, i)) { ResolveInfo r = new ResolveInfo(); r.activityInfo = activity(c); l.add(r); }
         return l;
     }
     public List<ResolveInfo> queryIntentContentProviders(Intent i, int flags) { return new ArrayList<>(); }
@@ -232,19 +232,19 @@ public class PackageManager {
         /* A sibling is visible through getPackageInfo / queryIntentActivities. Starting it is not wired:
          * AppRunner.startActivity only launches this APK's manifest, and a non-null intent here would throw. */
         if (!mine(pkg)) return null;
-        husk.Manifest.Component c = husk.Manifest.launcher();
+        appledroid.Manifest.Component c = appledroid.Manifest.launcher();
         return c == null ? null : new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setClassName(pkg, c.name);
     }
     public Intent getLeanbackLaunchIntentForPackage(String pkg) { return null; }
     public List<PackageInfo> getInstalledPackages(int flags) {
         ArrayList<PackageInfo> l = new ArrayList<>();
-        try { l.add(getPackageInfo(husk.Native.packageName(), flags)); } catch (NameNotFoundException e) {}
+        try { l.add(getPackageInfo(appledroid.Native.packageName(), flags)); } catch (NameNotFoundException e) {}
         try { l.add(getPackageInfo("android", flags)); } catch (NameNotFoundException e) {}
-        for (String g : new String[] { husk.GooglePackages.GMS, husk.GooglePackages.VENDING, husk.GooglePackages.GSF, husk.GooglePackages.WEBVIEW })
+        for (String g : new String[] { appledroid.GooglePackages.GMS, appledroid.GooglePackages.VENDING, appledroid.GooglePackages.GSF, appledroid.GooglePackages.WEBVIEW })
             try { l.add(getPackageInfo(g, flags)); } catch (NameNotFoundException e) {}
-        for (husk.GuestPackages.App g : husk.GuestPackages.list())
-            if (!mine(g.pkg) && !husk.GooglePackages.is(g.pkg) && !"android".equals(g.pkg))
-                l.add(husk.GuestPackages.packageInfo(g, flags));
+        for (appledroid.GuestPackages.App g : appledroid.GuestPackages.list())
+            if (!mine(g.pkg) && !appledroid.GooglePackages.is(g.pkg) && !"android".equals(g.pkg))
+                l.add(appledroid.GuestPackages.packageInfo(g, flags));
         return l;
     }
     public List<PackageInfo> getInstalledPackages(PackageInfoFlags flags) { return getInstalledPackages(0); }
@@ -253,12 +253,12 @@ public class PackageManager {
         for (PackageInfo p : getInstalledPackages(flags)) if (p.applicationInfo != null) l.add(p.applicationInfo);
         return l;
     }
-    public String[] getPackagesForUid(int uid) { return new String[] { husk.Native.packageName() }; }
-    public String getNameForUid(int uid) { return husk.Native.packageName(); }
+    public String[] getPackagesForUid(int uid) { return new String[] { appledroid.Native.packageName() }; }
+    public String getNameForUid(int uid) { return appledroid.Native.packageName(); }
     public int getPackageUid(String pkg, int flags) throws NameNotFoundException {
-        if (husk.GooglePackages.is(pkg)) return husk.GooglePackages.applicationInfo(pkg).uid;
+        if (appledroid.GooglePackages.is(pkg)) return appledroid.GooglePackages.applicationInfo(pkg).uid;
         if (mine(pkg)) return android.os.Process.myUid();
-        if (husk.GuestPackages.find(pkg) != null) return android.os.Process.myUid();
+        if (appledroid.GuestPackages.find(pkg) != null) return android.os.Process.myUid();
         throw new NameNotFoundException(pkg);
     }
     /* components the app enabled or disabled (Instagram turns its own on in stages and checks each took), kept across launches */
@@ -270,7 +270,7 @@ public class PackageManager {
         }
         return sStates;
     }
-    private static java.io.File stateFile() { return new java.io.File(ApplicationInfo.self().dataDir, ".husk-component-states"); }
+    private static java.io.File stateFile() { return new java.io.File(ApplicationInfo.self().dataDir, ".appledroid-component-states"); }
     public void setComponentEnabledSetting(ComponentName c, int state, int flags) {
         if (c == null) return;
         synchronized (PackageManager.class) {
@@ -287,7 +287,7 @@ public class PackageManager {
                 sSavePending = false;
                 try (java.io.FileOutputStream out = new java.io.FileOutputStream(stateFile())) { sStates.store(out, null); } catch (Exception e) {}
             }
-        }, "husk-component-states").start();
+        }, "appledroid-component-states").start();
     }
     private static boolean sSavePending;
     public void setComponentEnabledSettings(java.util.List settings) {
@@ -311,13 +311,13 @@ public class PackageManager {
     public boolean isPackageSuspended() { return false; }
     public CharSequence getUserBadgedLabel(CharSequence l, android.os.UserHandle u) { return l; }
     public android.graphics.drawable.Drawable getUserBadgedIcon(android.graphics.drawable.Drawable d, android.os.UserHandle u) { return d; }
-    public android.content.res.XmlResourceParser getXml(String pkg, int res, ApplicationInfo a) { return husk.ContextImpl.app().getResources().getXml(res); }
+    public android.content.res.XmlResourceParser getXml(String pkg, int res, ApplicationInfo a) { return appledroid.ContextImpl.app().getResources().getXml(res); }
     public android.content.pm.ChangedPackages getChangedPackages(int seq) { return null; }
-    public void addPermissionHusk() {}
-    public Bundle_ getSuspendedPackageAppExtrasHusk() { return null; }
+    public void addPermissionAppleDroid() {}
+    public Bundle_ getSuspendedPackageAppExtrasAppleDroid() { return null; }
     interface Bundle_ {}
     // ---- generated by tools/compat/fillmembers.py: the platform's members this class does not write (signatures only)
-    private final java.util.HashMap<String, Object> huskFill = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Object> appleDroidFill = new java.util.HashMap<>();
     public static final java.lang.String ACTION_REQUEST_PERMISSIONS = "android.content.pm.action.REQUEST_PERMISSIONS";
     public static final java.lang.String ACTION_REQUEST_PERMISSIONS_FOR_OTHER = "android.content.pm.action.REQUEST_PERMISSIONS_FOR_OTHER";
     public static final java.lang.String ACTION_VERIFY_DEVELOPER = "android.content.pm.action.VERIFY_DEVELOPER";
@@ -814,7 +814,7 @@ public class PackageManager {
     public java.util.List getInstalledPackagesAsUser(int p0, int p1) { return getInstalledPackages(p0); }
     public java.util.List getInstalledPackagesAsUser(android.content.pm.PackageManager.PackageInfoFlags p0, int p1) { return getInstalledPackages(p0); }
     public java.lang.String getInstantAppAndroidId(java.lang.String p0, android.os.UserHandle p1) { return null; }
-    public byte[] getInstantAppCookie() { return (byte[]) huskFill.get("InstantAppCookie"); }
+    public byte[] getInstantAppCookie() { return (byte[]) appleDroidFill.get("InstantAppCookie"); }
     public int getInstantAppCookieMaxBytes() { return 0; }
     public int getInstantAppCookieMaxSize() { return 0; }
     public android.graphics.drawable.Drawable getInstantAppIcon(java.lang.String p0) { return null; }
@@ -888,7 +888,7 @@ public class PackageManager {
     public int installExistingPackage(java.lang.String p0, int p1) { return 0; }
     public int installExistingPackageAsUser(java.lang.String p0, int p1) { return 0; }
     public boolean isAppArchivable(java.lang.String p0) { return false; }
-    public boolean isAutoRevokeWhitelisted() { return (huskFill.get("AutoRevokeWhitelisted") instanceof Boolean ? (Boolean) huskFill.get("AutoRevokeWhitelisted") : false); }
+    public boolean isAutoRevokeWhitelisted() { return (appleDroidFill.get("AutoRevokeWhitelisted") instanceof Boolean ? (Boolean) appleDroidFill.get("AutoRevokeWhitelisted") : false); }
     public boolean isAutoRevokeWhitelisted(java.lang.String p0) { return false; }
     public boolean isDefaultApplicationIcon(android.graphics.drawable.Drawable p0) { return false; }
     public boolean isDeviceUpgrading() { return false; }
@@ -993,39 +993,39 @@ public class PackageManager {
     // ---- end of generated members
     // ---- generated by tools/compat/genstubs.py: the platform's nested classes this class does not write
     public static final class ComponentEnabledSetting implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static android.os.Parcelable.Creator CREATOR;
-        public ComponentEnabledSetting(android.content.ComponentName p0, int p1, int p2) { huskProps.put("ComponentName", p0); huskProps.put("EnabledState", p1); huskProps.put("EnabledFlags", p2); }
+        public ComponentEnabledSetting(android.content.ComponentName p0, int p1, int p2) { appleDroidProps.put("ComponentName", p0); appleDroidProps.put("EnabledState", p1); appleDroidProps.put("EnabledFlags", p2); }
         public ComponentEnabledSetting(java.lang.String p0, int p1, int p2) {}
         public int describeContents() { return 0; }
-        public java.lang.String getClassName() { return (java.lang.String) huskProps.get("ClassName"); }
-        public android.content.ComponentName getComponentName() { return (android.content.ComponentName) huskProps.get("ComponentName"); }
-        public int getEnabledFlags() { return (huskProps.get("EnabledFlags") instanceof Integer ? (Integer) huskProps.get("EnabledFlags") : 0); }
-        public int getEnabledState() { return (huskProps.get("EnabledState") instanceof Integer ? (Integer) huskProps.get("EnabledState") : 0); }
-        public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
-        public boolean isComponent() { return (huskProps.get("Component") instanceof Boolean ? (Boolean) huskProps.get("Component") : false); }
+        public java.lang.String getClassName() { return (java.lang.String) appleDroidProps.get("ClassName"); }
+        public android.content.ComponentName getComponentName() { return (android.content.ComponentName) appleDroidProps.get("ComponentName"); }
+        public int getEnabledFlags() { return (appleDroidProps.get("EnabledFlags") instanceof Integer ? (Integer) appleDroidProps.get("EnabledFlags") : 0); }
+        public int getEnabledState() { return (appleDroidProps.get("EnabledState") instanceof Integer ? (Integer) appleDroidProps.get("EnabledState") : 0); }
+        public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
+        public boolean isComponent() { return (appleDroidProps.get("Component") instanceof Boolean ? (Boolean) appleDroidProps.get("Component") : false); }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         ComponentEnabledSetting() { this((android.content.ComponentName) null, (int) 0, (int) 0); }
     }
     public static abstract class DexModuleRegisterCallback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public DexModuleRegisterCallback() {}
         public abstract void onDexModuleRegistered(java.lang.String p0, boolean p1, java.lang.String p2);
     }
     public static class Flags {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         protected Flags(long p0) {}
-        public long getValue() { return (huskProps.get("Value") instanceof Long ? (Long) huskProps.get("Value") : 0L); }
+        public long getValue() { return (appleDroidProps.get("Value") instanceof Long ? (Long) appleDroidProps.get("Value") : 0L); }
         Flags() { this((long) 0L); }
     }
     public static abstract class LegacyPackageDeleteObserver extends android.app.PackageDeleteObserver {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public LegacyPackageDeleteObserver(android.content.pm.IPackageDeleteObserver p0) { super(); }
         public void onPackageDeleted(java.lang.String p0, int p1, java.lang.String p2) {}
         LegacyPackageDeleteObserver() { this((android.content.pm.IPackageDeleteObserver) null); }
     }
     public static abstract class MoveCallback {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public MoveCallback() {}
         public void onCreated(int p0, android.os.Bundle p1) {}
         public abstract void onStatusChanged(int p0, int p1, long p2);
@@ -1038,7 +1038,7 @@ public class PackageManager {
         default void onPermissionsChanged(int p0, java.lang.String p1) {}
     }
     public static final class Property implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static android.os.Parcelable.Creator CREATOR;
         public Property(java.lang.String p0, float p1, java.lang.String p2, java.lang.String p3) {}
         public Property(java.lang.String p0, int p1, java.lang.String p2, java.lang.String p3) {}
@@ -1046,26 +1046,26 @@ public class PackageManager {
         public Property(java.lang.String p0, java.lang.String p1, java.lang.String p2, java.lang.String p3) {}
         public Property(java.lang.String p0, boolean p1, java.lang.String p2, java.lang.String p3) {}
         public int describeContents() { return 0; }
-        public boolean getBoolean() { return (huskProps.get("Boolean") instanceof Boolean ? (Boolean) huskProps.get("Boolean") : false); }
-        public java.lang.String getClassName() { return (java.lang.String) huskProps.get("ClassName"); }
-        public float getFloat() { return (huskProps.get("Float") instanceof Float ? (Float) huskProps.get("Float") : 0f); }
-        public int getInteger() { return (huskProps.get("Integer") instanceof Integer ? (Integer) huskProps.get("Integer") : 0); }
-        public java.lang.String getName() { return (java.lang.String) huskProps.get("Name"); }
-        public java.lang.String getPackageName() { return (java.lang.String) huskProps.get("PackageName"); }
-        public int getResourceId() { return (huskProps.get("ResourceId") instanceof Integer ? (Integer) huskProps.get("ResourceId") : 0); }
-        public java.lang.String getString() { return (java.lang.String) huskProps.get("String"); }
-        public int getType() { return (huskProps.get("Type") instanceof Integer ? (Integer) huskProps.get("Type") : 0); }
-        public boolean isBoolean() { return (huskProps.get("Boolean") instanceof Boolean ? (Boolean) huskProps.get("Boolean") : false); }
-        public boolean isFloat() { return (huskProps.get("Float") instanceof Boolean ? (Boolean) huskProps.get("Float") : false); }
-        public boolean isInteger() { return (huskProps.get("Integer") instanceof Boolean ? (Boolean) huskProps.get("Integer") : false); }
-        public boolean isResourceId() { return (huskProps.get("ResourceId") instanceof Boolean ? (Boolean) huskProps.get("ResourceId") : false); }
-        public boolean isString() { return (huskProps.get("String") instanceof Boolean ? (Boolean) huskProps.get("String") : false); }
+        public boolean getBoolean() { return (appleDroidProps.get("Boolean") instanceof Boolean ? (Boolean) appleDroidProps.get("Boolean") : false); }
+        public java.lang.String getClassName() { return (java.lang.String) appleDroidProps.get("ClassName"); }
+        public float getFloat() { return (appleDroidProps.get("Float") instanceof Float ? (Float) appleDroidProps.get("Float") : 0f); }
+        public int getInteger() { return (appleDroidProps.get("Integer") instanceof Integer ? (Integer) appleDroidProps.get("Integer") : 0); }
+        public java.lang.String getName() { return (java.lang.String) appleDroidProps.get("Name"); }
+        public java.lang.String getPackageName() { return (java.lang.String) appleDroidProps.get("PackageName"); }
+        public int getResourceId() { return (appleDroidProps.get("ResourceId") instanceof Integer ? (Integer) appleDroidProps.get("ResourceId") : 0); }
+        public java.lang.String getString() { return (java.lang.String) appleDroidProps.get("String"); }
+        public int getType() { return (appleDroidProps.get("Type") instanceof Integer ? (Integer) appleDroidProps.get("Type") : 0); }
+        public boolean isBoolean() { return (appleDroidProps.get("Boolean") instanceof Boolean ? (Boolean) appleDroidProps.get("Boolean") : false); }
+        public boolean isFloat() { return (appleDroidProps.get("Float") instanceof Boolean ? (Boolean) appleDroidProps.get("Float") : false); }
+        public boolean isInteger() { return (appleDroidProps.get("Integer") instanceof Boolean ? (Boolean) appleDroidProps.get("Integer") : false); }
+        public boolean isResourceId() { return (appleDroidProps.get("ResourceId") instanceof Boolean ? (Boolean) appleDroidProps.get("ResourceId") : false); }
+        public boolean isString() { return (appleDroidProps.get("String") instanceof Boolean ? (Boolean) appleDroidProps.get("String") : false); }
         public android.os.Bundle toBundle(android.os.Bundle p0) { return null; }
         public void writeToParcel(android.os.Parcel p0, int p1) {}
         Property() { this((java.lang.String) null, (float) 0f, (java.lang.String) null, (java.lang.String) null); }
     }
     public static final class UninstallCompleteCallback implements android.os.Parcelable {
-        private final java.util.HashMap<String, Object> huskProps = new java.util.HashMap<>();
+        private final java.util.HashMap<String, Object> appleDroidProps = new java.util.HashMap<>();
         public static android.os.Parcelable.Creator CREATOR;
         public UninstallCompleteCallback(android.os.IBinder p0) {}
         public int describeContents() { return 0; }
