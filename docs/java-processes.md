@@ -1,10 +1,10 @@
 # Guest Java processes
 
-The Java runtime honors component `android:process` declarations by creating VM process contexts inside Husk. iOS still runs one host application. These contexts provide Java state isolation; they are not OS processes or security boundaries.
+The Java runtime honors component `android:process` declarations by creating VM process contexts inside AppleDroid. iOS still runs one host application. These contexts provide Java state isolation; they are not OS processes or security boundaries.
 
 Each context has an APK class namespace, an Application, an ActivityThread/LoadedApk record, a base Context, a component factory and a virtual Java PID/process name. Boot classes stay shared. Providers initialize before their process's Application.onCreate, and a remote process starts on demand when an authority or component is requested.
 
-`husk.Processes` owns the process contexts. Component lifecycle calls and Handler callbacks enter the owning context. Background Java threads inherit their creator's context. Activity windows share Husk's host UI event loop and compositor; layout, drawing and input callbacks run in their window's context. Initialization of a remote Application currently happens on a process worker, not on an independent Android main thread.
+`appledroid.Processes` owns the process contexts. Component lifecycle calls and Handler callbacks enter the owning context. Background Java threads inherit their creator's context. Activity windows share AppleDroid's host UI event loop and compositor; layout, drawing and input callbacks run in their window's context. Initialization of a remote Application currently happens on a process worker, not on an independent Android main thread.
 
 Provider `call` requests run on the destination process's worker pool. Bundle and Parcelable values are reconstructed using the receiving class loader. Binder transactions likewise copy parcels and preserve the caller's virtual PID. A remote binder does not expose its local Java interface to the caller.
 
@@ -27,8 +27,8 @@ AccountManager discovers the APK's authenticators from service metadata. Explici
 `test_process_namespaces.py` runs a fixture on the real DVM/libcore. It checks independent class identities/static fields, array identities/loaders, shared boot APIs and Parcelable/Bundle reconstruction. It requires a built `tools/java-test.c` executable, a current framework DEX and runtime libraries:
 
 ```sh
-HUSK_JDK=/path/to/jdk HUSK_DVM_TEST=/path/to/java-test \
-HUSK_FRAMEWORK=/path/to/husk-framework.dex TL_ART=/path/to/com.android.art \
+APPLEDROID_JDK=/path/to/jdk APPLEDROID_DVM_TEST=/path/to/java-test \
+APPLEDROID_FRAMEWORK=/path/to/appledroid-framework.dex TL_ART=/path/to/com.android.art \
 python3 tests/translation-layer/test_process_namespaces.py
 ```
 

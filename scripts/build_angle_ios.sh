@@ -1,7 +1,7 @@
 #!/bin/bash
 # Build ANGLE (EGL + GLES over Metal) for iOS arm64.
 #
-# This is the host-side GPU stack Husk needs. virglrenderer turns the guest's
+# This is the host-side GPU stack AppleDroid needs. virglrenderer turns the guest's
 # GL calls into real draw calls, but it needs an EGL/GLES implementation to make
 # them against -- and iOS has no EGL at all. ANGLE supplies one on top of Metal.
 # UTM does the same thing, which is what makes GPU acceleration inside a QEMU
@@ -12,11 +12,11 @@
 # sparse checkout keeps that to ~260 MB instead of cloning all of WebKit.
 set -euo pipefail
 
-HUSK_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-GPU="$HUSK_ROOT/third_party/gpu"
+APPLEDROID_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+GPU="$APPLEDROID_ROOT/third_party/gpu"
 WK="$GPU/webkit"
-PREFIX="$HUSK_ROOT/build/ios-arm64/sysroot"
-LOG="$HUSK_ROOT/build/logs/angle-build.log"
+PREFIX="$APPLEDROID_ROOT/build/ios-arm64/sysroot"
+LOG="$APPLEDROID_ROOT/build/logs/angle-build.log"
 mkdir -p "$GPU" "$(dirname "$LOG")"
 
 if [ ! -d "$WK" ]; then
@@ -42,7 +42,7 @@ cd "$WK/Source/ThirdParty/ANGLE"
 # hiding, all of the form "MTLPixelFormatBC1_RGBA is only available on iOS
 # 16.4". Those are enum constants, harmless to compile in; the one call that
 # matters, supportsBCTextureCompression, sits behind @available, so the warning
-# is turned off rather than the target raised. Husk deploys to 15.5 (TrollStore
+# is turned off rather than the target raised. AppleDroid deploys to 15.5 (TrollStore
 # and Dopamine devices), and ANGLE is built to match.
 ALIASES="$GPU/angle-aliases.txt"
 

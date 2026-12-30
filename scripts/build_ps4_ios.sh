@@ -1,24 +1,24 @@
 #!/bin/bash
-# Builds the PS4 layer for the phone: husk-fex's FEXCore and Bachata-S4's core (branch husk) as libhuskps4.dylib, copied to
+# Builds the PS4 layer for the phone: appledroid-fex's FEXCore and Bachata-S4's core (branch appledroid) as libappledroidps4.dylib, copied to
 # build/ios-arm64/lib for project.yml to embed.
 #
-#   scripts/build_ps4_ios.sh            # build with the trees at BACHATA_DIR and HUSK_FEX_DIR
+#   scripts/build_ps4_ios.sh            # build with the trees at BACHATA_DIR and APPLEDROID_FEX_DIR
 #
-# BACHATA_DIR (default ~/Documents/Coding/AetherCore4/Bachata-S4) must be on branch husk; HUSK_FEX_DIR (default
-# ~/Documents/Coding/husk-fex) on branch husk-fex. Their commits are printed, and written next to the dylib, so a build says
+# BACHATA_DIR (default ~/Documents/Coding/AetherCore4/Bachata-S4) must be on branch appledroid; APPLEDROID_FEX_DIR (default
+# ~/Documents/Coding/appledroid-fex) on branch appledroid-fex. Their commits are printed, and written next to the dylib, so a build says
 # what it was made from.
 set -euo pipefail
-HUSK="$(cd "$(dirname "$0")/.." && pwd)"
+APPLEDROID="$(cd "$(dirname "$0")/.." && pwd)"
 BACHATA="${BACHATA_DIR:-$HOME/Documents/Coding/AetherCore4/Bachata-S4}"
-FEX="${HUSK_FEX_DIR:-$HOME/Documents/Coding/husk-fex}"
+FEX="${APPLEDROID_FEX_DIR:-$HOME/Documents/Coding/appledroid-fex}"
 FEX_SRC="$FEX/runtime/sources/fexcore-darwin"
-FEX_BUILD="$BACHATA/runtime/build/fexcore-huskfex-ios"
-CORE_BUILD="$BACHATA/runtime/build/huskps4-ios"
-OUT="$HUSK/build/ios-arm64/lib"
+FEX_BUILD="$BACHATA/runtime/build/fexcore-appledroidfex-ios"
+CORE_BUILD="$BACHATA/runtime/build/appledroidps4-ios"
+OUT="$APPLEDROID/build/ios-arm64/lib"
 JOBS="${JOBS:-$(sysctl -n hw.ncpu)}"
 
-[ "$(git -C "$BACHATA" branch --show-current)" = husk ] || { echo "error: $BACHATA is not on branch husk" >&2; exit 1; }
-[ "$(git -C "$FEX" branch --show-current)" = husk-fex ] || { echo "error: $FEX is not on branch husk-fex" >&2; exit 1; }
+[ "$(git -C "$BACHATA" branch --show-current)" = appledroid ] || { echo "error: $BACHATA is not on branch appledroid" >&2; exit 1; }
+[ "$(git -C "$FEX" branch --show-current)" = appledroid-fex ] || { echo "error: $FEX is not on branch appledroid-fex" >&2; exit 1; }
 CORE_REV="$(git -C "$BACHATA" rev-parse --short HEAD)"; FEX_REV="$(git -C "$FEX" rev-parse --short HEAD)"
 echo "PS4 layer: core $CORE_REV, FEXCore $FEX_REV"
 
@@ -42,20 +42,20 @@ if [ ! -f "$CORE_BUILD/CMakeCache.txt" ]; then
     cmake -S "$BACHATA" -B "$CORE_BUILD" -G Ninja -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT=iphoneos -DCMAKE_OSX_ARCHITECTURES=arm64 \
         -DCMAKE_OSX_DEPLOYMENT_TARGET=17.4 -DCMAKE_BUILD_TYPE=Release -DENABLE_FEX_GUEST_CPU=ON \
         -DFEXCORE_GUEST_CPU_BUILD_DIR="$FEX_BUILD" -DFEXCORE_GUEST_CPU_SOURCE_DIR="$FEX_SRC" \
-        -DENABLE_SHADPS4_IOS_LIB=ON -DENABLE_HUSK_MODULE=ON -DENABLE_DISCORD_RPC=OFF -DENABLE_UPDATER=OFF \
+        -DENABLE_SHADPS4_IOS_LIB=ON -DENABLE_APPLEDROID_MODULE=ON -DENABLE_DISCORD_RPC=OFF -DENABLE_UPDATER=OFF \
         -DIMGUI_FONT_EMBED_EXECUTABLE="$BACHATA/runtime/build/host-tools/Dear_ImGui_FontEmbed" \
         -DALLOWS_ONESHOT_TIMERS_WITH_TIMEOUT_ZERO_EXITCODE=0
 elif [ "${RECONFIGURE_CORE:-0}" = 1 ]; then
     cmake "$CORE_BUILD"
 fi
-ninja -C "$CORE_BUILD" huskps4
+ninja -C "$CORE_BUILD" appledroidps4
 
-DYLIB="$CORE_BUILD/libhuskps4.dylib"
+DYLIB="$CORE_BUILD/libappledroidps4.dylib"
 exports="$(nm -gU "$DYLIB" | awk '{print $3}')"
-[ "$exports" = "_husk_console_module_v1" ] || { echo "error: libhuskps4 exports more than husk_console_module_v1:" >&2; echo "$exports" >&2; exit 1; }
-if nm -u "$DYLIB" | grep -q BreakGetJITMapping; then echo "error: libhuskps4 still references BreakpointJIT" >&2; exit 1; fi
+[ "$exports" = "_appledroid_console_module_v1" ] || { echo "error: libappledroidps4 exports more than appledroid_console_module_v1:" >&2; echo "$exports" >&2; exit 1; }
+if nm -u "$DYLIB" | grep -q BreakGetJITMapping; then echo "error: libappledroidps4 still references BreakpointJIT" >&2; exit 1; fi
 mkdir -p "$OUT"
-install_name_tool -id @rpath/libhuskps4.dylib "$DYLIB"
-cp "$DYLIB" "$OUT/libhuskps4.dylib"
-echo "core $CORE_REV (Bachata-S4 husk), FEXCore $FEX_REV (husk-fex)" > "$OUT/libhuskps4.revision"
-echo "libhuskps4.dylib: $(du -h "$OUT/libhuskps4.dylib" | cut -f1) -> $OUT"
+install_name_tool -id @rpath/libappledroidps4.dylib "$DYLIB"
+cp "$DYLIB" "$OUT/libappledroidps4.dylib"
+echo "core $CORE_REV (Bachata-S4 appledroid), FEXCore $FEX_REV (appledroid-fex)" > "$OUT/libappledroidps4.revision"
+echo "libappledroidps4.dylib: $(du -h "$OUT/libappledroidps4.dylib" | cut -f1) -> $OUT"

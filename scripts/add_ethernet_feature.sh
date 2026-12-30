@@ -13,7 +13,7 @@
 # space and took the host down, hence the headroom check below.
 set -euo pipefail
 
-IMG="${1:-$HOME/husk-snap/vda.qcow2}"
+IMG="${1:-$HOME/appledroid-snap/vda.qcow2}"
 [ -f "$IMG" ] || { echo "no image at $IMG" >&2; exit 1; }
 
 # From scripts/inspect_partitions.py against this image.

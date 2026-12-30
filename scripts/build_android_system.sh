@@ -11,9 +11,9 @@
 # Needs qemu-img and e2fsprogs' debugfs (Homebrew). The image is the one GuestImage.swift downloads (releases/lineage-v2).
 set -euo pipefail
 
-HUSK_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+APPLEDROID_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 IMG="${1:?usage: build_android_system.sh <vda.qcow2|vda.raw>}"
-OUT="$HUSK_ROOT/build/android-system"
+OUT="$APPLEDROID_ROOT/build/android-system"
 DEBUGFS="$(command -v debugfs || echo /opt/homebrew/opt/e2fsprogs/sbin/debugfs)"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT

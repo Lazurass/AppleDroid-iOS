@@ -1,5 +1,5 @@
 #cloud-config
-# Unattended provisioning for Husk's Phase 1 guest -- the SHIPPING (thin) image.
+# Unattended provisioning for AppleDroid's Phase 1 guest -- the SHIPPING (thin) image.
 #
 # Runs once on the Mac under HVF to turn a stock Debian arm64 cloud image into a
 # Waydroid host. Deliberately stops short of installing Android: `waydroid init`
@@ -13,26 +13,26 @@
 # Waydroid's own resolver choose. And we never redistribute LineageOS: it comes
 # from Waydroid's servers, through Waydroid's own setup path.
 
-hostname: husk-guest
+hostname: appledroid-guest
 disable_root: false
 ssh_pwauth: true
 
 users:
-  - name: husk
-    plain_text_passwd: husk
+  - name: appledroid
+    plain_text_passwd: appledroid
     lock_passwd: false
     sudo: ALL=(ALL) NOPASSWD:ALL
     shell: /bin/bash
     groups: [sudo, video, render, input]
 
 write_files:
-  - path: /usr/local/bin/husk-provision.sh
+  - path: /usr/local/bin/appledroid-provision.sh
     permissions: '0755'
     content: |
       #!/bin/bash
       set -x
-      exec > >(tee -a /var/log/husk-provision.log) 2>&1
-      echo "HUSK-PROVISION: begin"
+      exec > >(tee -a /var/log/appledroid-provision.log) 2>&1
+      echo "APPLEDROID-PROVISION: begin"
 
       export DEBIAN_FRONTEND=noninteractive
       apt-get update
@@ -87,12 +87,12 @@ write_files:
       # edit above could have been silently ignored.
       find /usr/lib/waydroid -name __pycache__ -type d -exec rm -rf {} + 2>/dev/null || true
 
-      echo "guest-v13" > /etc/husk-image-version
+      echo "guest-v13" > /etc/appledroid-image-version
 
-      mkdir -p /mnt/husk
+      mkdir -p /mnt/appledroid
       systemctl enable seatd || true
-      systemctl enable mnt-husk.mount husk-agent.service husk-ui.service
-      systemctl enable husk-firstboot.service
+      systemctl enable mnt-appledroid.mount appledroid-agent.service appledroid-ui.service
+      systemctl enable appledroid-firstboot.service
       systemctl enable waydroid-container || true
 
       # Install GRUB at the removable-media fallback path (\EFI\BOOT\BOOTAA64.EFI)
@@ -102,21 +102,21 @@ write_files:
       # lands in the EFI Shell. The fallback path is found by scanning, so it
       # survives any device reordering.
       grub-install --removable --target=arm64-efi --efi-directory=/boot/efi 2>&1 || \
-          echo "HUSK-PROVISION: grub-install --removable failed (non-fatal)"
+          echo "APPLEDROID-PROVISION: grub-install --removable failed (non-fatal)"
 
-      echo "HUSK-PROVISION: done"
-      touch /var/lib/husk-provisioned
+      echo "APPLEDROID-PROVISION: done"
+      touch /var/lib/appledroid-provisioned
 
   # Runs on the phone, not here. Everything it prints goes to the serial console,
-  # which Husk already tails into its own log -- so setup progress shows up in the
+  # which AppleDroid already tails into its own log -- so setup progress shows up in the
   # app without any extra channel.
-  - path: /usr/local/bin/husk-firstboot.sh
+  - path: /usr/local/bin/appledroid-firstboot.sh
     permissions: '0755'
     content: |
       #!/bin/bash
       # Status goes to the framebuffer console as well as the serial line: the
-      # serial line feeds Husk's log, the console is the screen being looked at.
-      exec > >(tee -a /var/log/husk-firstboot.log > /dev/console) 2>&1
+      # serial line feeds AppleDroid's log, the console is the screen being looked at.
+      exec > >(tee -a /var/log/appledroid-firstboot.log > /dev/console) 2>&1
 
       # Waydroid looks for ready-made images in preinstalled_images_paths before
       # it downloads anything. From tools/actions/initializer.py:
@@ -130,12 +130,12 @@ write_files:
       # the RUNTIME path -- does not; that was why a previous version downloaded
       # everything twice.
       PRE=/etc/waydroid-extra/images
-      if [ -f /var/lib/husk-setup-complete ]; then
-          echo "HUSK-SETUP: already initialised"
+      if [ -f /var/lib/appledroid-setup-complete ]; then
+          echo "APPLEDROID-SETUP: already initialised"
           exit 0
       fi
-      mkdir -p "$PRE" /var/cache/husk
-      cd /var/cache/husk
+      mkdir -p "$PRE" /var/cache/appledroid
+      cd /var/cache/appledroid
 
       # Mirrored on our own release rather than fetched from SourceForge, which
       # serves these at ~0.28 MB/s against GitHub's ~26 MB/s -- the difference
@@ -144,13 +144,13 @@ write_files:
 
       fetch() {
           local url="$1" out="$2" label="$3"
-          [ -f "$out" ] && { echo "HUSK-SETUP: $label already fetched"; return 0; }
-          echo "HUSK-SETUP: downloading $label"
+          [ -f "$out" ] && { echo "APPLEDROID-SETUP: $label already fetched"; return 0; }
+          echo "APPLEDROID-SETUP: downloading $label"
           wget -q -c -O "$out.part" "$url" &
           local pid=$!
           while kill -0 $pid 2>/dev/null; do
               local mb=$(du -m "$out.part" 2>/dev/null | cut -f1)
-              echo "HUSK-SETUP: $label ${mb:-0} MB"
+              echo "APPLEDROID-SETUP: $label ${mb:-0} MB"
               sleep 5
           done
           wait $pid || return 1
@@ -159,50 +159,50 @@ write_files:
 
       if fetch "$BASE/system.zip" system.zip "Android system" && \
          fetch "$BASE/vendor.zip" vendor.zip "Android vendor"; then
-          echo "HUSK-SETUP: extracting"
+          echo "APPLEDROID-SETUP: extracting"
           ( unzip -o -q system.zip -d "$PRE" && unzip -o -q vendor.zip -d "$PRE" ) &
           upid=$!
           while kill -0 $upid 2>/dev/null; do
               mb=$(du -sm "$PRE" 2>/dev/null | cut -f1)
-              echo "HUSK-SETUP: extracting (${mb:-0} MB)"
+              echo "APPLEDROID-SETUP: extracting (${mb:-0} MB)"
               sleep 10
           done
-          wait $upid || { echo "HUSK-SETUP: extraction FAILED"; exit 1; }
+          wait $upid || { echo "APPLEDROID-SETUP: extraction FAILED"; exit 1; }
           rm -f system.zip vendor.zip
           ls -la "$PRE"
       else
-          echo "HUSK-SETUP: mirror download FAILED; falling back to waydroid's own"
+          echo "APPLEDROID-SETUP: mirror download FAILED; falling back to waydroid's own"
       fi
 
-      echo "HUSK-SETUP: initialising waydroid"
-      waydroid init || echo "HUSK-SETUP: waydroid init returned $?"
-      echo "HUSK-SETUP: waydroid status: $(waydroid status 2>&1 | tr '\n' ' ')"
+      echo "APPLEDROID-SETUP: initialising waydroid"
+      waydroid init || echo "APPLEDROID-SETUP: waydroid init returned $?"
+      echo "APPLEDROID-SETUP: waydroid status: $(waydroid status 2>&1 | tr '\n' ' ')"
 
       # The completion marker. Everything downstream waits on THIS, not on the
       # presence of a file that unzip creates the instant it starts writing.
-      touch /var/lib/husk-setup-complete
-      echo "HUSK-SETUP: complete"
+      touch /var/lib/appledroid-setup-complete
+      echo "APPLEDROID-SETUP: complete"
 
-  - path: /usr/local/bin/husk-agent.py
+  - path: /usr/local/bin/appledroid-agent.py
     permissions: '0755'
     content: |
       #!/usr/bin/env python3
       import json, os, shutil, subprocess, sys, time, glob, traceback
 
-      SHARE   = "/mnt/husk"
+      SHARE   = "/mnt/appledroid"
       INBOX   = f"{SHARE}/inbox"
       CMDS    = f"{SHARE}/commands"
       RESULTS = f"{SHARE}/results"
       CATALOG = f"{SHARE}/catalog"
       ICONS   = f"{CATALOG}/icons"
-      STATE   = "/var/lib/husk-agent"
+      STATE   = "/var/lib/appledroid-agent"
 
       def log(msg):
-          # Goes to the serial console, which Husk already folds into its own log.
-          print(f"HUSK-AGENT: {msg}", flush=True)
+          # Goes to the serial console, which AppleDroid already folds into its own log.
+          print(f"APPLEDROID-AGENT: {msg}", flush=True)
           try:
               with open("/dev/ttyAMA0", "w") as f:
-                  f.write(f"HUSK-AGENT: {msg}\n")
+                  f.write(f"APPLEDROID-AGENT: {msg}\n")
           except Exception:
               pass
 
@@ -214,15 +214,15 @@ write_files:
           return p
 
       def publish_diagnostics():
-          """Dump the state of everything Husk depends on into the share.
+          """Dump the state of everything AppleDroid depends on into the share.
 
           The user should never have to run systemctl or journalctl by hand to
-          tell us what happened, so the guest reports on itself and Husk logs it.
+          tell us what happened, so the guest reports on itself and AppleDroid logs it.
           """
           parts = []
-          for cmd in ("systemctl is-active husk-ui husk-agent waydroid-container seatd",
+          for cmd in ("systemctl is-active appledroid-ui appledroid-agent waydroid-container seatd",
                       "waydroid status",
-                      "cat /etc/husk-image-version",
+                      "cat /etc/appledroid-image-version",
                       "grep -hE 'gralloc|egl|vulkan' /var/lib/waydroid/waydroid_base.prop",
                       "ls -la /dev/binder /dev/hwbinder /dev/vndbinder",
                       "ls -la /dev/dri",
@@ -234,9 +234,9 @@ write_files:
                       "timeout 20 waydroid logcat -d 2>&1 | tail -n 200",
                       "ls -la /root/.local/share/waydroid/data/tombstones/",
                       "tail -n 80 /dev/null $(ls -t /root/.local/share/waydroid/data/tombstones/* 2>/dev/null | head -1)",
-                      "tail -n 40 /var/log/husk-ui.log",
-                      "tail -n 40 /var/log/husk-firstboot.log",
-                      "journalctl -u husk-ui --no-pager -n 30"):
+                      "tail -n 40 /var/log/appledroid-ui.log",
+                      "tail -n 40 /var/log/appledroid-firstboot.log",
+                      "journalctl -u appledroid-ui --no-pager -n 30"):
               p = subprocess.run(cmd, shell=True, capture_output=True, text=True)
               parts.append(f"$ {cmd}\n{p.stdout}{p.stderr}\n")
           try:
@@ -423,7 +423,7 @@ write_files:
 
                   # The session being up no longer means Android is. It now
                   # starts and then crash-loops inside the container, where
-                  # husk-ui.sh's dump cannot see it because cage never exits.
+                  # appledroid-ui.sh's dump cannot see it because cage never exits.
                   # Keep publishing until sys.boot_completed, then stop -- a
                   # bounded number of times, so a permanent failure does not
                   # scroll the log forever.
@@ -453,26 +453,26 @@ write_files:
       if __name__ == "__main__":
           main()
 
-  - path: /etc/systemd/system/mnt-husk.mount
+  - path: /etc/systemd/system/mnt-appledroid.mount
     content: |
       [Unit]
-      Description=Husk host share (virtio-9p)
+      Description=AppleDroid host share (virtio-9p)
       [Mount]
-      What=husk
-      Where=/mnt/husk
+      What=appledroid
+      Where=/mnt/appledroid
       Type=9p
       Options=trans=virtio,version=9p2000.L,msize=512000,rw
       [Install]
       WantedBy=multi-user.target
 
-  - path: /etc/systemd/system/husk-agent.service
+  - path: /etc/systemd/system/appledroid-agent.service
     content: |
       [Unit]
-      Description=Husk guest agent
-      After=mnt-husk.mount waydroid-container.service
-      Wants=mnt-husk.mount
+      Description=AppleDroid guest agent
+      After=mnt-appledroid.mount waydroid-container.service
+      Wants=mnt-appledroid.mount
       [Service]
-      ExecStart=/usr/local/bin/husk-agent.py
+      ExecStart=/usr/local/bin/appledroid-agent.py
       Restart=always
       RestartSec=3
       [Install]
@@ -483,29 +483,29 @@ write_files:
   #
   # Waydroid renders as a Wayland client, so something has to be running a
   # compositor for it to appear in. cage is the right one here: it shows a single
-  # client fullscreen with no decorations, which is exactly the illusion Husk
+  # client fullscreen with no decorations, which is exactly the illusion AppleDroid
   # wants, rather than a desktop with a window in it.
-  - path: /usr/local/bin/husk-ui.sh
+  - path: /usr/local/bin/appledroid-ui.sh
     permissions: '0755'
     content: |
       #!/bin/bash
       # Write to the framebuffer console as well as the serial line. The serial
-      # line feeds Husk's log, but the console is the screen the user is actually
+      # line feeds AppleDroid's log, but the console is the screen the user is actually
       # looking at -- and a silent wait there is indistinguishable from a hang.
       # /dev/console is ttyAMA0 on this machine (ACPI SPCR selects it), so writing
       # to both duplicated every line. One is enough and still reaches the serial log.
-      exec > >(tee -a /var/log/husk-ui.log > /dev/console) 2>&1
-      echo "HUSK-UI: starting"
+      exec > >(tee -a /var/log/appledroid-ui.log > /dev/console) 2>&1
+      echo "APPLEDROID-UI: starting"
       # Which image is this? Inferring it from the shape of the diagnostics is
       # how a stale build went unnoticed for a whole round trip.
-      echo "HUSK-UI: image $(cat /etc/husk-image-version 2>/dev/null || echo unknown)"
+      echo "APPLEDROID-UI: image $(cat /etc/appledroid-image-version 2>/dev/null || echo unknown)"
 
       # There is no GPU behind virtio-gpu here, so wlroots must render in
       # software. Without this cage fails to start a renderer and exits, which
       # looks identical to Waydroid not working.
       export WLR_RENDERER=pixman
       export WLR_BACKENDS=drm
-      export XDG_RUNTIME_DIR=/run/husk-ui
+      export XDG_RUNTIME_DIR=/run/appledroid-ui
       export XDG_SESSION_TYPE=wayland
       export HOME=/root
       mkdir -p "$XDG_RUNTIME_DIR"
@@ -521,26 +521,26 @@ write_files:
       # unzip the instant extraction starts. Gating on either launches cage while
       # Waydroid is still uninitialised, which exits immediately and leaves
       # systemd restarting it every 5 seconds forever.
-      while [ ! -f /var/lib/husk-setup-complete ]; do
-          sz=$(du -sm /var/cache/husk /etc/waydroid-extra/images 2>/dev/null | awk '{t+=$1} END{print t}')
-          echo "HUSK-UI: Android setup in progress (${sz:-0} MB, ${waited}s elapsed)"
+      while [ ! -f /var/lib/appledroid-setup-complete ]; do
+          sz=$(du -sm /var/cache/appledroid /etc/waydroid-extra/images 2>/dev/null | awk '{t+=$1} END{print t}')
+          echo "APPLEDROID-UI: Android setup in progress (${sz:-0} MB, ${waited}s elapsed)"
           sleep 10
           waited=$((waited + 10))
       done
-      echo "HUSK-UI: setup is complete"
+      echo "APPLEDROID-UI: setup is complete"
 
       # Belt and braces: ask Waydroid itself, so a marker left by a partial run
       # cannot start the loop again.
       until ! waydroid status 2>&1 | grep -q "not initialized"; do
-          echo "HUSK-UI: waydroid still reports uninitialised; waiting"
+          echo "APPLEDROID-UI: waydroid still reports uninitialised; waiting"
           sleep 10
       done
 
       for d in /dev/dri/card*; do
-          echo "HUSK-UI: drm node $d"
+          echo "APPLEDROID-UI: drm node $d"
       done
 
-      echo "HUSK-UI: seatd: $(systemctl is-active seatd 2>&1)"
+      echo "APPLEDROID-UI: seatd: $(systemctl is-active seatd 2>&1)"
 
       # Waydroid derives the graphics stack ONCE, during "waydroid init", from
       # whether a DRM render node exists (tools/helpers/lxc.py):
@@ -586,17 +586,17 @@ write_files:
           # would not match the mode QEMU is now asked for.
           set_prop ro.sf.lcd_density 320
       else
-          echo "HUSK-UI: no waydroid_base.prop yet"
+          echo "APPLEDROID-UI: no waydroid_base.prop yet"
       fi
       # Why the probe patch missed, for next time.
-      echo "HUSK-UI: drm uevent: $(cat /sys/class/drm/renderD128/device/uevent 2>&1 | tr '\n' ' ')"
+      echo "APPLEDROID-UI: drm uevent: $(cat /sys/class/drm/renderD128/device/uevent 2>&1 | tr '\n' ' ')"
       # gralloc=default + egl=swiftshader means the software path was taken;
       # gralloc=gbm + egl=mesa means Waydroid still found the render node and
       # Android will crash in hwcomposer again.
-      echo "HUSK-UI: graphics: $(grep -hE '^(ro\.hardware\.(gralloc|egl|vulkan)|gralloc\.gbm\.device)=' \
+      echo "APPLEDROID-UI: graphics: $(grep -hE '^(ro\.hardware\.(gralloc|egl|vulkan)|gralloc\.gbm\.device)=' \
           /var/lib/waydroid/waydroid_base.prop 2>/dev/null | tr '\n' ' ')"
-      echo "HUSK-UI: waydroid: $(waydroid status 2>&1 | tr '\n' ' ')"
-      echo "HUSK-UI: launching cage + waydroid full UI"
+      echo "APPLEDROID-UI: waydroid: $(waydroid status 2>&1 | tr '\n' ' ')"
+      echo "APPLEDROID-UI: launching cage + waydroid full UI"
 
       # dbus-run-session, not bare cage.
       #
@@ -606,18 +606,18 @@ write_files:
       # "org.freedesktop.DBus.Error.Spawn.ExecFailed: /usr/bin/dbus-launch
       # terminated abnormally". dbus-run-session creates the bus up front and
       # exports the address to everything below it, which is what it exists for.
-      dbus-run-session -- /usr/local/bin/husk-session.sh
+      dbus-run-session -- /usr/local/bin/appledroid-session.sh
       rc=$?
 
       # "container failed to start" is LXC's generic message and says nothing on
       # its own. Dump the real evidence, once -- Restart=always retries every 5s
       # and repeating this would bury the run it first happened in.
-      FAILCOUNT=/run/husk-ui-failures
+      FAILCOUNT=/run/appledroid-ui-failures
       n=$(cat "$FAILCOUNT" 2>/dev/null || echo 0)
       n=$((n + 1))
       echo "$n" > "$FAILCOUNT"
       if [ "$n" -gt 1 ]; then
-          echo "HUSK-UI: failure #$n (details already reported above)"
+          echo "APPLEDROID-UI: failure #$n (details already reported above)"
           exit $rc
       fi
 
@@ -625,39 +625,39 @@ write_files:
       # and then prints an eight-frame traceback, which is about thirty lines of
       # nothing -- enough to push the "% lxc-start" invocation and everything it
       # wrote to stderr off the end of a short tail.
-      echo "HUSK-UI: --- waydroid log ---"
+      echo "APPLEDROID-UI: --- waydroid log ---"
       tail -n 200 /var/lib/waydroid/waydroid.log 2>&1
-      echo "HUSK-UI: --- lxc errors ---"
+      echo "APPLEDROID-UI: --- lxc errors ---"
       grep -aE "ERROR|WARN" /var/log/waydroid-lxc.log 2>&1 | tail -n 60
-      echo "HUSK-UI: --- lxc log tail ---"
+      echo "APPLEDROID-UI: --- lxc log tail ---"
       tail -n 80 /var/log/waydroid-lxc.log 2>&1
-      echo "HUSK-UI: --- container config ---"
+      echo "APPLEDROID-UI: --- container config ---"
       cat /var/lib/waydroid/lxc/waydroid/config 2>&1
-      echo "HUSK-UI: --- container mount entries ---"
+      echo "APPLEDROID-UI: --- container mount entries ---"
       cat /var/lib/waydroid/lxc/waydroid/config_nodes 2>&1
       cat /var/lib/waydroid/lxc/waydroid/config_session 2>&1
-      echo "HUSK-UI: --- lxc-checkconfig ---"
+      echo "APPLEDROID-UI: --- lxc-checkconfig ---"
       lxc-checkconfig 2>&1
-      echo "HUSK-UI: --- audio ---"
-      tail -n 20 /var/log/husk-audio.log 2>&1
+      echo "APPLEDROID-UI: --- audio ---"
+      tail -n 20 /var/log/appledroid-audio.log 2>&1
       ls -la "$XDG_RUNTIME_DIR/pulse" 2>&1
-      echo "HUSK-UI: --- apparmor ---"
+      echo "APPLEDROID-UI: --- apparmor ---"
       aa-enabled 2>&1
       grep -aE "waydroid" /sys/kernel/security/apparmor/profiles 2>&1
-      echo "HUSK-UI: --- rootfs ---"
+      echo "APPLEDROID-UI: --- rootfs ---"
       ls /var/lib/waydroid/rootfs 2>&1 | head -n 20
       mount | grep -a waydroid 2>&1
-      echo "HUSK-UI: --- binder ---"
+      echo "APPLEDROID-UI: --- binder ---"
       ls -la /dev/binder /dev/hwbinder /dev/vndbinder 2>&1
-      echo "HUSK-UI: --- memory ---"
+      echo "APPLEDROID-UI: --- memory ---"
       free -m 2>&1
-      echo "HUSK-UI: --- dmesg tail ---"
+      echo "APPLEDROID-UI: --- dmesg tail ---"
       dmesg | tail -n 25 2>&1
-      echo "HUSK-UI: --- end ---"
-      echo "HUSK-UI: cage exited rc=$rc -- retrying in 5s"
+      echo "APPLEDROID-UI: --- end ---"
+      echo "APPLEDROID-UI: cage exited rc=$rc -- retrying in 5s"
       exit $rc
 
-  - path: /usr/local/bin/husk-session.sh
+  - path: /usr/local/bin/appledroid-session.sh
     permissions: '0755'
     content: |
       #!/bin/bash
@@ -676,8 +676,8 @@ write_files:
       # does not exist, so lxc_setup fails and the entire container is torn down
       # about 100ms after its network comes up, which surfaces only as the
       # useless "OSError: container failed to start".
-      exec >> /var/log/husk-audio.log 2>&1
-      echo "HUSK-AUDIO: starting pipewire in $XDG_RUNTIME_DIR"
+      exec >> /var/log/appledroid-audio.log 2>&1
+      echo "APPLEDROID-AUDIO: starting pipewire in $XDG_RUNTIME_DIR"
 
       mkdir -p "$XDG_RUNTIME_DIR"
       pipewire &
@@ -691,12 +691,12 @@ write_files:
       done
 
       if [ -S "$XDG_RUNTIME_DIR/pulse/native" ]; then
-          echo "HUSK-AUDIO: pulse socket is up"
+          echo "APPLEDROID-AUDIO: pulse socket is up"
       else
           # Never let audio decide whether Android runs. A plain file satisfies
           # the bind mount; Android finds nothing listening and carries on
           # without sound, which is worth incomparably more than no container.
-          echo "HUSK-AUDIO: no pulse socket after 10s -- placing a stand-in so the container can still start"
+          echo "APPLEDROID-AUDIO: no pulse socket after 10s -- placing a stand-in so the container can still start"
           mkdir -p "$XDG_RUNTIME_DIR/pulse"
           : > "$XDG_RUNTIME_DIR/pulse/native"
       fi
@@ -704,18 +704,18 @@ write_files:
 
       exec cage -- /usr/bin/waydroid show-full-ui
 
-  - path: /etc/systemd/system/husk-ui.service
+  - path: /etc/systemd/system/appledroid-ui.service
     content: |
       [Unit]
-      Description=Husk Android UI (cage + waydroid)
-      # NOT After=husk-firstboot.service: first boot can take many minutes,
-      # and ordering behind it left husk-ui queued (systemd Job 137) so it
+      Description=AppleDroid Android UI (cage + waydroid)
+      # NOT After=appledroid-firstboot.service: first boot can take many minutes,
+      # and ordering behind it left appledroid-ui queued (systemd Job 137) so it
       # could not even report why nothing was on screen.
       After=waydroid-container.service seatd.service
       Wants=waydroid-container.service seatd.service
       [Service]
       Type=simple
-      ExecStart=/usr/local/bin/husk-ui.sh
+      ExecStart=/usr/local/bin/appledroid-ui.sh
       Restart=always
       RestartSec=5
       # cage needs a seat to take DRM master. seatd provides one without logind
@@ -724,37 +724,37 @@ write_files:
       [Install]
       WantedBy=multi-user.target
 
-  # A shell without a password prompt. Not the normal route in -- husk-ui.service
+  # A shell without a password prompt. Not the normal route in -- appledroid-ui.service
   # is -- but when something fails there needs to be somewhere to look that does
   # not require typing credentials into a framebuffer console.
   - path: /etc/systemd/system/serial-getty@ttyAMA0.service.d/autologin.conf
     content: |
       [Service]
       ExecStart=
-      ExecStart=-/sbin/agetty --autologin husk --noclear %I $TERM
+      ExecStart=-/sbin/agetty --autologin appledroid --noclear %I $TERM
 
   - path: /etc/systemd/system/getty@tty1.service.d/autologin.conf
     content: |
       [Service]
       ExecStart=
-      ExecStart=-/sbin/agetty --autologin husk --noclear %I $TERM
+      ExecStart=-/sbin/agetty --autologin appledroid --noclear %I $TERM
 
-  - path: /etc/systemd/system/husk-firstboot.service
+  - path: /etc/systemd/system/appledroid-firstboot.service
     content: |
       [Unit]
-      Description=Husk first-boot Android setup
+      Description=AppleDroid first-boot Android setup
       After=network-online.target
       Wants=network-online.target
       [Service]
       Type=oneshot
-      ExecStart=/usr/local/bin/husk-firstboot.sh
+      ExecStart=/usr/local/bin/appledroid-firstboot.sh
       RemainAfterExit=yes
       [Install]
       WantedBy=multi-user.target
 
 runcmd:
-  - [ /usr/local/bin/husk-provision.sh ]
-  - [ sh, -c, "echo '#### HUSK-PROVISION-COMPLETE ####' > /dev/ttyAMA0" ]
+  - [ /usr/local/bin/appledroid-provision.sh ]
+  - [ sh, -c, "echo '#### APPLEDROID-PROVISION-COMPLETE ####' > /dev/ttyAMA0" ]
 
 power_state:
   mode: poweroff

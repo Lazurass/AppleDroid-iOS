@@ -4,7 +4,7 @@
 # Jars stay out of the git tree (Apache-2.0, loaded at run time).
 set -e
 R="$(cd "$(dirname "$0")/.." && pwd)"
-SYS="${1:-${ANDROID_SYSROOT:-/Volumes/GTAV/husk2/root/system}}"
+SYS="${1:-${ANDROID_SYSROOT:-/Volumes/GTAV/appledroid2/root/system}}"
 OUT="${2:-$R/build/java-runtime/aosp}"
 mkdir -p "$OUT"
 copied=0
@@ -21,7 +21,7 @@ if [ -d "$SYS/lib64" ]; then
     done
 fi
 if [ "$copied" -eq 0 ]; then
-    echo "no AOSP jars under $SYS/framework (Java apps keep using husk-framework.dex)" >&2
+    echo "no AOSP jars under $SYS/framework (Java apps keep using appledroid-framework.dex)" >&2
     exit 0
 fi
 echo "copied $copied AOSP jars to $OUT"

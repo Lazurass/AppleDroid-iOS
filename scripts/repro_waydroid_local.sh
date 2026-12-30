@@ -11,10 +11,10 @@
 # without it that lands in the artifact being tested.
 set -euo pipefail
 
-HUSK_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-G="$HUSK_ROOT/guests/phase1"
-DISK="${1:-$G/husk-guest-release.qcow2}"
-OUT="$HUSK_ROOT/build/logs/repro-waydroid.log"
+APPLEDROID_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+G="$APPLEDROID_ROOT/guests/phase1"
+DISK="${1:-$G/appledroid-guest-release.qcow2}"
+OUT="$APPLEDROID_ROOT/build/logs/repro-waydroid.log"
 SHARE="$G/work/repro-share"
 RUNTIME="${REPRO_SECONDS:-900}"
 
@@ -42,8 +42,8 @@ qemu-system-aarch64 \
     -device virtio-gpu-pci \
     -device virtio-tablet-pci \
     -device virtio-keyboard-pci \
-    -fsdev local,id=huskfs,path="$SHARE",security_model=none \
-    -device virtio-9p-pci,fsdev=huskfs,mount_tag=husk \
+    -fsdev local,id=appledroidfs,path="$SHARE",security_model=none \
+    -device virtio-9p-pci,fsdev=appledroidfs,mount_tag=appledroid \
     -display none \
     -serial file:"$OUT" \
     -no-reboot & 
@@ -54,7 +54,7 @@ trap 'kill $VP 2>/dev/null || true' EXIT
 # the full timeout once the answer is on disk.
 for _ in $(seq 1 "$RUNTIME"); do
     kill -0 $VP 2>/dev/null || break
-    if grep -aq "HUSK-UI: --- end ---" "$OUT"; then
+    if grep -aq "APPLEDROID-UI: --- end ---" "$OUT"; then
         echo "==> failure diagnostics captured"
         break
     fi

@@ -16,11 +16,11 @@ We investigated both issues directly on device logs pulled via `xcrun devicectl`
 ## 1. Issue 1: Performance / Extreme Slowness
 
 ### Root Cause
-In `src/translation-layer/husk-tl-dex.c`:
+In `src/translation-layer/appledroid-tl-dex.c`:
 `tl_dex_invoke` was calling `dex_log("  pc=%d op=0x%02x", pc, opcode)` on every opcode, which executed `dlsym(RTLD_DEFAULT, "tl_log_line")`, acquired a `pthread_mutex`, reallocated log buffers, and printed to stderr. A single frame generated 19,000+ log lines, slowing execution by 10,000x and flooding SwiftUI with megabytes of log text.
 
 ### Progress
-- In commit `b1aa706`, we removed all per-opcode and per-invoke `dex_log` lines from `husk-tl-dex.c`.
+- In commit `b1aa706`, we removed all per-opcode and per-invoke `dex_log` lines from `appledroid-tl-dex.c`.
 - **Caution**: Do **NOT** eagerly run `<clinit>` across all 9,182 classes in the APK at startup. The APK contains hundreds of Google Play Services and AndroidX classes with circular dependencies or unshimmed native hooks. Class initialization must be **on-demand (lazy)**.
 
 ---
@@ -40,7 +40,7 @@ In `src/translation-layer/husk-tl-dex.c`:
 ## 3. Solution / Immediate Next Steps
 
 ### Step 1: Implement On-Demand `<clinit>`
-In `src/translation-layer/husk-tl-dex.c`:
+In `src/translation-layer/appledroid-tl-dex.c`:
 Add a helper to initialize a class on first access:
 
 ```c
@@ -64,16 +64,16 @@ Call `dex_ensure_class_initialized(ctx, f->clazz);` in:
 ### Step 2: Verify Flappy Bird State Transition
 In `c.doFrame`:
 - Check that `this.a` is properly set to `d.a` (or whichever title/ready state enum constant it starts in).
-- Make sure `android.graphics.Rect.intersects(Rect, Rect)` and `Rect.set(...)` in `src/translation-layer/husk-tl-framework.c` are shimmed (currently logged as `invoke ?->intersects (native=0x0)`).
+- Make sure `android.graphics.Rect.intersects(Rect, Rect)` and `Rect.set(...)` in `src/translation-layer/appledroid-tl-framework.c` are shimmed (currently logged as `invoke ?->intersects (native=0x0)`).
 - When `intersects` was unshimmed, collision detection may have erroneously evaluated to a collision with pipes or the ground.
 
 ### Step 3: Test on macOS with `dex-test.c`
 Run:
 ```bash
-clang -O2 tools/dex-test.c src/translation-layer/husk-tl-dex.c src/translation-layer/husk-tl-framework.c src/translation-layer/husk-tl-zip.c -Isrc/translation-layer -lz -framework CoreGraphics -framework ImageIO -framework CoreFoundation -o /tmp/dex-test && /tmp/dex-test
+clang -O2 tools/dex-test.c src/translation-layer/appledroid-tl-dex.c src/translation-layer/appledroid-tl-framework.c src/translation-layer/appledroid-tl-zip.c -Isrc/translation-layer -lz -framework CoreGraphics -framework ImageIO -framework CoreFoundation -o /tmp/dex-test && /tmp/dex-test
 ```
 Verify that `fb[0]` stays cyan (`0xffcac04e`) across all 60 frames and does NOT turn white (`0xffffffff`).
 
 ### Step 4: Package and Commit
-- Run `bash scripts/package_ipa.sh` to package `~/Desktop/Husk.ipa`.
+- Run `bash scripts/package_ipa.sh` to package `~/Desktop/AppleDroid.ipa`.
 - Commit directly to `origin/main` without co-author tags.

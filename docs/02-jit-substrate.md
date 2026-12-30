@@ -1,4 +1,4 @@
-# The JIT substrate: how Husk gets W+X memory on iOS 27
+# The JIT substrate: how AppleDroid gets W+X memory on iOS 27
 
 Status: **verified by source reading** (not yet verified on device).
 Sources read, all local clones, September 2026:
@@ -28,7 +28,7 @@ which devices are affected:
 - iOS 26: TXM on iPhone12,x/A14-era and newer (`iPhone` HW version >= 14.2), iPads >= 14.5
 - **iOS 27: TXM on everything except `iPad8,11` / `iPad8,12`**
 
-Husk targets iOS 27 (the only SDK installed here is iphoneos27.0) on recent, high-RAM
+AppleDroid targets iOS 27 (the only SDK installed here is iphoneos27.0) on recent, high-RAM
 iPhones. Every one of those devices is TXM-enforced. So the TXM-compatible path is
 the *only* path — the older "just mark the region RWX once you're debugged" trick is
 not a fallback we can keep in our back pocket.
@@ -117,7 +117,7 @@ physical pages. Emit code through `rw`, execute through `rx`, and call
 Note `mach_vm.h` is not available in the iOS SDK; the classic `vm_map.h` API is used
 instead, which is equivalent on 64-bit Darwin since `vm_address_t` is pointer-width.
 
-## The constraint that shapes Husk's entire design
+## The constraint that shapes AppleDroid's entire design
 
 **Allocation is effectively one-shot.** After setup the app calls `BreakJITDetach()`
 (`brk #0xf00d`, x16 = 0 → gdb `D`), the debugger goes away, and `BreakGetJITMapping`

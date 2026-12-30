@@ -12,8 +12,8 @@
 # need once we boot a real Android image.
 set -euo pipefail
 
-HUSK_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-OUT="$HUSK_ROOT/guests/phase0"
+APPLEDROID_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+OUT="$APPLEDROID_ROOT/guests/phase0"
 mkdir -p "$OUT"
 
 ALPINE_VER="3.24.1"
@@ -43,7 +43,7 @@ if [ ! -f vmlinuz-virt ]; then
 fi
 
 # edk2 firmware, for the Phase 1 ISO/disk path.
-FW_SRC="$HUSK_ROOT/third_party/build/qemu-10.0.12-utm/pc-bios/edk2-aarch64-code.fd.bz2"
+FW_SRC="$APPLEDROID_ROOT/third_party/build/qemu-10.0.12-utm/pc-bios/edk2-aarch64-code.fd.bz2"
 if [ -f "$FW_SRC" ] && [ ! -f edk2-aarch64-code.fd ]; then
     echo "[bz2 ] unpacking edk2-aarch64-code.fd"
     bunzip2 -c "$FW_SRC" > edk2-aarch64-code.fd

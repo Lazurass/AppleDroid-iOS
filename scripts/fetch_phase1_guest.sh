@@ -9,15 +9,15 @@
 # Waydroid also fits the product better than a raw Android image would. Its
 # multi-window mode renders each Android app as its own chrome-free surface, and
 # `waydroid app install` / `waydroid app launch <pkg>` is exactly the APK
-# lifecycle Husk needs -- the same illusion, already solved, one layer down.
+# lifecycle AppleDroid needs -- the same illusion, already solved, one layer down.
 #
 # The VANILLA system image carries no Google apps, so the brief's
 # no-Play-Services constraint holds by construction rather than by us stripping
 # anything out (and with it the redistribution problem disappears).
 set -euo pipefail
 
-HUSK_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-OUT="$HUSK_ROOT/guests/phase1"
+APPLEDROID_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+OUT="$APPLEDROID_ROOT/guests/phase1"
 mkdir -p "$OUT"
 cd "$OUT"
 

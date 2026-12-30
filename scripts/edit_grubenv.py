@@ -1,4 +1,4 @@
-"""Flip Husk's two GRUB toggles inside a GRUB environment block.
+"""Flip AppleDroid's two GRUB toggles inside a GRUB environment block.
 
 A GRUB environment block is exactly 1024 bytes: a header comment, then
 `name=value` lines, then `#` padding out to the end. grub-editenv rewrites the
@@ -12,7 +12,7 @@ substitution is the one form of edit that cannot corrupt the block.
 import sys
 
 TOGGLES = [
-    # Clears every SELinux denial standing between Husk and a saveable GPU
+    # Clears every SELinux denial standing between AppleDroid and a saveable GPU
     # machine -- ctl.stop from the bridge above all.
     (b"android_selinux_permissive=0", b"android_selinux_permissive=1"),
     # The boot animation ran for 87.8 seconds in the last cold boot, drawing a

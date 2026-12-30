@@ -1,5 +1,5 @@
 #!/bin/bash
-# Turn a stock Debian arm64 cloud image into Husk's Waydroid guest.
+# Turn a stock Debian arm64 cloud image into AppleDroid's Waydroid guest.
 #
 # Runs on the Mac under HVF at near-native speed. This is not a test fixture --
 # it produces the artifact that ships. Doing the same provisioning on the phone
@@ -7,11 +7,11 @@
 # emulation for a byte-identical result.
 set -euo pipefail
 
-HUSK_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-G="$HUSK_ROOT/guests/phase1"
+APPLEDROID_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+G="$APPLEDROID_ROOT/guests/phase1"
 WORK="$G/work"
-LOG="$HUSK_ROOT/build/logs/phase1-image.log"
-DISK="$G/husk-guest.qcow2"
+LOG="$APPLEDROID_ROOT/build/logs/phase1-image.log"
+DISK="$G/appledroid-guest.qcow2"
 DISK_SIZE="${DISK_SIZE:-24G}"
 HTTP_PORT=8000
 
@@ -37,7 +37,7 @@ echo "==> building cloud-init seed"
 SEED_DIR="$WORK/seed"
 rm -rf "$SEED_DIR" "$WORK/seed.iso"
 mkdir -p "$SEED_DIR"
-cp "$HUSK_ROOT/scripts/cloud-init/user-data" "$HUSK_ROOT/scripts/cloud-init/meta-data" "$SEED_DIR/"
+cp "$APPLEDROID_ROOT/scripts/cloud-init/user-data" "$APPLEDROID_ROOT/scripts/cloud-init/meta-data" "$SEED_DIR/"
 # cloud-init's NoCloud datasource keys off the volume label 'cidata'.
 hdiutil makehybrid -quiet -iso -joliet -default-volume-name cidata \
     -o "$WORK/seed.iso" "$SEED_DIR"
@@ -45,7 +45,7 @@ hdiutil makehybrid -quiet -iso -joliet -default-volume-name cidata \
 # ------------------------------------------------------------------ firmware
 FW="$G/edk2-aarch64-code.fd"
 if [ ! -f "$FW" ]; then
-    bunzip2 -c "$HUSK_ROOT/third_party/build/qemu-10.0.12-utm/pc-bios/edk2-aarch64-code.fd.bz2" > "$FW"
+    bunzip2 -c "$APPLEDROID_ROOT/third_party/build/qemu-10.0.12-utm/pc-bios/edk2-aarch64-code.fd.bz2" > "$FW"
 fi
 VARS="$G/edk2-vars.fd"
 [ -f "$VARS" ] || dd if=/dev/zero of="$VARS" bs=1m count=64 2>/dev/null
@@ -69,7 +69,7 @@ qemu-system-aarch64 \
     -no-reboot
 
 echo "==> guest powered off"
-if grep -q "HUSK-PROVISION: done" "$LOG"; then
+if grep -q "APPLEDROID-PROVISION: done" "$LOG"; then
     echo "==> provisioning SUCCEEDED"
 else
     echo "==> provisioning did NOT report success; last 40 lines:" >&2
@@ -82,7 +82,7 @@ qemu-img info "$DISK" | head -5
 # Compressed for distribution. qcow2 compresses its own clusters and QEMU reads
 # them transparently, so the app needs no decompressor -- which matters because
 # iOS offers LZFSE/LZ4/LZMA/zlib and neither zstd nor bzip2.
-RELEASE="$G/husk-guest-release.qcow2"
+RELEASE="$G/appledroid-guest-release.qcow2"
 echo "==> compressing for release"
 rm -f "$RELEASE"
 qemu-img convert -c -O qcow2 "$DISK" "$RELEASE"
@@ -104,7 +104,7 @@ cp "$VARS" "$WORK/verify-vars.fd"
     -serial file:"$WORK/verify.log" -no-reboot >/dev/null 2>&1 & \
   VP=$!; sleep 70; kill $VP 2>/dev/null ) || true
 
-if grep -aq "husk-guest login:" "$WORK/verify.log"; then
+if grep -aq "appledroid-guest login:" "$WORK/verify.log"; then
     echo "==> release image boots OK"
 else
     echo "==> release image did NOT reach a login prompt; see $WORK/verify.log" >&2

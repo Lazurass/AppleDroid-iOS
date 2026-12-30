@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Write showcase/index.json from the pictures in showcase/.
 
-Husk downloads this index on every launch and fetches the pictures for the apps a person has. A picture is named
+AppleDroid downloads this index on every launch and fetches the pictures for the apps a person has. A picture is named
 <android package>_screenshot<N>.<jpg|png>, for example com.nintendosss.spice_screenshot1.jpg; the first is the one an
-app's artwork is made from. Each file is listed with its SHA-256, which is how Husk tells a changed picture from one it
+app's artwork is made from. Each file is listed with its SHA-256, which is how AppleDroid tells a changed picture from one it
 already has.
 
-Add or replace pictures in showcase/, run this, commit both, push. No new Husk release is needed.
+Add or replace pictures in showcase/, run this, commit both, push. No new AppleDroid release is needed.
 """
 import hashlib
 import json
